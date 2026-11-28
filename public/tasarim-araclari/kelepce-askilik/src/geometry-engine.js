@@ -1397,7 +1397,7 @@ export const MODUL_TURLERI = {
 
 // Kanca en altta: altı boş, kulaklık serbest sarkar ve kolay alınır
 export const MODUL_VARSAYILAN_YAN = ['cep', 'kablo', 'kulaklik'];
-export const MODUL_YAN_EN_COK = 5;
+export const MODUL_YAN_EN_COK = 12;
 
 export function modulAyarlari(raw) {
   const sayi = (k, d, a, b) => {
@@ -1589,9 +1589,11 @@ export function modulTanimi(tur, yer, m) {
       // Yarık kablodan %15 dar: kablo önden bastırılınca sıkışır, düşmez
       const ws = Math.max(2, d * 0.85);
       const derin = xOn - xc;
-      const BAS = 5;
-      // Çatı ~53° (PETG desteksiz kaldırır): dişler ince kalır
+      // Yarığın tepesi ~53° eğik bir huni: önde geniş, arkada kablo
+      // kalınlığında. Kablo önden kolay girer, arkada sıkışır. Basamaklar
+      // ~0,5 mm (2–3 katman): baskıda düzgün eğik yüzey, destek gerekmez.
       const cati = derin * 0.75;
+      const BAS = Math.max(6, Math.ceil(cati / 0.5));
       const p = ws + cati + 1.6;
       const W = K * p + 6;
       const basamakProfili = (xk) => [...bas, P(xk, yS - kalin, 0), P(xk, yS, 0), ...son];
@@ -1758,40 +1760,68 @@ export function modulYerlesimi(raw, { t, yJawBot, xJawTip, genislik = 30 }) {
 
   if (m.kurgu === 'pano') {
     // Tek parça pano: levha kelepçeyle bir bütün, iki ucunda çene ve vida.
-    // Modüller levhanın üst rayında yan yana; levha en uzun modülün altına
-    // kadar iner. Masa üstü ray yok (çeneler yalnız uçlarda).
-    const bosluk = 8;
+    // Duvar organizatöründeki gibi her modül panonun bir yerinde (ray k,
+    // ortadan z). Konumu verilmemiş modül alan hesabıyla ilk boş yere
+    // yerleşir: önce üst ray soldan sağa, sonra alttaki raylar. Pano
+    // tablaya sığdığı sürece (236 × 236 mm) modül eklenebilir.
     const Wc = genislik;
-    const tanimlar = [];
+    const ARA = 6; // modüller arası
+    const yAltSinir = t - TABLA_EN_COK + 4;
+    const kEnCok = Math.floor((t - RAY.ilk - yAltSinir - 10) / RAY.adim);
     const sigmayan = [];
-    let toplam = 0;
-    m.panel.forEach((tur, i) => {
-      const tn = modulTanimi(tur, 'yan', mi(i));
-      if (!tn) return;
-      const yeni = toplam + (tanimlar.length ? bosluk : 0) + tn.W;
-      if (yeni + 16 > TABLA_EN_COK) { sigmayan.push(i); return; }
-      tn.sira = i;
-      tanimlar.push(tn);
-      toplam = yeni;
+    const yerler = []; // { z0, z1, y0, y1 }
+    // Modülün kapladığı alan; kanca ve kulaklığın altı boş kalır
+    const alan = (tn, k, zc) => ({
+      z0: zc - tn.W / 2,
+      z1: zc + tn.W / 2,
+      y0: yRay(k) + (tn.yKolAlt !== undefined ? tn.yKolAlt - KANCA_ALT_BOSLUK : tn.yMin),
+      y1: yRay(k) + tn.yMax
     });
-    const W = Math.min(TABLA_EN_COK, Math.max(m.panoEn, toplam + 16, Wc * 2 + 30));
-    const y0 = yRay(0);
-    // Konum: duvar organizatöründeki gibi modül panonun istenen yerine
-    // (ray sırası k, soldan z). Verilmemişse soldan sağa sırayla.
-    let z = -toplam / 2;
-    let enAltP = Math.min(yJawBot - 16, y0 - RAY.adim * 2 - 10);
+    const bosMu = (a, yari) =>
+      a.z0 >= -yari && a.z1 <= yari && a.y0 >= yAltSinir &&
+      !yerler.some((p) => a.z0 < p.z1 + ARA && a.z1 > p.z0 - ARA && a.y0 < p.y1 + 1.5 && a.y1 > p.y0 - 1.5);
+    const bosYerBul = (tn) => {
+      // Önce panonun seçilen eninde, yoksa tablanın izin verdiği en geniş panoda
+      for (const yari of [m.panoEn / 2 - 4, TABLA_EN_COK / 2 - 4]) {
+        for (let k = 0; k <= kEnCok; k++) {
+          for (let zc = -yari + tn.W / 2; zc <= yari - tn.W / 2 + 1e-6; zc += 2) {
+            const a = alan(tn, k, zc);
+            if (bosMu(a, yari)) return { k, z: zc, a };
+          }
+        }
+      }
+      return null;
+    };
+    const tanimlar = m.panel.map((tur, i) => {
+      const tn = modulTanimi(tur, 'yan', mi(i));
+      if (tn) tn.sira = i;
+      return tn;
+    }).filter(Boolean);
+    const yerlesen = [];
+    // 1) Kullanıcının taşıdığı modüller (çakışmıyorsa) yerinde kalır
     tanimlar.forEach((tn) => {
       const kon = konumlar[tn.sira];
-      let zm = z + tn.W / 2;
-      let k = 0;
-      if (kon && Number.isFinite(kon.z)) {
-        zm = THREE.MathUtils.clamp(kon.z, -W / 2 + tn.W / 2, W / 2 - tn.W / 2);
-        k = THREE.MathUtils.clamp(Math.round(kon.k || 0), 0, 8);
-      }
-      // Panonun boyu tablaya sığmalı (yan yatmaz, ama derinliği de sınırlı)
-      while (k > 0 && yRay(k) + tn.yMin < t - TABLA_EN_COK) k--;
-      yerlesim.push({ tur: m.panel[tn.sira], yer: 'yan', x: t, y: yRay(k), z: zm, k, tanim: tn, sira: tn.sira });
-      z += tn.W + bosluk;
+      if (!kon || !Number.isFinite(kon.z)) return;
+      const k = THREE.MathUtils.clamp(Math.round(kon.k || 0), 0, kEnCok);
+      const a = alan(tn, k, kon.z);
+      if (!bosMu(a, TABLA_EN_COK / 2 - 4)) return;
+      yerler.push(a);
+      yerlesen.push({ tn, k, z: kon.z });
+    });
+    // 2) Ötekiler ilk boş yere
+    tanimlar.forEach((tn) => {
+      if (yerlesen.some((y) => y.tn === tn)) return;
+      const yer = bosYerBul(tn);
+      if (!yer) { sigmayan.push(tn.sira); return; }
+      yerler.push(yer.a);
+      yerlesen.push({ tn, k: yer.k, z: yer.z });
+    });
+    yerlesen.sort((a, b) => a.tn.sira - b.tn.sira);
+    const genisMax = yerler.reduce((e, p) => Math.max(e, Math.abs(p.z0), Math.abs(p.z1)), 0);
+    const W = Math.min(TABLA_EN_COK, Math.max(m.panoEn, genisMax * 2 + 8, Wc * 2 + 30));
+    let enAltP = Math.min(yJawBot - 16, yRay(0) - RAY.adim * 2 - 10);
+    yerlesen.forEach(({ tn, k, z }) => {
+      yerlesim.push({ tur: m.panel[tn.sira], yer: 'yan', x: t, y: yRay(k), z, k, tanim: tn, sira: tn.sira });
       enAltP = Math.min(enAltP, yRay(k) + tn.yMin - 3);
     });
     const raylar = [];
