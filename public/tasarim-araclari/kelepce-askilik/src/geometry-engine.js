@@ -1383,7 +1383,8 @@ export const MODUL_TURLERI = {
     bardak: 'Bardak tutucu',
     kalemlik: 'Kalemlik',
     kanca: 'Kanca (çanta, anahtar)',
-    sarj: 'Şarj kablosu yuvası'
+    sarj: 'Şarj kablosu yuvası',
+    saat: 'Akıllı saat şarj tutucu'
   },
   ust: {
     bos: 'Boş ray',
@@ -1431,7 +1432,8 @@ export function modulAyarlari(raw) {
     kulKol: sayi('Kulaklik_Kol_mm', 55, 35, 95),
     kulEn: sayi('Kulaklik_Eni_mm', 40, 24, 70),
     bardakCap: sayi('Bardak_Capi_mm', 82, 55, 100),
-    panoEn: sayi('Pano_Genislik_mm', 160, 80, 236)
+    panoEn: sayi('Pano_Genislik_mm', 160, 80, 236),
+    saatCap: sayi('Saat_Sarj_Capi_mm', 28, 18, 45)
   };
 }
 
@@ -1573,16 +1575,20 @@ export function modulTanimi(tur, yer, m) {
     if (tur === 'sarj') {
       // Raf: kablolar içinden dikey geçer, fiş rafın üstünde bekler.
       // Yarıklar öne açık; orta katlarda rafın önü kesik (z aralıkları).
+      // Önde kabloları tutan yarıklı dudak: kablolar dikey durur, fişler
+      // dudağın üstünde bekler (masa kenarı şarj istasyonu).
       const K = m.kabloSayi, d = m.kabloCap;
-      const D = d + 10, kalin = 7, yS = -1, yTop = 10, yBot = -10.5;
+      const D = d + 10, kalin = 6, yS = -2, yTop = 10, yBot = -10.5;
+      const dudakH = 5, dudakT = 2.6;
       const xOn = ts + D;
       const xc = xOn - (d + 1.5);
+      const xL = xOn - dudakT;
       const bas = [
         ...arkaKenar(yTop, yBot, 2.5),
         P(ts, yBot, 2.5), P(ts + 3, yS - kalin, 2.5), P(xc, yS - kalin, 0, 'acik1')
       ];
       const son = [P(xc, yS, 0, 'acik2'), P(ts + 2.5, yS, 2), P(ts, yTop, 2.5)];
-      const F = [...bas, P(xOn, yS - kalin, 2), P(xOn, yS, 2), ...son];
+      const F = [...bas, P(xOn, yS - kalin, 0), P(xOn, yS + dudakH, 0), P(xL, yS + dudakH, 0), P(xL, yS, 0), ...son];
       const U = [...bas, ...son];
       // Yan yatık basılırken yarığın tepesi havada kalmasın: kesik derinliği
       // yukarı doğru 45° basamaklarla azalır (kendini taşıyan çatı)
@@ -1592,11 +1598,17 @@ export function modulTanimi(tur, yer, m) {
       // Yarığın tepesi ~53° eğik bir huni: önde geniş, arkada kablo
       // kalınlığında. Kablo önden kolay girer, arkada sıkışır. Basamaklar
       // ~0,5 mm (2–3 katman): baskıda düzgün eğik yüzey, destek gerekmez.
-      const cati = derin * 0.75;
+      const cati = derin;
       const BAS = Math.max(6, Math.ceil(cati / 0.5));
-      const p = ws + cati + 1.6;
+      const DBAS = Math.ceil(dudakH / 0.5);
+      const p = ws + cati + dudakH + 1.6;
       const W = K * p + 6;
+      // Kesik xk'dan öne: dudak da kesilir; xk dudağa girince dudağın
+      // arkası kalır (huninin üst ucu)
+      // Önce raf (kesik arkadan öne kapanır), sonra dudak 45° yukarı büyür:
+      // yan yatık basılırken hiçbir yüz havada kalmaz
       const basamakProfili = (xk) => [...bas, P(xk, yS - kalin, 0), P(xk, yS, 0), ...son];
+      const dudakProfili = (hk) => [...bas, P(xOn, yS - kalin, 0), P(xOn, yS + hk, 0), P(xL, yS + hk, 0), P(xL, yS, 0), ...son];
       const araliklar = [];
       for (let k = 0; k < K; k++) {
         const z0k = -W / 2 + 3 + p * k + 0.8;
@@ -1606,8 +1618,55 @@ export function modulTanimi(tur, yer, m) {
           const zb = z0k + ws + (b / BAS) * cati;
           araliklar.push([za, zb, basamakProfili(xc + (b / BAS) * derin)]);
         }
+        const zd = z0k + ws + ((BAS - 1) / BAS) * cati;
+        for (let b = 0; b < DBAS; b++) {
+          araliklar.push([zd + (b / DBAS) * dudakH, zd + ((b + 1) / DBAS) * dudakH, dudakProfili(((b + 1) / DBAS) * dudakH)]);
+        }
       }
       return { ad: 'Sarj_Kablosu_Yuvasi', F, U, W, uc: 3, araliklar, yMin: yBot, yMax: yTop, xMin: 0, xMax: xOn };
+    }
+    if (tur === 'saat') {
+      // Şarj diski önden yuvaya oturur, kablosu aşağı kanaldan iner; saat
+      // diske tutunur, kayış bloğun çevresine sarılır. Yan yatık basılırken
+      // yuvanın üstü damla biçiminde 45° kapanır, kanalın tavanı eğiktir.
+      const r = m.saatCap / 2 + 0.4;
+      const derinlik = 6.5; // disk ~7,5 mm: önden 1 mm taşar, saat rahat oturur
+      const kanalD = 3.6, kanalYari = 2.2;
+      const D = derinlik + 6;
+      const xOn = ts + D;
+      const yTop = 10;
+      const yc = yTop - 6 - r;
+      const yBot = Math.min(yc - r - 14, -16);
+      const ust = P(xOn, yc + r + 1, 0, 'acik2');
+      const bas = [...arkaKenar(yTop, yBot, 2.5), P(xOn - 6, yBot, 0, 'acik1')];
+      const son = [ust, P(xOn, yTop, 2.5)];
+      const F = [...bas, P(xOn, yBot, 2), ...son];
+      // z dilimindeki profil: yuvanın yarı yüksekliği h, kanal derinliği g
+      const dilim = (h, g) => {
+        const out = [...bas];
+        if (g > 0.05) {
+          out.push(P(xOn - g, yBot, 0));
+          if (h > 0.05) out.push(P(xOn - g, yc - h, 0), P(xOn - derinlik, yc - h, 0), P(xOn - derinlik, yc + h, 0), P(xOn, yc + h, 0));
+          else out.push(P(xOn - g, yc, 0), P(xOn, yc, 0));
+        } else {
+          out.push(P(xOn, yBot, 0));
+          if (h > 0.05) out.push(P(xOn, yc - h, 0), P(xOn - derinlik, yc - h, 0), P(xOn - derinlik, yc + h, 0), P(xOn, yc + h, 0));
+        }
+        return [...out, ...son];
+      };
+      const zUst = r * Math.SQRT2; // damlanın ucu
+      const W = Math.ceil(2 * zUst + 8);
+      const ADIM = 0.5;
+      const araliklar = [];
+      for (let z = -r; z < zUst - 1e-6; z += ADIM) {
+        const zm = Math.min(z + ADIM / 2, zUst);
+        const h = zm <= r / Math.SQRT2
+          ? Math.sqrt(Math.max(0, r * r - zm * zm))
+          : Math.max(0, r * Math.SQRT2 - zm);
+        const g = Math.abs(zm) <= kanalYari ? kanalD : zm > kanalYari ? Math.max(0, kanalD - (zm - kanalYari)) : 0;
+        araliklar.push([z, Math.min(z + ADIM, zUst), dilim(h, g)]);
+      }
+      return { ad: 'Saat_Sarj_Tutucu', F, U: F, W, uc: 0, araliklar, yMin: yBot, yMax: yTop, xMin: 0, xMax: xOn };
     }
     if (tur === 'kanca') {
       // Çanta, anahtar, şarj aleti için kalın J kanca; ucu yukarı kalkık
@@ -1931,9 +1990,9 @@ function katmanliPrizma(Fctrl, Uctrl, W, uc, araliklar = null, secenek = {}) {
   }
 
   const z0 = -W / 2, z3 = W / 2;
-  kapak(F, z0, false);
-  kapak(F, z3, true);
   if (!U) {
+    kapak(F, z0, false);
+    kapak(F, z3, true);
     duvar(F, z0, z3);
   } else {
     // Aralıklar: [a, b] (U) ya da [a, b, ctrl] (o aralığa özel profil:
@@ -1946,6 +2005,38 @@ function katmanliPrizma(Fctrl, Uctrl, W, uc, araliklar = null, secenek = {}) {
       .map(([a, b, c]) => [Math.max(z0 + 0.5, a), Math.min(z3 - 0.5, b), c ? tes(c) : U])
       .filter(([a, b]) => b - a > 0.05)
       .sort((p, q) => p[0] - q[0]);
+
+    // T-birleşimi olmasın: her profile, öteki profillerin kendi kenarına
+    // düşen noktaları da eklenir. Komşu katların ortak kenarları böylece
+    // aynı alt kenarlara bölünür, ağ kapalı kalır.
+    const profiller = [...new Set([F, U, ...ara.map((a) => a[2])].filter(Boolean))];
+    const tum = new Map();
+    profiller.forEach((pr) => pr.forEach((p) => tum.set(Math.round(p.x * 1e6) + ',' + Math.round(p.y * 1e6), p)));
+    const noktalar = [...tum.values()];
+    const zengin = new Map();
+    profiller.forEach((pr) => {
+      const out = [];
+      for (let i = 0; i < pr.length; i++) {
+        const a = pr[i], b = pr[(i + 1) % pr.length];
+        out.push(a);
+        const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy;
+        if (L2 < 1e-12) continue;
+        const ara2 = [];
+        for (const c of noktalar) {
+          const tt = ((c.x - a.x) * dx + (c.y - a.y) * dy) / L2;
+          if (tt <= 1e-6 || tt >= 1 - 1e-6) continue;
+          const px = a.x + tt * dx - c.x, py = a.y + tt * dy - c.y;
+          if (px * px + py * py < 1e-10) ara2.push({ tt, p: { x: c.x, y: c.y, tag: null } });
+        }
+        ara2.sort((u, v) => u.tt - v.tt).forEach((q) => out.push(q.p));
+      }
+      zengin.set(pr, out);
+    });
+    F = zengin.get(F);
+    U = zengin.get(U);
+    ara.forEach((a) => { a[2] = zengin.get(a[2]); });
+    kapak(F, z0, false);
+    kapak(F, z3, true);
     const katlar = [];
     let zf = z0;
     for (const [a, b, P] of ara) {
@@ -1971,6 +2062,18 @@ function katmanliPrizma(Fctrl, Uctrl, W, uc, araliklar = null, secenek = {}) {
       const A = katlar[i].poli, B = katlar[i + 1].poli;
       if (A === B) continue;
       const N = [...yol(A), ...yol(B).slice(1, -1).reverse()];
+      // Ortak kenarlarda gidip gelen sivri uçları temizle (A ve B aynı
+      // alt kenarı paylaşıyorsa o kısım iki kat arasındaki yüze girmez)
+      const ayni = (p, q) => Math.abs(p.x - q.x) < 1e-7 && Math.abs(p.y - q.y) < 1e-7;
+      let degisti = true;
+      while (degisti && N.length > 2) {
+        degisti = false;
+        for (let j = 0; j < N.length; j++) {
+          const on = N[(j - 1 + N.length) % N.length], ar = N[(j + 1) % N.length];
+          if (ayni(on, N[j]) || ayni(on, ar)) { N.splice(j, 1); degisti = true; break; }
+        }
+      }
+      if (N.length < 3) continue;
       // Alttaki kat daha doluysa yüz yukarı bakar, değilse aşağı
       kapak(N, katlar[i].zb, Math.abs(signedArea2D(A)) > Math.abs(signedArea2D(B)));
     }

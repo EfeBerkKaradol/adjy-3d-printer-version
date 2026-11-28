@@ -280,6 +280,7 @@
               <button type="button" data-ekle="kalemlik"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 H15 V4 M8,6 L10,1 M12,7 L13,2"/></svg>Kalemlik</button>
               <button type="button" data-ekle="kanca"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V14 M3,10 H20 Q24,10 24,6 V4"/></svg>Kanca</button>
               <button type="button" data-ekle="sarj"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 M3,9 H27 M10,9 V18 M18,9 V18 M10,3 V9 M18,3 V9"/></svg>Şarj kablosu</button>
+              <button type="button" data-ekle="saat"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 M3,4 H14 V16 H3 M20,6 A4,4 0 1 1 20,14 A4,4 0 1 1 20,6"/></svg>Saat şarjı</button>
             </div>
           </div>
 
@@ -387,6 +388,16 @@
             <div class="param-inputs">
               <input type="range" id="rng-Pano_Genislik_mm" min="80" max="236" step="5" value="160" />
               <div class="num-unit"><input type="number" id="num-Pano_Genislik_mm" min="80" max="236" step="5" value="160" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="saat">
+            <div class="param-header">
+              <label for="num-Saat_Sarj_Capi_mm" class="param-code">Saat_Sarj_Capi_mm</label>
+              <span class="param-desc">Saat şarj diskinin çapı (Apple ~27,5)</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Saat_Sarj_Capi_mm" min="18" max="45" step="0.5" value="28" />
+              <div class="num-unit"><input type="number" id="num-Saat_Sarj_Capi_mm" min="18" max="45" step="0.5" value="28" /><span>mm</span></div>
             </div>
           </div>
           <div class="param-row" data-modul="bardak">

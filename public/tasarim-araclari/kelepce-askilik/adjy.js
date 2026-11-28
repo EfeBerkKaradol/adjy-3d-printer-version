@@ -89,6 +89,7 @@ window.ADJY_ARAC = {
     Kulaklik_Eni_mm: "Kulaklık kancası eni",
     Bardak_Capi_mm: "Bardak çapı",
     Pano_Genislik_mm: "Pano eni",
+    Saat_Sarj_Capi_mm: "Saat şarj diski çapı",
   },
   birimler: {
     Maks_Masa_Kalinligi_mm: "mm",
@@ -107,11 +108,12 @@ window.ADJY_ARAC = {
     Kulaklik_Eni_mm: "mm",
     Bardak_Capi_mm: "mm",
     Pano_Genislik_mm: "mm",
+    Saat_Sarj_Capi_mm: "mm",
   },
   gorunenEtiket: ".param-code",
 
   // Modül ölçüleri her modülün kendi satırında (ozetEk); genel değerler yazılmaz
-  ozetHaric: ["Sikma_Pozisyonu_pct", "desk-preview", "exploded", "Cep_Ic_Genislik_mm", "Cep_Ic_Derinlik_mm", "Cep_Ic_Yukseklik_mm", "Telefon_Kalinlik_mm", "Telefon_Genislik_mm", "Telefon_Aci_deg", "Kablo_Sayisi", "Kablo_Capi_mm", "Kulaklik_Kol_mm", "Kulaklik_Eni_mm", "Bardak_Capi_mm"],
+  ozetHaric: ["Sikma_Pozisyonu_pct", "desk-preview", "exploded", "Cep_Ic_Genislik_mm", "Cep_Ic_Derinlik_mm", "Cep_Ic_Yukseklik_mm", "Telefon_Kalinlik_mm", "Telefon_Genislik_mm", "Telefon_Aci_deg", "Kablo_Sayisi", "Kablo_Capi_mm", "Kulaklik_Kol_mm", "Kulaklik_Eni_mm", "Bardak_Capi_mm", "Saat_Sarj_Capi_mm"],
 
   olcum: {
     kutleG: { sec: "#val-total-cost", desen: "([\\d.]+)\\s*g" },

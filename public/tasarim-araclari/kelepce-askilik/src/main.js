@@ -55,7 +55,8 @@ const PARAM_KEYS = [
   'Kulaklik_Kol_mm',
   'Kulaklik_Eni_mm',
   'Bardak_Capi_mm',
-  'Pano_Genislik_mm'
+  'Pano_Genislik_mm',
+  'Saat_Sarj_Capi_mm'
 ];
 
 // Modüler rayın seçimleri (açılır listeler)
@@ -93,6 +94,7 @@ const state = {
   Kulaklik_Eni_mm: 40,
   Bardak_Capi_mm: 82,
   Pano_Genislik_mm: 160,
+  Saat_Sarj_Capi_mm: 28,
 
   Sikma_Pozisyonu_pct: 78,
   Malzeme: 'petg',
@@ -872,7 +874,8 @@ document.querySelectorAll('.arch-card').forEach((card) => {
 const MODUL_ADLARI = {
   yan: {
     kulaklik: 'Kulaklık kancası', cep: 'Ayarlı cep', kablo: 'Kablo tarağı', telefon: 'Telefon cebi',
-    bardak: 'Bardak tutucu', kalemlik: 'Kalemlik', kanca: 'Kanca', sarj: 'Şarj kablosu yuvası'
+    bardak: 'Bardak tutucu', kalemlik: 'Kalemlik', kanca: 'Kanca', sarj: 'Şarj kablosu yuvası',
+    saat: 'Akıllı saat şarj tutucu'
   },
   ust: { telefon: 'Telefon standı', cep: 'Masa üstü cep', kablo: 'Kablo tarağı', kalemlik: 'Kalemlik', tepsi: 'Tepsi' }
 };
@@ -891,7 +894,8 @@ const TUR_AYARLARI = {
     kablo: ['Kablo_Sayisi', 'Kablo_Capi_mm'],
     sarj: ['Kablo_Sayisi', 'Kablo_Capi_mm'],
     kulaklik: ['Kulaklik_Kol_mm', 'Kulaklik_Eni_mm'],
-    bardak: ['Bardak_Capi_mm']
+    bardak: ['Bardak_Capi_mm'],
+    saat: ['Saat_Sarj_Capi_mm']
   },
   ust: {
     cep: ['Cep_Ic_Genislik_mm', 'Cep_Ic_Derinlik_mm', 'Cep_Ic_Yukseklik_mm'],
@@ -931,6 +935,7 @@ function ayarMetni(tur, ayar) {
     case 'sarj': return `${d('Kablo_Sayisi')} kablo, ${d('Kablo_Capi_mm')} mm`;
     case 'kulaklik': return `${d('Kulaklik_Kol_mm')} mm kol, ${d('Kulaklik_Eni_mm')} mm en`;
     case 'bardak': return `Ø${d('Bardak_Capi_mm')} mm bardak`;
+    case 'saat': return `Ø${d('Saat_Sarj_Capi_mm')} mm şarj diski`;
     default: return '';
   }
 }
