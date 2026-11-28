@@ -15,7 +15,8 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Model","baslik":"Modeli seçin","ipucu":"Tek ya da çift askı: kulaklık, çanta ya da ikisi birden.","yer":"sol","sec":[".panel-left .arch-grid"]},
+    {"ad":"Model","baslik":"Modeli seçin","ipucu":"Modüler Ray: kulaklık, telefon, cep ve kablo modüllerini takıp çıkarın. Ya da sabit kancalı modellerden birini seçin.","yer":"sol","sec":[".panel-left .arch-grid"]},
+    {"ad":"Modül","baslik":"Modülleri ekleyin","ipucu":"Masa kenarına nasıl takılacağını seçin. Yan panele modül ekleyin, × ile çıkarın, ↑ ↓ ile sırasını değiştirin; masa üstü raya bir modül takın. Ölçüler seçtiğiniz modüllere göre açılır.","yer":"sag","sec":["#panel-moduller"]},
     {"ad":"Masa","baslik":"Masanıza göre ayarlayın","ipucu":"Masa tablasının kalınlığını girin; kelepçe ona göre açılır.","yer":"sol","sec":[".param-row:has(#rng-Maks_Masa_Kalinligi_mm)",".param-row:has(#rng-Aparat_Eni_mm)"]},
     {"ad":"Askı","baslik":"Askı ölçüsü","ipucu":"Kolun uzunluğu ve alt kancanın derinliği.","yer":"sag","sec":[".param-row:has(#rng-Aski_Kolu_Uzunlugu_mm)","#row-Alt_J_Derinlik_mm"]},
     {"ad":"Malzeme","baslik":"Malzemeyi seçin","ipucu":"PETG darbeye ve ısıya daha dayanıklıdır.","yer":"alt","sec":[".sub-grid:has(#sel-material)"]},
@@ -74,20 +75,62 @@ window.ADJY_ARAC = {
     Alt_J_Derinlik_mm: "Alt kanca derinliği",
     Sikma_Pozisyonu_pct: "Sıkma konumu (önizleme)",
     material: "Malzeme",
+    Kenar_Kurgusu: "Masa kenarı kurgusu",
+    Telefon_Yonu: "Telefon standı yönü",
+    Cep_Ic_Genislik_mm: "Cep iç eni",
+    Cep_Ic_Derinlik_mm: "Cep iç derinliği",
+    Cep_Ic_Yukseklik_mm: "Cep iç yüksekliği",
+    Telefon_Kalinlik_mm: "Telefon kalınlığı (kılıflı)",
+    Telefon_Genislik_mm: "Telefon eni (kılıflı)",
+    Telefon_Aci_deg: "Telefon standı eğimi",
+    Kablo_Sayisi: "Kablo yuvası sayısı",
+    Kablo_Capi_mm: "Kablo kalınlığı",
+    Kulaklik_Kol_mm: "Kulaklık kancası boyu",
+    Kulaklik_Eni_mm: "Kulaklık kancası eni",
+    Bardak_Capi_mm: "Bardak çapı",
+    Pano_Genislik_mm: "Pano eni",
   },
   birimler: {
     Maks_Masa_Kalinligi_mm: "mm",
     Aparat_Eni_mm: "mm",
     Aski_Kolu_Uzunlugu_mm: "mm",
     Alt_J_Derinlik_mm: "mm",
+    Cep_Ic_Genislik_mm: "mm",
+    Cep_Ic_Derinlik_mm: "mm",
+    Cep_Ic_Yukseklik_mm: "mm",
+    Telefon_Kalinlik_mm: "mm",
+    Telefon_Genislik_mm: "mm",
+    Telefon_Aci_deg: "°",
+    Kablo_Sayisi: "adet",
+    Kablo_Capi_mm: "mm",
+    Kulaklik_Kol_mm: "mm",
+    Kulaklik_Eni_mm: "mm",
+    Bardak_Capi_mm: "mm",
+    Pano_Genislik_mm: "mm",
   },
   gorunenEtiket: ".param-code",
 
-  ozetHaric: ["Sikma_Pozisyonu_pct", "desk-preview", "exploded"],
+  // Modül ölçüleri her modülün kendi satırında (ozetEk); genel değerler yazılmaz
+  ozetHaric: ["Sikma_Pozisyonu_pct", "desk-preview", "exploded", "Cep_Ic_Genislik_mm", "Cep_Ic_Derinlik_mm", "Cep_Ic_Yukseklik_mm", "Telefon_Kalinlik_mm", "Telefon_Genislik_mm", "Telefon_Aci_deg", "Kablo_Sayisi", "Kablo_Capi_mm", "Kulaklik_Kol_mm", "Kulaklik_Eni_mm", "Bardak_Capi_mm"],
 
   olcum: {
     kutleG: { sec: "#val-total-cost", desen: "([\\d.]+)\\s*g" },
     sureSaat: { sec: "#val-total-cost", desen: "([\\d.]+)\\s*dk", carpan: 1 / 60 },
+  },
+
+  // Modül listesi form alanında durmaz: kayıtla ayrıca taşınır, özete yazılır
+  durumOku: function () {
+    var k = window.__ADJY_KELEPCE;
+    return k ? k.durum() : null;
+  },
+  durumYaz: function (ek) {
+    var k = window.__ADJY_KELEPCE;
+    if (k) k.yaz(ek);
+    return new Promise(function (r) { setTimeout(r, 150); });
+  },
+  ozetEk: function () {
+    var k = window.__ADJY_KELEPCE;
+    return k ? k.ozet() : [];
   },
 
   hazirMi: function () {

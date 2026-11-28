@@ -97,10 +97,28 @@ export const DESIGN_STYLES = {
     name: 'Stüdyo Pro: Tekli Üst Kulaklık & Çift Kablo Beşiği',
     shortTag: 'STÜDYO PRO TEKLİ',
     hasLowerJ: false
+  },
+  moduler_ray: {
+    id: 'moduler_ray',
+    name: 'Modüler Ray: Takılıp Çıkarılan Kulaklık, Telefon, Cep ve Kablo Modülleri',
+    shortTag: 'MODÜLER RAY',
+    hasLowerJ: false
   }
 };
 
 export const PRESETS = {
+  moduler_istasyon: {
+    label: '00 / Modüler Ray: Kulaklık + Cep + Kablo, Masa Üstü Telefon Standı (42mm, Tr16)',
+    Tasarim_Stili: 'moduler_ray',
+    Maks_Masa_Kalinligi_mm: 42,
+    Kelepce_Et_Kalinligi_mm: 10,
+    Aparat_Eni_mm: 30,
+    Ic_Kose_Radyus_mm: 6,
+    Basilir_Vida_Capi_mm: 16,
+    Dis_Bosluk_Toleransi_mm: 0.25,
+    Aski_Kolu_Uzunlugu_mm: 65,
+    Alt_J_Derinlik_mm: 58
+  },
   cift_j_istasyon: {
     label: '01 / Çift Katlı: Üst Kulaklık + Alt J-Kanca (42mm, Tr16)',
     Tasarim_Stili: 'cift_katli_j_kanca',
@@ -263,7 +281,12 @@ export function deriveClampDimensions(rawParams) {
   // En ince masada pabuç masaya değerken diş hâlâ somunun altına kadar inmeli
   const threadLength = throatHeight - minClampedDesk - padPlateH - tipLen + nutHeight + 2.0;
 
+  const moduler = styleKey === 'moduler_ray'
+    ? modulYerlesimi(rawParams, { t: wallT, yJawBot, xJawTip, genislik: width })
+    : null;
+
   return {
+    moduler,
     styleKey,
     hasLowerJ: DESIGN_STYLES[styleKey].hasLowerJ,
     maxDesk,
@@ -709,6 +732,40 @@ export function build2DCBodyProfileData(dim) {
         { x: xTrussNode - 0.5, y: -16.5, r: 3.2 }
       ]);
     }
+  } else if (styleKey === 'moduler_ray') {
+    // =======================================================================
+    // DESIGN 05: MODÜLER RAY
+    // Sırt aşağı doğru panel olarak uzar; dış yüzünde yatay kırlangıç
+    // raylar. Üst çenenin üstünde (masa yüzeyinde) bir ray daha. Raylar
+    // profilin içinde: gövde yan yatık basılırken desteksiz çıkar.
+    // Modüller rayların ucundan (Z yönünde) sürülür.
+    // =======================================================================
+    const M = dim.moduler;
+    const { b0, b1, h } = RAY;
+    if (M.panelVar) {
+      rightSideCtrl.push({ x: 0, y: yJawBot, r: 5.0 });
+      rightSideCtrl.push({ x: 0, y: M.yPanelBot, r: 3.0 });
+      rightSideCtrl.push({ x: t, y: M.yPanelBot, r: 3.0 });
+      M.raylar
+        .slice()
+        .sort((a, b) => a - b)
+        .forEach((yr) => {
+          rightSideCtrl.push({ x: t, y: yr - b0 / 2, r: 0.5 });
+          rightSideCtrl.push({ x: t + h, y: yr - b1 / 2, r: 1.5 });
+          rightSideCtrl.push({ x: t + h, y: yr + b1 / 2, r: 1.5 });
+          rightSideCtrl.push({ x: t, y: yr + b0 / 2, r: 0.5 });
+        });
+    } else {
+      rightSideCtrl.push({ x: t, y: yJawBot, r: 4.0 });
+    }
+    rightSideCtrl.push({ x: t, y: t, r: 3.0 });
+    if (M.ustVar) {
+      const xc = M.xUst;
+      rightSideCtrl.push({ x: xc + b0 / 2, y: t, r: 0.5 });
+      rightSideCtrl.push({ x: xc + b1 / 2, y: t + h, r: 1.5 });
+      rightSideCtrl.push({ x: xc - b1 / 2, y: t + h, r: 1.5 });
+      rightSideCtrl.push({ x: xc - b0 / 2, y: t, r: 0.5 });
+    }
   } else {
     // =======================================================================
     // DESIGN 04: STUDIO PRO SINGLE UPPER HEADPHONE & DUAL-CABLE CRADLE
@@ -854,7 +911,7 @@ function buildChamfered25DBodyTriangles(outerPts, holeLoops, width, ch, outTris)
  * Stitches the watertight Female 60° Trapezoidal Helical Thread Tunnel (`+Dis_Bosluk_Toleransi_mm`)
  * directly into the open `[xBoreLeft, xBoreRight] × [-zInner, +zInner]` windows on `yJawTop` and `yJawBot`.
  */
-function buildFemaleHelicalBorePatch(dim, outTris) {
+function buildFemaleHelicalBorePatch(dim, outTris, zc = 0, zYari = null) {
   const {
     width,
     sideChamfer,
@@ -872,7 +929,7 @@ function buildFemaleHelicalBorePatch(dim, outTris) {
     flankAxialExtraFrac
   } = dim;
 
-  const zInner = width * 0.5 - sideChamfer;
+  const zInner = zYari !== null ? zYari : width * 0.5 - sideChamfer;
   const radialSegs = 84;
   const heightMm = yJawTop - yJawBot;
   const axialSegs = Math.max(48, Math.ceil((heightMm / pitch) * 18));
@@ -921,10 +978,10 @@ function buildFemaleHelicalBorePatch(dim, outTris) {
   const nT = thetas.length;
 
   const corners = [
-    { x: xBoreRight, z: -zInner },
-    { x: xBoreRight, z: +zInner },
-    { x: xBoreLeft,  z: +zInner },
-    { x: xBoreLeft,  z: -zInner }
+    { x: xBoreRight, z: zc - zInner },
+    { x: xBoreRight, z: zc + zInner },
+    { x: xBoreLeft,  z: zc + zInner },
+    { x: xBoreLeft,  z: zc - zInner }
   ];
 
   function getCornerIndexForAngle(ang) {
@@ -952,10 +1009,10 @@ function buildFemaleHelicalBorePatch(dim, outTris) {
 
       pushQuad(
         outTris,
-        xScrew + r00 * Math.cos(th0), y0, r00 * Math.sin(th0),
-        xScrew + r10 * Math.cos(th1), y0, r10 * Math.sin(th1),
-        xScrew + r11 * Math.cos(th1), y1, r11 * Math.sin(th1),
-        xScrew + r01 * Math.cos(th0), y1, r01 * Math.sin(th0)
+        xScrew + r00 * Math.cos(th0), y0, zc + r00 * Math.sin(th0),
+        xScrew + r10 * Math.cos(th1), y0, zc + r10 * Math.sin(th1),
+        xScrew + r11 * Math.cos(th1), y1, zc + r11 * Math.sin(th1),
+        xScrew + r01 * Math.cos(th0), y1, zc + r01 * Math.sin(th0)
       );
     }
   }
@@ -972,13 +1029,13 @@ function buildFemaleHelicalBorePatch(dim, outTris) {
 
     const rt0 = evalFemaleRadius(th0, yJawTop);
     const rt1 = evalFemaleRadius(th1Phase, yJawTop);
-    const xt0 = xScrew + rt0 * Math.cos(th0), zt0 = rt0 * Math.sin(th0);
-    const xt1 = xScrew + rt1 * Math.cos(th1), zt1 = rt1 * Math.sin(th1);
+    const xt0 = xScrew + rt0 * Math.cos(th0), zt0 = zc + rt0 * Math.sin(th0);
+    const xt1 = xScrew + rt1 * Math.cos(th1), zt1 = zc + rt1 * Math.sin(th1);
 
     const rb0 = evalFemaleRadius(th0, yJawBot);
     const rb1 = evalFemaleRadius(th1Phase, yJawBot);
-    const xb0 = xScrew + rb0 * Math.cos(th0), zb0 = rb0 * Math.sin(th0);
-    const xb1 = xScrew + rb1 * Math.cos(th1), zb1 = rb1 * Math.sin(th1);
+    const xb0 = xScrew + rb0 * Math.cos(th0), zb0 = zc + rb0 * Math.sin(th0);
+    const xb1 = xScrew + rb1 * Math.cos(th1), zb1 = zc + rb1 * Math.sin(th1);
 
     const C0 = corners[cIdx0];
     pushTri(outTris, xt0, yJawTop, zt0, xt1, yJawTop, zt1, C0.x, yJawTop, C0.z);
@@ -997,6 +1054,11 @@ function buildFemaleHelicalBorePatch(dim, outTris) {
  */
 export function buildCBodyWithHelicalJaw(rawParams) {
   const dim = deriveClampDimensions(rawParams);
+  if (dim.moduler && dim.moduler.pano) {
+    const g = buildPanoGovde(dim);
+    g.userData = { outerPts: null, holeLoops: [], pano: dim.moduler.pano };
+    return g;
+  }
   const { outerPts, holeLoops } = build2DCBodyProfileData(dim);
 
   const tris = [];
@@ -1276,6 +1338,668 @@ export function buildSlidePad(rawParams) {
 /**
  * Computes exact signed-tetrahedron mesh volume (mm³ / cm³), surface area (cm²), bounding box, and triangle count.
  */
+// ============================================================================
+// MODÜLER RAY SİSTEMİ
+//
+// Gövdedeki erkek kırlangıç raylar (profilin içinde, Z boyunca) ve
+// modüllerin arkasındaki dişi yuvalar. Modül raya ucundan sürülür, çekince
+// çıkar; yük (ağırlık) kırlangıcın eğik yanaklarına biner, modül raydan
+// dışarı kopamaz. Bütün modüller de yan yatık basılan profil
+// prizmaları: yuva profilde olduğu için desteksiz çıkar.
+//
+// Yerel modül eksenleri:
+//   yan → arka yüz x = 0 (panele yaslanır), ray ekseni y = 0, gövde +x
+//   ust → alt yüz y = 0 (çenenin üstüne oturur), ray ekseni x = 0, gövde +y
+// Z: modül eni, ortası z = 0.
+// ============================================================================
+
+export const RAY = { b0: 9, b1: 13, h: 4.5, c: 0.3, adim: 16, ilk: 12 };
+// Kobra S1 tablası 250 × 250: kenar payı ve brim için gövdenin en uzun
+// ölçüsü en fazla 236 mm. Sığmayan modül yerleştirilmez, arayüz uyarır.
+export const TABLA_EN_COK = 236;
+// Kulaklık kancası kolunun altında bırakılan boşluk (bant, kulaklık, el)
+const KANCA_ALT_BOSLUK = 45;
+const YUVA = {
+  n0: RAY.b0 + 2 * RAY.c,
+  n1: RAY.b1 + 2 * RAY.c,
+  dn: RAY.h + RAY.c
+};
+const SIRT = YUVA.dn + 3.5; // yuvanın arkasında kalan et
+
+export const KENAR_KURGULARI = {
+  ikisi: 'Yan panel + masa üstü ray',
+  pano: 'Geniş pano: modüller yan yana (şarj istasyonu)',
+  yan: 'Yalnız yan panel (masa kenarından sarkar)',
+  ust: 'Yalnız masa üstü ray'
+};
+
+export const MODUL_TURLERI = {
+  yan: {
+    bos: 'Boş ray',
+    kulaklik: 'Kulaklık kancası',
+    cep: 'Ayarlı cep (kulaklık kutusu, kalem)',
+    kablo: 'Kablo tarağı',
+    telefon: 'Telefon cebi',
+    bardak: 'Bardak tutucu',
+    kalemlik: 'Kalemlik',
+    kanca: 'Kanca (çanta, anahtar)',
+    sarj: 'Şarj kablosu yuvası'
+  },
+  ust: {
+    bos: 'Boş ray',
+    telefon: 'Telefon standı (şarj kablosu boşluklu)',
+    cep: 'Masa üstü cep',
+    kablo: 'Kablo tarağı',
+    kalemlik: 'Kalemlik',
+    tepsi: 'Tepsi'
+  }
+};
+
+// Kanca en altta: altı boş, kulaklık serbest sarkar ve kolay alınır
+export const MODUL_VARSAYILAN_YAN = ['cep', 'kablo', 'kulaklik'];
+export const MODUL_YAN_EN_COK = 5;
+
+export function modulAyarlari(raw) {
+  const sayi = (k, d, a, b) => {
+    const v = Number(raw[k]);
+    return THREE.MathUtils.clamp(Number.isFinite(v) && raw[k] !== '' && raw[k] != null ? v : d, a, b);
+  };
+  const sec = (k, d, liste) => (raw[k] && liste[raw[k]] ? raw[k] : d);
+  // Yan panel modülleri sıralı bir liste (ekle/sil); dizi ya da "a,b,c"
+  const hamYan = Array.isArray(raw.Moduller_Yan)
+    ? raw.Moduller_Yan
+    : typeof raw.Moduller_Yan === 'string'
+      ? raw.Moduller_Yan.split(',')
+      : MODUL_VARSAYILAN_YAN;
+  const panel = hamYan
+    .map((s) => String(s).trim())
+    .filter((s) => MODUL_TURLERI.yan[s] && s !== 'bos')
+    .slice(0, MODUL_YAN_EN_COK);
+  return {
+    kurgu: sec('Kenar_Kurgusu', 'ikisi', KENAR_KURGULARI),
+    panel,
+    ust: sec('Modul_Ust', 'telefon', MODUL_TURLERI.ust),
+    cepEn: sayi('Cep_Ic_Genislik_mm', 45, 20, 100),
+    cepDerinlik: sayi('Cep_Ic_Derinlik_mm', 28, 12, 70),
+    cepYukseklik: sayi('Cep_Ic_Yukseklik_mm', 38, 20, 80),
+    telKalinlik: sayi('Telefon_Kalinlik_mm', 11, 7, 18),
+    telGenislik: sayi('Telefon_Genislik_mm', 76, 60, 95),
+    telAci: sayi('Telefon_Aci_deg', 68, 55, 80),
+    telYon: raw.Telefon_Yonu === 'ice' ? -1 : 1,
+    kabloSayi: Math.round(sayi('Kablo_Sayisi', 4, 1, 8)),
+    kabloCap: sayi('Kablo_Capi_mm', 5, 3, 10),
+    kulKol: sayi('Kulaklik_Kol_mm', 55, 35, 95),
+    kulEn: sayi('Kulaklik_Eni_mm', 40, 24, 70),
+    bardakCap: sayi('Bardak_Capi_mm', 82, 55, 100),
+    panoEn: sayi('Pano_Genislik_mm', 160, 80, 236)
+  };
+}
+
+const P = (x, y, r = 0, tag = null) => ({ x, y, r, tag });
+
+/** Arka yüzdeki dişi yuva, arka yüz boyunca aşağı inerken */
+function yuvaArka() {
+  const { n0, n1, dn } = YUVA;
+  return [P(0, n0 / 2), P(dn, n1 / 2, 0.4), P(dn, -n1 / 2, 0.4), P(0, -n0 / 2)];
+}
+
+/**
+ * Yan modülün bütün arka kenarı, yukarıdan aşağı: köşeler, modülü
+ * taşıyan raya yuva ve sırtın üstünden geçtiği komşu raylar için boşluk
+ * kanalları (modül onlara takılmadan sürülür). Raya göre yerel y; raylar
+ * RAY.adim aralıkla.
+ */
+function arkaKenar(yTop, yBot, rKose, hepsiYuva = false) {
+  const { n1, dn } = YUVA;
+  const pay = 0.4;
+  const out = [];
+  const kanallar = [];
+  for (let j = Math.ceil((yBot - n1) / RAY.adim); j <= Math.floor((yTop + n1) / RAY.adim); j++) {
+    if (j === 0) continue;
+    const hi = j * RAY.adim + n1 / 2 + pay;
+    const lo = j * RAY.adim - n1 / 2 - pay;
+    if (lo >= yTop || hi <= yBot) continue;
+    kanallar.push({ hi: Math.min(hi, yTop), lo: Math.max(lo, yBot), ustAcik: hi >= yTop - 0.6, altAcik: lo <= yBot + 0.6 });
+  }
+  kanallar.sort((a, b) => b.hi - a.hi);
+  const ust = kanallar.find((k) => k.ustAcik);
+  const alt = kanallar.find((k) => k.altAcik);
+  out.push(ust ? P(dn, yTop, 0.6) : P(0, yTop, rKose));
+  let anaEklendi = false;
+  const anaEkle = () => {
+    if (!anaEklendi) out.push(...yuvaArka());
+    anaEklendi = true;
+  };
+  for (const k of kanallar) {
+    if (k.hi < 0) anaEkle();
+    const yc = (k.hi + k.lo) / 2;
+    // Pano: kapsadığı her raya kırlangıç yuvayla oturur (tam boyda olanlara)
+    if (hepsiYuva && !k.ustAcik && !k.altAcik) {
+      const { n0 } = YUVA;
+      out.push(P(0, yc + n0 / 2), P(dn, yc + n1 / 2, 0.4), P(dn, yc - n1 / 2, 0.4), P(0, yc - n0 / 2));
+      continue;
+    }
+    if (!k.ustAcik) out.push(P(0, k.hi), P(dn, k.hi, 0.4));
+    if (!k.altAcik) out.push(P(dn, k.lo, 0.4), P(0, k.lo));
+  }
+  anaEkle();
+  out.push(alt ? P(dn, yBot, 0.6) : P(0, yBot, rKose));
+  return out;
+}
+/** Alt yüzdeki dişi yuva, alt yüz boyunca +x giderken */
+function yuvaAlt() {
+  const { n0, n1, dn } = YUVA;
+  return [P(-n0 / 2, 0), P(-n1 / 2, dn, 0.4), P(n1 / 2, dn, 0.4), P(n0 / 2, 0)];
+}
+
+/**
+ * Kablo yuvaları: bir yüz boyunca, yüzün içine doğru açılan tıklamalı
+ * yuvalar. Kablo dar boğazdan bastırılarak geçer, yuvada tutulur.
+ *   yuzNoktalari: yüz üzerindeki yuva merkezleri (sıra: yüzün gidiş yönü)
+ *   t: gidiş yönü (birim), n: yüzden içeri (birim)
+ */
+function kabloYuvalari(merkezler, t, n, d) {
+  const r = d / 2 + 0.35;
+  const wo = Math.max(1.8, d * 0.7);
+  const boyun = 1.5;
+  const h0 = Math.sqrt(r * r - (wo / 2) * (wo / 2));
+  const B0 = boyun + h0;
+  const nokta = (c, a, b, rr = 0) => P(c.x + t.x * a + n.x * b, c.y + t.y * a + n.y * b, rr);
+  const psi0 = Math.atan2(-h0, -wo / 2);
+  const psi1 = Math.atan2(-h0, wo / 2);
+  const tarama = Math.PI * 2 - (psi1 - psi0);
+  const out = [];
+  merkezler.forEach((c) => {
+    out.push(nokta(c, -wo / 2, 0, 0.5), nokta(c, -wo / 2, boyun));
+    const S = 16;
+    for (let s = 1; s < S; s++) {
+      const psi = psi0 - (s / S) * tarama;
+      out.push(nokta(c, r * Math.cos(psi), B0 + r * Math.sin(psi)));
+    }
+    out.push(nokta(c, wo / 2, boyun), nokta(c, wo / 2, 0, 0.5));
+  });
+  return { noktalar: out, derinlik: B0 + r, cap: 2 * r };
+}
+
+/**
+ * Modülün profil tanımı. F: tam profil (uç duvarlar), U: orta kat
+ * (cep boşluğu ya da kablo geçidi açılmış); U yoksa düz prizma.
+ * acik1/acik2 etiketli noktalar F ile U'nun ayrıldığı yerler.
+ */
+export function modulTanimi(tur, yer, m) {
+  const ts = SIRT;
+  const { n1, dn } = YUVA;
+
+  if (yer === 'yan') {
+    if (tur === 'kulaklik') {
+      // Kulaklık bandı geniş, yumuşak bir oturma yerine yatar. Ön dudak
+      // alçak ve iç yüzü eğik: bant azıcık kaldırılınca öne kayıp çıkar,
+      // yine de kendiliğinden düşmez.
+      const L = Math.max(ts + 26, m.kulKol);
+      const yA = 6, armT = 8, lipH = 10, lipT = 6, yTop = 12, yBot = -10.5;
+      const F = [
+        ...arkaKenar(yTop, yBot, 2.5),
+        P(ts, yBot, 3), P(ts + 7, yA - armT, 6), P(L, yA - armT, 4.5),
+        P(L + 1.5, yA + lipH, lipT * 0.5), P(L - lipT + 3.5, yA + lipH, lipT * 0.5),
+        P(L - lipT, yA, 6), P(ts + (L - lipT - ts) * 0.5, yA - 3, 28),
+        P(ts + 2, yA + 1, 4), P(ts, yTop, 2.5)
+      ];
+      return {
+        ad: 'Kulaklik_Kancasi', F, U: null, W: m.kulEn, uc: 0, yMin: yBot, yMax: yA + lipH, xMin: 0, xMax: L + 1.5,
+        // Kolun alt yüzü: altındaki modül buradan en az KANCA_ALT_BOSLUK aşağıda
+        yKolAlt: yA - armT
+      };
+    }
+    if (tur === 'kablo') {
+      // Dikey, kompakt tarak: yuvalar öne açılır, alt alta dizilir.
+      // Panelden taşması kablo kalınlığı + ~6 mm.
+      const K = m.kabloSayi, d = m.kabloCap;
+      const yuvaOrnek = kabloYuvalari([], { x: 0, y: 1 }, { x: -1, y: 0 }, d);
+      const p = yuvaOrnek.cap + 2.2;
+      const bw = yuvaOrnek.derinlik + 2.5;
+      const xo = ts + bw;
+      const yTop = 10;
+      const ilk = yTop - 3 - p / 2;
+      const merk = [];
+      for (let k = K - 1; k >= 0; k--) merk.push({ x: xo, y: ilk - p * k });
+      const yBot = Math.min(-10.5, ilk - p * (K - 1) - p / 2 - 3);
+      const yuva = kabloYuvalari(merk, { x: 0, y: 1 }, { x: -1, y: 0 }, d);
+      const F = [
+        ...arkaKenar(yTop, yBot, 2.5),
+        P(xo, yBot, 3), ...yuva.noktalar, P(xo, yTop, 3)
+      ];
+      return { ad: 'Kablo_Taragi', F, U: null, W: 18, uc: 0, yMin: yBot, yMax: yTop, xMin: 0, xMax: xo };
+    }
+    if (tur === 'sarj') {
+      // Raf: kablolar içinden dikey geçer, fiş rafın üstünde bekler.
+      // Yarıklar öne açık; orta katlarda rafın önü kesik (z aralıkları).
+      const K = m.kabloSayi, d = m.kabloCap;
+      const D = d + 10, kalin = 7, yS = -1, yTop = 10, yBot = -10.5;
+      const xOn = ts + D;
+      const xc = xOn - (d + 1.5);
+      const bas = [
+        ...arkaKenar(yTop, yBot, 2.5),
+        P(ts, yBot, 2.5), P(ts + 3, yS - kalin, 2.5), P(xc, yS - kalin, 0, 'acik1')
+      ];
+      const son = [P(xc, yS, 0, 'acik2'), P(ts + 2.5, yS, 2), P(ts, yTop, 2.5)];
+      const F = [...bas, P(xOn, yS - kalin, 2), P(xOn, yS, 2), ...son];
+      const U = [...bas, ...son];
+      // Yan yatık basılırken yarığın tepesi havada kalmasın: kesik derinliği
+      // yukarı doğru 45° basamaklarla azalır (kendini taşıyan çatı)
+      // Yarık kablodan %15 dar: kablo önden bastırılınca sıkışır, düşmez
+      const ws = Math.max(2, d * 0.85);
+      const derin = xOn - xc;
+      const BAS = 5;
+      // Çatı ~53° (PETG desteksiz kaldırır): dişler ince kalır
+      const cati = derin * 0.75;
+      const p = ws + cati + 1.6;
+      const W = K * p + 6;
+      const basamakProfili = (xk) => [...bas, P(xk, yS - kalin, 0), P(xk, yS, 0), ...son];
+      const araliklar = [];
+      for (let k = 0; k < K; k++) {
+        const z0k = -W / 2 + 3 + p * k + 0.8;
+        araliklar.push([z0k, z0k + ws]);
+        for (let b = 1; b < BAS; b++) {
+          const za = z0k + ws + ((b - 1) / BAS) * cati;
+          const zb = z0k + ws + (b / BAS) * cati;
+          araliklar.push([za, zb, basamakProfili(xc + (b / BAS) * derin)]);
+        }
+      }
+      return { ad: 'Sarj_Kablosu_Yuvasi', F, U, W, uc: 3, araliklar, yMin: yBot, yMax: yTop, xMin: 0, xMax: xOn };
+    }
+    if (tur === 'kanca') {
+      // Çanta, anahtar, şarj aleti için kalın J kanca; ucu yukarı kalkık
+      const L = 34, kalin = 9, uc = 12, yTop = 12, yBot = -10.5;
+      const yK = -2; // kolun üstü
+      const F = [
+        ...arkaKenar(yTop, yBot, 2.5),
+        P(ts, yBot, 3), P(ts + 6, yK - kalin, 6), P(L, yK - kalin, kalin * 0.5),
+        P(L, yK + uc, 3.2), P(L - 6.5, yK + uc, 3.2), P(L - 6.5, yK, 4),
+        P(ts + 3, yK, 3), P(ts, yTop, 2.5)
+      ];
+      return { ad: 'Kanca', F, U: null, W: 18, uc: 0, yMin: yBot, yMax: yTop, xMin: 0, xMax: L, yKolAlt: yK - kalin };
+    }
+    if (tur === 'cep' || tur === 'telefon' || tur === 'bardak' || tur === 'kalemlik') {
+      const telefon = tur === 'telefon';
+      const bardak = tur === 'bardak';
+      const kalem = tur === 'kalemlik';
+      const w = bardak ? 3.5 : 3;
+      const D = telefon ? m.telKalinlik + 1.5 : bardak ? m.bardakCap + 2 : kalem ? 40 : m.cepDerinlik;
+      const Hc = telefon ? 72 : bardak ? 52 : kalem ? 75 : m.cepYukseklik;
+      const Wi = telefon ? m.telGenislik + 2 : bardak ? m.bardakCap + 2 : kalem ? 40 : m.cepEn;
+      const yTop = 10;
+      const yF = yTop - Hc;
+      const yBot = Math.min(yF - w, -n1 / 2 - 3.5);
+      const xF = ts + D + w;
+      // Telefon cebinin ön duvarı alçak: ekran görünür, telefon kolay alınır.
+      // Bardak tutucunun önü 18 mm: bardak oturur, kulplu kupa da girer.
+      const yOn = telefon ? yTop - Hc * 0.45 : bardak ? yF + 18 : yTop;
+      const bas = [...arkaKenar(yTop, yBot, 2.5), P(xF, yBot, 6), P(xF, yOn, 1.4), P(xF - w, yOn, 0, 'acik1')];
+      const F = [...bas, P(ts, yTop, 0, 'acik2')];
+      const U = [...bas, P(xF - w, yF, 4), P(ts, yF, 4), P(ts, yTop, 0, 'acik2')];
+      return {
+        ad: telefon ? 'Telefon_Cebi' : bardak ? 'Bardak_Tutucu' : kalem ? 'Kalemlik' : 'Ayarli_Cep',
+        F, U, W: Wi + 2 * w, uc: w, yMin: yBot, yMax: yTop, xMin: 0, xMax: xF
+      };
+    }
+    return null;
+  }
+
+  // ---------------- masa üstü (alt yüzünden raya geçer) ----------------
+  const bh = ts;
+  if (tur === 'telefon') {
+    const a = THREE.MathUtils.degToRad(m.telAci);
+    const T = m.telKalinlik;
+    const lipH = 9, lipT = 4, Ls = 62, slab = 5, xs = 4;
+    const xLipIn = xs + T / Math.sin(a) + 1.0;
+    const Lf = xLipIn + lipT;
+    const S1 = { x: xs - Ls * Math.cos(a), y: bh + Ls * Math.sin(a) };
+    const S2 = { x: S1.x - slab * Math.sin(a), y: S1.y - slab * Math.cos(a) };
+    const Lb = Math.max(n1 / 2 + 6, -S2.x + 6);
+    const bas = [P(-Lb, 0, 2), ...yuvaAlt(), P(Lf, 0, 1.5), P(Lf, bh, 0, 'acik1')];
+    const son = [P(xLipIn, bh, 0, 'acik2'), P(xs, bh, 1.5), P(S1.x, S1.y, 2.5), P(S2.x, S2.y, 2.5), P(-Lb, bh + 4, 6)];
+    // Ön dudak uçlarda kalır, ortası şarj kablosu için açık
+    let F = [...bas, P(Lf, bh + lipH, 1.5), P(xLipIn, bh + lipH, 1.5), ...son];
+    let U = [...bas, ...son];
+    const dudak = (h) => [...bas, P(Lf, bh + h, 0), P(xLipIn, bh + h, 0), ...son];
+    let xMin = -Lb, xMax = Lf;
+    const ayna = (liste) => liste.map((q) => ({ ...q, x: -q.x }));
+    const W = Math.max(50, m.telGenislik * 0.8);
+    const uc = 8;
+    // Yan yatık basılırken üstteki uç dudak havada kalmasın: altında dudak
+    // yüksekliği 45° basamaklarla büyür
+    const BAS = 6;
+    const z2 = W / 2 - uc;
+    const araliklar = [[-W / 2 + uc, z2 - lipH]];
+    for (let b = 1; b <= BAS; b++) {
+      araliklar.push([z2 - lipH + ((b - 1) / BAS) * lipH, z2 - lipH + (b / BAS) * lipH, dudak((b / (BAS + 1)) * lipH)]);
+    }
+    if (m.telYon < 0) {
+      F = ayna(F);
+      U = ayna(U);
+      araliklar.forEach((a) => { if (a[2]) a[2] = ayna(a[2]); });
+      [xMin, xMax] = [-Lf, Lb];
+    }
+    return { ad: 'Telefon_Standi', F, U, W, uc, araliklar, yMin: 0, yMax: S1.y, xMin, xMax };
+  }
+  if (tur === 'cep' || tur === 'tepsi' || tur === 'kalemlik') {
+    const w = 3;
+    const D = tur === 'tepsi' ? 60 : tur === 'kalemlik' ? 40 : m.cepDerinlik;
+    const Hc = tur === 'tepsi' ? 14 : tur === 'kalemlik' ? 75 : m.cepYukseklik;
+    const Wi = tur === 'tepsi' ? 66 : tur === 'kalemlik' ? 40 : m.cepEn;
+    const X = Math.max(n1 / 2 + 4, D / 2 + w);
+    const Ht = bh + Hc;
+    const bas = [P(-X, 0, 2), ...yuvaAlt(), P(X, 0, 2), P(X, Ht, 1.2), P(X - w, Ht, 0, 'acik1')];
+    const son = [P(-X + w, Ht, 0, 'acik2'), P(-X, Ht, 1.2)];
+    const F = [...bas, ...son];
+    const U = [...bas, P(X - w, bh, 2), P(-X + w, bh, 2), ...son];
+    const ad = tur === 'tepsi' ? 'Tepsi' : tur === 'kalemlik' ? 'Masa_Kalemlik' : 'Masa_Ustu_Cep';
+    return { ad, F, U, W: Wi + 2 * w, uc: w, yMin: 0, yMax: Ht, xMin: -X, xMax: X };
+  }
+  if (tur === 'kablo') {
+    // Masa üstünde, kenara paralel kablolar: yuvalar yukarı açılır
+    const K = m.kabloSayi, d = m.kabloCap;
+    const yuvaOrnek = kabloYuvalari([], { x: -1, y: 0 }, { x: 0, y: -1 }, d);
+    const p = yuvaOrnek.cap + 2.2;
+    const X = Math.max(YUVA.n1 / 2 + 3, (K * p) / 2 + 3);
+    const yT = bh + yuvaOrnek.derinlik + 1.5;
+    const merk = [];
+    for (let k = K - 1; k >= 0; k--) merk.push({ x: -(K * p) / 2 + p * (k + 0.5), y: yT });
+    const yuva = kabloYuvalari(merk, { x: -1, y: 0 }, { x: 0, y: -1 }, d);
+    const F = [P(-X, 0, 2), ...yuvaAlt(), P(X, 0, 2), P(X, yT, 3), ...yuva.noktalar, P(-X, yT, 3)];
+    return { ad: 'Masa_Kablo_Taragi', F, U: null, W: 20, uc: 0, yMin: 0, yMax: yT, xMin: -X, xMax: X };
+  }
+  return null;
+}
+
+/**
+ * Geniş pano: kelepçenin raylarına arkasındaki kırlangıç yuvalarla geçen,
+ * masa kenarı boyunca uzanan levha. Ön yüzü boydan boya raylı; modüller
+ * üzerine yan yana dizilir. Yan yatık basılır (profil tablada).
+ */
+export const PANO_KALINLIK = SIRT + 1.5;
+function panoTanimi(yTop, yBot, W) {
+  const tb = PANO_KALINLIK;
+  const raylar = [];
+  for (let j = 0; j * -RAY.adim - RAY.b1 / 2 - 4 >= yBot; j++) {
+    if (j * -RAY.adim + RAY.b1 / 2 + 4 <= yTop) raylar.push(-j * RAY.adim);
+  }
+  const on = [];
+  raylar
+    .slice()
+    .sort((a, b) => a - b)
+    .forEach((yr) => {
+      on.push(P(tb, yr - RAY.b0 / 2, 0.5), P(tb + RAY.h, yr - RAY.b1 / 2, 1.5));
+      on.push(P(tb + RAY.h, yr + RAY.b1 / 2, 1.5), P(tb, yr + RAY.b0 / 2, 0.5));
+    });
+  const F = [...arkaKenar(yTop, yBot, 3, true), P(tb, yBot, 3), ...on, P(tb, yTop, 3)];
+  return { ad: 'Genis_Pano', F, U: null, W, uc: 0, yMin: yBot, yMax: yTop, xMin: 0, xMax: tb + RAY.h, raylar };
+}
+
+/**
+ * Modüllerin gövdedeki yeri ve gövdede açılacak raylar. Yan modüller
+ * yukarıdan aşağı, her biri bir öncekinin altındaki ilk boş raya.
+ * Panel son modülün rayına kadar iner; aradaki boş raylar sonradan
+ * modül eklemek için kalır.
+ */
+export function modulYerlesimi(raw, { t, yJawBot, xJawTip, genislik = 30 }) {
+  const m = modulAyarlari(raw);
+  // Modüle özel ayar (ör. iki cebin ayrı ölçüsü): genel ayarların üstüne
+  const ozelAyar = Array.isArray(raw.Modul_Ayar) ? raw.Modul_Ayar : [];
+  const mi = (i) => (ozelAyar[i] && Object.keys(ozelAyar[i]).length ? modulAyarlari({ ...raw, ...ozelAyar[i] }) : m);
+  const mUst = raw.Modul_Ust_Ayar && Object.keys(raw.Modul_Ust_Ayar).length
+    ? modulAyarlari({ ...raw, ...raw.Modul_Ust_Ayar })
+    : m;
+  const konumlar = Array.isArray(raw.Modul_Konum) ? raw.Modul_Konum : [];
+  const panelVar = m.kurgu !== 'ust';
+  const ustVar = m.kurgu !== 'yan';
+  const yRay = (k) => t - RAY.ilk - k * RAY.adim;
+  const yerlesim = [];
+
+  if (m.kurgu === 'pano') {
+    // Tek parça pano: levha kelepçeyle bir bütün, iki ucunda çene ve vida.
+    // Modüller levhanın üst rayında yan yana; levha en uzun modülün altına
+    // kadar iner. Masa üstü ray yok (çeneler yalnız uçlarda).
+    const bosluk = 8;
+    const Wc = genislik;
+    const tanimlar = [];
+    const sigmayan = [];
+    let toplam = 0;
+    m.panel.forEach((tur, i) => {
+      const tn = modulTanimi(tur, 'yan', mi(i));
+      if (!tn) return;
+      const yeni = toplam + (tanimlar.length ? bosluk : 0) + tn.W;
+      if (yeni + 16 > TABLA_EN_COK) { sigmayan.push(i); return; }
+      tn.sira = i;
+      tanimlar.push(tn);
+      toplam = yeni;
+    });
+    const W = Math.min(TABLA_EN_COK, Math.max(m.panoEn, toplam + 16, Wc * 2 + 30));
+    const y0 = yRay(0);
+    // Konum: duvar organizatöründeki gibi modül panonun istenen yerine
+    // (ray sırası k, soldan z). Verilmemişse soldan sağa sırayla.
+    let z = -toplam / 2;
+    let enAltP = Math.min(yJawBot - 16, y0 - RAY.adim * 2 - 10);
+    tanimlar.forEach((tn) => {
+      const kon = konumlar[tn.sira];
+      let zm = z + tn.W / 2;
+      let k = 0;
+      if (kon && Number.isFinite(kon.z)) {
+        zm = THREE.MathUtils.clamp(kon.z, -W / 2 + tn.W / 2, W / 2 - tn.W / 2);
+        k = THREE.MathUtils.clamp(Math.round(kon.k || 0), 0, 8);
+      }
+      // Panonun boyu tablaya sığmalı (yan yatmaz, ama derinliği de sınırlı)
+      while (k > 0 && yRay(k) + tn.yMin < t - TABLA_EN_COK) k--;
+      yerlesim.push({ tur: m.panel[tn.sira], yer: 'yan', x: t, y: yRay(k), z: zm, k, tanim: tn, sira: tn.sira });
+      z += tn.W + bosluk;
+      enAltP = Math.min(enAltP, yRay(k) + tn.yMin - 3);
+    });
+    const raylar = [];
+    for (let k = 0; yRay(k) - RAY.b1 / 2 - 3 >= enAltP; k++) {
+      if (yRay(k) + RAY.b1 / 2 <= t - 2) raylar.push(yRay(k));
+    }
+    // Alt kenar: en alt rayın boynundan 6 mm aşağıda biter, 45° pahlı
+    const yPanelBot = Math.min(...raylar) - RAY.b0 / 2 - Math.min(6, t - 2);
+    const pano = { W, Wc, zc: [-W / 2 + Wc / 2, W / 2 - Wc / 2] };
+    return { ayar: m, panelVar: true, ustVar: false, yPanelBot, raylar, xUst: 0, yerlesim, pano, sigmayan };
+  }
+
+  // Panel en alttaki modülün altına kadar iner: modül boydan boya panele
+  // yaslanır, sarkmaz. Modüller arasında 1,5 mm.
+  //
+  // Kulaklık kancasının altı boş kalır: bant ve kulaklıklar sarkar, el
+  // girer. Altına modül gelirse en az KANCA_ALT_BOSLUK aşağıdan başlar ve
+  // kanca kolu o modüllerin önüne kadar uzar.
+  let enAlt = yJawBot - 4;
+  const sigmayan = [];
+  // Gövdenin profil boyu: üst çene (t) ile panelin altı arası
+  const enAltSinir = t - TABLA_EN_COK;
+  if (panelVar) {
+    const tanimlar = m.panel.map((tur, i) => modulTanimi(tur, 'yan', mi(i)));
+    let k = 0;
+    let altSinir = Infinity;
+    m.panel.forEach((tur, i) => {
+      let tn = tanimlar[i];
+      if (!tn) return;
+      if (tur === 'kulaklik') {
+        const alttakiler = tanimlar.slice(i + 1).filter((x) => x && x.ad !== 'Kulaklik_Kancasi');
+        const derin = alttakiler.reduce((d, x) => Math.max(d, x.xMax), 0);
+        // Kulaklıklar modülün iki yanından sarkar; kol en fazla 70 mm'ye uzar
+        const hedef = Math.min(70, derin + 14);
+        if (derin > 0 && mi(i).kulKol < hedef) tn = modulTanimi(tur, 'yan', { ...mi(i), kulKol: hedef });
+      }
+      let kk = k;
+      while (yRay(kk) + tn.yMax > altSinir - 1.5) kk++;
+      if (Math.min(yRay(kk) + tn.yMin, yRay(kk) - RAY.b1 / 2 - 4) < enAltSinir) { sigmayan.push(i); return; }
+      k = kk;
+      yerlesim.push({ tur, yer: 'yan', x: t, y: yRay(k), tanim: tn, sira: i });
+      altSinir = tn.yKolAlt !== undefined
+        ? yRay(k) + tn.yKolAlt - KANCA_ALT_BOSLUK
+        : yRay(k) + tn.yMin;
+      enAlt = Math.min(enAlt, yRay(k) + tn.yMin, yRay(k) - RAY.b1 / 2 - 4);
+      k++;
+    });
+  }
+  const yPanelBot = enAlt;
+  const raylar = [];
+  if (panelVar) {
+    for (let k = 0; yRay(k) - RAY.b1 / 2 - 3 >= yPanelBot; k++) {
+      if (yRay(k) + RAY.b1 / 2 <= t - 2) raylar.push(yRay(k));
+    }
+  }
+
+  const xUst = (xJawTip + t) / 2 - 2;
+  if (ustVar && m.ust !== 'bos') {
+    const tn = modulTanimi(m.ust, 'ust', mUst);
+    if (tn) yerlesim.push({ tur: m.ust, yer: 'ust', x: xUst, y: t + 0, tanim: tn });
+  }
+
+  return { ayar: m, panelVar, ustVar, yPanelBot, raylar, xUst, yerlesim, sigmayan };
+}
+
+/**
+ * Üç katlı profil prizması (uç duvar – orta kat – uç duvar). U yoksa
+ * düz prizma. Katlar ortak kenarlardan birleşir: kapalı tek kabuk.
+ */
+function katmanliPrizma(Fctrl, Uctrl, W, uc, araliklar = null, secenek = {}) {
+  let F = tessellateFilletedPolygon(Fctrl);
+  let U = Uctrl ? tessellateFilletedPolygon(Uctrl) : null;
+  const ters = signedArea2D(F) < 0;
+  if (ters) {
+    F = F.slice().reverse();
+    if (U) U = U.slice().reverse();
+  }
+  const tris = [];
+  const v2 = (p) => new THREE.Vector2(p.x, p.y);
+
+  function kapak(poli, z, artiZ) {
+    const kontur = poli.map(v2);
+    const yuzler = THREE.ShapeUtils.triangulateShape(kontur, []);
+    for (const [ia, ib, ic] of yuzler) {
+      const A = kontur[ia], B = kontur[ib], C = kontur[ic];
+      const cr = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);
+      if (Math.abs(cr) < 1e-9) continue;
+      const ccw = cr > 0;
+      if (ccw === artiZ) pushTri(tris, A.x, A.y, z, B.x, B.y, z, C.x, C.y, z);
+      else pushTri(tris, A.x, A.y, z, C.x, C.y, z, B.x, B.y, z);
+    }
+  }
+  // Vida penceresi: o kenarın duvarını dişli yuva yaması kapatır
+  const pencere = (a, b) => {
+    if (!secenek.vidaPenceresi) return false;
+    const c = (a.tag || '') + '>' + (b.tag || '');
+    return c === 'bore_top_r>bore_top_l' || c === 'bore_top_l>bore_top_r' ||
+      c === 'bore_bot_l>bore_bot_r' || c === 'bore_bot_r>bore_bot_l';
+  };
+  function duvar(poli, za, zb) {
+    for (let i = 0; i < poli.length; i++) {
+      const a = poli[i], b = poli[(i + 1) % poli.length];
+      if (poli === F && pencere(a, b)) continue;
+      pushTri(tris, a.x, a.y, za, b.x, b.y, za, b.x, b.y, zb);
+      pushTri(tris, a.x, a.y, za, b.x, b.y, zb, a.x, a.y, zb);
+    }
+  }
+
+  const z0 = -W / 2, z3 = W / 2;
+  kapak(F, z0, false);
+  kapak(F, z3, true);
+  if (!U) {
+    duvar(F, z0, z3);
+  } else {
+    // Aralıklar: [a, b] (U) ya da [a, b, ctrl] (o aralığa özel profil:
+    // 45° basamaklarla daralan çıkıntılar için). Aralık dışı F.
+    const tes = (c) => {
+      const p = tessellateFilletedPolygon(c);
+      return ters ? p.slice().reverse() : p;
+    };
+    const ara = (araliklar && araliklar.length ? araliklar : [[z0 + uc, z3 - uc]])
+      .map(([a, b, c]) => [Math.max(z0 + 0.5, a), Math.min(z3 - 0.5, b), c ? tes(c) : U])
+      .filter(([a, b]) => b - a > 0.05)
+      .sort((p, q) => p[0] - q[0]);
+    const katlar = [];
+    let zf = z0;
+    for (const [a, b, P] of ara) {
+      if (a - zf > 1e-6) katlar.push({ za: zf, zb: a, poli: F });
+      katlar.push({ za: a, zb: b, poli: P });
+      zf = b;
+    }
+    if (z3 - zf > 1e-6) katlar.push({ za: zf, zb: z3, poli: F });
+    katlar.forEach((k) => duvar(k.poli, k.za, k.zb));
+    // İki kat arasında profili farklı bölge: iki etiket arasındaki yollar
+    const [s, e] = ters ? ['acik2', 'acik1'] : ['acik1', 'acik2'];
+    const yol = (liste) => {
+      const i0 = liste.findIndex((p) => p.tag === s);
+      const i1 = liste.findIndex((p) => p.tag === e);
+      const out = [];
+      for (let i = i0; ; i = (i + 1) % liste.length) {
+        out.push(liste[i]);
+        if (i === i1) break;
+      }
+      return out;
+    };
+    for (let i = 0; i + 1 < katlar.length; i++) {
+      const A = katlar[i].poli, B = katlar[i + 1].poli;
+      if (A === B) continue;
+      const N = [...yol(A), ...yol(B).slice(1, -1).reverse()];
+      // Alttaki kat daha doluysa yüz yukarı bakar, değilse aşağı
+      kapak(N, katlar[i].zb, Math.abs(signedArea2D(A)) > Math.abs(signedArea2D(B)));
+    }
+  }
+
+  if (secenek.sonra) secenek.sonra(tris);
+  return finalizeCreasedCADGeometry(tris, 30);
+}
+
+/**
+ * Tek parça pano gövdesi (Geniş pano kurgusu): masa kenarı boyunca uzanan
+ * raylı levha, iki ucunda birer kelepçe çenesi ve dişli vida yuvası.
+ * Ortada yalnız levha (U), uçlarda bütün C profil (F).
+ */
+function buildPanoGovde(dim) {
+  const { wallT: t, innerR: r, yJawTop, yJawBot, xJawTip, xBoreLeft, xBoreRight } = dim;
+  const M = dim.moduler;
+  const { b0, b1, h } = RAY;
+  // Ön yüz tablada basılır: en üst rayın üstündeki ve en alttakinin
+  // altındaki şerit havada kalmasın diye 45° pahlı. Üst pah yalnız
+  // ortada (U); uçlardaki çenelerde profil tam kalır.
+  const sirali = M.raylar.slice().sort((a, b) => a - b);
+  const yUstRay = sirali[sirali.length - 1];
+  const raylar = [];
+  sirali.forEach((yr) => {
+    const ust = yr === yUstRay;
+    raylar.push(P(t, yr - b0 / 2, 0.5), P(t + h, yr - b1 / 2, 1.5), P(t + h, yr + b1 / 2, 1.5), P(t, yr + b0 / 2, ust ? 0 : 0.5, ust ? 'acik1' : null));
+  });
+  const altBosluk = sirali[0] - b0 / 2 - M.yPanelBot;
+  const altPah = Math.min(t - 2, altBosluk);
+  const ayirma = yJawBot - Math.max(6, r + 1);
+  const panel = [P(0, M.yPanelBot, 2), P(t - altPah, M.yPanelBot, 0), ...raylar];
+  const ustPah = Math.min(t - 2, t - (yUstRay + b0 / 2));
+  const cene = [
+    P(xJawTip, t, 3.6), P(xJawTip, 0, 2.2), P(0, 0, r), P(0, yJawTop, r),
+    P(xBoreRight, yJawTop, 0, 'bore_top_r'), P(xBoreLeft, yJawTop, 0, 'bore_top_l'),
+    P(xJawTip, yJawTop, 3.2), P(xJawTip, yJawBot, 3.8),
+    P(xBoreLeft, yJawBot, 0, 'bore_bot_l'), P(xBoreRight, yJawBot, 0, 'bore_bot_r'),
+    P(0, yJawBot, 5)
+  ];
+  const F = [P(0, ayirma, 0, 'acik2'), ...panel, P(t, t, 3), ...cene];
+  const U = [P(0, ayirma, 0, 'acik2'), ...panel, P(t - ustPah, t, 0), P(0, t, 1)];
+  const Wb = M.pano.W, Wc = M.pano.Wc;
+  return katmanliPrizma(F, U, Wb, Wc, [[-Wb / 2 + Wc, Wb / 2 - Wc]], {
+    vidaPenceresi: true,
+    sonra: (tris) => {
+      M.pano.zc.forEach((zc) => buildFemaleHelicalBorePatch(dim, tris, zc, Wc / 2));
+    }
+  });
+}
+
+/** Yerleşimdeki bir modülün ağı (yerel eksenlerde) */
+export function buildModul(yerlesimOgesi) {
+  const tn = yerlesimOgesi.tanim;
+  const geom = katmanliPrizma(tn.F, tn.U, tn.W, tn.uc, tn.araliklar || null);
+  geom.userData = { ad: tn.ad, yer: yerlesimOgesi.yer, W: tn.W, xMin: tn.xMin, xMax: tn.xMax, yMin: tn.yMin, yMax: tn.yMax };
+  return geom;
+}
+
 export function computeMeshMetrology(geometry) {
   const nonIndexed = geometry.index ? geometry.toNonIndexed() : geometry;
   const pos = nonIndexed.attributes.position;
@@ -1409,17 +2133,19 @@ export function computeStructuralAndCostMetrics(rawParams, partMetrology) {
   const bodyStats = calcPartPrintStats(partMetrology.body);
   const screwStats = calcPartPrintStats(partMetrology.screw, 0.55);
   const padStats = calcPartPrintStats(partMetrology.pad, 0.45);
+  const modulStats = (partMetrology.moduller || []).map((mt) => calcPartPrintStats(mt));
+  const modulTop = (k) => modulStats.reduce((t, x) => t + x[k], 0);
 
   const totalStats = {
-    volCm3: bodyStats.volCm3 + screwStats.volCm3 + padStats.volCm3,
-    areaCm2: bodyStats.areaCm2 + screwStats.areaCm2 + padStats.areaCm2,
-    triangleCount: bodyStats.triangleCount + screwStats.triangleCount + padStats.triangleCount,
-    solidMassG: bodyStats.solidMassG + screwStats.solidMassG + padStats.solidMassG,
-    printedMassG: bodyStats.printedMassG + screwStats.printedMassG + padStats.printedMassG,
-    printMinutes: bodyStats.printMinutes + screwStats.printMinutes + padStats.printMinutes,
-    materialCostTL: bodyStats.materialCostTL + screwStats.materialCostTL + padStats.materialCostTL,
-    machineCostTL: bodyStats.machineCostTL + screwStats.machineCostTL + padStats.machineCostTL,
-    totalCostTL: bodyStats.totalCostTL + screwStats.totalCostTL + padStats.totalCostTL
+    volCm3: bodyStats.volCm3 + screwStats.volCm3 + padStats.volCm3 + modulTop('volCm3'),
+    areaCm2: bodyStats.areaCm2 + screwStats.areaCm2 + padStats.areaCm2 + modulTop('areaCm2'),
+    triangleCount: bodyStats.triangleCount + screwStats.triangleCount + padStats.triangleCount + modulTop('triangleCount'),
+    solidMassG: bodyStats.solidMassG + screwStats.solidMassG + padStats.solidMassG + modulTop('solidMassG'),
+    printedMassG: bodyStats.printedMassG + screwStats.printedMassG + padStats.printedMassG + modulTop('printedMassG'),
+    printMinutes: bodyStats.printMinutes + screwStats.printMinutes + padStats.printMinutes + modulTop('printMinutes'),
+    materialCostTL: bodyStats.materialCostTL + screwStats.materialCostTL + padStats.materialCostTL + modulTop('materialCostTL'),
+    machineCostTL: bodyStats.machineCostTL + screwStats.machineCostTL + padStats.machineCostTL + modulTop('machineCostTL'),
+    totalCostTL: bodyStats.totalCostTL + screwStats.totalCostTL + padStats.totalCostTL + modulTop('totalCostTL')
   };
 
   return {
@@ -1450,6 +2176,7 @@ export function computeStructuralAndCostMetrics(rawParams, partMetrology) {
       body: bodyStats,
       screw: screwStats,
       pad: padStats,
+      moduller: modulStats,
       total: totalStats
     }
   };

@@ -43,12 +43,32 @@ function prepareSlicerGeometryZUp(sourceGeom, rotEuler = null, centerXY = true) 
  * Builds the 3 print-oriented slicer meshes (Z-up, Z = 0 on build plate):
  *  - C-Body + J-Hook flat on its side (Z_assembled -> Z_slicer, continuous XY perimeters!)
  *  - 60° Trapezoidal Screw knob-down (+Y_local -> +Z_slicer via +90° X rotation)
- *  - T-slot slide pad lip-down (+Y_local -> +Z_slicer via +90° X rotation), table face on top
+ *  - T-slot slide pad table-face-down (-90° X): the chamber roof then needs no bridge (slicer: no cantilever)
  */
+/** Tek parça pano gövdesi raylı ön yüzü tablada basılır (+X → -Z) */
+function govdeYonu(geometries) {
+  return geometries.body && geometries.body.userData && geometries.body.userData.pano
+    ? new THREE.Euler(0, Math.PI * 0.5, 0)
+    : null;
+}
+/** Pano kurgusunda iki kelepçe: vida ve pabuç ikişer */
+function adet(geometries) {
+  return geometries.body && geometries.body.userData && geometries.body.userData.pano ? 2 : 1;
+}
+function kopyalar(geom, n, aralik) {
+  const grup = new THREE.Group();
+  for (let i = 0; i < n; i++) {
+    const g = geom.clone();
+    g.translate(i * aralik, 0, 0);
+    grup.add(new THREE.Mesh(g));
+  }
+  return grup;
+}
+
 export function buildPrintPlatterGroupZUp(geometries, dim) {
   const group = new THREE.Group();
 
-  const bodyGeom = prepareSlicerGeometryZUp(geometries.body, null, true);
+  const bodyGeom = prepareSlicerGeometryZUp(geometries.body, govdeYonu(geometries), true);
   bodyGeom.computeBoundingBox();
   const bodyBB = bodyGeom.boundingBox;
   const bodyMesh = new THREE.Mesh(bodyGeom);
@@ -65,18 +85,68 @@ export function buildPrintPlatterGroupZUp(geometries, dim) {
   const screwMesh = new THREE.Mesh(screwGeom);
   screwMesh.name = 'Trapez_Sikma_Vidasi_60deg';
   group.add(screwMesh);
+  if (adet(geometries) > 1) {
+    const g2 = screwGeom.clone();
+    g2.translate(dim.knobRadius * 2 + 8, 0, 0);
+    const m2 = new THREE.Mesh(g2);
+    m2.name = 'Trapez_Sikma_Vidasi_60deg_2';
+    group.add(m2);
+  }
 
   const padGeom = prepareSlicerGeometryZUp(
     geometries.pad,
-    new THREE.Euler(Math.PI * 0.5, 0, 0),
+    new THREE.Euler(-Math.PI * 0.5, 0, 0),
     true
   );
   padGeom.translate(screwOffsetX, -(dim.padRadius + 18.0), 0);
   const padMesh = new THREE.Mesh(padGeom);
   padMesh.name = 'Kayar_Baski_Pabucu';
   group.add(padMesh);
+  if (adet(geometries) > 1) {
+    const g2 = padGeom.clone();
+    g2.translate(dim.padRadius * 2 + 8, 0, 0);
+    const m2 = new THREE.Mesh(g2);
+    m2.name = 'Kayar_Baski_Pabucu_2';
+    group.add(m2);
+  }
+
+  // Modüller: yan yatık, gövdenin altında bir sıra
+  let xSira = bodyBB.min.x;
+  const ySira = bodyBB.min.y - 14.0;
+  (geometries.moduller || []).forEach((src, i) => {
+    const g = prepareSlicerGeometryZUp(src, null, false);
+    g.computeBoundingBox();
+    const bb = g.boundingBox;
+    g.translate(xSira - bb.min.x, ySira - bb.max.y, 0);
+    xSira += bb.max.x - bb.min.x + 10.0;
+    const mesh = new THREE.Mesh(g);
+    mesh.name = `Modul_${i + 1}_${(src.userData && src.userData.ad) || ''}`;
+    group.add(mesh);
+  });
 
   return group;
+}
+
+/**
+ * Modüler rayın modülleri: her biri ayrı STL, yan yatık (profil tablada,
+ * Z = modül eni). Yönetim paneli bir düğmeden gelen birden çok dosyayı
+ * ayrı nesne olarak toplar.
+ */
+export async function exportModulSTLs(geoms, dim) {
+  for (let i = 0; i < geoms.length; i++) {
+    const g = prepareSlicerGeometryZUp(geoms[i], null, true);
+    const mesh = new THREE.Mesh(g);
+    mesh.updateMatrixWorld(true);
+    const buffer = stlExporter.parse(mesh, { binary: true });
+    const ad = (geoms[i].userData && geoms[i].userData.ad) || 'Modul';
+    triggerBlobDownload(
+      new Blob([buffer], { type: 'application/octet-stream' }),
+      `04_Modul_${i + 1}_${ad}.stl`
+    );
+    g.dispose();
+    // Tarayıcı art arda gelen indirmeleri birleştirmesin
+    await new Promise((r) => setTimeout(r, 350));
+  }
 }
 
 export function exportPartSTL(partKey, geometries, dim, assembledGroup) {
@@ -85,17 +155,19 @@ export function exportPartSTL(partKey, geometries, dim, assembledGroup) {
   const tag = `${dim.styleKey}_Tr${Math.round(dim.screwD)}_M${Math.round(dim.maxDesk)}`;
 
   if (partKey === 'body') {
-    const g = prepareSlicerGeometryZUp(geometries.body, null, true);
+    const g = prepareSlicerGeometryZUp(geometries.body, govdeYonu(geometries), true);
     targetObj = new THREE.Mesh(g);
     filename = `01_C_Govde_Yatay_Baski_${tag}.stl`;
   } else if (partKey === 'screw') {
     const g = prepareSlicerGeometryZUp(geometries.screw, new THREE.Euler(Math.PI * 0.5, 0, 0), true);
-    targetObj = new THREE.Mesh(g);
-    filename = `02_Trapez_Vida_60deg_Tr${Math.round(dim.screwD)}.stl`;
+    const n = adet(geometries);
+    targetObj = n > 1 ? kopyalar(g, n, dim.knobRadius * 2 + 8) : new THREE.Mesh(g);
+    filename = `02_Trapez_Vida_60deg_Tr${Math.round(dim.screwD)}${n > 1 ? '_x2' : ''}.stl`;
   } else if (partKey === 'pad') {
-    const g = prepareSlicerGeometryZUp(geometries.pad, new THREE.Euler(Math.PI * 0.5, 0, 0), true);
-    targetObj = new THREE.Mesh(g);
-    filename = `03_Kayar_Baski_Pabucu_Tr${Math.round(dim.screwD)}.stl`;
+    const g = prepareSlicerGeometryZUp(geometries.pad, new THREE.Euler(-Math.PI * 0.5, 0, 0), true);
+    const n = adet(geometries);
+    targetObj = n > 1 ? kopyalar(g, n, dim.padRadius * 2 + 8) : new THREE.Mesh(g);
+    filename = `03_Kayar_Baski_Pabucu_Tr${Math.round(dim.screwD)}${n > 1 ? '_x2' : ''}.stl`;
   } else if (partKey === 'platter') {
     targetObj = buildPrintPlatterGroupZUp(geometries, dim);
     filename = `Tum_Set_Baski_Tablasi_Z0_${tag}.stl`;
@@ -464,7 +536,7 @@ export function generateImalatAntetiSVG(rawParams, metrics) {
   <text x="650" y="613" font-size="9">${parts.screw.totalCostTL.toFixed(2)} TL</text>
 
   <text x="52"  y="643" font-size="9">03  Kayar Baskı Pabucu (T-yuva, Ø${(dim.padRadius * 2).toFixed(0)})</text>
-  <text x="275" y="643" font-size="9" fill="#1F6E43">Dudak Tabanda (Z=0)</text>
+  <text x="275" y="643" font-size="9" fill="#1F6E43">Masa Yüzü Tabanda (Z=0)</text>
   <text x="405" y="643" font-size="9">${parts.pad.volCm3.toFixed(2)}</text>
   <text x="495" y="643" font-size="9">${parts.pad.printedMassG.toFixed(1)} g</text>
   <text x="580" y="643" font-size="9">${parts.pad.printMinutes} dk</text>

@@ -57,3 +57,57 @@ html[data-adjy-mod="musteri"] .workspace-grid {
     height: 46vh !important;
   }
 }
+
+/* ---------- Modüler ray: ekle / sil modül listesi (araba yolu çipleriyle aynı dil) ---------- */
+#panel-moduller .km-blok { margin-top: 14px; }
+#panel-moduller .km-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+#panel-moduller .km-sayac { font: 500 11px/1.2 var(--a-mono, monospace); color: var(--a-soluk, #6f6f6f); }
+#panel-moduller .km-zincir { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#panel-moduller .km-zincir li {
+  display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 3px 4px 3px 4px;
+  border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff);
+  font: 500 12px/1.2 var(--a-sans, system-ui, sans-serif);
+}
+#panel-moduller .km-zincir li i {
+  display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+  font: 600 11px/1 var(--a-mono, monospace); font-style: normal;
+  background: var(--a-yazi, #171717); color: var(--a-yuzey, #fff);
+}
+#panel-moduller .km-zincir li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel-moduller .km-zincir li button {
+  flex: 0 0 auto; width: 28px; height: 28px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--a-soluk, #6f6f6f); font: 500 14px/1 var(--a-sans, system-ui, sans-serif); cursor: pointer;
+}
+#panel-moduller .km-zincir li button:hover:not(:disabled) { background: var(--a-cukur, #ebe9e3); color: var(--a-yazi, #171717); }
+#panel-moduller .km-zincir li button[data-sil]:hover { color: #c2361f; }
+#panel-moduller .km-zincir li button:disabled { opacity: .3; cursor: default; }
+#panel-moduller .km-zincir .km-bos { justify-content: center; border-style: dashed; color: var(--a-soluk, #6f6f6f); }
+#panel-moduller .km-ekle { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; }
+#panel-moduller .km-ekle button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  border: 1px dashed var(--a-cizgi-koyu, #cfccc2); border-radius: 10px; background: var(--a-yuzey, #fff);
+  color: inherit; font: 500 11.5px/1.2 var(--a-sans, system-ui, sans-serif); cursor: pointer;
+}
+#panel-moduller .km-ekle button:hover:not(:disabled) { border-style: solid; border-color: var(--a-yazi, #171717); }
+#panel-moduller .km-ekle button:disabled { opacity: .4; cursor: default; }
+#panel-moduller .km-ekle button.on { border-style: solid; border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); }
+#panel-moduller .km-ekle svg { width: 32px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#panel-moduller [hidden] { display: none !important; }
+
+#panel-moduller .km-zincir li.km-sigmadi span { text-decoration: line-through; color: var(--a-soluk, #6f6f6f); }
+#panel-moduller .km-zincir li.km-sigmadi { border-color: #c2361f; }
+#panel-moduller .km-uyari { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: rgba(194, 54, 31, .08); color: #a8321c; font: 500 11.5px/1.35 var(--a-sans, system-ui, sans-serif); }
+
+/* Modüle özel ayarlar: çipe tıklanınca ayarları hemen altında açılır */
+#panel-moduller .km-zincir li[data-sec] { cursor: pointer; }
+#panel-moduller .km-zincir li[data-sec]:hover { border-color: var(--a-yazi, #171717); }
+#panel-moduller .km-zincir li.on { border-color: var(--a-vurgu, #5b34d6); box-shadow: 0 0 0 1px var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); }
+#panel-moduller .km-zincir li.on > i { background: var(--a-vurgu, #5b34d6); }
+#panel-moduller .km-zincir li span small { display: block; margin-top: 1px; font: 400 10.5px/1.2 var(--a-mono, monospace); color: var(--a-soluk, #6f6f6f); overflow: hidden; text-overflow: ellipsis; }
+#panel-moduller .km-zincir li.km-ayar-kutu {
+  display: block; min-height: 0; margin: -2px 0 4px 14px; padding: 8px 10px 4px;
+  border: 1px solid var(--a-vurgu, #5b34d6); border-radius: 12px; border-top-left-radius: 4px;
+  background: var(--a-yuzey, #fff); cursor: default;
+}
+#panel-moduller .km-ayar-kutu .param-row { margin: 0 0 6px; }
+#panel-moduller .km-ayar-bos { margin: 2px 0 6px; font: 400 11.5px/1.35 var(--a-sans, system-ui, sans-serif); color: var(--a-soluk, #6f6f6f); }

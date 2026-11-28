@@ -49,7 +49,8 @@
         <div class="preset-wrap">
           <label for="preset-selector" class="mono-tag">ŞABLON</label>
           <select id="preset-selector" class="tech-select">
-            <option value="cift_j_istasyon" selected>01 / Çift Katlı: Üst Kulaklık + Alt J-Kanca (42mm, Tr16)</option>
+            <option value="moduler_istasyon" selected>00 / Modüler Ray: Kulaklık + Cep + Kablo, Masa Üstü Telefon Standı (42mm, Tr16)</option>
+            <option value="cift_j_istasyon">01 / Çift Katlı: Üst Kulaklık + Alt J-Kanca (42mm, Tr16)</option>
             <option value="derin_canta_j">02 / Masa Altı Derin Çanta &amp; Kablo J-Kancası (45mm, Tr18)</option>
             <option value="aero_truss_agir">03 / Aero-Truss Kafes Çift İstasyon (55mm, Tr20)</option>
             <option value="standart_studyo">04 / Stüdyo Pro Tekli Kulaklık &amp; Kablo Beşiği (42mm, Tr16)</option>
@@ -99,7 +100,14 @@
           </div>
 
           <div class="arch-grid" role="group" aria-label="Askı Gövde Tasarım Mimarisi">
-            <button type="button" class="arch-card active" data-style="cift_katli_j_kanca">
+            <button type="button" class="arch-card active" data-style="moduler_ray">
+              <svg viewBox="0 0 44 36" class="arch-icon" aria-hidden="true">
+                <path d="M6,6 H18 V32 M6,6 V24 H14 M18,11 H22 M18,19 H22 M18,27 H22 M22,9 H34 V13 M22,17 H30 V23 H22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="arch-label">Modüler Ray (Takılıp Çıkarılan)</span>
+            </button>
+
+            <button type="button" class="arch-card" data-style="cift_katli_j_kanca">
               <svg viewBox="0 0 44 36" class="arch-icon" aria-hidden="true">
                 <path d="M12,6 H38 V13 M18,6 V30 H34 V21 M6,6 H15 V26 H6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -196,7 +204,7 @@
           </div>
 
           <!-- 7. Aski_Kolu_Uzunlugu_mm -->
-          <div class="param-row">
+          <div class="param-row" id="row-Aski_Kolu_Uzunlugu_mm">
             <div class="param-header">
               <label for="num-Aski_Kolu_Uzunlugu_mm" class="param-code">Aski_Kolu_Uzunlugu_mm</label>
               <span class="param-desc">Kulaklık &amp; J-kanca uzanma boyu</span>
@@ -222,6 +230,193 @@
                 <input type="number" id="num-Alt_J_Derinlik_mm" min="35" max="95" step="1" value="58" />
                 <span>mm</span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODÜLER RAY: masa kenarı kurgusu + takılıp çıkarılan modüller -->
+        <div class="panel-section" id="panel-moduller">
+          <div class="section-head">
+            <span class="section-idx">M</span>
+            <h2 class="section-title">Modüller &amp; Masa Kenarı Kurgusu</h2>
+          </div>
+          <p class="param-desc modul-not" id="modul-not">
+            Raylara yandan sürülen modüller: istediğinizi takın, sonra çıkarıp yerini değiştirin.
+          </p>
+
+          <div class="sub-grid modul-grid">
+            <div class="field-col">
+              <label for="sel-Kenar_Kurgusu" class="mono-tag">MASA KENARI KURGUSU</label>
+              <select id="sel-Kenar_Kurgusu" class="tech-select full-width">
+                <option value="ikisi" selected>Yan panel + masa üstü ray</option>
+                <option value="pano">Geniş pano: modüller yan yana (şarj istasyonu)</option>
+                <option value="yan">Yalnız yan panel (masa kenarından sarkar)</option>
+                <option value="ust">Yalnız masa üstü ray</option>
+              </select>
+            </div>
+            <div class="field-col" id="col-Telefon_Yonu">
+              <label for="sel-Telefon_Yonu" class="mono-tag">TELEFON STANDI YÖNÜ</label>
+              <select id="sel-Telefon_Yonu" class="tech-select full-width">
+                <option value="dis" selected>Masa kenarına doğru</option>
+                <option value="ice">Masanın içine doğru</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Yan panel modülleri: ekle / sil / sırala -->
+          <div class="km-blok" id="km-yan-blok">
+            <div class="km-ust">
+              <span class="mono-tag" id="km-yan-baslik">YAN PANEL MODÜLLERİ</span>
+              <span class="km-sayac" id="km-yan-sayac"></span>
+            </div>
+            <ol class="km-zincir" id="km-yan-liste" aria-label="Yan paneldeki modüller, yukarıdan aşağı"></ol>
+            <p class="km-uyari" id="km-uyari" role="status" hidden></p>
+            <div class="km-ekle" id="km-yan-ekle" role="group" aria-label="Yan panele modül ekle">
+              <button type="button" data-ekle="kulaklik"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,3 V17 M3,8 H25 V3"/></svg>Kulaklık</button>
+              <button type="button" data-ekle="cep"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,3 V17 H25 V5 M7,5 V13 H21 V5"/></svg>Cep</button>
+              <button type="button" data-ekle="kablo"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 H11 V2 Z M11,6 H8 M11,10 H8 M11,14 H8"/></svg>Kablo</button>
+              <button type="button" data-ekle="telefon"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 H14 V11 M8,4 H12 V16"/></svg>Telefon</button>
+              <button type="button" data-ekle="bardak"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 H27 V13 M7,18 V14 M3,6 H7"/></svg>Bardak</button>
+              <button type="button" data-ekle="kalemlik"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 H15 V4 M8,6 L10,1 M12,7 L13,2"/></svg>Kalemlik</button>
+              <button type="button" data-ekle="kanca"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V14 M3,10 H20 Q24,10 24,6 V4"/></svg>Kanca</button>
+              <button type="button" data-ekle="sarj"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,2 V18 M3,9 H27 M10,9 V18 M18,9 V18 M10,3 V9 M18,3 V9"/></svg>Şarj kablosu</button>
+            </div>
+          </div>
+
+          <!-- Masa üstü ray: tek modül -->
+          <div class="km-blok" id="km-ust-blok">
+            <div class="km-ust">
+              <span class="mono-tag">MASA ÜSTÜ RAY</span>
+            </div>
+            <ol class="km-zincir" id="km-ust-liste" aria-label="Masa üstü raydaki modül"></ol>
+            <div class="km-ekle" id="km-ust-ekle" role="group" aria-label="Masa üstü raya modül tak">
+              <button type="button" data-ust="telefon"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4,18 H26 M8,18 L14,3 M20,18 V14"/></svg>Telefon standı</button>
+              <button type="button" data-ust="cep"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M5,18 H25 M7,18 V5 M23,18 V5"/></svg>Cep</button>
+              <button type="button" data-ust="kablo"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M4,18 H26 V10 H4 Z M9,10 V13 M15,10 V13 M21,10 V13"/></svg>Kablo</button>
+              <button type="button" data-ust="kalemlik"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M10,18 H22 V5 M10,18 V5 M14,5 L16,1"/></svg>Kalemlik</button>
+              <button type="button" data-ust="tepsi"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3,12 V18 H29 V12"/></svg>Tepsi</button>
+            </div>
+          </div>
+
+
+          <div class="param-row" data-modul="cep">
+            <div class="param-header">
+              <label for="num-Cep_Ic_Genislik_mm" class="param-code">Cep_Ic_Genislik_mm</label>
+              <span class="param-desc">Cebin iç eni (kulaklık kutusu ~50)</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Cep_Ic_Genislik_mm" min="20" max="100" step="1" value="45" />
+              <div class="num-unit"><input type="number" id="num-Cep_Ic_Genislik_mm" min="20" max="100" step="1" value="45" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="cep">
+            <div class="param-header">
+              <label for="num-Cep_Ic_Derinlik_mm" class="param-code">Cep_Ic_Derinlik_mm</label>
+              <span class="param-desc">Cebin iç derinliği (öne doğru)</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Cep_Ic_Derinlik_mm" min="12" max="70" step="1" value="28" />
+              <div class="num-unit"><input type="number" id="num-Cep_Ic_Derinlik_mm" min="12" max="70" step="1" value="28" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="cep">
+            <div class="param-header">
+              <label for="num-Cep_Ic_Yukseklik_mm" class="param-code">Cep_Ic_Yukseklik_mm</label>
+              <span class="param-desc">Cebin iç yüksekliği</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Cep_Ic_Yukseklik_mm" min="20" max="80" step="1" value="38" />
+              <div class="num-unit"><input type="number" id="num-Cep_Ic_Yukseklik_mm" min="20" max="80" step="1" value="38" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="telefon">
+            <div class="param-header">
+              <label for="num-Telefon_Kalinlik_mm" class="param-code">Telefon_Kalinlik_mm</label>
+              <span class="param-desc">Kılıfıyla telefon kalınlığı</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Telefon_Kalinlik_mm" min="7" max="18" step="0.5" value="11" />
+              <div class="num-unit"><input type="number" id="num-Telefon_Kalinlik_mm" min="7" max="18" step="0.5" value="11" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="telefon">
+            <div class="param-header">
+              <label for="num-Telefon_Genislik_mm" class="param-code">Telefon_Genislik_mm</label>
+              <span class="param-desc">Kılıfıyla telefon eni</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Telefon_Genislik_mm" min="60" max="95" step="1" value="76" />
+              <div class="num-unit"><input type="number" id="num-Telefon_Genislik_mm" min="60" max="95" step="1" value="76" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="telefon">
+            <div class="param-header">
+              <label for="num-Telefon_Aci_deg" class="param-code">Telefon_Aci_deg</label>
+              <span class="param-desc">Standın eğimi (dik = 80°)</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Telefon_Aci_deg" min="55" max="80" step="1" value="68" />
+              <div class="num-unit"><input type="number" id="num-Telefon_Aci_deg" min="55" max="80" step="1" value="68" /><span>°</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="kablo">
+            <div class="param-header">
+              <label for="num-Kablo_Sayisi" class="param-code">Kablo_Sayisi</label>
+              <span class="param-desc">Taraktaki kablo yuvası</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Kablo_Sayisi" min="1" max="8" step="1" value="4" />
+              <div class="num-unit"><input type="number" id="num-Kablo_Sayisi" min="1" max="8" step="1" value="4" /><span>adet</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="kablo">
+            <div class="param-header">
+              <label for="num-Kablo_Capi_mm" class="param-code">Kablo_Capi_mm</label>
+              <span class="param-desc">Kablo kalınlığı (yuva tıkla oturur)</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Kablo_Capi_mm" min="3" max="10" step="0.5" value="5" />
+              <div class="num-unit"><input type="number" id="num-Kablo_Capi_mm" min="3" max="10" step="0.5" value="5" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="pano">
+            <div class="param-header">
+              <label for="num-Pano_Genislik_mm" class="param-code">Pano_Genislik_mm</label>
+              <span class="param-desc">Panonun masa kenarı boyunca eni</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Pano_Genislik_mm" min="80" max="236" step="5" value="160" />
+              <div class="num-unit"><input type="number" id="num-Pano_Genislik_mm" min="80" max="236" step="5" value="160" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="bardak">
+            <div class="param-header">
+              <label for="num-Bardak_Capi_mm" class="param-code">Bardak_Capi_mm</label>
+              <span class="param-desc">Bardağın ya da kupanın dış çapı</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Bardak_Capi_mm" min="55" max="100" step="1" value="82" />
+              <div class="num-unit"><input type="number" id="num-Bardak_Capi_mm" min="55" max="100" step="1" value="82" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="kulaklik">
+            <div class="param-header">
+              <label for="num-Kulaklik_Kol_mm" class="param-code">Kulaklik_Kol_mm</label>
+              <span class="param-desc">Kulaklık kancasının uzanma boyu</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Kulaklik_Kol_mm" min="35" max="95" step="1" value="48" />
+              <div class="num-unit"><input type="number" id="num-Kulaklik_Kol_mm" min="35" max="95" step="1" value="48" /><span>mm</span></div>
+            </div>
+          </div>
+          <div class="param-row" data-modul="kulaklik">
+            <div class="param-header">
+              <label for="num-Kulaklik_Eni_mm" class="param-code">Kulaklik_Eni_mm</label>
+              <span class="param-desc">Kulaklık bandının oturduğu genişlik</span>
+            </div>
+            <div class="param-inputs">
+              <input type="range" id="rng-Kulaklik_Eni_mm" min="24" max="70" step="1" value="40" />
+              <div class="num-unit"><input type="number" id="num-Kulaklik_Eni_mm" min="24" max="70" step="1" value="40" /><span>mm</span></div>
             </div>
           </div>
         </div>
@@ -451,6 +646,10 @@
               <dt>03 Kayar Baskı Pabucu</dt>
               <dd id="val-pad-mass">6.9 g (6.2 cm³)</dd>
             </div>
+            <div class="tel-row" id="tel-modul-row" hidden>
+              <dt>04 Modüller</dt>
+              <dd id="val-modul-mass">—</dd>
+            </div>
             <div class="tel-row total-row">
               <dt>TOPLAM BASKI &amp; MALİYET</dt>
               <dd id="val-total-cost">97.5 g · 126 dk · 95.60 ₺</dd>
@@ -476,7 +675,11 @@
             </button>
             <button type="button" id="btn-stl-pad" class="export-btn">
               <span class="btn-main">03 · Kayar Baskı Pabucu, T-Yuva (.STL)</span>
-              <span class="btn-tag">DUDAK TABANDA</span>
+              <span class="btn-tag">MASA YÜZÜ TABANDA</span>
+            </button>
+            <button type="button" id="btn-stl-moduller" class="export-btn">
+              <span class="btn-main">04 · Modüller, her biri ayrı (.STL)</span>
+              <span class="btn-tag">YAN YATIK</span>
             </button>
             <button type="button" id="btn-stl-platter" class="export-btn platter-stl">
               <span class="btn-main">TÜM SET — Tek Baskı Tablası (.STL)</span>
