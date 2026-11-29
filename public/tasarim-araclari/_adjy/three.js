@@ -5,8 +5,8 @@
 // çizgileri katmanı (olcu.js) ona bağlanır. Eklentiler de "three"
 // adını buradan aldığı için sayfada tek bir three örneği kalır.
 // ==========================================
-import * as T from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
-export * from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+import * as T from "./vendor/three-0.170.0/build/three.module.min.js";
+export * from "./vendor/three-0.170.0/build/three.module.min.js";
 
 export class WebGLRenderer extends T.WebGLRenderer {
   constructor(secenek) {

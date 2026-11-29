@@ -111,6 +111,13 @@ ORTAM = {
     "organizator": {"ortam": "cekmece", "duvar": "acik", "renkEsle": ORG_RENK},
     # Kelepçe askılık: gerçek masa kenarına sıkılmış, kancada kulaklık
     "kelepce-askilik": {"ortam": "masaKenari", "duvar": "kum", "doluluk": 0.8},
+    "kapi-tabelasi": {"ortam": "duvar", "duvar": "acik"},
+    "harita-kabartma": {"duvar": "acik"},
+    "isimli-anahtarlik": {"duvar": "kum"},
+    "mama-kabi-standi": {"duvar": "acik"},
+    "labirent-kutu": {"duvar": "kum"},
+    "surekli-takvim": {"duvar": "acik"},
+    "yildiz-haritasi-lamba": {"duvar": "mavi"},
 }
 
 # Aynı ürünün ikinci ev fotoğrafı: (dosya, ayar) — "kare" hangi stüdyo karesinin kurulumu
@@ -187,6 +194,8 @@ def anim_kareleri(sayfa, arac, tur, tanim):
                     sayfa.evaluate(adim[1])
                 sayfa.wait_for_timeout(900)
         sayfa.wait_for_timeout(1500)
+        # Modelini ayrı iş parçacığında kuran araçlar (hazır bayrağı kurulurken false): bitmesini bekle
+        hazir()
         durumlar.append(sayfa.evaluate(DURUM_JS))
     n = len(durumlar)
     dizi = []
@@ -382,6 +391,9 @@ def yb_kareleri(sayfa, arac, degisken, kareler, ilk):
             sayfa.evaluate("s => document.querySelector(s).click()", sec)
             sayfa.wait_for_timeout(400)
         sayfa.wait_for_timeout(1600)
+        # Modelini ayrı iş parçacığında kuran araçlar kurulurken hazır=false: bitmesini bekle
+        sayfa.wait_for_function(f"() => window.{degisken} && window.{degisken}.hazir", timeout=40000)
+        sayfa.wait_for_timeout(300)
         yield dosya, sayfa.evaluate(AL_JS)
 
 

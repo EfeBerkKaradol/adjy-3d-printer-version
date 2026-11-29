@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kapı Numarası ve İsimlik Tabelası — Kendi Tabelan</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Roboto+Slab:wght@800&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .kt-kontrast { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .kt-kontrast .kt-ornek { display: inline-grid; place-items: center; min-width: 46px; height: 28px; padding: 0 8px; border-radius: 6px; font: 800 15px/1 "Roboto Slab", serif; box-shadow: 0 0 0 1px var(--a-cizgi-koyu, #cfccc2); }
+    .kt-kontrast .yb-not { margin: 0; flex: 1 1 140px; }
+    .kt-kontrast button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .kt-kontrast button[hidden] { display: none; }
+    .kt-kapi { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px 6px 5px 12px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font-size: 12px; font-weight: 600; }
+    .kt-kapi .yb-seg { grid-auto-columns: auto; }
+    .kt-kapi .yb-seg button { padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+    .yb-sekiller svg text { font: 800 15px "Roboto Slab", serif; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır tabelalar</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="klasik" class="on"><b>Klasik</b><small>Lacivert, beyaz yazı</small></button>
+          <button type="button" data-hazir="bahce"><b>Bahçe kapısı</b><small>Kemer, yaprak</small></button>
+          <button type="button" data-hazir="yuva"><b>Yeni yuva</b><small>Ev biçimi, kalp</small></button>
+          <button type="button" data-hazir="modern"><b>Yalnız numara</b><small>Antrasit, modern</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-bicim">
+        <h2 class="yb-baslik">Biçim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-bicim">Tabelanın biçimi</label>
+          <select id="kt-bicim" class="yb-gizli-secim">
+            <option value="dikdortgen" selected>Dikdörtgen</option>
+            <option value="oval">Oval</option>
+            <option value="kemer">Kemer</option>
+            <option value="ev">Ev</option>
+            <option value="rakam">Yalnız numara</option>
+          </select>
+          <div class="yb-sekiller" data-secim="kt-bicim">
+            <button type="button" data-v="dikdortgen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" rx="3"/></svg>Dikdörtgen</button>
+            <button type="button" data-v="oval"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16.5" rx="13.5" ry="9"/></svg>Oval</button>
+            <button type="button" data-v="kemer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V15C7 8 11 5.5 16 5.5S25 8 28 15v12z"/></svg>Kemer</button>
+            <button type="button" data-v="ev"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l14 11h-3v14H5V14H2zM21 5h3v5l-3-2.4z"/></svg>Ev</button>
+            <button type="button" data-v="rakam"><svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="22" text-anchor="middle">12</text></svg>Yalnız numara</button>
+          </div>
+          <p class="yb-not" id="kt-bicim-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Numara ve yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-numara">Kapı numarası</label>
+          <input type="text" id="kt-numara" class="yb-metin" maxlength="5" value="12" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">En çok 5 karakter: 12, 7B, D:4 gibi.</p>
+        </div>
+        <div class="param-row" id="kt-satir1-satir">
+          <label class="yb-etiket" for="kt-satir1">Birinci satır</label>
+          <input type="text" id="kt-satir1" class="yb-metin" maxlength="22" value="Yılmaz Ailesi" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="kt-satir2-satir">
+          <label class="yb-etiket" for="kt-satir2">İkinci satır</label>
+          <input type="text" id="kt-satir2" class="yb-metin" maxlength="22" value="" placeholder="Hoş geldiniz" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">Aile adı, "Hoş geldiniz" ya da kısa bir söz. Boş bırakabilirsiniz.</p>
+        </div>
+        <div class="param-row" id="kt-hiza-satir">
+          <label class="yb-etiket" for="kt-hiza">Yerleşim</label>
+          <select id="kt-hiza" class="yb-gizli-secim">
+            <option value="orta" selected>Ortalı</option>
+            <option value="sol">Sola dayalı</option>
+            <option value="yan">Yan yana</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-hiza">
+            <button type="button" data-v="orta">Ortalı</button>
+            <button type="button" data-v="sol">Sola dayalı</button>
+            <button type="button" data-v="yan">Yan yana</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-yazi-tipi">Yazı tipi</label>
+          <select id="kt-yazi-tipi" class="yb-gizli-secim">
+            <option value="klasik" selected>Klasik</option>
+            <option value="modern">Modern</option>
+            <option value="yuvarlak">Yuvarlak</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-yazi-tipi">
+            <button type="button" data-v="klasik" style="font-family:'Roboto Slab';font-weight:800">Klasik</button>
+            <button type="button" data-v="modern" style="font-weight:800">Modern</button>
+            <button type="button" data-v="yuvarlak" style="font-family:'Baloo 2';font-weight:800">Yuvarlak</button>
+          </div>
+          <p class="yb-not" id="kt-okunur"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-simge">
+        <h2 class="yb-baslik">Simge</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-simge">Numaranın yanında simge</label>
+          <select id="kt-simge" class="yb-gizli-secim">
+            <option value="yok" selected>Yok</option>
+            <option value="yaprak">Yaprak</option>
+            <option value="ev">Ev</option>
+            <option value="kalp">Kalp</option>
+            <option value="pati">Pati</option>
+          </select>
+          <div class="yb-sekiller" data-secim="kt-simge">
+            <button type="button" data-v="yok"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 3a9 9 0 0 1 7.1 14.5L10.5 8.9A8.9 8.9 0 0 1 16 7zM8.9 10.5l12.6 12.6A9 9 0 0 1 8.9 10.5z"/></svg>Yok</button>
+            <button type="button" data-v="yaprak"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 4C12 4 5 11 6.5 22.5L4 26.5l1.8 1.3 2.4-3.6C20 25.5 27 18 26 4zM9.6 22.4C12 16 16 11.6 21.6 8.6 16.8 12.4 13.4 16.8 11.2 23z"/></svg>Yaprak</button>
+            <button type="button" data-v="ev"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4L3 15h4v13h7v-8h4v8h7V15h4l-4-3.4V6h-3v3z"/></svg>Ev</button>
+            <button type="button" data-v="kalp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11.5C3 7 6 4 9.5 4 12.5 4 15 6 16 8.5 17 6 19.5 4 22.5 4 26 4 29 7 29 11.5 29 20 16 28 16 28z"/></svg>Kalp</button>
+            <button type="button" data-v="pati"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7.5" ry="6"/><ellipse cx="6.5" cy="13.5" rx="2.6" ry="3.4"/><ellipse cx="12.5" cy="8" rx="2.8" ry="3.6"/><ellipse cx="19.5" cy="8" rx="2.8" ry="3.6"/><ellipse cx="25.5" cy="13.5" rx="2.6" ry="3.4"/></svg>Pati</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-gen">Genişlik</label>
+          <div class="yb-kaydir"><input type="range" id="kt-gen" min="120" max="230" step="5" value="180" /><span class="num-wrap"><input type="number" data-bagli="kt-gen" min="120" max="230" step="5" value="180" aria-label="Genişlik" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-boy">Yükseklik</label>
+          <div class="yb-kaydir"><input type="range" id="kt-boy" min="60" max="200" step="5" value="120" /><span class="num-wrap"><input type="number" data-bagli="kt-boy" min="60" max="200" step="5" value="120" aria-label="Yükseklik" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-kalin">Plaka kalınlığı</label>
+          <div class="yb-kaydir"><input type="range" id="kt-kalin" min="4" max="8" step="0.4" value="5.2" /><span class="num-wrap"><input type="number" data-bagli="kt-kalin" min="4" max="8" step="0.4" value="5.2" aria-label="Plaka kalınlığı" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-kabartma">Yazı kabartması</label>
+          <div class="yb-kaydir"><input type="range" id="kt-kabartma" min="1.2" max="2" step="0.2" value="1.6" /><span class="num-wrap"><input type="number" data-bagli="kt-kabartma" min="1.2" max="2" step="0.2" value="1.6" aria-label="Yazı kabartması" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Kabarık yazı yandan vuran güneşte gölge yapar, uzaktan da okunur.</p>
+        </div>
+        <div class="param-row" id="kt-cerceve-satir">
+          <label class="yb-kutu"><input type="checkbox" id="kt-cerceve" checked /> <span>Kenar çerçevesi</span></label>
+        </div>
+        <div class="param-row" id="kt-cerceve-en-satir">
+          <label class="yb-etiket" for="kt-cerceve-en">Çerçeve eni</label>
+          <div class="yb-kaydir"><input type="range" id="kt-cerceve-en" min="4" max="8" step="0.5" value="5" /><span class="num-wrap"><input type="number" data-bagli="kt-cerceve-en" min="4" max="8" step="0.5" value="5" aria-label="Çerçeve eni" /><span class="unit">mm</span></span></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-montaj">
+        <h2 class="yb-baslik">Takma</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-montaj">Nasıl takılacak?</label>
+          <select id="kt-montaj" class="yb-gizli-secim">
+            <option value="vida" selected>Vidayla</option>
+            <option value="bant">Bantla</option>
+            <option value="anahtar">Gizli askı</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-montaj">
+            <button type="button" data-v="vida"><b>Vidayla</b><small>Önden delik</small></button>
+            <button type="button" data-v="bant"><b>Bantla</b><small>Delik yok</small></button>
+            <button type="button" data-v="anahtar"><b>Gizli askı</b><small>Arkadan</small></button>
+          </div>
+          <p class="yb-not" id="kt-montaj-not"></p>
+        </div>
+        <div class="param-row" id="kt-delik-satir">
+          <label class="yb-etiket" for="kt-delik">Delik sayısı</label>
+          <select id="kt-delik" class="yb-gizli-secim">
+            <option value="2" selected>2</option>
+            <option value="4">4</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-delik">
+            <button type="button" data-v="2">2 delik, iki yanda</button>
+            <button type="button" data-v="4">4 delik, köşelerde</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="kt-renk-plaka">Plaka rengi</label>
+          <select id="kt-renk-plaka" class="yb-gizli-secim">
+            <option value="lacivert" selected>Lacivert</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="yesil">Orman yeşili</option>
+            <option value="bordo">Bordo</option>
+            <option value="bakir">Bakır</option>
+            <option value="gri">Taş grisi</option>
+            <option value="krem">Krem</option>
+            <option value="beyaz">Beyaz</option>
+          </select>
+          <div class="yb-renkler" data-secim="kt-renk-plaka">
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#222326" title="Siyah"></button>
+            <button type="button" data-v="yesil" style="--r:#1f4d36" title="Orman yeşili"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="gri" style="--r:#9ea3a8" title="Taş grisi"></button>
+            <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="kt-renk-yazi">Yazı ve numara rengi</label>
+          <select id="kt-renk-yazi" class="yb-gizli-secim">
+            <option value="beyaz" selected>Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="altin">Altın sarısı</option>
+            <option value="bakir">Bakır</option>
+            <option value="gri">Taş grisi</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="yesil">Orman yeşili</option>
+            <option value="bordo">Bordo</option>
+          </select>
+          <div class="yb-renkler" data-secim="kt-renk-yazi">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
+            <button type="button" data-v="altin" style="--r:#c9a24a" title="Altın sarısı"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="gri" style="--r:#9ea3a8" title="Taş grisi"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#222326" title="Siyah"></button>
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="yesil" style="--r:#1f4d36" title="Orman yeşili"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+          </div>
+          <div class="kt-kontrast">
+            <span class="kt-ornek" id="kt-ornek">12</span>
+            <p class="yb-not" id="kt-kontrast"></p>
+            <button type="button" id="kt-oneri" hidden></button>
+          </div>
+        </div>
+        <div class="param-row" id="kt-cerceve-renk-satir">
+          <label class="yb-etiket" for="kt-cerceve-renk">Çerçeve rengi</label>
+          <select id="kt-cerceve-renk" class="yb-gizli-secim">
+            <option value="yazi" selected>Yazıyla aynı</option>
+            <option value="plaka">Plakayla aynı</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-cerceve-renk">
+            <button type="button" data-v="yazi">Yazıyla aynı</button>
+            <button type="button" data-v="plaka">Plakayla aynı</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <p class="yb-not">Dış mekâna uygun, güneşte solmayan ve yağmurdan etkilenmeyen malzemeyle basılır.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="kt-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="kt-olcu">—</span>
+        <span class="yb-uyari" id="kt-uyari" hidden></span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="kt-kapi">
+          <label for="kt-kapi">Kapıda gör</label>
+          <select id="kt-kapi" class="yb-gizli-secim">
+            <option value="yok" selected>Kapalı</option>
+            <option value="mese">Meşe kapı</option>
+            <option value="ceviz">Ceviz kapı</option>
+            <option value="antrasit">Antrasit kapı</option>
+            <option value="beyaz">Beyaz kapı</option>
+            <option value="duvar">Bahçe duvarı</option>
+          </select>
+          <div class="yb-seg" data-secim="kt-kapi">
+            <button type="button" data-v="yok">Kapalı</button>
+            <button type="button" data-v="mese">Meşe</button>
+            <button type="button" data-v="ceviz">Ceviz</button>
+            <button type="button" data-v="antrasit">Antrasit</button>
+            <button type="button" data-v="beyaz">Beyaz</button>
+            <button type="button" data-v="duvar">Duvar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="kt-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="kt-malzeme">Malzeme</label>
+          <select id="kt-malzeme">
+            <option value="petg" selected>PETG</option>
+            <option value="asa">ASA</option>
+          </select>
+        </div>
+        <div class="param-row"><label class="yb-etiket" for="kt-delik-cap">Vida deliği</label><span class="num-wrap"><input type="number" id="kt-delik-cap" min="3.5" max="5" step="0.1" value="4" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="kt-cozunurluk">Yazı konturu çözünürlüğü</label><span class="num-wrap"><input type="number" id="kt-cozunurluk" min="6" max="14" step="1" value="9" /><span class="unit">px/mm</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="kt-stl-plaka">Plaka (STL)</button>
+        <button type="button" class="yb-cikti" id="kt-stl-yazi">Yazı, numara, simge (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="kt-stl-tum">Tüm parçalar, tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="kt-csv">Tabela bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. İki STL aynı orijinde: birlikte yükleyip tek nesne yapın. Arka yüz tablada, yazı yukarı; destek gerekmez. Renk değişimi tek katmanda (plaka üst yüzü). Dış mekân: ASA (UV dayanımı en iyisi) ya da PETG; PLA kullanmayın. 4 çevre, %25 dolgu, 0,2 mm katman.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

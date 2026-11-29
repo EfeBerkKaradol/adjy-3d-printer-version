@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Labirentli Hediye Kutusu — Kişiye Özel</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .lk-tohum { display: flex; gap: 8px; align-items: stretch; }
+    .lk-tohum .yb-metin { flex: 1 1 auto; min-width: 0; font-family: var(--a-mono, monospace); letter-spacing: .04em; }
+    .lk-tohum button { flex: 0 0 auto; border-radius: 10px; padding: 0 14px; font-weight: 600; font-size: 13px; cursor: pointer; border: 1px solid var(--a-yazi, #171717); background: var(--a-yazi, #171717); color: var(--a-yuzey, #fff); }
+    .lk-ozet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .lk-ozet div { padding: 7px 8px; border-radius: 10px; background: var(--a-cukur, #ebe9e3); }
+    .lk-ozet b { display: block; font: 600 15px var(--a-mono, monospace); }
+    .lk-ozet small { display: block; font-size: 11px; color: var(--a-soluk, #6f6f6f); }
+    .lk-gorunum { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font-size: 12px; font-weight: 600; }
+    .lk-gorunum .yb-seg { grid-auto-columns: auto; }
+    .lk-gorunum .yb-seg button { padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+    .lk-kuruluyor { padding: 5px 10px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font: 12px var(--a-mono, monospace); }
+    .lk-kuruluyor[hidden] { display: none; }
+    .yb-hazirlar.lk-olculer { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+    .yb-seg button[data-v="tirtil"], .yb-seg button[data-v="dalga"], .yb-seg button[data-v="duz"] { position: relative; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır kutular</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="para" class="on"><b>Para hediyesi</b><small>Rulo para sığar · kolay</small></button>
+          <button type="button" data-hazir="kart"><b>Hediye kartı</b><small>54 × 86 mm kart · orta</small></button>
+          <button type="button" data-hazir="yuzuk"><b>Yüzük kutusu</b><small>Küçük, zarif · orta</small></button>
+          <button type="button" data-hazir="usta"><b>İki kat kilit</b><small>İç içe iki labirent · zor</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-labirent">
+        <h2 class="yb-baslik">Labirent</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-zorluk">Zorluk</label>
+          <select id="lk-zorluk" class="yb-gizli-secim">
+            <option value="kolay" selected>Kolay</option>
+            <option value="orta">Orta</option>
+            <option value="zor">Zor</option>
+          </select>
+          <div class="yb-seg" data-secim="lk-zorluk">
+            <button type="button" data-v="kolay"><b>Kolay</b><small>Geniş, az çıkmaz</small></button>
+            <button type="button" data-v="orta"><b>Orta</b><small>Dengeli</small></button>
+            <button type="button" data-v="zor"><b>Zor</b><small>Sık, çok çıkmaz</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-katman">Kat</label>
+          <select id="lk-katman" class="yb-gizli-secim">
+            <option value="1" selected>Tek labirent</option>
+            <option value="2">İç içe iki labirent</option>
+          </select>
+          <div class="yb-seg" data-secim="lk-katman">
+            <button type="button" data-v="1">Tek labirent</button>
+            <button type="button" data-v="2">İç içe iki</button>
+          </div>
+          <p class="yb-not" id="lk-katman-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-tohum">Labirent numarası</label>
+          <div class="lk-tohum">
+            <input type="text" id="lk-tohum" class="yb-metin" inputmode="numeric" maxlength="6" value="4821" autocomplete="off" spellcheck="false" aria-label="Labirent numarası" />
+            <button type="button" id="lk-yeni">Yeni labirent</button>
+          </div>
+          <p class="yb-not">Her numara başka bir labirent: kutunuz bu numarayla birebir aynı basılır.</p>
+          <div class="lk-ozet" id="lk-ozet"></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">İç ölçü</h2>
+        <div class="yb-hazirlar lk-olculer">
+          <button type="button" data-olcu="yuzuk"><b>Yüzük</b><small>Ø40 × 40</small></button>
+          <button type="button" data-olcu="para"><b>Rulo para</b><small>Ø40 × 82</small></button>
+          <button type="button" data-olcu="kart"><b>Hediye kartı</b><small>Ø57 × 88</small></button>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-cap">İç çap</label>
+          <div class="yb-kaydir"><input type="range" id="lk-cap" min="30" max="80" step="1" value="40" /><span class="num-wrap"><input type="number" data-bagli="lk-cap" min="30" max="80" step="1" value="40" aria-label="İç çap" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-yuk">İç yükseklik</label>
+          <div class="yb-kaydir"><input type="range" id="lk-yuk" min="40" max="110" step="1" value="82" /><span class="num-wrap"><input type="number" data-bagli="lk-yuk" min="40" max="110" step="1" value="82" aria-label="İç yükseklik" /><span class="unit">mm</span></span></div>
+          <p class="yb-not" id="lk-olcu-not">Hediyenin sığacağı boşluk. Rulo para: banknotu kısa kenarından rulo yapın.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Kapaktaki yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-isim">İsim</label>
+          <input type="text" id="lk-isim" class="yb-metin" maxlength="14" value="İyi ki doğdun" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-not">Küçük not</label>
+          <input type="text" id="lk-not" class="yb-metin" maxlength="24" value="" placeholder="Açabilirsen senin" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">Kapağın üstünde kabarık yazılır; Türkçe harfler olduğu gibi basılır. Boş bırakabilirsiniz.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-yazi-tipi">Yazı tipi</label>
+          <select id="lk-yazi-tipi" class="yb-gizli-secim">
+            <option value="yuvarlak" selected>Yuvarlak</option>
+            <option value="elyazisi">El yazısı</option>
+            <option value="modern">Modern</option>
+          </select>
+          <div class="yb-seg" data-secim="lk-yazi-tipi">
+            <button type="button" data-v="yuvarlak" style="font-family:'Baloo 2';font-weight:800">Yuvarlak</button>
+            <button type="button" data-v="elyazisi" style="font-family:'Pacifico'">El yazısı</button>
+            <button type="button" data-v="modern" style="font-weight:800">Modern</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-doku">
+        <h2 class="yb-baslik">Kapağın yüzü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-doku">Doku</label>
+          <select id="lk-doku" class="yb-gizli-secim">
+            <option value="duz">Düz</option>
+            <option value="tirtil">Tırtıl</option>
+            <option value="dalga" selected>Dalga</option>
+          </select>
+          <div class="yb-seg" data-secim="lk-doku">
+            <button type="button" data-v="duz"><b>Düz</b><small>Sade, mat</small></button>
+            <button type="button" data-v="tirtil"><b>Tırtıl</b><small>İnce dikey çizgi</small></button>
+            <button type="button" data-v="dalga"><b>Dalga</b><small>Kıvrılan yivler</small></button>
+          </div>
+          <p class="yb-not">Altta her zaman tırtıllı bir kavrama bandı var: kapağı çevirirken parmak kaymaz.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="lk-renk-govde">Gövde</label>
+          <select id="lk-renk-govde" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="orman" selected>Orman yeşili</option>
+            <option value="pembe">Pudra pembe</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="hardal">Hardal</option>
+            <option value="bakir">Bakır</option>
+            <option value="bordo">Bordo</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="lk-renk-govde">
+            <button type="button" data-v="beyaz" style="--r:#f2f0ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="adacayi" style="--r:#a9b89a" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="orman" style="--r:#2f4a3a" title="Orman yeşili"></button>
+            <button type="button" data-v="pembe" style="--r:#e8a9b5" title="Pudra pembe"></button>
+            <button type="button" data-v="mavi" style="--r:#8fb4d6" title="Gök mavisi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2b4d" title="Lacivert"></button>
+            <button type="button" data-v="hardal" style="--r:#d9a441" title="Hardal"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+          <p class="yb-not">Labirentin oyulduğu iç parça ve taban halkası.</p>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="lk-renk-kapak">Kapak</label>
+          <select id="lk-renk-kapak" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem" selected>Krem</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="orman">Orman yeşili</option>
+            <option value="pembe">Pudra pembe</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="hardal">Hardal</option>
+            <option value="bakir">Bakır</option>
+            <option value="bordo">Bordo</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="lk-renk-kapak">
+            <button type="button" data-v="beyaz" style="--r:#f2f0ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="adacayi" style="--r:#a9b89a" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="orman" style="--r:#2f4a3a" title="Orman yeşili"></button>
+            <button type="button" data-v="pembe" style="--r:#e8a9b5" title="Pudra pembe"></button>
+            <button type="button" data-v="mavi" style="--r:#8fb4d6" title="Gök mavisi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2b4d" title="Lacivert"></button>
+            <button type="button" data-v="hardal" style="--r:#d9a441" title="Hardal"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+          <p class="yb-not" id="lk-renk-kapak-not">Kapak (iki katta iç kutu da) bu renkte.</p>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="lk-renk-yazi">Yazı</label>
+          <select id="lk-renk-yazi" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="orman">Orman yeşili</option>
+            <option value="pembe">Pudra pembe</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="hardal">Hardal</option>
+            <option value="bakir" selected>Bakır</option>
+            <option value="bordo">Bordo</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="lk-renk-yazi">
+            <button type="button" data-v="beyaz" style="--r:#f2f0ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="adacayi" style="--r:#a9b89a" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="orman" style="--r:#2f4a3a" title="Orman yeşili"></button>
+            <button type="button" data-v="pembe" style="--r:#e8a9b5" title="Pudra pembe"></button>
+            <button type="button" data-v="mavi" style="--r:#8fb4d6" title="Gök mavisi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2b4d" title="Lacivert"></button>
+            <button type="button" data-v="hardal" style="--r:#d9a441" title="Hardal"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+          <p class="yb-not">Kapak üstündeki yazı ve ince kenar halkası.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="lk-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="lk-olcu">—</span>
+        <span class="yb-uyari" id="lk-uyari" hidden></span>
+        <span class="lk-kuruluyor" id="lk-kuruluyor" hidden>Labirent kuruluyor…</span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="lk-gorunum">
+          <label for="lk-gorunum">Görünüm</label>
+          <select id="lk-gorunum" class="yb-gizli-secim">
+            <option value="acik" selected>Açık</option>
+            <option value="kapali">Kapalı</option>
+          </select>
+          <div class="yb-seg" data-secim="lk-gorunum">
+            <button type="button" data-v="acik">Açık: labirenti gör</button>
+            <button type="button" data-v="kapali">Kapalı</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="lk-tablo"></dl>
+        <div class="param-row">
+          <label class="yb-etiket" for="lk-malzeme">Malzeme</label>
+          <select id="lk-malzeme">
+            <option value="pla" selected>PLA</option>
+            <option value="petg">PETG</option>
+          </select>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="lk-cozum" /> <span>Çözüm yolunu göster</span></label>
+        </div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="lk-stl-govde">Gövde (STL)</button>
+        <button type="button" class="yb-cikti" id="lk-stl-kapak">Kapak (STL)</button>
+        <button type="button" class="yb-cikti" id="lk-stl-yazi">Kapak yazısı (STL, 2. renk)</button>
+        <button type="button" class="yb-cikti" id="lk-stl-ic">İç kutu (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="lk-stl-tum">Tüm parçalar, tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="lk-csv">Kutu bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm, baskı yönünde, desteksiz. Gövde tabanı tablada; kapak ağzı tablada (iç tavan 45° koni, köprü yok), yazı aynı orijinde kapağın üstünde (iki dosya tek nesne, renk değişimi tek katmanda); iç kutu başı tablada (ters). 0,2 mm katman, 3 çevre, %20 dolgu.</p>
+        <p class="yb-not">Pim–oluk boşluğu yatayda 0,45 mm, kapak–gövde çapta 0,55 mm. Kapak, labirentin ağzından takılıp çözüm yolunda indirilir; en altta 2 mm düşüp cebe oturur (tık) ve dönmez. Tabandaki oyuğa isteğe bağlı 2 mm kesitli silikon conta takılır.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

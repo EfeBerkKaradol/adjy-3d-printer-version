@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İsimli Anahtarlık — Kişiye Özel</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır anahtarlıklar</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="isim" class="on"><b>İsimli</b><small>Klasik, lacivert</small></button>
+          <button type="button" data-hazir="kalp"><b>Çift kalbi</b><small>İki isim, el yazısı</small></button>
+          <button type="button" data-hazir="canta"><b>Çanta etiketi</b><small>NFC yuvalı</small></button>
+          <button type="button" data-hazir="yazi"><b>Yalnız yazı</b><small>Harfler anahtarlık</small></button>
+          <button type="button" data-hazir="firma"><b>Firma hediyesi</b><small>Modern, sade</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-bicim">
+        <h2 class="yb-baslik">Biçim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-bicim">Biçim</label>
+          <select id="an-bicim" class="yb-gizli-secim">
+            <option value="dikdortgen" selected>Dikdörtgen</option>
+            <option value="oval">Oval</option>
+            <option value="kalp">Kalp</option>
+            <option value="etiket">Etiket</option>
+            <option value="yazi">Yalnız yazı</option>
+          </select>
+          <div class="yb-sekiller" data-secim="an-bicim">
+            <button type="button" data-v="dikdortgen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4zm1 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>Dikdörtgen</button>
+            <button type="button" data-v="oval"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7c7.7 0 14 4 14 9s-6.3 9-14 9S2 21 2 16s6.3-9 14-9zM7 14.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>Oval</button>
+            <button type="button" data-v="kalp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20 3 11.5C3 7 6 4 9.5 4 12.5 4 15 6 16 8.5 17 6 19.5 4 22.5 4 26 4 29 7 29 11.5 29 20 16 28 16 28zm0-17a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z" fill-rule="evenodd"/></svg>Kalp</button>
+            <button type="button" data-v="etiket"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 8h17a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H10l-8-8zm-2 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>Etiket</button>
+            <button type="button" data-v="yazi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="5" cy="19" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><text x="19" y="22" font-size="15" font-weight="800" text-anchor="middle" font-family="Baloo 2, sans-serif">Ab</text></svg>Yalnız yazı</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-satir1">İsim <span class="yb-sayac" id="an-satir1-sayac"></span></label>
+          <input type="text" id="an-satir1" class="yb-metin" maxlength="16" value="Defne" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-satir2">Alt satır <span class="yb-sayac" id="an-satir2-sayac"></span></label>
+          <input type="text" id="an-satir2" class="yb-metin" maxlength="24" value="" autocomplete="off" spellcheck="false" placeholder="İsteğe bağlı" />
+          <p class="yb-not">Telefon, şehir, tarih ya da kısa bir söz. Boş bırakabilirsiniz.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-yazi-tipi">Yazı tipi</label>
+          <select id="an-yazi-tipi" class="yb-gizli-secim">
+            <option value="yuvarlak" selected>Yuvarlak</option>
+            <option value="elyazisi">El yazısı</option>
+            <option value="modern">Modern</option>
+          </select>
+          <div class="yb-seg" data-secim="an-yazi-tipi">
+            <button type="button" data-v="yuvarlak" style="font-family:'Baloo 2';font-weight:800">Yuvarlak</button>
+            <button type="button" data-v="elyazisi" style="font-family:'Pacifico'">El yazısı</button>
+            <button type="button" data-v="modern" style="font-weight:800">Modern</button>
+          </div>
+          <p class="yb-not" id="an-yazi-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-yazi-tur">Yazı</label>
+          <select id="an-yazi-tur" class="yb-gizli-secim">
+            <option value="kabartma" selected>Kabarık</option>
+            <option value="oyma">Oyma</option>
+          </select>
+          <div class="yb-seg" data-secim="an-yazi-tur">
+            <button type="button" data-v="kabartma"><b>Kabarık</b><small>İki renk</small></button>
+            <button type="button" data-v="oyma"><b>Oyma</b><small>Tek renk</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-yazi-yuk">Yazı derinliği</label>
+          <select id="an-yazi-yuk" class="yb-gizli-secim">
+            <option value="0.6">Hafif</option>
+            <option value="0.8" selected>Orta</option>
+            <option value="1">Belirgin</option>
+          </select>
+          <div class="yb-seg" data-secim="an-yazi-yuk">
+            <button type="button" data-v="0.6"><b>Hafif</b><small>0,6 mm</small></button>
+            <button type="button" data-v="0.8"><b>Orta</b><small>0,8 mm</small></button>
+            <button type="button" data-v="1"><b>Belirgin</b><small>1 mm</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-uzunluk">Uzunluk</label>
+          <div class="yb-kaydir"><input type="range" id="an-uzunluk" min="40" max="90" step="5" value="60" /><span class="num-wrap"><input type="number" data-bagli="an-uzunluk" min="40" max="90" step="5" value="60" aria-label="Uzunluk" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Anahtar için 50–60 mm; çanta etiketi için 70 mm ve üstü.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-kalinlik">Kalınlık</label>
+          <div class="yb-kaydir"><input type="range" id="an-kalinlik" min="3" max="5" step="0.2" value="3.2" /><span class="num-wrap"><input type="number" data-bagli="an-kalinlik" min="3" max="5" step="0.2" value="3.2" aria-label="Kalınlık" /><span class="unit">mm</span></span></div>
+          <p class="yb-not" id="an-kalinlik-not">Kabarık yazı bu kalınlığın üstünde durur.</p>
+        </div>
+        <div class="param-row" id="an-kose-satir">
+          <label class="yb-etiket" for="an-kose">Köşe yuvarlaklığı</label>
+          <div class="yb-kaydir"><input type="range" id="an-kose" min="0" max="10" step="0.5" value="4" /><span class="num-wrap"><input type="number" data-bagli="an-kose" min="0" max="10" step="0.5" value="4" aria-label="Köşe yuvarlaklığı" /><span class="unit">mm</span></span></div>
+          <p class="yb-not" id="an-kose-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-delik">Halka deliği</label>
+          <div class="yb-kaydir"><input type="range" id="an-delik" min="4" max="6" step="0.5" value="5" /><span class="num-wrap"><input type="number" data-bagli="an-delik" min="4" max="6" step="0.5" value="5" aria-label="Halka deliği" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Anahtar halkası ya da zincir geçer; kenarında sağlam bir et bırakılır.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-nfc">
+        <h2 class="yb-baslik">NFC</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="an-nfc">NFC etiketi yuvası</label>
+          <select id="an-nfc" class="yb-gizli-secim">
+            <option value="0" selected>Yok</option>
+            <option value="25">Ø25 mm</option>
+            <option value="30">Ø30 mm</option>
+          </select>
+          <div class="yb-seg" data-secim="an-nfc">
+            <button type="button" data-v="0">Yok</button>
+            <button type="button" data-v="25"><b>Ø25 mm</b><small>Küçük etiket</small></button>
+            <button type="button" data-v="30"><b>Ø30 mm</b><small>Büyük etiket</small></button>
+          </div>
+          <p class="yb-not" id="an-nfc-not">Arkada yapışkanlı yuvarlak NFC etiketi için sığ bir yuva açılır; telefonu yaklaştırınca kartvizitiniz, sosyal hesabınız ya da iletişim bilginiz açılır.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="an-renk-govde">Gövde rengi</label>
+          <select id="an-renk-govde" class="yb-gizli-secim">
+            <option value="lacivert" selected>Lacivert</option>
+            <option value="siyah">Siyah</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="sari">Sarı</option>
+            <option value="yesil">Yeşil</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="mor">Mor</option>
+            <option value="pembe">Pembe</option>
+            <option value="gumus">Gümüş</option>
+          </select>
+          <div class="yb-renkler" data-secim="an-renk-govde">
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
+            <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
+            <button type="button" data-v="yesil" style="--r:#1f6b3a" title="Yeşil"></button>
+            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Gök mavisi"></button>
+            <button type="button" data-v="mor" style="--r:#6b4fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
+            <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir" id="an-renk-yazi-satir">
+          <label class="yb-etiket" for="an-renk-yazi">Yazı rengi</label>
+          <select id="an-renk-yazi" class="yb-gizli-secim">
+            <option value="beyaz" selected>Beyaz</option>
+            <option value="siyah">Siyah</option>
+            <option value="altin">Altın</option>
+            <option value="sari">Sarı</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="pembe">Pembe</option>
+            <option value="gumus">Gümüş</option>
+          </select>
+          <div class="yb-renkler" data-secim="an-renk-yazi">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
+            <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
+            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Gök mavisi"></button>
+            <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
+            <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
+          </div>
+          <p class="yb-not" id="an-renk-not"></p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="an-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="an-olcu">—</span>
+        <span class="yb-uyari" id="an-uyari" hidden></span>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="an-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="an-cozunurluk">Kontur çözünürlüğü</label><span class="num-wrap"><input type="number" id="an-cozunurluk" min="6" max="16" step="1" value="10" /><span class="unit">px/mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="an-adet">Toplu sipariş adedi</label><span class="num-wrap"><input type="number" id="an-adet" min="1" max="40" step="1" value="1" /><span class="unit">adet</span></span>
+          <p class="yb-not" id="an-adet-not">Tabla dizilimi bu adette kopyayı 236 × 236 mm alana dizer.</p></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="an-stl-govde">Gövde (STL)</button>
+        <button type="button" class="yb-cikti" id="an-stl-yazi">Kabarık yazı (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="an-stl-tek">Tek parça, tek renk (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="an-dizi">Tabla dizilimi (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="an-csv">Anahtarlık bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Düz yüz tablada, yazı yukarı; desteksiz. Gövde ile yazı aynı orijinde: birlikte yüklenince üst üste oturur, renk değişimi gövde kalınlığında. NFC yuvası alt yüzde, tavanı kısa köprüyle basılır. Tabla dizilimi her renk için ayrı STL (aynı yerler).</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

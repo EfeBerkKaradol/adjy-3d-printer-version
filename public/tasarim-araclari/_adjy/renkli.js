@@ -33,6 +33,9 @@
 (function () {
   "use strict";
 
+  // Betiğin kendi adresi (yalnızca yüklenirken okunabilir): geo.js yanında
+  var BETIK_YOLU = (document.currentScript && document.currentScript.src) || location.href;
+
   if (location.pathname.indexOf("/admin/") !== 0) return;
 
   var AYAR = window.ADJY_ARAC || {};
@@ -1231,6 +1234,28 @@
    * @param secenek { adet, duzen: "oto" | "tek" | "ayri" }
    * @returns Promise<{ dosyalar: [{ ad, blob }], ozet, renkler, eslesmeyen }>
    */
+  /**
+   * Her parça STL'i manifold-3d ile denetlenir (geo.js): kapalı mı, kaç
+   * kabuk. Açık kenarlı parça dilimleyicide eksik ya da hatalı basılabilir;
+   * atölye ekranı ve tablalar dosyası uyarır. Denetim yüklenemezse
+   * (eski tarayıcı) proje yine kurulur.
+   */
+  var geoSozu = null;
+  function agDenetimi(dosyalar) {
+    if (!geoSozu) {
+      geoSozu = import(new URL("geo.js", BETIK_YOLU).href)
+        .then(function (m) { return m.geoHazir().then(function () { return m.G; }); })
+        .catch(function () { return null; });
+    }
+    return geoSozu.then(function (G) {
+      return dosyalar.map(function (d) {
+        if (!G) return { ad: d.ad, kapali: true, denetlenmedi: true };
+        var s = G.denetle(d.u);
+        return { ad: d.ad, kapali: !!s.kapali, kabuk: s.kabuk == null ? null : s.kabuk, hacimCm3: s.hacimCm3 == null ? null : Math.round(s.hacimCm3 * 10) / 10 };
+      });
+    });
+  }
+
   function uretimPaketi(kaynak, secenek) {
     var adet = Math.max(1, Math.min(60, Math.round((secenek && secenek.adet) || 1)));
     return profilSozu
@@ -1242,6 +1267,11 @@
       .then(function (dosyalar) {
         dosyalar = dosyalar.filter(function (d) { return d.u.length >= 9; });
         if (!dosyalar.length) throw new Error("Araç basılacak parça üretmedi");
+        return agDenetimi(dosyalar).then(function (denetim) { return { dosyalar: dosyalar, denetim: denetim }; });
+      })
+      .then(function (r) {
+        var dosyalar = r.dosyalar, denetim = r.denetim;
+        var acik = denetim.filter(function (d) { return !d.kapali; });
         var duzen = secenek && (secenek.duzen === "ayri" || secenek.duzen === "tek") ? secenek.duzen : "oto";
         var plan = uretimPlani(dosyalar, adet, duzen);
         plan.hizli = !!(secenek && secenek.katman === "hizli");
@@ -1265,6 +1295,10 @@
             (t.tasiyor ? "  (!) tablaya sığmıyor: elle bölün ya da büyük makinede basın" : ""));
         });
         if (plan.eslesmeyen) satirlar.push("", "(!) " + plan.eslesmeyen + " parçanın rengi sahneden okunamadı; en çok kullanılan renge atandı. Dilimleyicide kontrol edin.");
+        if (acik.length) {
+          satirlar.push("", "(!) Ağ denetimi: şu parçaların yüzeyinde açık kenar var; dilimleyicide \"onar\" uyarısına bakın:");
+          acik.forEach(function (d) { satirlar.push("  " + d.ad); });
+        }
         satirlar.push(
           "",
           "Dilimleyicide Dosya → Projeyi aç ile açın" + (PROFIL ? " (" + PROFIL.ad + ", " + PROFIL.islem + ")." : "."),
@@ -1289,6 +1323,7 @@
           renkler: plan.renkler,
           eslesmeyen: plan.eslesmeyen,
           tekTablaDegisimi: plan.tekTablaDegisimi,
+          denetim: denetim,
           kaynaklar: plan.kaynaklar,
           nesneler: plan.nesneler.map(function (n) {
             return { ad: n.ad, w: n.w, d: n.d, h: n.h, renkNo: n.parcalar.map(function (pc) { return pc.no; }) };

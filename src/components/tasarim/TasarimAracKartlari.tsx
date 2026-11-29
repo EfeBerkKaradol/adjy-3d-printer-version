@@ -213,7 +213,7 @@ export function TasarimAracKartlari({
                     <PixelArrow className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
                   {!kompakt && (
-                    <span className="text-xs text-muted-foreground">varsayılan ölçüde</span>
+                    <span className="text-xs text-muted-foreground">başlayan fiyat</span>
                   )}
                 </p>
               </div>

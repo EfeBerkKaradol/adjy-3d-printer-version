@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sürekli Masa Takvimi — Kendi Takvimin</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Roboto+Slab:wght@800&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .tk-tarih { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 5px 8px 5px 12px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font-size: 12px; font-weight: 600; }
+    .tk-tarih input { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; padding: 3px 10px; font: 600 12px/1.2 "Geist", system-ui, sans-serif; background: var(--a-yuzey, #fff); color: inherit; }
+    .tk-tarih b { font-family: "Geist Mono", ui-monospace, monospace; font-weight: 600; letter-spacing: .02em; }
+    .tk-kuruluyor { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 2; }
+    .tk-kuruluyor[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır takvimler</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="masa" class="on"><b>Masa takvimi</b><small>Krem, lacivert yazı</small></button>
+          <button type="button" data-hazir="kurumsal"><b>Firma adıyla</b><small>Dik disk, kaidede söz</small></button>
+          <button type="button" data-hazir="yil"><b>Yılın takvimi</b><small>Siyah, altın, tam adlar</small></button>
+          <button type="button" data-hazir="mini"><b>Küçük</b><small>10 cm, adaçayı yeşili</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-bicim">
+        <h2 class="yb-baslik">Biçim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-bicim">Masada nasıl duracak?</label>
+          <select id="tk-bicim" class="yb-gizli-secim">
+            <option value="daire" selected>Eğik, ayaklı</option>
+            <option value="dik">Dik disk, kaideli</option>
+          </select>
+          <div class="yb-sekiller" data-secim="tk-bicim">
+            <button type="button" data-v="daire"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14.5" r="11.5"/><rect x="8.6" y="24" width="4" height="5" rx="1.2"/><rect x="19.4" y="24" width="4" height="5" rx="1.2"/></svg>Eğik, ayaklı</button>
+            <button type="button" data-v="dik"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="11"/><path d="M9 21h14l3 8H6z"/></svg>Dik disk</button>
+          </div>
+          <p class="yb-not" id="tk-bicim-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-cap">Çap</label>
+          <div class="yb-kaydir"><input type="range" id="tk-cap" min="90" max="200" step="5" value="160" /><span class="num-wrap"><input type="number" data-bagli="tk-cap" min="90" max="200" step="5" value="160" aria-label="Çap" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row" id="tk-aci-satir">
+          <label class="yb-etiket" for="tk-aci">Eğim</label>
+          <div class="yb-kaydir"><input type="range" id="tk-aci" min="60" max="75" step="1" value="68" /><span class="num-wrap"><input type="number" data-bagli="tk-aci" min="60" max="75" step="1" value="68" aria-label="Eğim" /><span class="unit">°</span></span></div>
+          <p class="yb-not">Masaya göre açı: 60° daha yatık, oturarak okunur; 75° daha dik, ayakta okunur.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-halka">
+        <h2 class="yb-baslik">Halkalar</h2>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="tk-hafta" checked /> <span>Haftanın günü halkası</span></label>
+          <p class="yb-not" id="tk-hafta-not">Gün, ay ve haftanın günü üç ayrı halkada döner.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-adstil">Ay ve gün adları</label>
+          <select id="tk-adstil" class="yb-gizli-secim">
+            <option value="kisa" selected>Kısa</option>
+            <option value="tam">Tam</option>
+          </select>
+          <div class="yb-seg" data-secim="tk-adstil">
+            <button type="button" data-v="kisa"><b>Kısa</b><small>OCA · PZT</small></button>
+            <button type="button" data-v="tam"><b>Tam</b><small>OCAK · PAZARTESİ</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-dil">Dil</label>
+          <select id="tk-dil" class="yb-gizli-secim">
+            <option value="tr" selected>Türkçe</option>
+            <option value="en">İngilizce</option>
+          </select>
+          <div class="yb-seg" data-secim="tk-dil">
+            <button type="button" data-v="tr">Türkçe</button>
+            <button type="button" data-v="en">İngilizce</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Ortadaki yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-madalyon">Ortada ne yazsın?</label>
+          <select id="tk-madalyon" class="yb-gizli-secim">
+            <option value="yazi" selected>İsim ya da söz</option>
+            <option value="logo">Logo</option>
+            <option value="yil">Yalnız yıl</option>
+          </select>
+          <div class="yb-seg" data-secim="tk-madalyon">
+            <button type="button" data-v="yazi">İsim ya da söz</button>
+            <button type="button" data-v="logo">Logo</button>
+            <button type="button" data-v="yil">Yalnız yıl</button>
+          </div>
+        </div>
+        <div class="param-row" id="tk-logo-satir" hidden>
+          <label class="yb-etiket" for="tk-logo">Logo dosyası</label>
+          <input type="file" id="tk-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          <label class="yb-kutu"><input type="checkbox" id="tk-logo-ters" /> <span>Açık renkli yerler kabarsın</span></label>
+          <p class="yb-not" id="tk-logo-not">Tek renkli, sade bir logo en iyi sonucu verir (PNG, JPG ya da SVG). Koyu yerler ikinci renkte kabarır; şeffaf arka planlı PNG'de logonun kendisi.</p>
+        </div>
+        <div class="param-row" id="tk-satir1-satir">
+          <label class="yb-etiket" for="tk-satir1">Birinci satır</label>
+          <input type="text" id="tk-satir1" class="yb-metin" maxlength="22" value="Kuzey Tasarım" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="tk-satir2-satir">
+          <label class="yb-etiket" for="tk-satir2" id="tk-satir2-etiket">İkinci satır</label>
+          <input type="text" id="tk-satir2" class="yb-metin" maxlength="22" value="2027" placeholder="Mutlu yıllar" autocomplete="off" spellcheck="false" />
+          <p class="yb-not" id="tk-satir2-not">Firma adı, isim ya da kısa bir söz. İkinci satır daha küçük yazılır; boş bırakabilirsiniz.</p>
+        </div>
+        <div class="param-row" id="tk-yil-satir" hidden>
+          <label class="yb-etiket" for="tk-yil">Yıl</label>
+          <input type="text" id="tk-yil" class="yb-metin" maxlength="6" value="2027" inputmode="numeric" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="tk-alt-satir">
+          <label class="yb-etiket" for="tk-alt">Alt kenar yazısı</label>
+          <input type="text" id="tk-alt" class="yb-metin" maxlength="24" value="" placeholder="İyi ki varsınız" autocomplete="off" spellcheck="false" />
+          <p class="yb-not" id="tk-alt-not">Çerçevenin alt kenarında yay boyunca yazılır. Boş bırakabilirsiniz.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-yazi-tipi">Yazı tipi</label>
+          <select id="tk-yazi-tipi" class="yb-gizli-secim">
+            <option value="modern" selected>Modern</option>
+            <option value="klasik">Klasik</option>
+            <option value="yuvarlak">Yuvarlak</option>
+          </select>
+          <div class="yb-seg" data-secim="tk-yazi-tipi">
+            <button type="button" data-v="modern" style="font-weight:800">Modern</button>
+            <button type="button" data-v="klasik" style="font-family:'Roboto Slab';font-weight:800">Klasik</button>
+            <button type="button" data-v="yuvarlak" style="font-family:'Baloo 2';font-weight:800">Yuvarlak</button>
+          </div>
+          <p class="yb-not" id="tk-yazi-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-ayrinti">
+        <h2 class="yb-baslik">Ayrıntılar</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-yazistil">Rakamlar ve yazılar</label>
+          <select id="tk-yazistil" class="yb-gizli-secim">
+            <option value="kabarik" selected>Kabarık</option>
+            <option value="gomme">Yüzle bir</option>
+          </select>
+          <div class="yb-seg" data-secim="tk-yazistil">
+            <button type="button" data-v="kabarik"><b>Kabarık</b><small>Parmakla hissedilir</small></button>
+            <button type="button" data-v="gomme"><b>Yüzle bir</b><small>Pürüzsüz yüzey</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="tk-tirtik" checked /> <span>Halka kenarlarında tırtık</span></label>
+          <p class="yb-not">Parmak halkayı kaymadan çevirir.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="tk-tik" checked /> <span>Her değerde hafif tık</span></label>
+          <p class="yb-not">Halka her günde, her ayda yerine oturur; kendiliğinden kaymaz.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="tk-renk-govde">Takvim rengi</label>
+          <select id="tk-renk-govde" class="yb-gizli-secim">
+            <option value="krem" selected>Krem</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="gri">Taş grisi</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="yesil">Orman yeşili</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="bordo">Bordo</option>
+            <option value="toprak">Pişmiş toprak</option>
+          </select>
+          <div class="yb-renkler" data-secim="tk-renk-govde">
+            <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="gri" style="--r:#9ea3a8" title="Taş grisi"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#222326" title="Siyah"></button>
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="yesil" style="--r:#1f4d36" title="Orman yeşili"></button>
+            <button type="button" data-v="adacayi" style="--r:#9fbfa8" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="toprak" style="--r:#b4643f" title="Pişmiş toprak"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="tk-renk-yazi">Rakam ve yazı rengi</label>
+          <select id="tk-renk-yazi" class="yb-gizli-secim">
+            <option value="lacivert" selected>Lacivert</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="altin">Altın sarısı</option>
+            <option value="bakir">Bakır</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="yesil">Orman yeşili</option>
+            <option value="bordo">Bordo</option>
+          </select>
+          <div class="yb-renkler" data-secim="tk-renk-yazi">
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
+            <button type="button" data-v="altin" style="--r:#c9a24a" title="Altın sarısı"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#222326" title="Siyah"></button>
+            <button type="button" data-v="kirmizi" style="--r:#b3262c" title="Kırmızı"></button>
+            <button type="button" data-v="yesil" style="--r:#1f4d36" title="Orman yeşili"></button>
+            <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+          </div>
+          <p class="yb-not" id="tk-kontrast"></p>
+        </div>
+        <div class="param-row">
+          <p class="yb-not">Takvim ve halkalar tek renkte, rakamlar ve yazılar ikinci renkte basılır. Stand takvimle aynı renktedir.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="tk-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="tk-olcu">—</span>
+        <span class="yb-uyari" id="tk-uyari" hidden></span>
+      </div>
+      <span class="yb-olcu tk-kuruluyor" id="tk-kuruluyor" hidden>Takvim kuruluyor…</span>
+      <div class="yb-sahne-alt">
+        <div class="tk-tarih">
+          <label for="tk-tarih">Halkalarda göster</label>
+          <input type="date" id="tk-tarih" />
+          <b id="tk-tarih-yazi"></b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="tk-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-malzeme">Malzeme</label>
+          <select id="tk-malzeme">
+            <option value="pla" selected>PLA</option>
+            <option value="petg">PETG</option>
+          </select>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="tk-kab">Yazı yüksekliği / gömme derinliği</label>
+          <div class="yb-kaydir"><input type="range" id="tk-kab" min="0.4" max="1" step="0.2" value="0.6" /><span class="num-wrap"><input type="number" data-bagli="tk-kab" min="0.4" max="1" step="0.2" value="0.6" aria-label="Yazı yüksekliği" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row"><label class="yb-etiket" for="tk-cozunurluk">Yazı konturu çözünürlüğü</label><span class="num-wrap"><input type="number" id="tk-cozunurluk" min="2" max="8" step="1" value="4" /><span class="unit">px/birim</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="tk-stl-govde">Takvim ve halkalar (STL, 1. renk)</button>
+        <button type="button" class="yb-cikti" id="tk-stl-yazi">Rakamlar ve yazılar (STL, 2. renk)</button>
+        <button type="button" class="yb-cikti" id="tk-stl-stand">Stand (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="tk-stl-tum">Takvim, iki renk tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="tk-csv">Takvim bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Takvim STL'i ile yazı STL'i aynı orijinde: birlikte yükleyip tek nesne yapın, yazıya 2. filamenti atayın. Takvim arka yüzü tablada, halkalar yerinde döner (print-in-place): ayırmayın, ölçeklemeyin; boşluklar 0,4 mm. Stand yan yatık basılır. 0,2 mm katman, 3 çevre, %20 dolgu, destek yok, kenar (brim) yok. Baskıdan sonra halkaları birkaç tur çevirin: ilk turda hafif direnç normaldir.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

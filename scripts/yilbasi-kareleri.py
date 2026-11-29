@@ -136,6 +136,49 @@ ARACLAR = {
         ("ses-dalgasi-plaketi-3.jpg", "halka", {"sd-yazi": "17.05.2026"}, 2, ['[data-ornek-ses="kalp"]']),
         ("ses-dalgasi-plaketi-4.jpg", "sarki", {"sd-yazi": "Bizim Şarkımız"}, 2, ['[data-ornek-ses="muzik"]']),
     ]),
+    # Önerilen beş yeni ürün (manifold-3d ile kurulan araçlar)
+    "isimli-anahtarlik": ("__ADJY_AN", [
+        ("isimli-anahtarlik.jpg", "isim", {}, 3),
+        ("isimli-anahtarlik-2.jpg", "kalp", {}, 3),
+        ("isimli-anahtarlik-3.jpg", "canta", {"an-renk-govde": "turuncu"}, 3),
+        ("isimli-anahtarlik-4.jpg", "yazi", {}, 3),
+    ]),
+    "mama-kabi-standi": ("__ADJY_MK", [
+        ("mama-kabi-standi.jpg", None, {}, 1),
+        ("mama-kabi-standi-2.jpg", None, {"mk-kap-sayi": 2, "mk-govde": 95, "mk-dudak": 105, "mk-renk-govde": "adacayi", "mk-renk-yazi": "beyaz", "mk-simge": "kemik"}, 1),
+        ("mama-kabi-standi-3.jpg", None, {"mk-yazi-turu": "oyma", "mk-renk-govde": "antrasit", "mk-renk-yazi": "hardal", "mk-isim": "Zeytin"}, 1),
+        ("mama-kabi-standi-4.jpg", None, {"mk-renk-govde": "pembe", "mk-renk-yazi": "beyaz", "mk-simge": "balik", "mk-isim": "Tarçın"}, 1, ['[data-boy="kucuk"]']),
+    ]),
+    "kapi-tabelasi": ("__ADJY_KT", [
+        ("kapi-tabelasi.jpg", "klasik", {"kt-kapi": "yok"}, 2),
+        ("kapi-tabelasi-2.jpg", "bahce", {"kt-kapi": "yok"}, 2),
+        ("kapi-tabelasi-3.jpg", "yuva", {"kt-kapi": "yok"}, 2),
+        ("kapi-tabelasi-4.jpg", "modern", {"kt-kapi": "yok"}, 2),
+    ]),
+    "harita-kabartma": ("__ADJY_HK", [
+        ("harita-kabartma.jpg", "antrasit", {}, 1),
+        ("harita-kabartma-2.jpg", "gece", {}, 1),
+        ("harita-kabartma-3.jpg", "kagit", {"hk-bicim": "daire", "hk-isaret": "igne"}, 1),
+        ("harita-kabartma-4.jpg", "ahsap", {"hk-isaret": "yildiz"}, 1),
+    ]),
+    "labirent-kutu": ("__ADJY_LK", [
+        ("labirent-kutu.jpg", "para", {"lk-gorunum": "kapali"}, 2),
+        ("labirent-kutu-2.jpg", "kart", {"lk-gorunum": "acik"}, 2),
+        ("labirent-kutu-3.jpg", "yuzuk", {"lk-gorunum": "kapali"}, 2),
+        ("labirent-kutu-4.jpg", "usta", {"lk-gorunum": "acik"}, 2),
+    ]),
+    "surekli-takvim": ("__ADJY_TK", [
+        ("surekli-takvim.jpg", "masa", {"tk-tarih": "2027-01-15"}, 1),
+        ("surekli-takvim-2.jpg", "kurumsal", {"tk-tarih": "2027-04-23"}, 1),
+        ("surekli-takvim-3.jpg", "yil", {"tk-tarih": "2027-10-29"}, 1),
+        ("surekli-takvim-4.jpg", "mini", {"tk-tarih": "2027-02-14"}, 2),
+    ]),
+    "yildiz-haritasi-lamba": ("__ADJY_YH", [
+        ("yildiz-haritasi-lamba.jpg", "evlilik", {}, 1),
+        ("yildiz-haritasi-lamba-2.jpg", "dogum", {}, 1),
+        ("yildiz-haritasi-lamba-3.jpg", "ilk", {}, 1),
+        ("yildiz-haritasi-lamba-4.jpg", "cocuk", {}, 1),
+    ]),
 }
 
 SAHNE_CSS = f"""

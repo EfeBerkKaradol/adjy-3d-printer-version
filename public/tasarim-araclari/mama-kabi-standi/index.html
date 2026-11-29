@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İsimli Yükseltilmiş Mama Kabı Standı — Kişiye Özel</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-kap">
+        <h2 class="yb-baslik">Kaplar</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-kap-sayi">Kap sayısı</label>
+          <select id="mk-kap-sayi" class="yb-gizli-secim">
+            <option value="1" selected>Tek kap</option>
+            <option value="2">İki kap</option>
+          </select>
+          <div class="yb-seg" data-secim="mk-kap-sayi">
+            <button type="button" data-v="1">Tek kap</button>
+            <button type="button" data-v="2">İki kap</button>
+          </div>
+          <p class="yb-not" id="mk-kap-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-govde">Kabın gövde çapı</label>
+          <div class="yb-kaydir"><input type="range" id="mk-govde" min="90" max="180" step="1" value="145" /><span class="num-wrap"><input type="number" data-bagli="mk-govde" min="90" max="180" step="1" value="145" aria-label="Kabın gövde çapı" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Kenarın hemen altındaki genişlik: delikten geçen kısım.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-dudak">Kabın kenar çapı</label>
+          <div class="yb-kaydir"><input type="range" id="mk-dudak" min="153" max="216" step="1" value="165" /><span class="num-wrap"><input type="number" data-bagli="mk-dudak" min="153" max="216" step="1" value="165" aria-label="Kabın kenar çapı" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Kabın en dıştaki kenarı; standın üstüne bu kenarla oturur. Gövdeden en az 8 mm geniş olmalı.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-derinlik">Kabın derinliği</label>
+          <div class="yb-kaydir"><input type="range" id="mk-derinlik" min="30" max="120" step="1" value="55" /><span class="num-wrap"><input type="number" data-bagli="mk-derinlik" min="30" max="120" step="1" value="55" aria-label="Kabın derinliği" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Kenardan dibe kadar. Kabın dibi yere değmesin diye standın en düşük yüksekliği buna göre ayarlanır.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yukseklik">
+        <h2 class="yb-baslik">Yükseklik</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-boy="kucuk"><b>Küçük</b><small>Kedi, küçük köpek · omuz 30 cm'ye kadar</small></button>
+          <button type="button" data-boy="orta" class="on"><b>Orta</b><small>Orta boy köpek · omuz 30–50 cm</small></button>
+          <button type="button" data-boy="buyuk"><b>Büyük</b><small>Büyük köpek · omuz 50 cm üstü</small></button>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-yukseklik">Stand yüksekliği</label>
+          <div class="yb-kaydir"><input type="range" id="mk-yukseklik" min="65" max="180" step="1" value="120" /><span class="num-wrap"><input type="number" data-bagli="mk-yukseklik" min="65" max="180" step="1" value="120" aria-label="Stand yüksekliği" /><span class="unit">mm</span></span></div>
+          <p class="yb-not" id="mk-yuk-not">Kabın ağzı, hayvan dik dururken göğsünün hizasına gelmeli; boynunu eğmeden yer.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-isim">
+        <h2 class="yb-baslik">İsim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-isim">Ön yüzdeki isim</label>
+          <input type="text" id="mk-isim" class="yb-metin" maxlength="14" value="Pamuk" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">Türkçe harfler olduğu gibi basılır. Boş bırakırsanız ön yüz sade kalır.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-yazi-tipi">Yazı tipi</label>
+          <select id="mk-yazi-tipi" class="yb-gizli-secim">
+            <option value="yuvarlak" selected>Yuvarlak</option>
+            <option value="elyazisi">El yazısı</option>
+            <option value="modern">Modern</option>
+          </select>
+          <div class="yb-seg" data-secim="mk-yazi-tipi">
+            <button type="button" data-v="yuvarlak" style="font-family:'Baloo 2';font-weight:800">Yuvarlak</button>
+            <button type="button" data-v="elyazisi" style="font-family:'Pacifico'">El yazısı</button>
+            <button type="button" data-v="modern" style="font-weight:800">Modern</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-yazi-turu">Yazı</label>
+          <select id="mk-yazi-turu" class="yb-gizli-secim">
+            <option value="kabartma" selected>Kabartma</option>
+            <option value="oyma">Oyma</option>
+          </select>
+          <div class="yb-seg" data-secim="mk-yazi-turu">
+            <button type="button" data-v="kabartma">Kabartma</button>
+            <button type="button" data-v="oyma">Oyma</button>
+          </div>
+          <p class="yb-not">Kabartmada harfler levhadan 1 mm çıkar. Oymada levhanın üst katı oyulur, harfler alttaki renkten görünür.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="mk-simge">Simge</label>
+          <select id="mk-simge" class="yb-gizli-secim">
+            <option value="yok">Yok</option>
+            <option value="pati" selected>Pati</option>
+            <option value="kemik">Kemik</option>
+            <option value="balik">Balık</option>
+          </select>
+          <div class="yb-seg" data-secim="mk-simge">
+            <button type="button" data-v="yok">Yok</button>
+            <button type="button" data-v="pati">Pati</button>
+            <button type="button" data-v="kemik">Kemik</button>
+            <button type="button" data-v="balik">Balık</button>
+          </div>
+          <p class="yb-not">İsmin iki yanında, yazıyla aynı renkte.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="mk-renk-govde">Stand rengi</label>
+          <select id="mk-renk-govde" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem" selected>Krem</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="pembe">Pudra pembe</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="hardal">Hardal</option>
+            <option value="kiremit">Kiremit</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="mk-renk-govde">
+            <button type="button" data-v="beyaz" style="--r:#f2f0ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="adacayi" style="--r:#a9b89a" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="pembe" style="--r:#e8a9b5" title="Pudra pembe"></button>
+            <button type="button" data-v="mavi" style="--r:#8fb4d6" title="Gök mavisi"></button>
+            <button type="button" data-v="hardal" style="--r:#d9a441" title="Hardal"></button>
+            <button type="button" data-v="kiremit" style="--r:#c0623f" title="Kiremit"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="mk-renk-yazi">Yazı rengi</label>
+          <select id="mk-renk-yazi" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="adacayi">Adaçayı yeşili</option>
+            <option value="pembe">Pudra pembe</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="hardal">Hardal</option>
+            <option value="kiremit" selected>Kiremit</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="mk-renk-yazi">
+            <button type="button" data-v="beyaz" style="--r:#f2f0ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="adacayi" style="--r:#a9b89a" title="Adaçayı yeşili"></button>
+            <button type="button" data-v="pembe" style="--r:#e8a9b5" title="Pudra pembe"></button>
+            <button type="button" data-v="mavi" style="--r:#8fb4d6" title="Gök mavisi"></button>
+            <button type="button" data-v="hardal" style="--r:#d9a441" title="Hardal"></button>
+            <button type="button" data-v="kiremit" style="--r:#c0623f" title="Kiremit"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+          <p class="yb-not">İsim ve simgeler bu renkte basılır.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="mk-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="mk-olcu">—</span>
+        <span class="yb-uyari" id="mk-uyari" hidden></span>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="mk-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="mk-stl-tabla">Üst tabla (STL)</button>
+        <button type="button" class="yb-cikti" id="mk-stl-govde">Gövde (STL)</button>
+        <button type="button" class="yb-cikti" id="mk-stl-levha">İsim levhası (STL)</button>
+        <button type="button" class="yb-cikti" id="mk-stl-yazi">Yazı / ön kat (STL, 2. renk)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="mk-csv">Stand bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm, baskı yönünde. Tabla üst yüzü yukarıda; gövde dik; levha ön yüzü yukarıda, yazı aynı orijinde üstünde (iki dosya tek nesne, renk değişimi tek katmanda). Desteksiz. 0,2 mm katman, 3 çevre, %20 dolgu.</p>
+        <p class="yb-not">Montaj: tablayı gövdenin üstüne bastırın (dil oluğa girer); levhayı yukarıdan ön raylara geçirip aşağı kaydırın. Tabandaki 4 yuvaya Ø12 mm × 3 mm kendinden yapışkanlı silikon ped yapıştırın.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

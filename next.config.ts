@@ -103,21 +103,30 @@ const nextConfig: NextConfig = {
         source: "/tasarim-araclari/:path*",
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          // Araç dosyaları (büyük HTML, three.js, renderlar) varsayılanda
-          // her ziyarette yeniden doğrulanıyordu. Adlarında sürüm yok,
-          // bu yüzden kısa tutulur: 5 dakika taze, sonrası arka planda
-          // yenilenirken eski kopya gösterilir. Geliştirmede kapalı:
-          // araç dosyasını değiştiren hemen görsün.
-          ...(process.env.NODE_ENV === "production"
-            ? [
-                {
-                  key: "Cache-Control",
-                  value: "public, max-age=300, stale-while-revalidate=86400",
-                },
-              ]
-            : []),
+          // Araçların kendi dosyaları (HTML, JS, CSS) adlarında sürüm
+          // taşımıyor. Eskiden 5 dk taze + 1 gün "eski kopyayı göster"
+          // veriliyordu: güncellemeden sonra sayfa bir kez yarısı eski,
+          // yarısı yeni kodla açılabiliyordu. Artık her açılışta küçük bir
+          // "değişti mi" sorgusu (ETag → 304); değişmediyse yeniden inmez.
+          { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
       },
+      // Üçüncü taraf kütüphaneler klasör adında sürüm taşır
+      // (_adjy/vendor/three-0.170.0, manifold-3.5.5): hiç değişmez,
+      // bir yıl önbellekte kalır.
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/tasarim-araclari/_adjy/vendor/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+            // Ürün kareleri seyrek değişir: bir gün taze, sonra arka planda yenilenir
+            {
+              source: "/tasarim-araclari/_gorsel/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+            },
+          ]
+        : []),
       {
         source: "/admin/uretim-araci/:path*",
         headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],

@@ -296,6 +296,12 @@ export function UretimEkrani({
   // Fiyat, müşterinin tarayıcısının bildirdiği filament miktarından
   // hesaplandı. Araç burada aynı modeli kurunca kendi ölçümünü yapar;
   // ikisi tutmuyorsa sipariş yanlış fiyatlanmış olabilir.
+  // Ağ denetiminde kapalı çıkmayan parçalar (dilimleyici eksik basabilir)
+  const acikParcalar = useMemo(
+    () => (proje?.denetim ?? []).filter((d) => !d.kapali).map((d) => d.ad),
+    [proje]
+  );
+
   const olcumFarki = useMemo(() => {
     const siparis = kalem.olcum.kutleG;
     const simdi = aracPaketi?.olcum.kutleG;
@@ -715,6 +721,11 @@ export function UretimEkrani({
                 <span className="text-brand-lime">{tablalar.length} tabla</span> · {tablaMetni(tablalar)}
                 {proje?.tekTablaDegisimi != null &&
                   ` · tek tablada ≈ ${proje.tekTablaDegisimi} filament değişimi olurdu`}
+                {acikParcalar.length > 0 && (
+                  <span role="alert" className="text-destructive">
+                    {` · ${acikParcalar.length} parçada açık yüzey: ${acikParcalar.join(", ")}`}
+                  </span>
+                )}
               </span>
             </span>
           ) : (

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adres Kabartma Harita — Sizin Yeriniz</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Bitter:wght@700&family=Dancing+Script:wght@700&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .hk-ara { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .hk-ara .yb-cikti { width: auto; margin: 0; padding: 8px 16px; }
+    .hk-sonuclar { display: grid; gap: 4px; margin-top: 8px; }
+    .hk-sonuclar:empty { display: none; }
+    .hk-sonuclar button {
+      text-align: left; padding: 7px 10px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--a-cizgi-koyu, #cfccc2); background: var(--a-yuzey, #fff);
+      font-size: 12.5px; line-height: 1.35;
+    }
+    .hk-sonuclar button:hover { border-color: var(--a-yazi, #171717); }
+    .hk-sonuclar button b { display: block; font-size: 13px; }
+    .hk-sonuclar button small { color: var(--a-soluk, #6f6f6f); }
+    .hk-sonuclar p { margin: 0; font-size: 12.5px; color: var(--a-soluk, #6f6f6f); }
+    .hk-koord { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .hk-koord .num-wrap input { text-align: left; }
+    details.hk-ayrinti > summary { cursor: pointer; font-size: 12.5px; color: var(--a-soluk, #6f6f6f); margin: 2px 0 8px; }
+    #hk-yeniden { margin-top: 8px; }
+    #hk-yeniden[hidden] { display: none; }
+    .hk-atif {
+      position: absolute; right: 10px; bottom: 8px; z-index: 2;
+      font: 11px var(--a-sans, system-ui, sans-serif); color: var(--a-soluk, #6f6f6f);
+      background: var(--a-ortu, rgba(255, 255, 255, .85)); padding: 3px 8px; border-radius: 999px;
+    }
+    .hk-atif a { color: inherit; }
+    .hk-kuruluyor { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 2; }
+    .hk-kuruluyor[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-konum">
+        <h2 class="yb-baslik">Yer</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-ara">Adres ya da yer adı</label>
+          <div class="hk-ara">
+            <input type="text" id="hk-ara" class="yb-metin" maxlength="120" placeholder="Örn. Moda Caddesi, Kadıköy" autocomplete="off" spellcheck="false" />
+            <button type="button" class="yb-cikti" id="hk-ara-dugme">Ara</button>
+          </div>
+          <div class="hk-sonuclar" id="hk-sonuclar" aria-live="polite"></div>
+        </div>
+        <div class="param-row">
+          <details class="hk-ayrinti">
+            <summary>Enlem ve boylamla seçin</summary>
+            <div class="hk-koord">
+              <div>
+                <label class="yb-etiket" for="hk-enlem">Enlem</label>
+                <span class="num-wrap"><input type="number" id="hk-enlem" min="-85" max="85" step="any" value="40.98165" /><span class="unit">°</span></span>
+              </div>
+              <div>
+                <label class="yb-etiket" for="hk-boylam">Boylam</label>
+                <span class="num-wrap"><input type="number" id="hk-boylam" min="-180" max="180" step="any" value="29.0256" /><span class="unit">°</span></span>
+              </div>
+            </div>
+          </details>
+          <p class="yb-not" id="hk-durum">Haritada seçtiğiniz yer ortada durur.</p>
+          <button type="button" class="yb-ikincil" id="hk-yeniden" hidden>Yeniden dene</button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-harita">
+        <h2 class="yb-baslik">Harita</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-yaricap">Gösterilen alan (yarıçap)</label>
+          <div class="yb-kaydir"><input type="range" id="hk-yaricap" min="150" max="600" step="25" value="300" /><span class="num-wrap"><input type="number" data-bagli="hk-yaricap" min="150" max="600" step="25" value="300" aria-label="Gösterilen alan" /><span class="unit">m</span></span></div>
+          <p class="yb-not">Küçük alan sokakları ve binaları daha ayrıntılı gösterir.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-abartma">Bina yüksekliği</label>
+          <div class="yb-kaydir"><input type="range" id="hk-abartma" min="0.5" max="3" step="0.1" value="1.5" /><span class="num-wrap"><input type="number" data-bagli="hk-abartma" min="0.5" max="3" step="0.1" value="1.5" aria-label="Bina yüksekliği" /><span class="unit">×</span></span></div>
+          <p class="yb-not">Binalar gerçek yüksekliklerine göre yükselir; bu katsayı onları daha belirgin yapar.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="hk-park" /> <span>Parklar ve yeşil alanlar</span></label>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">İşaret ve yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-isaret">Ortadaki işaret</label>
+          <select id="hk-isaret" class="yb-gizli-secim">
+            <option value="kalp" selected>Kalp</option>
+            <option value="yildiz">Yıldız</option>
+            <option value="igne">Konum iğnesi</option>
+            <option value="yok">İşaret yok</option>
+          </select>
+          <div class="yb-seg" data-secim="hk-isaret">
+            <button type="button" data-v="kalp">Kalp</button>
+            <button type="button" data-v="yildiz">Yıldız</button>
+            <button type="button" data-v="igne">İğne</button>
+            <button type="button" data-v="yok">Yok</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-yazi1">Yer adı <span class="yb-sayac" id="hk-yazi1-sayac"></span></label>
+          <input type="text" id="hk-yazi1" class="yb-metin" maxlength="32" value="Moda, Kadıköy" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-yazi2">Tarih ya da kısa bir söz <span class="yb-sayac" id="hk-yazi2-sayac"></span></label>
+          <input type="text" id="hk-yazi2" class="yb-metin" maxlength="40" value="Burada tanıştık · 2019" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-tip">Yazı tipi</label>
+          <select id="hk-tip" class="yb-gizli-secim">
+            <option value="klasik" selected>Klasik</option>
+            <option value="modern">Modern</option>
+            <option value="elyazisi">El yazısı</option>
+          </select>
+          <div class="yb-seg" data-secim="hk-tip">
+            <button type="button" data-v="klasik">Klasik</button>
+            <button type="button" data-v="modern">Modern</button>
+            <button type="button" data-v="elyazisi">El yazısı</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-bicim">Biçim</label>
+          <select id="hk-bicim" class="yb-gizli-secim">
+            <option value="kare" selected>Kare</option>
+            <option value="daire">Daire</option>
+          </select>
+          <div class="yb-seg" data-secim="hk-bicim">
+            <button type="button" data-v="kare">Kare</button>
+            <button type="button" data-v="daire">Daire</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="hk-kenar">Kenar (çap)</label>
+          <div class="yb-kaydir"><input type="range" id="hk-kenar" min="100" max="200" step="5" value="150" /><span class="num-wrap"><input type="number" data-bagli="hk-kenar" min="100" max="200" step="5" value="150" aria-label="Kenar" /><span class="unit">mm</span></span></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renkler</h2>
+        <div class="param-row">
+          <div class="yb-hazirlar">
+            <button type="button" data-hazir="antrasit" class="on"><b>Antrasit</b><small>Krem binalar, kırmızı kalp</small></button>
+            <button type="button" data-hazir="gece"><b>Gece</b><small>Lacivert, beyaz, altın</small></button>
+            <button type="button" data-hazir="kagit"><b>Kâğıt</b><small>Beyaz zemin, koyu binalar</small></button>
+            <button type="button" data-hazir="ahsap"><b>Ahşap</b><small>Sıcak ve yumuşak</small></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="hk-renk-taban">Zemin, çerçeve ve yollar</label>
+          <select id="hk-renk-taban" class="yb-gizli-secim">
+            <option value="antrasit" selected>Antrasit</option><option value="siyah">Siyah</option><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="lacivert">Lacivert</option><option value="ahsap">Ahşap</option><option value="gri">Gri</option>
+          </select>
+          <div class="yb-renkler" data-secim="hk-renk-taban">
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="ahsap" style="--r:#a7774f" title="Ahşap"></button>
+            <button type="button" data-v="gri" style="--r:#a3a6aa" title="Gri"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="hk-renk-bina">Binalar</label>
+          <select id="hk-renk-bina" class="yb-gizli-secim">
+            <option value="krem" selected>Krem</option><option value="beyaz">Beyaz</option><option value="gri">Gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="altin">Altın</option><option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="hk-renk-bina">
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="gri" style="--r:#a3a6aa" title="Gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="altin" style="--r:#c9a24a" title="Altın"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="hk-renk-su">Deniz, göl ve ırmak</label>
+          <select id="hk-renk-su" class="yb-gizli-secim">
+            <option value="mavi" selected>Mavi</option><option value="turkuaz">Turkuaz</option><option value="acikmavi">Açık mavi</option><option value="lacivert">Lacivert</option><option value="beyaz">Beyaz</option>
+          </select>
+          <div class="yb-renkler" data-secim="hk-renk-su">
+            <button type="button" data-v="mavi" style="--r:#3f7fbf" title="Mavi"></button>
+            <button type="button" data-v="turkuaz" style="--r:#21b5b0" title="Turkuaz"></button>
+            <button type="button" data-v="acikmavi" style="--r:#8cc4ec" title="Açık mavi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="hk-renk-isaret">İşaret ve yazı</label>
+          <select id="hk-renk-isaret" class="yb-gizli-secim">
+            <option value="kirmizi" selected>Kırmızı</option><option value="altin">Altın</option><option value="pembe">Pembe</option><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option><option value="turkuaz">Turkuaz</option>
+          </select>
+          <div class="yb-renkler" data-secim="hk-renk-isaret">
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="altin" style="--r:#c9a24a" title="Altın"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="turkuaz" style="--r:#21b5b0" title="Turkuaz"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir" id="hk-renk-park-satir">
+          <label class="yb-etiket" for="hk-renk-park">Parklar</label>
+          <select id="hk-renk-park" class="yb-gizli-secim">
+            <option value="yesil" selected>Yeşil</option><option value="acikyesil">Açık yeşil</option><option value="krem">Krem</option>
+          </select>
+          <div class="yb-renkler" data-secim="hk-renk-park">
+            <button type="button" data-v="yesil" style="--r:#4f8a4b" title="Yeşil"></button>
+            <button type="button" data-v="acikyesil" style="--r:#8cbf5a" title="Açık yeşil"></button>
+            <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="hk-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="hk-olcu">—</span>
+        <span class="yb-uyari" id="hk-uyari" hidden></span>
+      </div>
+      <span class="yb-olcu hk-kuruluyor" id="hk-kuruluyor" hidden>Harita kuruluyor…</span>
+      <small class="hk-atif">Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a> (ODbL)</small>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="hk-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="hk-stl-taban">Taban, çerçeve, yollar (STL)</button>
+        <button type="button" class="yb-cikti" id="hk-stl-bina">Binalar (STL)</button>
+        <button type="button" class="yb-cikti" id="hk-stl-su">Su (STL)</button>
+        <button type="button" class="yb-cikti" id="hk-stl-park">Yeşil alan (STL)</button>
+        <button type="button" class="yb-cikti" id="hk-stl-isaret">İşaret ve yazı (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="hk-stl-tum">Tüm parçalar tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="hk-csv">Harita bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Bütün parçalar aynı orijinde, yerinde: dilimleyicide birlikte yüklenip tek nesne yapılır, her parça kendi rengine atanır. Levha tablada düz, desteksiz; 0,2 mm katman.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

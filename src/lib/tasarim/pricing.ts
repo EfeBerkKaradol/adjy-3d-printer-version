@@ -102,9 +102,13 @@ export function tasarimFiyati(
   return tasarimFiyatiniYuvarla(Math.max(oranli, maliyet * TABAN_KAT));
 }
 
-/** Kartlarda ve arama sonuçlarında gösterilen başlangıç fiyatı */
+/**
+ * Kartlarda, ürün sayfasında ve arama sonuçlarında gösterilen başlangıç
+ * fiyatı: müşterinin araçta kurabileceği en ucuz hâlin fiyatı. Ölçülmemiş
+ * araçta varsayılan kurulum.
+ */
 export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
-  return tasarimFiyati(arac, arac.varsayilan);
+  return tasarimFiyati(arac, arac.enUcuz ?? arac.varsayilan);
 }
 
 /**

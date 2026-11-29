@@ -122,6 +122,8 @@ export interface UretimSonucu {
   eslesmeyen: number;
   /** Parçalar tek tablaya sığdığı hâlde ayrıldıysa: tek tablada kaç değişim olurdu */
   tekTablaDegisimi: number | null;
+  /** Her parça STL'inin ağ denetimi (manifold-3d): açık kenarlı parça uyarılır */
+  denetim?: { ad: string; kapali: boolean; kabuk?: number | null; hacimCm3?: number | null }[];
 }
 
 /**

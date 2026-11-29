@@ -167,16 +167,17 @@ export default async function TasarimUrunPage({
               {arac.aciklama}
             </p>
 
-            {/* Fiyat gerçek bir kurulumun fiyatı: aracın açıldığı
-                varsayılan hâlin. "…'den başlar" demiyoruz. */}
+            {/* Fiyat gerçek bir kurulumun fiyatı: araçta kurulabilecek
+                en ucuz hâlin (catalog.ts enUcuz). */}
             <div id="siparis" className="adjy-pixel-frame mt-8 bg-muted/40 p-5 sm:p-6">
-              <p className="adjy-eyebrow">Varsayılan ölçüde · KDV dâhil</p>
+              <p className="adjy-eyebrow">Başlayan fiyat · KDV dâhil</p>
               <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight lg:text-5xl">
                 {formatTRY(fiyat)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Fiyat, kurduğunuz parçanın malzemesinden ve baskı süresinden
-                hesaplanır; ölçüyü değiştirdikçe güncellenir.
+                En küçük ve en sade kurulumun fiyatı. Fiyat, kurduğunuz parçanın
+                malzemesinden ve baskı süresinden hesaplanır; ölçüyü
+                değiştirdikçe güncellenir.
                 {arac.ekMaliyetAciklamasi
                   ? ` ${arac.ekMaliyetAciklamasi} fiyata dâhildir.`
                   : ""}
@@ -308,7 +309,7 @@ export default async function TasarimUrunPage({
               {arac.ad}, sizin ölçünüzde.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Varsayılan ölçüde {formatTRY(fiyat)}; her değişiklik fiyata anında yansır.
+              En sade kurulumda {formatTRY(fiyat)}; her değişiklik fiyata anında yansır.
             </p>
           </div>
           <div className="px-6 pb-8 sm:py-8 sm:pr-8">
@@ -358,7 +359,7 @@ export default async function TasarimUrunPage({
                     <div className="flex flex-1 flex-col border-t-2 border-dashed border-foreground/80 px-3.5 py-3">
                       <h3 className="text-[15px] font-semibold leading-snug">{d.ad}</h3>
                       <p className="mt-1.5 font-mono text-xs tabular-nums">
-                        <span className="text-muted-foreground">Varsayılan ölçüde </span>
+                        <span className="text-muted-foreground">Başlayan fiyat </span>
                         <span className="font-semibold">
                           {formatTRY(tasarimBaslangicFiyati(d))}
                         </span>

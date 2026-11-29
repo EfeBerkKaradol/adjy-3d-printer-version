@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yıldız Haritası Gece Lambası — Kendi Gökyüzün</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Roboto+Slab:wght@700&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .yh-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .yh-iki .num-wrap input { text-align: left; }
+    .yh-tarih { width: 100%; border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 10px; background: var(--a-girdi, #fff); padding: 8px 10px; font: 600 14px var(--a-sans, system-ui); }
+    .yh-secim { width: 100%; border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 10px; background: var(--a-girdi, #fff); padding: 8px 10px; font-size: 14px; }
+    .yh-isik { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 5px 6px 5px 6px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font-size: 12px; font-weight: 600; }
+    .yh-isik button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 6px 14px; font-weight: 600; cursor: pointer; }
+    .yh-isik button.on { background: #1b2440; color: #ffe7b8; border-color: #1b2440; }
+    .yh-atif { position: absolute; right: 10px; bottom: 6px; margin: 0; max-width: 62%; font-size: 10.5px; line-height: 1.35; color: var(--a-silik, #9a9a96); text-align: right; pointer-events: auto; }
+    .yh-atif summary { cursor: pointer; list-style: none; }
+    .yh-atif summary::-webkit-details-marker { display: none; }
+    .yh-atif pre { white-space: pre-wrap; text-align: left; max-height: 180px; overflow: auto; background: var(--a-yuzey, #fff); border: 1px solid var(--a-cizgi, #e2e0d9); border-radius: 8px; padding: 8px; font: 10px/1.4 var(--a-mono, monospace); color: var(--a-soluk, #6f6f6f); }
+    .yh-karanlik .yh-atif { color: #8d93a8; }
+    html.yb-vitrin .yh-atif { display: none; }
+    .yh-kuruluyor { font: 600 12px var(--a-sans, system-ui); }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır lambalar</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="evlilik" class="on"><b>Evlendiğimiz gece</b><small>İzmir, yaz akşamı</small></button>
+          <button type="button" data-hazir="dogum"><b>Doğduğu sabah</b><small>İstanbul, şafak öncesi</small></button>
+          <button type="button" data-hazir="ilk"><b>İlk buluşma</b><small>Ankara, kış gecesi</small></button>
+          <button type="button" data-hazir="cocuk"><b>Çocuk odası</b><small>Büyük kubbe, sade gök</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-gok">
+        <h2 class="yb-baslik">Gökyüzü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-tarih">Tarih</label>
+          <input type="date" id="yh-tarih" class="yh-tarih" value="2018-08-25" min="1900-01-01" max="2099-12-31" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-saat">Saat</label>
+          <input type="time" id="yh-saat" class="yh-tarih" value="21:40" />
+          <p class="yb-not">Saati bilmiyorsanız 22:00 iyi bir seçim: gece başlamış, gökyüzü kararmıştır.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-yer">Yer</label>
+          <select id="yh-yer" class="yh-secim">
+            <optgroup label="Türkiye">
+              <option value="adana">Adana</option>
+              <option value="adiyaman">Adıyaman</option>
+              <option value="afyonkarahisar">Afyonkarahisar</option>
+              <option value="agri">Ağrı</option>
+              <option value="aksaray">Aksaray</option>
+              <option value="amasya">Amasya</option>
+              <option value="ankara">Ankara</option>
+              <option value="antalya">Antalya</option>
+              <option value="ardahan">Ardahan</option>
+              <option value="artvin">Artvin</option>
+              <option value="aydin">Aydın</option>
+              <option value="balikesir">Balıkesir</option>
+              <option value="bartin">Bartın</option>
+              <option value="batman">Batman</option>
+              <option value="bayburt">Bayburt</option>
+              <option value="bilecik">Bilecik</option>
+              <option value="bingol">Bingöl</option>
+              <option value="bitlis">Bitlis</option>
+              <option value="bolu">Bolu</option>
+              <option value="burdur">Burdur</option>
+              <option value="bursa">Bursa</option>
+              <option value="canakkale">Çanakkale</option>
+              <option value="cankiri">Çankırı</option>
+              <option value="corum">Çorum</option>
+              <option value="denizli">Denizli</option>
+              <option value="diyarbakir">Diyarbakır</option>
+              <option value="duzce">Düzce</option>
+              <option value="edirne">Edirne</option>
+              <option value="elazig">Elazığ</option>
+              <option value="erzincan">Erzincan</option>
+              <option value="erzurum">Erzurum</option>
+              <option value="eskisehir">Eskişehir</option>
+              <option value="gaziantep">Gaziantep</option>
+              <option value="giresun">Giresun</option>
+              <option value="gumushane">Gümüşhane</option>
+              <option value="hakkari">Hakkari</option>
+              <option value="hatay">Hatay</option>
+              <option value="igdir">Iğdır</option>
+              <option value="isparta">Isparta</option>
+              <option value="istanbul">İstanbul</option>
+              <option value="izmir" selected>İzmir</option>
+              <option value="kahramanmaras">Kahramanmaraş</option>
+              <option value="karabuk">Karabük</option>
+              <option value="karaman">Karaman</option>
+              <option value="kars">Kars</option>
+              <option value="kastamonu">Kastamonu</option>
+              <option value="kayseri">Kayseri</option>
+              <option value="kirikkale">Kırıkkale</option>
+              <option value="kirklareli">Kırklareli</option>
+              <option value="kirsehir">Kırşehir</option>
+              <option value="kilis">Kilis</option>
+              <option value="kocaeli">Kocaeli</option>
+              <option value="konya">Konya</option>
+              <option value="kutahya">Kütahya</option>
+              <option value="malatya">Malatya</option>
+              <option value="manisa">Manisa</option>
+              <option value="mardin">Mardin</option>
+              <option value="mersin">Mersin</option>
+              <option value="mugla">Muğla</option>
+              <option value="mus">Muş</option>
+              <option value="nevsehir">Nevşehir</option>
+              <option value="nigde">Niğde</option>
+              <option value="ordu">Ordu</option>
+              <option value="osmaniye">Osmaniye</option>
+              <option value="rize">Rize</option>
+              <option value="sakarya">Sakarya</option>
+              <option value="samsun">Samsun</option>
+              <option value="siirt">Siirt</option>
+              <option value="sinop">Sinop</option>
+              <option value="sivas">Sivas</option>
+              <option value="sanliurfa">Şanlıurfa</option>
+              <option value="sirnak">Şırnak</option>
+              <option value="tekirdag">Tekirdağ</option>
+              <option value="tokat">Tokat</option>
+              <option value="trabzon">Trabzon</option>
+              <option value="tunceli">Tunceli</option>
+              <option value="usak">Uşak</option>
+              <option value="van">Van</option>
+              <option value="yalova">Yalova</option>
+              <option value="yozgat">Yozgat</option>
+              <option value="zonguldak">Zonguldak</option>
+            </optgroup>
+            <optgroup label="Dünya">
+              <option value="lefkosa">Lefkoşa</option>
+              <option value="baku">Bakü</option>
+              <option value="saraybosna">Saraybosna</option>
+              <option value="uskup">Üsküp</option>
+              <option value="atina">Atina</option>
+              <option value="roma">Roma</option>
+              <option value="paris">Paris</option>
+              <option value="londra">Londra</option>
+              <option value="amsterdam">Amsterdam</option>
+              <option value="bruksel">Brüksel</option>
+              <option value="berlin">Berlin</option>
+              <option value="munih">Münih</option>
+              <option value="viyana">Viyana</option>
+              <option value="stockholm">Stockholm</option>
+              <option value="moskova">Moskova</option>
+              <option value="kahire">Kahire</option>
+              <option value="dubai">Dubai</option>
+              <option value="tokyo">Tokyo</option>
+              <option value="new-york">New York</option>
+              <option value="toronto">Toronto</option>
+              <option value="los-angeles">Los Angeles</option>
+              <option value="rio">Rio de Janeiro</option>
+              <option value="sidney">Sidney</option>
+            </optgroup>
+            <option value="ozel">Başka bir yer (enlem / boylam)</option>
+          </select>
+        </div>
+        <div class="param-row" id="yh-konum-satir">
+          <div class="yh-iki">
+            <div>
+              <label class="yb-etiket" for="yh-enlem">Enlem</label>
+              <span class="num-wrap"><input type="number" id="yh-enlem" min="-89" max="89" step="0.01" value="38.42" /><span class="unit">°K</span></span>
+            </div>
+            <div>
+              <label class="yb-etiket" for="yh-boylam">Boylam</label>
+              <span class="num-wrap"><input type="number" id="yh-boylam" min="-180" max="180" step="0.01" value="27.14" /><span class="unit">°D</span></span>
+            </div>
+          </div>
+          <p class="yb-not">Listede olmayan bir yer için enlem ve boylamı yazın (güney ve batı eksi).</p>
+        </div>
+        <div class="param-row" id="yh-dilim-satir" hidden>
+          <label class="yb-etiket" for="yh-dilim">Saat dilimi</label>
+          <select id="yh-dilim" class="yh-secim">
+            <option value="Europe/Istanbul" selected>Türkiye saati</option>
+            <option value="Europe/London">Londra (Batı Avrupa)</option>
+            <option value="Europe/Berlin">Orta Avrupa</option>
+            <option value="Europe/Athens">Doğu Avrupa</option>
+            <option value="Europe/Moscow">Moskova</option>
+            <option value="Asia/Baku">Bakü</option>
+            <option value="Asia/Dubai">Körfez</option>
+            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="America/New_York">ABD Doğu</option>
+            <option value="America/Chicago">ABD Orta</option>
+            <option value="America/Los_Angeles">ABD Batı</option>
+            <option value="America/Sao_Paulo">Brezilya</option>
+            <option value="Australia/Sydney">Sidney</option>
+            <option value="UTC">UTC (evrensel saat)</option>
+          </select>
+        </div>
+        <div class="param-row">
+          <p class="yb-not" id="yh-gok-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yildiz">
+        <h2 class="yb-baslik">Yıldızlar</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-yogunluk">Kaç yıldız</label>
+          <select id="yh-yogunluk" class="yb-gizli-secim">
+            <option value="sade">Sade</option>
+            <option value="dengeli">Dengeli</option>
+            <option value="yogun" selected>Yoğun</option>
+            <option value="cokyogun">Çok yoğun</option>
+          </select>
+          <div class="yb-seg" data-secim="yh-yogunluk">
+            <button type="button" data-v="sade"><b>Sade</b><small>En parlaklar</small></button>
+            <button type="button" data-v="dengeli"><b>Dengeli</b><small>Şehir göğü</small></button>
+            <button type="button" data-v="yogun"><b>Yoğun</b><small>Kır göğü</small></button>
+            <button type="button" data-v="cokyogun"><b>Çok yoğun</b><small>Dağ başı</small></button>
+          </div>
+          <p class="yb-not" id="yh-yildiz-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-cizgi">Takımyıldız çizgileri</label>
+          <select id="yh-cizgi" class="yb-gizli-secim">
+            <option value="oluk" selected>İnce çizgi</option>
+            <option value="yok">Yok</option>
+          </select>
+          <div class="yb-seg" data-secim="yh-cizgi">
+            <button type="button" data-v="oluk"><b>İnce çizgi</b><small>Kubbenin içinde</small></button>
+            <button type="button" data-v="yok"><b>Yok</b><small>Yalnız yıldızlar</small></button>
+          </div>
+          <p class="yb-not">Çizgiler kubbenin iç yüzüne ince oluk olarak işlenir; ışık sızdırmaz, açık renk kubbede ışık yanınca çizgi gibi belirir.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Kaide yazısı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-satir1">Birinci satır</label>
+          <input type="text" id="yh-satir1" class="yb-metin" maxlength="28" value="Ayşe &amp; Kerem" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">İsim, "Sonsuza dek" ya da kısa bir söz. Büyük harfle yazılır.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-satir2-tur">İkinci satır</label>
+          <select id="yh-satir2-tur" class="yb-gizli-secim">
+            <option value="tarih" selected>Tarih ve yer</option>
+            <option value="ozel">Kendi yazım</option>
+            <option value="yok">Yok</option>
+          </select>
+          <div class="yb-seg" data-secim="yh-satir2-tur">
+            <button type="button" data-v="tarih">Tarih ve yer</button>
+            <button type="button" data-v="ozel">Kendi yazım</button>
+            <button type="button" data-v="yok">Yok</button>
+          </div>
+        </div>
+        <div class="param-row" id="yh-satir2-satir" hidden>
+          <input type="text" id="yh-satir2" class="yb-metin" maxlength="40" value="" placeholder="25 Ağustos 2018 · İzmir" autocomplete="off" spellcheck="false" aria-label="İkinci satır" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-yazi-tipi">Yazı tipi</label>
+          <select id="yh-yazi-tipi" class="yb-gizli-secim">
+            <option value="modern" selected>Modern</option>
+            <option value="klasik">Klasik</option>
+          </select>
+          <div class="yb-seg" data-secim="yh-yazi-tipi">
+            <button type="button" data-v="modern" style="font-weight:700">MODERN</button>
+            <button type="button" data-v="klasik" style="font-family:'Roboto Slab';font-weight:700">KLASİK</button>
+          </div>
+          <p class="yb-not" id="yh-yazi-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-cap">Kubbe çapı</label>
+          <div class="yb-kaydir"><input type="range" id="yh-cap" min="100" max="200" step="10" value="140" /><span class="num-wrap"><input type="number" data-bagli="yh-cap" min="100" max="200" step="10" value="140" aria-label="Kubbe çapı" /><span class="unit">mm</span></span></div>
+          <p class="yb-not" id="yh-olcu-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="yh-renk-kubbe">Kubbe rengi</label>
+          <select id="yh-renk-kubbe" class="yb-gizli-secim">
+            <option value="gece" selected>Gece mavisi</option>
+            <option value="siyah">Siyah</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="bordo">Bordo</option>
+            <option value="yesil">Orman yeşili</option>
+            <option value="beyaz">Beyaz</option>
+          </select>
+          <div class="yb-renkler" data-secim="yh-renk-kubbe">
+            <button type="button" data-v="gece" style="--r:#1b2440" title="Gece mavisi"></button>
+            <button type="button" data-v="siyah" style="--r:#1f2023" title="Siyah"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="bordo" style="--r:#5e1f2a" title="Bordo"></button>
+            <button type="button" data-v="yesil" style="--r:#1f3d30" title="Orman yeşili"></button>
+            <button type="button" data-v="beyaz" style="--r:#f1efe8" title="Beyaz"></button>
+          </div>
+          <p class="yb-not" id="yh-kubbe-not"></p>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="yh-renk-kaide">Kaide rengi</label>
+          <select id="yh-renk-kaide" class="yb-gizli-secim">
+            <option value="ceviz" selected>Ceviz</option>
+            <option value="siyah">Siyah</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="gri">Taş grisi</option>
+            <option value="krem">Krem</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="gece">Gece mavisi</option>
+          </select>
+          <div class="yb-renkler" data-secim="yh-renk-kaide">
+            <button type="button" data-v="ceviz" style="--r:#5a3d2b" title="Ceviz"></button>
+            <button type="button" data-v="siyah" style="--r:#1f2023" title="Siyah"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3d42" title="Antrasit"></button>
+            <button type="button" data-v="gri" style="--r:#9ea3a8" title="Taş grisi"></button>
+            <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
+            <button type="button" data-v="beyaz" style="--r:#f1efe8" title="Beyaz"></button>
+            <button type="button" data-v="gece" style="--r:#1b2440" title="Gece mavisi"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="yh-renk-yazi">Yazı rengi</label>
+          <select id="yh-renk-yazi" class="yb-gizli-secim">
+            <option value="altin" selected>Altın sarısı</option>
+            <option value="gumus">Gümüş</option>
+            <option value="bakir">Bakır</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="siyah">Siyah</option>
+            <option value="gece">Gece mavisi</option>
+          </select>
+          <div class="yb-renkler" data-secim="yh-renk-yazi">
+            <button type="button" data-v="altin" style="--r:#c9a24a" title="Altın sarısı"></button>
+            <button type="button" data-v="gumus" style="--r:#b8bcc2" title="Gümüş"></button>
+            <button type="button" data-v="bakir" style="--r:#a8602f" title="Bakır"></button>
+            <button type="button" data-v="beyaz" style="--r:#f1efe8" title="Beyaz"></button>
+            <button type="button" data-v="siyah" style="--r:#1f2023" title="Siyah"></button>
+            <button type="button" data-v="gece" style="--r:#1b2440" title="Gece mavisi"></button>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="yh-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="yh-olcu">—</span>
+        <span class="yb-uyari yh-kuruluyor" id="yh-kuruluyor" hidden>Gökyüzü hesaplanıyor…</span>
+        <span class="yb-uyari" id="yh-uyari" hidden></span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="yh-isik">
+          <button type="button" id="yh-isik">Işığı yak</button>
+          <span id="yh-isik-not">Odada yıldızların tavana ve duvarlara düşüşünü görün</span>
+        </div>
+      </div>
+      <details class="yh-atif" id="yh-atif">
+        <summary>Yıldız verisi: Yale Parlak Yıldız Kataloğu (kamu malı) · Takımyıldız çizgileri © 2015 Olaf Frohn, d3-celestial (BSD 3-Clause) · lisanslar</summary>
+        <pre id="yh-lisans"></pre>
+      </details>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="yh-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="yh-malzeme">Malzeme</label>
+          <select id="yh-malzeme">
+            <option value="pla" selected>PLA</option>
+            <option value="petg">PETG</option>
+          </select>
+        </div>
+        <div class="param-row"><label class="yb-etiket" for="yh-et">Kubbe et kalınlığı</label><span class="num-wrap"><input type="number" id="yh-et" min="1.6" max="2" step="0.2" value="1.8" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="yh-delik-min">En küçük yıldız deliği</label><span class="num-wrap"><input type="number" id="yh-delik-min" min="0.8" max="1.2" step="0.1" value="0.8" /><span class="unit">mm</span></span></div>
+        <p class="yb-not">Kubbe: yaka tablada, 4 çevre (et tamamen çevre), %15 dolgu, destek yok; 5 mm kenar (brim) önerilir. Kaide: alt yüz tablada, yazı son 3 katmanda (0,6 mm) ayrı renk. 0,8 mm delik tıkanırsa 0,8 mm matkap ucuyla elle açılır.</p>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="yh-stl-kubbe">Kubbe (STL)</button>
+        <button type="button" class="yb-cikti" id="yh-stl-kaide">Kaide (STL)</button>
+        <button type="button" class="yb-cikti" id="yh-stl-yazi">Kaide yazısı ve pusula (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="yh-stl-tum">Tümü, montajlı tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="yh-csv">Lamba bilgisi ve lisanslar (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Kubbe ve kaide ayrı tablada basılır; kaide ile yazı aynı orijinde, birlikte yükleyip tek nesne yapın. "Tümü" montajlı görünümdür, basmak için değil. Montaj: LED kartı kolona yapıştırın, kabloyu yarıktan alttaki kanala indirip arkadan çıkarın; kubbeyi geniş tırnağı geniş yarığa denk getirerek yuvaya oturtup saat yönünde 25° çevirin (kuzey işareti arkada kalır; lambayı arkası kuzeye bakacak biçimde koyun).</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
