@@ -13,6 +13,7 @@ import {
 } from "@/lib/tasarim/catalog";
 import { tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
+import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
 import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
@@ -218,7 +219,7 @@ export default async function TasarimUrunPage({
                 <figure className="adjy-pixel-frame mt-4 overflow-hidden bg-muted/40">
                   <video
                     src={animasyon}
-                    poster={gorseller[0]?.adres}
+                    poster={gorseller[0] && gorselYukleyici({ src: gorseller[0].adres, width: 640 })}
                     autoPlay
                     muted
                     loop

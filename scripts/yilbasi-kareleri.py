@@ -179,6 +179,13 @@ ARACLAR = {
         ("yildiz-haritasi-lamba-3.jpg", "ilk", {}, 1),
         ("yildiz-haritasi-lamba-4.jpg", "cocuk", {}, 1),
     ]),
+    # ilk kare (<arac>.jpg) ortam fotoğrafına ayrılır ve sona (-5) taşınır
+    "eklemli-ejderha": ("__ADJY_EJ", [
+        ("eklemli-ejderha.jpg", "kertenkele", {}, 1),
+        ("eklemli-ejderha-2.jpg", "zumrut", {}, 1),
+        ("eklemli-ejderha-3.jpg", "ates", {}, 1),
+        ("eklemli-ejderha-4.jpg", "yilan", {}, 1),
+    ]),
 }
 
 SAHNE_CSS = f"""

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İsimli Eklemli Ejderha — Kişiye Özel</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .ej-kuruluyor { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 2; }
+    .ej-kuruluyor[hidden] { display: none; }
+    .yb-renk-satir[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır modeller</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="zumrut" class="on"><b>Zümrüt ejderha</b><small>Sivri dikenli, üç renk</small></button>
+          <button type="button" data-hazir="ates"><b>Ateş ejderhası</b><small>Yüzgeçli, zırh pullu</small></button>
+          <button type="button" data-hazir="yilan"><b>Gece yılanı</b><small>Uzun, iki renk</small></button>
+          <button type="button" data-hazir="kertenkele"><b>Bahçe kertenkelesi</b><small>Yaprak sırtlı</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-tur">
+        <h2 class="yb-baslik">Tür</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-tur">Hayvan</label>
+          <select id="ej-tur" class="yb-gizli-secim">
+            <option value="ejderha" selected>Ejderha</option>
+            <option value="yilan">Yılan</option>
+            <option value="kertenkele">Kertenkele</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ej-tur">
+            <button type="button" data-v="ejderha"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18c2-4 6-6 10-5l3-5 1 5c3 0 6 1 8 3l5-1-3 4 3 3-6-1c-2 2-6 3-10 2l-4 3-1-4c-3 0-5-1-6-4zm7-2.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z" fill-rule="evenodd"/></svg>Ejderha</button>
+            <button type="button" data-v="yilan"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9c2-3 6-3 8 0s1 6 4 7 6-2 8-1 3 4 1 7-6 3-9 1-3-5-6-5-5 3-7 1 1-4 3-5 3-2 1-3-3 1-4-1 0-1 1-1zm1.6 0.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill-rule="evenodd"/></svg>Yılan</button>
+            <button type="button" data-v="kertenkele"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16l5-3h5l2-4 2 1-1 3h5l2-4 2 1-1 4 7 2-7 2 1 4-2 1-2-4h-5l1 3-2 1-2-4H7z"/></svg>Kertenkele</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-boyut">
+        <h2 class="yb-baslik">Boyut</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-bogum">Boğum sayısı</label>
+          <div class="yb-kaydir"><input type="range" id="ej-bogum" min="8" max="24" step="1" value="16" /><span class="num-wrap"><input type="number" data-bagli="ej-bogum" min="8" max="24" step="1" value="16" aria-label="Boğum sayısı" /><span class="unit">adet</span></span></div>
+          <p class="yb-not" id="ej-bogum-not">Boğum arttıkça hayvan uzar ve daha çok kıvrılır.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-olcek">Boy</label>
+          <div class="yb-kaydir"><input type="range" id="ej-olcek" min="80" max="130" step="5" value="100" /><span class="num-wrap"><input type="number" data-bagli="ej-olcek" min="80" max="130" step="5" value="100" aria-label="Boy" /><span class="unit">%</span></span></div>
+          <p class="yb-not" id="ej-olcek-not">Uzun gövde kutudan kıvrılmış hâlde çıkar; açınca boyu görünür.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-sirt">
+        <h2 class="yb-baslik">Sırt ve görünüş</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-diken">Sırt dikenleri</label>
+          <select id="ej-diken" class="yb-gizli-secim">
+            <option value="yok">Yok</option>
+            <option value="sivri" selected>Sivri</option>
+            <option value="yaprak">Yaprak</option>
+            <option value="yuzgec">Yüzgeç</option>
+          </select>
+          <div class="yb-seg" data-secim="ej-diken">
+            <button type="button" data-v="yok"><b>Yok</b><small>Düz plaka</small></button>
+            <button type="button" data-v="sivri"><b>Sivri</b><small>Diken uçlu</small></button>
+            <button type="button" data-v="yaprak"><b>Yaprak</b><small>Damarlı</small></button>
+            <button type="button" data-v="yuzgec"><b>Yüzgeç</b><small>Taraklı</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-doku">Gövde dokusu</label>
+          <select id="ej-doku" class="yb-gizli-secim">
+            <option value="duz">Düz</option>
+            <option value="pul" selected>Pul</option>
+            <option value="zirh">Zırh</option>
+          </select>
+          <div class="yb-seg" data-secim="ej-doku">
+            <button type="button" data-v="duz"><b>Düz</b><small>Pürüzsüz</small></button>
+            <button type="button" data-v="pul"><b>Pul</b><small>Balık pulu</small></button>
+            <button type="button" data-v="zirh"><b>Zırh</b><small>Halka çizgili</small></button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-goz">Gözler</label>
+          <select id="ej-goz" class="yb-gizli-secim">
+            <option value="yarik" selected>Ejder</option>
+            <option value="yuvarlak">Yuvarlak</option>
+            <option value="badem">Badem</option>
+            <option value="uykulu">Uykulu</option>
+          </select>
+          <div class="yb-seg" data-secim="ej-goz">
+            <button type="button" data-v="yarik"><b>Ejder</b><small>Yarık bebek</small></button>
+            <button type="button" data-v="yuvarlak"><b>Yuvarlak</b><small>Sevimli</small></button>
+            <button type="button" data-v="badem"><b>Badem</b><small>Keskin</small></button>
+            <button type="button" data-v="uykulu"><b>Uykulu</b><small>Yarı kapalı</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-isim">
+        <h2 class="yb-baslik">İsim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-isim">Sırttaki isim <span class="yb-sayac" id="ej-isim-sayac"></span></label>
+          <input type="text" id="ej-isim" class="yb-metin" maxlength="12" value="Defne" autocomplete="off" spellcheck="false" placeholder="İsteğe bağlı" />
+          <p class="yb-not" id="ej-isim-not">Her sırt plakasına bir harf kabartılır; Türkçe harfler olduğu gibi basılır. Boş bırakırsanız plakalarda süs olur.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ej-renk-duzen">Renk düzeni</label>
+          <select id="ej-renk-duzen" class="yb-gizli-secim">
+            <option value="tek">Tek renk</option>
+            <option value="iki">İki renk</option>
+            <option value="uc" selected>Üç renk</option>
+          </select>
+          <div class="yb-seg" data-secim="ej-renk-duzen">
+            <button type="button" data-v="tek"><b>Tek</b><small>Bir renk</small></button>
+            <button type="button" data-v="iki"><b>İki</b><small>Gövde + sırt</small></button>
+            <button type="button" data-v="uc"><b>Üç</b><small>+ isim ve göz</small></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="ej-renk-govde">Gövde rengi</label>
+          <select id="ej-renk-govde" class="yb-gizli-secim">
+            <option value="zumrut" selected>Zümrüt</option>
+            <option value="yesil">Çimen yeşili</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="mavi">Gök mavisi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="mor">Mor</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="sari">Sarı</option>
+            <option value="pembe">Pembe</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="gumus">Gümüş</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="ej-renk-govde">
+            <button type="button" data-v="zumrut" style="--r:#1f6b45" title="Zümrüt"></button>
+            <button type="button" data-v="yesil" style="--r:#6fae4f" title="Çimen yeşili"></button>
+            <button type="button" data-v="turkuaz" style="--r:#2aa7a0" title="Turkuaz"></button>
+            <button type="button" data-v="mavi" style="--r:#4f8fd0" title="Gök mavisi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
+            <button type="button" data-v="mor" style="--r:#5b3f8f" title="Mor"></button>
+            <button type="button" data-v="kirmizi" style="--r:#b3262e" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
+            <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
+            <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
+            <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir" id="ej-renk-sirt-satir">
+          <label class="yb-etiket" for="ej-renk-sirt">Sırt plakaları ve gözler</label>
+          <select id="ej-renk-sirt" class="yb-gizli-secim">
+            <option value="altin" selected>Altın</option>
+            <option value="bakir">Bakır</option>
+            <option value="gumus">Gümüş</option>
+            <option value="sari">Sarı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="pembe">Pembe</option>
+            <option value="mor">Mor</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="yesil">Çimen yeşili</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="siyah">Siyah</option>
+          </select>
+          <div class="yb-renkler" data-secim="ej-renk-sirt">
+            <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
+            <button type="button" data-v="bakir" style="--r:#b8693a" title="Bakır"></button>
+            <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
+            <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
+            <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
+            <button type="button" data-v="kirmizi" style="--r:#b3262e" title="Kırmızı"></button>
+            <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
+            <button type="button" data-v="mor" style="--r:#5b3f8f" title="Mor"></button>
+            <button type="button" data-v="turkuaz" style="--r:#2aa7a0" title="Turkuaz"></button>
+            <button type="button" data-v="yesil" style="--r:#6fae4f" title="Çimen yeşili"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir" id="ej-renk-vurgu-satir">
+          <label class="yb-etiket" for="ej-renk-vurgu">İsim ve gözler</label>
+          <select id="ej-renk-vurgu" class="yb-gizli-secim">
+            <option value="krem" selected>Krem</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="siyah">Siyah</option>
+            <option value="altin">Altın</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="sari">Sarı</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="ej-renk-vurgu">
+            <button type="button" data-v="krem" style="--r:#efe6cf" title="Krem"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="siyah" style="--r:#1d1d1f" title="Siyah"></button>
+            <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
+            <button type="button" data-v="kirmizi" style="--r:#b3262e" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
+            <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
+            <button type="button" data-v="turkuaz" style="--r:#2aa7a0" title="Turkuaz"></button>
+            <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
+          </div>
+          <p class="yb-not" id="ej-renk-not"></p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="ej-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="ej-olcu">—</span>
+        <span class="yb-uyari" id="ej-uyari" hidden></span>
+      </div>
+      <span class="yb-olcu ej-kuruluyor" id="ej-kuruluyor" hidden>Model kuruluyor…</span>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="ej-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="ej-stl-govde">Gövde (STL)</button>
+        <button type="button" class="yb-cikti" id="ej-stl-plaka">Sırt plakaları ve dikenler (STL)</button>
+        <button type="button" class="yb-cikti" id="ej-stl-yazi">İsim harfleri (STL)</button>
+        <button type="button" class="yb-cikti" id="ej-stl-goz">Gözler (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="ej-stl-tek">Tek parça, tek renk (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="ej-csv">Model bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm, tablaya basıldığı dizilimde (Z = 0 tabla). Bütün dosyalar aynı orijinde: birlikte yüklenince yerine oturur; renkler ayrı nesne. Tek parça, desteksiz basılır; eklemler basıldığı gibi oynar (boşluk 0,4 mm, her eklem ±30°). Gövde dosyasında her boğum ayrı kabuk: dilimleyicide "parçalara ayır" yapmayın. Baskıdan sonra her eklemi iki yana bir kez bükerek açın.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

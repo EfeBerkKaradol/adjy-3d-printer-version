@@ -6,10 +6,12 @@ const nextConfig: NextConfig = {
 
   images: {
     // Vercel görsel optimizasyonu kotası dolunca /_next/image 402 döndü ve
-    // önbellekte olmayan bütün görseller kırıldı. Görseller zaten küçük
-    // (ürün renderları ~90 KB JPEG): dosya olduğu gibi sunulur.
-    unoptimized: true,
-    formats: ["image/avif", "image/webp"],
+    // önbellekte olmayan bütün görseller kırıldı. Sunucuda küçültme yok:
+    // yükleyici tasarım aracı karelerinin derleme öncesi üretilen WebP
+    // kopyalarından ekrana uyanı seçer (scripts/gorsel-webp.mjs), diğer
+    // görselleri olduğu gibi sunar.
+    loader: "custom",
+    loaderFile: "./src/lib/gorselYukleyici.ts",
     remotePatterns: [
       {
         protocol: "https",

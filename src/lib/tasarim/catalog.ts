@@ -1365,6 +1365,39 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     anahtarKelimeler: ["yıldız haritası lamba", "kişiye özel gece lambası", "doğum günü yıldız haritası", "evlilik yıl dönümü hediyesi", "projeksiyon gece lambası", "takımyıldız lambası"],
   },
+  {
+    id: "eklemli-ejderha",
+    ad: "İsimli Eklemli Ejderha",
+    ozet: "Tek parça basılan, kutudan oynar çıkan eklemli ejderha, yılan ya da kertenkele; sırtında isim.",
+    aciklama:
+      "Tek parçada basılan, kutudan çıktığı anda her boğumu yana kıvrılan eklemli bir oyuncak. Ejderha, yılan ya da kertenkele seçin; boğum sayısını ve boyunu belirleyin. Ejderhanın kafası yontu gibi işlenir: uzun ağız, kaş kemerleri, geriye kalkan boynuzlar, dişler, burun delikleri ve ayrı renkte, bebeği oyulmuş gözler. Boğumlar önden arkaya yükselir, bindirmeli zırh gibi dizilir. Sırt dikenleri sivri, yaprak ya da yüzgeç; gövde pullu ya da zırhlı; gözler ejder, yuvarlak, badem ya da uykulu. Sırt plakalarına her birinde bir harf olmak üzere isim kabartılır; Türkçe harfler olduğu gibi basılır. Tek renk, gövde ve sırt iki renk ya da isim ve gözler de ayrı renk olmak üzere üç renk. Ejderha ile kertenkelede pençeli bacaklar. Masada süs, çocuklara oyuncak, elde stres oyuncağı.",
+    ayarlar: ["Ejderha, yılan ya da kertenkele", "8–24 boğum ve boy", "Sırt dikenleri: yok, sivri, yaprak, yüzgeç", "Gövde dokusu: düz, pul, zırh", "Göz biçimi", "Sırt plakalarında isim (12 harfe dek)", "Tek, iki ya da üç renk"],
+    kategoriler: ["koleksiyon-kisiye-ozel", "hediye", "ev-dekorasyon"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 69, sureSaat: 3.22 },
+    enUcuz: { kutleG: 6.3, sureSaat: 0.34 },
+    sinir: { kutleG: [6, 150], sureSaat: [0.3, 7] },
+    piyasaFiyati: 449,
+    teslim: "Sipariş sonrası üretilir, 2–4 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Kutudan oynar çıkar", metin: "Montaj yok: her boğum tek parça basılan menteşesiyle iki yana kıvrılır, yılan gibi süzülür." },
+      { baslik: "Sırtında onun adı", metin: "Her sırt plakasında bir harf; Türkçe harfler olduğu gibi, ayrı renkte kabarık." },
+      { baslik: "Sizin yaratığınız", metin: "Tür, boy, diken, pul, göz ve üç renge kadar seçim; her biri ayrı tasarlanır." },
+    ],
+    gorseller: ["Evde: masada", "Zümrüt ejderha: altın plakalar, krem isim", "Ateş ejderhası: kırmızı, siyah yüzgeç", "Gece yılanı: mor ve gümüş", "Bahçe kertenkelesi: turkuaz, yaprak sırt"],
+    animasyon: false,
+    ciktilar: [
+      { ad: "Gövde STL", sec: "#ej-stl-govde", tur: "stl", nesne: "Ejderha" },
+      { ad: "Sırt plakaları STL", sec: "#ej-stl-plaka", tur: "stl", nesne: "Ejderha" },
+      { ad: "İsim harfleri STL", sec: "#ej-stl-yazi", tur: "stl", nesne: "Ejderha" },
+      { ad: "Gözler STL", sec: "#ej-stl-goz", tur: "stl", nesne: "Ejderha" },
+      RENKLI_PAKET,
+      { ad: "Tek parça STL (tek renk)", sec: "#ej-stl-tek", tur: "cad" },
+      { ad: "Model bilgisi (CSV)", sec: "#ej-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["eklemli ejderha", "isimli ejderha", "flexi ejderha", "oynar eklemli yılan", "kişiye özel oyuncak", "çocuk hediyesi", "çok renkli 3d baskı"],
+  },
 ];
 
 /**

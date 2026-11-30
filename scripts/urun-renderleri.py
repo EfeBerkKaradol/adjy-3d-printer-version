@@ -118,6 +118,7 @@ ORTAM = {
     "labirent-kutu": {"duvar": "kum"},
     "surekli-takvim": {"duvar": "acik"},
     "yildiz-haritasi-lamba": {"duvar": "mavi"},
+    "eklemli-ejderha": {"duvar": "kum", "kare": 1},
 }
 
 # Aynı ürünün ikinci ev fotoğrafı: (dosya, ayar) — "kare" hangi stüdyo karesinin kurulumu
