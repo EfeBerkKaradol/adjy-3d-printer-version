@@ -45,7 +45,9 @@ const YAZI = { aile: '"Baloo 2"', agirlik: 800 };
 // Küçük gövdelerde duvar payı büyük: basılan oran hacimle azalır.
 const dolgu = (cm3) => clamp(0.85 - 0.0692 * Math.log(Math.max(1, cm3)), 0.4, 0.8);
 const SAAT_GRAM = 0.036; // ≈ 28 g/sa (ince, çok parçalı; eklem boşlukları)
-const RENK_DEGISIM_DK = 1.1; // her filament değişimi (kes, yükle, temizle)
+// Renk değişimi (Slicer Next, Kobra S1; 2026-11-30, 4 kurulum, 34–108 değişim): yazıcının
+// yükleme süresi 126 sn + temizleme + kule ≈ 180 sn. Tek renkte temel süre dilimleyiciyle aynı.
+const RENK_DEGISIM_DK = 3.0;
 const RENK_DEGISIM_G = 0.35;
 
 /** Rolün hangi renkle basıldığı (1 gövde, 2 sırt, 3 vurgu); geometri.js ile aynı kural */

@@ -30,7 +30,9 @@ const TIP = {
 };
 const PARCA_DUGME = { taban: "hk-stl-taban", bina: "hk-stl-bina", su: "hk-stl-su", park: "hk-stl-park", isaret: "hk-stl-isaret" };
 const DOLGU = 0.63; // dilimleyiciyle ölçüldü: 3 çevre, %20 dolgu → hacmin ~%63'ü
-const RENK_DEGISIM_DK = 1.1; // her filament değişimi (kes, yükle, temizle)
+// Renk değişimi: Kobra S1 yükleme 126 sn + temizleme + kule ≈ 3 dk (Slicer Next, 2026-11-30:
+// varsayılan harita 55 değişim, 5 sa 39 dk; araç 5 sa 34 dk buluyor).
+const RENK_DEGISIM_DK = 3.0;
 const RENK_DEGISIM_G = 0.35;
 
 function oku() {
