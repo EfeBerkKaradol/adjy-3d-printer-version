@@ -2179,13 +2179,6 @@
   "durum": {
    "surum": 1,
    "alanlar": {
-    "yb-set": false,
-    "yb-set-adet": "4",
-    "yb-set-aktif": "0",
-    "yb-set-veri": "",
-    "yb-kutu-renk": "yesil",
-    "yb-kapak-yazi": "MUTLU YILLAR",
-    "yb-kapak-alt": "2027",
     "yb-sekil": "kemer",
     "yb-isim": "Yılmaz Ailesi",
     "yb-yil": "2027",
@@ -2206,6 +2199,13 @@
     "yb-kalinlik": "3.6",
     "yb-kenar": true,
     "yb-aski": "halka",
+    "yb-set": false,
+    "yb-set-adet": "4",
+    "yb-set-aktif": "0",
+    "yb-set-veri": "",
+    "yb-kutu-renk": "yesil",
+    "yb-kapak-yazi": "MUTLU YILLAR",
+    "yb-kapak-alt": "2027",
     "yb-renk-govde": "kirmizi",
     "yb-renk-yazi": "altin",
     "yb-yazi-yuksek": "1.2",
@@ -2218,26 +2218,6 @@
    "ek": null
   },
   "ozet": [
-   {
-    "ad": "Kutulu set",
-    "deger": "Hayır"
-   },
-   {
-    "ad": "Süs sayısı",
-    "deger": "4"
-   },
-   {
-    "ad": "Kutu rengi",
-    "deger": "Çam yeşili"
-   },
-   {
-    "ad": "Kapak yazısı",
-    "deger": "MUTLU YILLAR"
-   },
-   {
-    "ad": "Kapak alt satırı",
-    "deger": "2027"
-   },
    {
     "ad": "Şekil",
     "deger": "Aile çelengi"
@@ -4831,6 +4811,112 @@
   "olcum": {
    "kutleG": 69.01,
    "sureSaat": 6.64
+  }
+ },
+ "yilbasi-hediye-kutusu": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "hk-adet": "4",
+    "hk-aktif": "0",
+    "hk-veri": "[{\"sekil\":\"madalyon\",\"isim\":\"ELİF & MERT\",\"yil\":\"2027\",\"motif\":\"kar\",\"renkGovde\":\"yesil\",\"renkYazi\":\"altin\",\"mx\":0,\"my\":0,\"ms\":100,\"ix\":0,\"iy\":0,\"is\":100,\"yx\":0,\"yy\":0,\"ys\":100},{\"sekil\":\"yildiz8\",\"isim\":\"AİLEMİZ\",\"yil\":\"2027\",\"motif\":\"yok\",\"renkGovde\":\"lacivert\",\"renkYazi\":\"krem\",\"mx\":0,\"my\":0,\"ms\":100,\"ix\":0,\"iy\":0,\"is\":100,\"yx\":0,\"yy\":0,\"ys\":100},{\"sekil\":\"can\",\"isim\":\"DEFNE\",\"yil\":\"2027\",\"motif\":\"yok\",\"renkGovde\":\"kirmizi\",\"renkYazi\":\"altin\",\"mx\":0,\"my\":0,\"ms\":100,\"ix\":0,\"iy\":0,\"is\":100,\"yx\":0,\"yy\":0,\"ys\":100},{\"sekil\":\"rozet\",\"isim\":\"PATİ • 2027\",\"yil\":\"\",\"motif\":\"pati\",\"renkGovde\":\"kahve\",\"renkYazi\":\"beyaz\",\"mx\":0,\"my\":0,\"ms\":100,\"ix\":0,\"iy\":0,\"is\":100,\"yx\":0,\"yy\":0,\"ys\":100}]",
+    "hk-sekil": "madalyon",
+    "hk-motif": "kar",
+    "hk-logo-ters": false,
+    "hk-logo-esik": "50",
+    "hk-boyut": "80",
+    "hk-isim": "ELİF & MERT",
+    "hk-yil": "2027",
+    "hk-yazi-tipi": "modern",
+    "hk-motif-s": "100",
+    "hk-motif-x": "0",
+    "hk-motif-y": "0",
+    "hk-isim-s": "100",
+    "hk-isim-x": "0",
+    "hk-isim-y": "0",
+    "hk-yil-s": "100",
+    "hk-yil-x": "0",
+    "hk-yil-y": "0",
+    "hk-plaka-1": "YENİ YIL HEDİYESİ",
+    "hk-plaka-2": "• 2027 •",
+    "hk-kapak": "mentese",
+    "hk-renk-govde": "yesil",
+    "hk-renk-yazi": "altin",
+    "hk-kutu-renk": "yesil",
+    "hk-yastik-renk": "krem",
+    "hk-plaka-renk": "yesil",
+    "hk-plaka-yazi-renk": "altin"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Süs sayısı",
+    "deger": "4"
+   },
+   {
+    "ad": "Açık yerler kabarsın",
+    "deger": "Hayır"
+   },
+   {
+    "ad": "Ayrıntı",
+    "deger": "50 %",
+    "ayrinti": true
+   },
+   {
+    "ad": "Süs boyu",
+    "deger": "80 mm"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Modern"
+   },
+   {
+    "ad": "Plaka",
+    "deger": "YENİ YIL HEDİYESİ"
+   },
+   {
+    "ad": "Plaka alt satırı",
+    "deger": "• 2027 •"
+   },
+   {
+    "ad": "Kapak",
+    "deger": "Menteşeli"
+   },
+   {
+    "ad": "Kutu",
+    "deger": "Çam yeşili"
+   },
+   {
+    "ad": "İç yastık",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Plaka yazısı",
+    "deger": "Altın"
+   },
+   {
+    "ad": "Süs 1",
+    "deger": "Madalyon · ELİF & MERT · 2027 · Kar tanesi · yeşil/altın"
+   },
+   {
+    "ad": "Süs 2",
+    "deger": "Kutup yıldızı · AİLEMİZ · 2027 · lacivert/krem"
+   },
+   {
+    "ad": "Süs 3",
+    "deger": "Çan · DEFNE · 2027 · kırmızı/altın"
+   },
+   {
+    "ad": "Süs 4",
+    "deger": "Rozet · PATİ • 2027 · Pati · ceviz/beyaz"
+   }
+  ],
+  "olcum": {
+   "kutleG": 457.06,
+   "sureSaat": 13.71
   }
  }
 }

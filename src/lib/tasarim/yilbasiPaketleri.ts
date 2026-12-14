@@ -12,9 +12,9 @@ import { tasarimFiyati } from "./pricing";
 // ==========================================
 
 const PAKETLER = [
-  { arac: "isimli-yilbasi-susu", sira: 6, ad: "4'lü Aile Kutusu", alt: "Dört isimli süs, bölmeli kutuda", kutleG: 216.15, sureSaat: 6.66 },
-  { arac: "isimli-yilbasi-susu", sira: 7, ad: "İkili Çift Seti", alt: "İki madalyon, kutulu", kutleG: 148.09, sureSaat: 4.76 },
-  { arac: "isimli-yilbasi-susu", sira: 8, ad: "Kurumsal 4'lü", alt: "Logolu madalyonlar, kutulu", kutleG: 233.41, sureSaat: 7.15 },
+  { arac: "yilbasi-hediye-kutusu", sira: 1, ad: "4'lü Aile Kutusu", alt: "Dört isimli süs, bölmeli kutuda", kutleG: 457.1, sureSaat: 13.71 },
+  { arac: "yilbasi-hediye-kutusu", sira: 2, ad: "İkili Çift Kutusu", alt: "İki madalyon, kutulu", kutleG: 299.4, sureSaat: 9.29 },
+  { arac: "yilbasi-hediye-kutusu", sira: 3, ad: "Kurumsal 4'lü", alt: "Logolu madalyonlar, kutulu", kutleG: 465.8, sureSaat: 13.95 },
   { arac: "isikli-yilbasi-feneri", sira: 1, ad: "Nordik Fener", alt: "Geyikli, ışıklı", kutleG: 152, sureSaat: 5.3 },
   { arac: "isimli-yilbasi-susu", sira: 1, ad: "İsimli Madalyon", alt: "Kar tanesi, isim, yıl", kutleG: 23.95, sureSaat: 0.9 },
   { arac: "isimli-yilbasi-celengi", sira: 1, ad: "Aile Çelengi", alt: "Kapıya, isimli", kutleG: 43.4, sureSaat: 1.53 },

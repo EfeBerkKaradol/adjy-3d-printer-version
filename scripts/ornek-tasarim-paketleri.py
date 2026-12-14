@@ -28,6 +28,7 @@ ARACLAR = [
     "dalgali-vazo", "uretici-damgasi",
     "isimli-anahtarlik", "mama-kabi-standi", "kapi-tabelasi", "harita-kabartma",
     "labirent-kutu", "surekli-takvim", "yildiz-haritasi-lamba", "eklemli-ejderha",
+    "yilbasi-hediye-kutusu",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar
 HAZIRLIK = {

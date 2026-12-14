@@ -11,7 +11,6 @@
     // odak: modelin kutusunda [x, y, z] kesirleri; süs yatık, y süsün boyu, z kalınlık
     adimlar: [
       { ad: "Hazır", baslik: "Hazır bir süsle başlayın", ipucu: "Beğendiğinizi seçin, sonra değiştirin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "Set", baslik: "Tek süs ya da kutulu set", ipucu: "Sette her süse ayrı isim.", yer: "sol", sec: ["#grup-set .param-row"] },
       { ad: "Şekil", baslik: "Süsün şekli", ipucu: "Madalyon, yıldız, çan, pati…", yer: "sol", sec: ["#grup-sekil .param-row"], odak: [0.06, 0.45, 0.5], ag: "^govde$" },
       { ad: "Yazı", baslik: "İsmi yazın", ipucu: "Türkçe harfler olduğu gibi basılır.", yer: "sol", sec: ["#grup-yazi .param-row"], odak: [[0.5, 0.42, 1], [0.5, 0.25, 1]], yazilar: ["yb-isim", "yb-yil"] },
       { ad: "Motif", baslik: "Motif ya da logo", ipucu: "Motif yazının üstünde kabarır.", yer: "sag", sec: ["#grup-motif .param-row"], odak: [0.5, 0.7, 1] },
@@ -21,8 +20,9 @@
     ],
     hazirSecici: "[data-hazir]",
 
-    // Kalınlık sabit (3,6 mm); baskı ayarları atölyede
-    gizle: [".yb-atolye", "#satir-kalinlik"],
+    // Kalınlık sabit (3,6 mm); baskı ayarları atölyede. Kutulu setler artık
+    // ayrı üründe (yilbasi-hediye-kutusu): set kipi yalnız atölyede (eski siparişler)
+    gizle: [".yb-atolye", "#satir-kalinlik", "#grup-set"],
     gelismis: ["#yb-esik-satir", "#yb-yerlesim-ince"],
     ozetHaric: ["yb-set-veri", "yb-set-aktif", "yb-motif-x", "yb-motif-y", "yb-motif-s", "yb-isim-x", "yb-isim-y", "yb-isim-s", "yb-yil-x", "yb-yil-y", "yb-yil-s"],
     kutularHep: true,
