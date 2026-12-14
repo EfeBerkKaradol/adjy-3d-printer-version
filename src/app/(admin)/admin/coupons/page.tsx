@@ -11,7 +11,7 @@ interface Coupon {
   id: string;
   code: string;
   description: string | null;
-  type: "PERCENTAGE" | "FIXED";
+  type: "PERCENTAGE" | "FIXED" | "FREE_SHIPPING";
   value: number;
   minOrderAmount: number | null;
   maxUses: number | null;
@@ -123,11 +123,11 @@ export default function AdminCouponsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <Badge variant="outline">
-                    {coupon.type === "PERCENTAGE" ? "Yuzde" : "Sabit"}
+                    {coupon.type === "PERCENTAGE" ? "Yuzde" : coupon.type === "FREE_SHIPPING" ? "Kargo" : "Sabit"}
                   </Badge>
                 </td>
                 <td className="px-4 py-3 font-medium">
-                  {coupon.type === "PERCENTAGE"
+                  {coupon.type !== "FIXED"
                     ? `%${coupon.value}`
                     : `${coupon.value.toFixed(2)} TL`}
                 </td>
