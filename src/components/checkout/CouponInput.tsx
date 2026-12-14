@@ -75,7 +75,11 @@ export function CouponInput({
               {appliedCoupon.code}
             </span>
             <span className="text-xs text-green-600/70 ml-2">
-              {appliedCoupon.type === "PERCENTAGE"
+              {appliedCoupon.type === "FREE_SHIPPING"
+                ? appliedCoupon.value >= 100
+                  ? "Ücretsiz kargo"
+                  : `Kargoda %${appliedCoupon.value} indirim`
+                : appliedCoupon.type === "PERCENTAGE"
                 ? `%${appliedCoupon.value} indirim`
                 : `${appliedCoupon.value.toFixed(2)} TL indirim`}
             </span>
