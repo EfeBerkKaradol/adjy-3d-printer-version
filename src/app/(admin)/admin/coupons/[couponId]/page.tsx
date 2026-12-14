@@ -22,7 +22,7 @@ export default function EditCouponPage() {
   const [form, setForm] = useState({
     code: "",
     description: "",
-    type: "PERCENTAGE" as "PERCENTAGE" | "FIXED",
+    type: "PERCENTAGE" as "PERCENTAGE" | "FIXED" | "FREE_SHIPPING",
     value: "",
     minOrderAmount: "",
     maxUses: "",
@@ -130,10 +130,11 @@ export default function EditCouponPage() {
                 <GlassSelect
                   id="type"
                   value={form.type}
-                  onValueChange={(v) => setForm({ ...form, type: v as "PERCENTAGE" | "FIXED" })}
+                  onValueChange={(v) => setForm({ ...form, type: v as "PERCENTAGE" | "FIXED" | "FREE_SHIPPING" })}
                   options={[
                     { value: "PERCENTAGE", label: "Yuzde (%)" },
                     { value: "FIXED", label: "Sabit Tutar (TL)" },
+                    { value: "FREE_SHIPPING", label: "Kargo indirimi (%)" },
                   ]}
                 />
               </div>
@@ -151,7 +152,7 @@ export default function EditCouponPage() {
             <div className="grid grid-cols-3 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="value">
-                  Deger {form.type === "PERCENTAGE" ? "(%)" : "(TL)"}
+                  Deger {form.type === "FIXED" ? "(TL)" : "(%)"}
                 </Label>
                 <Input
                   id="value"

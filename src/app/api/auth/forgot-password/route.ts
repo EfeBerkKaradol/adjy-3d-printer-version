@@ -3,27 +3,13 @@ import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { getAbsoluteUrl } from "@/lib/url";
 import crypto from "crypto";
-import nodemailer from "nodemailer";
+import { isEmailConfigured, sendEmail } from "@/lib/email";
 
 // ==========================================
 // POST /api/auth/forgot-password
 // Şifre sıfırlama tokeni oluşturur ve e-posta gönderir.
 // Güvenlik: Her durumda aynı yanıt döner (e-posta var/yok fark etmez).
 // ==========================================
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || "smtp.gmail.com",
-  port: Number(process.env.SMTP_PORT) || 587,
-  secure: process.env.SMTP_SECURE === "true",
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
-
-function isEmailConfigured(): boolean {
-  return !!(process.env.SMTP_USER && process.env.SMTP_PASS);
-}
 
 export async function POST(request: NextRequest) {
   try {
@@ -62,8 +48,12 @@ export async function POST(request: NextRequest) {
       select: { id: true, fullName: true, email: true, passwordHash: true },
     });
 
-    // Kullanıcı yoksa veya OAuth hesabı (şifresi yok) ise sessizce dön
-    if (!user || !user.passwordHash) {
+    // Kullanıcı yoksa sessizce dön. Şifresi olmayan hesaplar (misafir
+    // alışverişte açılan ya da Google ile girilen) da bağlantıyı alır:
+    // bağlantı yalnızca o adrese gittiği için e-postanın sahibi şifre
+    // belirleyebilir. Eskiden bu hesaplar ne kayıt olabiliyor (e-posta
+    // kayıtlı) ne de şifre alabiliyordu.
+    if (!user || !user.email) {
       return successResponse;
     }
 
@@ -91,11 +81,9 @@ export async function POST(request: NextRequest) {
     if (isEmailConfigured()) {
       const resetUrl = `${getAbsoluteUrl()}/reset-password/${token}`;
 
-      try {
-        await transporter.sendMail({
-          from:
-            process.env.SMTP_FROM || "ADJY 3D <noreply@adjy.com>",
-          to: user.email,
+      {
+        const sonuc = await sendEmail({
+          to: user.email!,
           subject: "Sifre Sifirlama - ADJY 3D",
           html: `
 <!DOCTYPE html>
@@ -129,17 +117,14 @@ export async function POST(request: NextRequest) {
 </body>
 </html>`,
         });
-        console.log("[Email] Sifre sifirlama e-postasi gonderildi:", email);
-      } catch (err) {
-        console.error("[Email] Sifre sifirlama e-postasi gonderilemedi:", err);
+        if (!sonuc.success) {
+          console.error("[Email] Şifre sıfırlama e-postası gönderilemedi");
+        }
       }
     } else {
-      console.log(
-        "[Email] SMTP yapılandırılmamış. Reset token:",
-        token,
-        "User:",
-        email
-      );
+      // Sıfırlama bağlantısı günlüğe yazılmaz: günlüğü gören
+      // herkes hesabı ele geçirebilirdi.
+      console.error("[Email] SMTP ayarlı değil; şifre sıfırlama e-postası gönderilemedi");
     }
 
     return successResponse;

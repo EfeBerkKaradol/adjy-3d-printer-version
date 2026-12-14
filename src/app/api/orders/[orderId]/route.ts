@@ -57,6 +57,8 @@ export async function GET(
         },
         shipment: true,
         history: {
+          // E-posta kayıtları yalnızca panel içindir
+          where: { status: { not: "EMAIL" } },
           orderBy: { createdAt: "desc" },
         },
       },

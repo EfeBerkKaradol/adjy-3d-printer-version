@@ -17,6 +17,7 @@ import {
   getShippingOptions,
   getShippingPrice,
   getDefaultShipping,
+  applyShippingCoupon,
 } from "@/lib/shipping";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -109,7 +110,11 @@ export default function CheckoutPage() {
   const defaultShipping = getDefaultShipping(total);
   const [selectedShipping, setSelectedShipping] = useState(defaultShipping.id);
   const shippingOptions = getShippingOptions(total);
-  const shippingCost = getShippingPrice(selectedShipping, total);
+  // Kargo kuponu ürün toplamına değil kargoya uygulanır
+  const shippingCost =
+    appliedCoupon?.type === "FREE_SHIPPING"
+      ? applyShippingCoupon(getShippingPrice(selectedShipping, total), appliedCoupon.value)
+      : getShippingPrice(selectedShipping, total);
 
   // Kayıtlı adresleri yükle
   useEffect(() => {

@@ -77,6 +77,15 @@ export function getShippingPrice(
 }
 
 /**
+ * Kargo kuponu (FREE_SHIPPING) uygulanmış kargo ücreti.
+ * Kuponun değeri kargonun yüzde kaçının düşüleceğidir; 100 = ücretsiz.
+ */
+export function applyShippingCoupon(shippingCost: number, percent: number): number {
+  const oran = Math.min(100, Math.max(0, percent)) / 100;
+  return Math.max(0, Math.round(shippingCost * (1 - oran) * 100) / 100);
+}
+
+/**
  * Varsayılan kargo seçeneğini döndürür.
  */
 export function getDefaultShipping(orderTotal: number): ShippingOption {

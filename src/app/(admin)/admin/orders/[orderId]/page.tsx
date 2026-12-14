@@ -41,6 +41,8 @@ const statusLabels: Record<string, string> = {
   SHIPPED: "Kargoda",
   DELIVERED: "Teslim Edildi",
   CANCELLED: "İptal",
+  PAYMENT_FAILED: "Ödeme başarısız",
+  EMAIL: "E-posta",
 };
 
 const statusColors: Record<string, string> = {
@@ -53,6 +55,8 @@ const statusColors: Record<string, string> = {
   SHIPPED: "bg-teal-500",
   DELIVERED: "bg-green-500",
   CANCELLED: "bg-red-500",
+  PAYMENT_FAILED: "bg-red-500",
+  EMAIL: "bg-slate-400",
 };
 
 const printStatusLabels: Record<string, string> = {
@@ -158,6 +162,23 @@ export default function AdminOrderDetailPage() {
       setMessage({ type: "error", text: "Bir hata oluştu" });
     } finally {
       setUpdating(false);
+    }
+  };
+
+  // Ödendi e-postalarını (müşteri + yönetici) yeniden gönderir
+  const [emailSending, setEmailSending] = useState(false);
+  const handleResendEmail = async () => {
+    setEmailSending(true);
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}/notify`, { method: "POST" });
+      const data = await res.json();
+      setMessage({ type: res.ok ? "success" : "error", text: data.message || data.error });
+      await fetchOrder();
+    } catch {
+      setMessage({ type: "error", text: "Bir hata oluştu" });
+    } finally {
+      setEmailSending(false);
     }
   };
 
@@ -472,6 +493,17 @@ export default function AdminOrderDetailPage() {
             <h3 className="font-semibold mb-3 flex items-center gap-2">
               <Clock className="h-4 w-4" />
               Sipariş Geçmişi
+              {o.paymentStatus === "PAID" && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="ml-auto h-7 text-xs"
+                  onClick={handleResendEmail}
+                  disabled={emailSending}
+                >
+                  {emailSending ? <Loader2 className="h-3 w-3 animate-spin" /> : "Sipariş e-postasını tekrar gönder"}
+                </Button>
+              )}
             </h3>
             {history.length === 0 ? (
               <p className="text-sm text-muted-foreground">

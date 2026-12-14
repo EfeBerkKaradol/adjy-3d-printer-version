@@ -9,7 +9,7 @@
 // ==========================================
 
 import { prisma } from "@/lib/db";
-import { sendEmail, sendOrderConfirmation } from "@/lib/email";
+import { sendEmail, sendOrderConfirmation, type SendEmailResult } from "@/lib/email";
 import { COMPANY } from "@/lib/company";
 import { getAbsoluteUrl } from "@/lib/url";
 import { CUSTOM_PRINT_SLUG, isCustomPrintParams } from "@/lib/customPrint";
@@ -108,8 +108,9 @@ export async function notifyOrderPaid(orderId: string) {
     price: Number(i.unitPrice),
   }));
 
+  let musteri: SendEmailResult | null = null;
   if (order.user?.email) {
-    await sendOrderConfirmation(
+    musteri = await sendOrderConfirmation(
       order.user.email,
       order.user.fullName || "Müşteri",
       order.orderNumber,
@@ -118,6 +119,7 @@ export async function notifyOrderPaid(orderId: string) {
     );
   }
 
+  let yonetici: SendEmailResult | null = null;
   if (ORDER_NOTIFY_EMAIL) {
     const rows = order.items
       .map(
@@ -126,7 +128,7 @@ export async function notifyOrderPaid(orderId: string) {
       )
       .join("");
     const a = order.address;
-    await sendEmail({
+    yonetici = await sendEmail({
       to: ORDER_NOTIFY_EMAIL,
       subject: `Yeni sipariş — ${order.orderNumber} — ${Number(order.grandTotal).toFixed(2)} TL`,
       html: `
@@ -141,6 +143,23 @@ export async function notifyOrderPaid(orderId: string) {
       `,
     });
   }
+
+  // Sonuç sipariş geçmişine düşer: e-posta gitmediyse panelde
+  // görünür ve "tekrar gönder" ile yeniden denenebilir.
+  const durum = (r: SendEmailResult | null) =>
+    r === null ? "adres yok" : r.success ? "gönderildi" : r.reason === "not_configured" ? "SMTP ayarlı değil" : "gönderilemedi";
+  await prisma.orderHistory
+    .create({
+      data: {
+        orderId,
+        status: "EMAIL",
+        changedBy: "system",
+        notes: `Sipariş e-postası: müşteri ${durum(musteri)}, yönetici ${durum(yonetici)}`,
+      },
+    })
+    .catch(() => {});
+
+  return { musteri, yonetici };
 }
 
 export interface PaidResult {
