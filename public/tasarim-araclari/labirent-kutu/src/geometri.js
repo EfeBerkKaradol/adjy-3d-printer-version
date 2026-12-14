@@ -493,10 +493,25 @@ function yaziKur(yazi, Rt, z0, uyarilar) {
     }
     return k;
   };
-  const sigar = (H1) => yerles(H1).every((k) => (k.w / 2) ** 2 + Math.max(k.y1 ** 2, k.y0 ** 2) <= Rt * Rt);
-  let lo = 0.5, hi = Rt * (satirlar.length > 1 ? 0.62 : 0.72);
-  if (sigar(hi)) lo = hi;
-  else for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (sigar(m)) lo = m; else hi = m; }
+  const sigar = (H1, dx = 0, dy = 0) => yerles(H1).every((k) => (Math.abs(dx) + k.w / 2) ** 2 + Math.max((k.y1 + dy) ** 2, (k.y0 + dy) ** 2) <= Rt * Rt);
+  const enBuyuk = (tavan) => {
+    let lo = 0.5, hi = tavan;
+    if (sigar(hi)) lo = hi;
+    else for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (sigar(m)) lo = m; else hi = m; }
+    return lo;
+  };
+  const h0 = enBuyuk(Rt * (satirlar.length > 1 ? 0.62 : 0.72));
+  // 2B yerleşim (yazi.yer: mm kaydırma, sığan boya göre oran); varsayılan (0, 0, 1) eskisinin aynısı.
+  // Boy önce sığan en büyüğe, kaydırma sonra kapakta kaldığı kadara sınırlanır.
+  const ys = Math.max(0.3, Number(yazi.yer?.s) || 1);
+  const lo = ys <= 1 ? Math.max(Math.min(h0, 0.5), h0 * ys) : Math.max(h0, Math.min(h0 * ys, enBuyuk(Rt * 2)));
+  let dx = Number(yazi.yer?.x) || 0, dy = Number(yazi.yer?.y) || 0;
+  if ((dx || dy) && !sigar(lo, dx, dy)) {
+    let a = 0, b = 1;
+    for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (sigar(lo, dx * m, dy * m)) a = m; else b = m; }
+    dx *= a;
+    dy *= a;
+  }
   const yer = yerles(lo);
   const parca = [];
   const boy = [];
@@ -507,7 +522,7 @@ function yaziKur(yazi, Rt, z0, uyarilar) {
     const cx = (s.kutu.x0 + s.kutu.x1) / 2, cy = (s.kutu.y0 + s.kutu.y1) / 2;
     const cs1 = cs0.translate([-cx, -cy]);
     const cs2 = cs1.scale([sc, sc]);
-    const cs3 = cs2.translate([0, (k.y0 + k.y1) / 2]);
+    const cs3 = cs2.translate([dx, (k.y0 + k.y1) / 2 + dy]);
     [cs0, cs1, cs2].forEach((c) => c.delete());
     parca.push(cs3);
     boy.push(k.h);
@@ -524,7 +539,9 @@ function yaziKur(yazi, Rt, z0, uyarilar) {
   kirp.delete();
   const man = sade.extrude(YAZI_H).translate([0, 0, z0]);
   sade.delete();
-  return { man, boy };
+  const yy0 = Math.min(...yer.map((k) => k.y0)) + dy, yy1 = Math.max(...yer.map((k) => k.y1)) + dy;
+  const kutu = { cx: dx, cy: (yy0 + yy1) / 2, w: Math.max(...yer.map((k) => k.w)), h: yy1 - yy0 };
+  return { man, boy, yer: { x: dx, y: dy, s: lo / h0, kutu } };
 }
 
 // ---------------------------------------------------------------- MODEL
@@ -676,7 +693,7 @@ export function modelKur(A, onb = null) {
     const t = hm.add(y.man);
     hm.delete();
     y.man.delete();
-    return { man: t, uyari: yaziUyari, boy: yaziBoy };
+    return { man: t, uyari: yaziUyari, boy: yaziBoy, yer: y.yer };
   }, true);
   uyarilar.push(...(yazi.uyari || []));
 
@@ -773,6 +790,7 @@ export function modelKur(A, onb = null) {
       Rc, Ri, Rgc, Rb, Rk, Rko, Rh, zbt, zcf, zpc, zlr, za, zUst, Hk, hic, zir, zc2,
       icCap: P.cap, icYuk: iki ? hic + BOSLUK.dikey : zbt - zcf,
       yaziBoy: yazi.boy || [],
+      yaziYer: yazi.yer ? { r: Rko, Rt, ...yazi.yer } : { r: Rko, Rt },
       uyarilar,
       pim: { rUc: Rb - OLUK.derin + BOSLUK.pimUc, cap: 2 * (OLUK.taban / 2 + BOSLUK.pimUc - BOSLUK.pimYatay) },
     },

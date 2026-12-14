@@ -53,6 +53,8 @@ function oku() {
     yuk: clamp(sayi("lk-yuk", 82), 40, 110),
     isim: metin("lk-isim", 14),
     not: metin("lk-not", 24),
+    // 2B yerleşim: kapak yazısının kaydırması (mm) ve boyu (sığan boya göre %)
+    yer: { x: sayi("lk-yazi-x", 0), y: sayi("lk-yazi-y", 0), s: clamp(sayi("lk-yazi-s", 100), 30, 300) / 100 },
     tip: YAZI_TIPI[el("lk-yazi-tipi").value] ? el("lk-yazi-tipi").value : "yuvarlak",
     doku: sec("lk-doku", ["duz", "tirtil", "dalga"], "dalga"),
     renkGovde: RENK[el("lk-renk-govde").value] ? el("lk-renk-govde").value : "orman",
@@ -193,7 +195,7 @@ function kurIste() {
   const satirlar = [P.isim, P.not].filter(Boolean).map((s) => yaziKontur(s, P.tip)).filter(Boolean);
   const ayar = {
     zorluk: P.zorluk, tohum: P.tohum, cap: P.cap, yuk: P.yuk, katman: P.katman, doku: P.doku,
-    yazi: { anahtar: `${P.tip}|${P.isim}|${P.not}|${satirlar.length}`, satirlar },
+    yazi: { anahtar: `${P.tip}|${P.isim}|${P.not}|${satirlar.length}|${P.yer.x}|${P.yer.y}|${P.yer.s}`, satirlar, yer: P.yer },
   };
   if (window.__ADJY_LK) window.__ADJY_LK.hazir = false;
   gonder(ayar);
@@ -227,12 +229,31 @@ function uygula(m) {
   sahneYaz();
   bilgiYaz();
   const o = olcum();
+  yerEsitle(m.bilgi.yaziYer);
   window.__ADJY_LK = {
+    yerlesim: () => yerlesimVer(SON),
     hazir: !bekleyen,
     olcum: { kutleG: o.kutleG, sureSaat: o.sureSaat },
     olcu: `Ø${m.olcu.x.toFixed(0)} × ${m.olcu.z.toFixed(0)} mm`,
     labirent: `No ${m.P.tohum} · ${ZORLUK_AD[m.P.zorluk].toLocaleLowerCase("tr-TR")} · ${m.labirentler.map((L) => L.cozumAdim).join(" + ")} adım`,
   };
+}
+
+// ---------------------------------------------------------------- 2B YERLEŞİM
+/** Düzenleyicinin alanları etkin (sığdırılmış) değerle eşitlenir; olay tetiklenmez */
+function yerEsitle(y) {
+  if (!y || !y.kutu) return;
+  for (const [id, v] of [["lk-yazi-x", +y.x.toFixed(1)], ["lk-yazi-y", +y.y.toFixed(1)], ["lk-yazi-s", Math.round(y.s * 1000) / 10]]) {
+    if (Math.abs(sayi(id, 0) - v) > 0.051) el(id).value = String(v);
+  }
+}
+/** 2B düzenleyici için kapağın üstü (mm, kapak ortası orijin, +Y yukarı) */
+function yerlesimVer(son) {
+  const y = son && son.bilgi.yaziYer;
+  if (!y) return null;
+  const kontur = [];
+  for (let i = 0; i < 64; i++) kontur.push([y.r * Math.cos((i / 64) * 2 * Math.PI), y.r * Math.sin((i / 64) * 2 * Math.PI)]);
+  return { w: 2 * y.r, h: 2 * y.r, kontur, ogeler: y.kutu ? { yazi: { kutu: y.kutu } } : {} };
 }
 
 const olcum = () => {
@@ -473,7 +494,8 @@ const HAZIR = {
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
-    alanlariYaz(HAZIR[b.dataset.hazir] || {});
+    // Kapak yazısının yeri de sıfırlanır (hazır kutu kendi düzeniyle gelsin)
+    alanlariYaz({ "lk-yazi-x": 0, "lk-yazi-y": 0, "lk-yazi-s": 100, ...(HAZIR[b.dataset.hazir] || {}) });
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.toggle("on", x === b));
   });
 });

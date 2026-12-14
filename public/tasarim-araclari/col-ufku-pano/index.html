@@ -105,6 +105,13 @@
           <label class="yb-kutu"><input type="checkbox" id="cu-gezgin" /> <span>Çöl gezgini</span></label>
           <p class="yb-not">Tepelerden birinin sırtında pelerinli, asalı küçük bir figür.</p>
         </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="cu-ay-yer-satir">
+          <label class="yb-etiket">Ay yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="cu-ay-x" min="-120" max="120" step="0.1" value="0" aria-label="Ay yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="cu-ay-y" min="-120" max="120" step="0.1" value="0" aria-label="Ay dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="cu-ay-s" min="40" max="250" step="1" value="100" aria-label="Ay boyutu" /><span class="unit">%</span></span>
+        </div>
       </section>
 
       <section class="yb-grup" id="grup-renk">

@@ -32,7 +32,7 @@
       <section class="yb-grup" id="grup-hazir">
         <h2 class="yb-baslik">Hazır fenerler</h2>
         <div class="yb-hazirlar">
-          <button type="button" data-hazir="ceviz"><b>Ceviz fener</b><small>Geyik, buzlu pano</small></button>
+          <button type="button" data-hazir="ceviz"><b>Nordik fener</b><small>Ceviz, buzlu pano</small></button>
           <button type="button" data-hazir="kar"><b>Kar tanesi</b><small>Beyaz, isimli</small></button>
           <button type="button" data-hazir="geyik"><b>Ren geyiği</b><small>Kırmızı, aile adı</small></button>
           <button type="button" data-hazir="orman"><b>Çam ormanı</b><small>Yeşil</small></button>
@@ -103,6 +103,15 @@
           <input type="text" id="yf-alt" class="yb-metin" maxlength="14" value="2027" autocomplete="off" spellcheck="false" />
           <p class="yb-not">İkisi de boşsa ön yüz tümüyle pencere olur.</p>
         </div>
+        <!-- Plaka yazısının yeri ve boyu: 2B yerleşim düzenleyicisi yazar (müşteriye gizli) -->
+        <div class="param-row" id="satir-yazi-yer">
+          <span class="num-wrap"><input type="number" id="yf-isim-x" min="-40" max="40" step="0.5" value="0" aria-label="İsim yatay" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="yf-isim-y" min="-12" max="12" step="0.5" value="0" aria-label="İsim dikey" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="yf-isim-s" min="40" max="160" step="1" value="100" aria-label="İsim boyu" /><span class="unit">%</span></span>
+          <span class="num-wrap"><input type="number" id="yf-alt-x" min="-40" max="40" step="0.5" value="0" aria-label="Alt satır yatay" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="yf-alt-y" min="-12" max="12" step="0.5" value="0" aria-label="Alt satır dikey" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="yf-alt-s" min="40" max="160" step="1" value="100" aria-label="Alt satır boyu" /><span class="unit">%</span></span>
+        </div>
         <div class="param-row">
           <label class="yb-etiket" for="yf-yazi-tipi">Yazı tipi</label>
           <select id="yf-yazi-tipi" class="yb-gizli-secim">
@@ -120,13 +129,25 @@
 
       <section class="yb-grup" id="grup-olcu">
         <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row" id="satir-govde">
+          <label class="yb-etiket" for="yf-govde">Gövde</label>
+          <select id="yf-govde" class="yb-gizli-secim">
+            <option value="klasik" selected>Klasik</option>
+            <option value="nordik">Nordik</option>
+          </select>
+          <div class="yb-seg" data-secim="yf-govde">
+            <button type="button" data-v="klasik">Klasik</button>
+            <button type="button" data-v="nordik">Nordik</button>
+          </div>
+          <p class="yb-not">Nordik: geniş kaide ve saçak, uzun pencere.</p>
+        </div>
         <div class="param-row">
           <label class="yb-etiket" for="yf-cap">Genişlik</label>
           <div class="yb-kaydir"><input type="range" id="yf-cap" min="70" max="96" step="2" value="84" /><span class="num-wrap"><input type="number" data-bagli="yf-cap" min="70" max="96" step="2" value="84" aria-label="Genişlik" /><span class="unit">mm</span></span></div>
         </div>
         <div class="param-row">
           <label class="yb-etiket" for="yf-yuk">Yükseklik</label>
-          <div class="yb-kaydir"><input type="range" id="yf-yuk" min="110" max="150" step="1" value="134" /><span class="num-wrap"><input type="number" data-bagli="yf-yuk" min="110" max="150" step="1" value="134" aria-label="Yükseklik" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="yf-yuk" min="110" max="160" step="1" value="134" /><span class="num-wrap"><input type="number" data-bagli="yf-yuk" min="110" max="160" step="1" value="134" aria-label="Yükseklik" /><span class="unit">mm</span></span></div>
         </div>
       </section>
 

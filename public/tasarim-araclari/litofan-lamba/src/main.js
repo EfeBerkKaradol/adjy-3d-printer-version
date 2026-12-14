@@ -961,12 +961,25 @@ function rebuildLuminanceFromSource() {
       mmSutun: bantCevre / cols,
       mmSatir: fotoYukMm / rows,
       enFazlaGenMm,
-      merkezU: 0.5
+      merkezU: 0.5,
+      // 2B yerleşim: silindir ve kürede yazı ön yarıda (fotoğraf penceresinin içinde) kayar
+      sinirGenMm: form === 'Cylinder' || ayMi ? bantCevre * 0.48 : enFazlaGenMm,
+      kaymaMm: yerAlani('Yazi_X', 0),
+      olcek: yerAlani('Yazi_Olcek', 100) / 100
     };
   }
 
   // Ay yüzeyi dokusu küreyi kesintisiz sarar
-  const wrapMode = state.presetId === 'ay_yuzeyi' && !state.yuklenenFoto ? 'full_360' : state.wrapMode;
+  const ayDokusu = state.presetId === 'ay_yuzeyi' && !state.yuklenenFoto;
+  const wrapMode = ayDokusu ? 'full_360' : state.wrapMode;
+  // 2B yerleşim: fotoğrafın yakınlaştırması ve kaydırması (mm). Ay dokusu sabit.
+  const kirp = ayDokusu ? null : {
+    zoom: yerAlani('Foto_Olcek', 100) / 100,
+    xMm: yerAlani('Foto_X', 0),
+    yMm: yerAlani('Foto_Y', 0),
+    mmSutun: cevreMm / cols,
+    mmSatir: fotoYukMm / rows
+  };
 
   const previewCanvas = document.getElementById('luminance-preview-canvas');
   state.luminanceGrid = buildLuminanceGrid(state.sourceCanvas, {
@@ -980,12 +993,82 @@ function rebuildLuminanceFromSource() {
     wrapMode,
     targetAspect,
     previewCanvas,
-    yaziBandi
+    yaziBandi,
+    kirp
   });
+  yerEsitle(state.luminanceGrid.yer);
+  state.yer2b = yerlesimHesapla(state.luminanceGrid, cevreMm / cols, fotoYukMm / rows);
 
   document.getElementById('active-photo-stats').textContent =
     `Ağ: ${cols}×${rows} · USM + ≤52° DFM Eğim Korumalı`;
 }
+
+// ---------------------------------------------------------------- 2B YERLEŞİM
+// Gizli alanlar (Foto_X/Y mm, Foto_Olcek %, Yazi_X mm, Yazi_Olcek %) ortak 2B
+// düzenleyicinin yazdığı yerlerdir. Varsayılan (0, 0, 100, 0, 100) eski görünüm.
+function yerAlani(id, yedek) {
+  const e = document.getElementById(id);
+  const v = e ? parseFloat(e.value) : NaN;
+  return Number.isFinite(v) ? v : yedek;
+}
+/** Alanlar sınırlanmış (etkin) değerle eşitlenir; olay tetiklenmez */
+function yerEsitle(yer) {
+  if (!yer) return;
+  const yaz = (id, v, tol) => {
+    const e = document.getElementById(id);
+    if (e && Math.abs(yerAlani(id, v) - v) > tol) e.value = String(v);
+  };
+  if (yer.foto) {
+    yaz('Foto_X', +yer.foto.xMm.toFixed(1), 0.051);
+    yaz('Foto_Y', +yer.foto.yMm.toFixed(1), 0.051);
+    yaz('Foto_Olcek', Math.round(yer.foto.zoom * 100), 0.51);
+  }
+  if (yer.bant) {
+    yaz('Yazi_X', +yer.bant.kaymaMm.toFixed(1), 0.051);
+    yaz('Yazi_Olcek', Math.round(yer.bant.olcek * 100), 0.51);
+  }
+}
+/**
+ * Düzenleyicinin yüzü: lamba yüzeyinin önden açınımı (mm, ön orta 0, y yukarı).
+ * Yüz = fotoğraf penceresi + altındaki yazı bandı; fotoğraf kutusu pencereden büyük olabilir.
+ */
+function yerlesimHesapla(g, mmSutun, mmSatir) {
+  const y = g && g.yer;
+  if (!y) return null;
+  const H = g.rows * mmSatir;
+  const f = y.foto;
+  const W = f ? f.wMm : g.cols * mmSutun;
+  const pcx = f ? (f.dx + f.dw / 2 - g.cols / 2) * mmSutun : 0;
+  const pH = (f ? f.hMm : y.pRows * mmSatir);
+  const ogeler = {};
+  if (f) ogeler.foto = { kutu: { cx: pcx + f.xMm, cy: H / 2 - pH / 2 + f.yMm, w: f.imgW, h: f.imgH } };
+  if (y.bant && g.bantSatir > 0) {
+    const b = y.bant;
+    const bantUst = -H / 2 + g.bantSatir * mmSatir;
+    ogeler.yazi = { kutu: { cx: b.kaymaMm, cy: bantUst - b.ustMm - b.metinH / 2, w: b.metinW, h: b.metinH } };
+  }
+  let w = W, h = H;
+  for (const o of Object.values(ogeler)) {
+    w = Math.max(w, 2 * (Math.abs(o.kutu.cx) + o.kutu.w / 2));
+    h = Math.max(h, 2 * (Math.abs(o.kutu.cy) + o.kutu.h / 2));
+  }
+  const kontur = [[pcx - W / 2, -H / 2], [pcx + W / 2, -H / 2], [pcx + W / 2, H / 2], [pcx - W / 2, H / 2]];
+  return { w, h, kontur, guvenli: { w: W, h: H }, ogeler };
+}
+function kirpmaSifirla() {
+  for (const [id, v] of [['Foto_X', 0], ['Foto_Y', 0], ['Foto_Olcek', 100]]) {
+    const e = document.getElementById(id);
+    if (e) e.value = String(v);
+  }
+}
+['Foto_X', 'Foto_Y', 'Foto_Olcek', 'Yazi_X', 'Yazi_Olcek'].forEach((id) => {
+  const e = document.getElementById(id);
+  // Yalnız bırakınca kurulur (sürüklerken her adımda ağır yeniden kurma olmasın)
+  if (e) e.addEventListener('change', async () => {
+    await yaziFontuHazir();
+    scheduleCadRebuild(true);
+  });
+});
 
 function rebuildFullCadAssembly() {
   const t0 = performance.now();
@@ -1062,10 +1145,15 @@ window.__ADJY_LITOFAN = {
       kutu: { govde: parcaKutusu(a.lithophaneGeom), taban: parcaKutusu(a.baseGeom) },
       kalinlik: { min: tMin, max: tMax, cidarMin: a.spec.minWallMm, cidarMax: a.spec.maxWallMm },
       bantSatir: g ? g.bantSatir : 0,
+      yer: g ? g.yer : null,
       kurmaMs: state.sonKurmaMs,
       sayac: state.kurmaSayaci,
       isikSeviye: state.isikSeviye
     };
+  },
+  // 2B yerleşim düzenleyicisinin yüzü ve öğeleri (bkz. adjy.js yerlesim2b)
+  yerlesim() {
+    return state.yer2b || null;
   },
   // Parçalar (yalnız okuma; montaj denetimi için)
   parcalar() {
@@ -1379,6 +1467,8 @@ async function handleUploadedPhotoFile(file) {
 
 fileInput.addEventListener('change', (e) => {
   const file = e.target.files?.[0];
+  // Yeni fotoğraf ortadan başlar; sipariş geri yüklenirken (köprü) kayıtlı kırpma korunur
+  if (file && !fileInput.__adjyYukleniyor) kirpmaSifirla();
   if (file) handleUploadedPhotoFile(file);
 });
 
@@ -1396,6 +1486,7 @@ fileInput.addEventListener('change', (e) => {
 });
 dropzone.addEventListener('drop', (e) => {
   const file = e.dataTransfer?.files?.[0];
+  if (file) kirpmaSifirla();
   if (file) handleUploadedPhotoFile(file);
 });
 

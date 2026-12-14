@@ -24,9 +24,13 @@
   <script src="../_adjy/olcu.js"></script>
   <script src="../_adjy/renkli.js"></script>
   <style>
-    .lk-tohum { display: flex; gap: 8px; align-items: stretch; }
-    .lk-tohum .yb-metin { flex: 1 1 auto; min-width: 0; font-family: var(--a-mono, monospace); letter-spacing: .04em; }
-    .lk-tohum button { flex: 0 0 auto; border-radius: 10px; padding: 0 14px; font-weight: 600; font-size: 13px; cursor: pointer; border: 1px solid var(--a-yazi, #171717); background: var(--a-yazi, #171717); color: var(--a-yuzey, #fff); }
+    /* Numara alanı gizliyken (müşteri) düğme tek başına tüm satırı kaplar */
+    .lk-tohum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
+    .lk-tohum .yb-metin { min-width: 0; font-family: var(--a-mono, monospace); letter-spacing: .04em; }
+    .lk-tohum button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 10px; background: var(--a-yuzey, #fff); color: var(--a-yazi, #171717); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: border-color .15s, background .15s; }
+    .lk-tohum button:hover { border-color: var(--a-yazi, #171717); }
+    .lk-tohum button:focus-visible { outline: none; border-color: var(--a-vurgu, #5b34d6); box-shadow: 0 0 0 3px var(--a-vurgu-soluk, rgba(91, 52, 214, .12)); }
+    .lk-tohum button svg { width: 16px; height: 16px; flex: none; }
     .lk-ozet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
     .lk-ozet div { padding: 7px 8px; border-radius: 10px; background: var(--a-cukur, #ebe9e3); }
     .lk-ozet b { display: block; font: 600 15px var(--a-mono, monospace); }
@@ -85,7 +89,7 @@
           <label class="yb-etiket" for="lk-tohum">Labirent numarası</label>
           <div class="lk-tohum">
             <input type="text" id="lk-tohum" class="yb-metin" inputmode="numeric" maxlength="6" value="4821" autocomplete="off" spellcheck="false" aria-label="Labirent numarası" />
-            <button type="button" id="lk-yeni">Yeni labirent</button>
+            <button type="button" id="lk-yeni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>Yeni labirent</button>
           </div>
           <p class="yb-not">Her numara başka bir labirent: kutunuz bu numarayla birebir aynı basılır.</p>
           <div class="lk-ozet" id="lk-ozet"></div>
@@ -120,6 +124,13 @@
           <label class="yb-etiket" for="lk-not">Küçük not</label>
           <input type="text" id="lk-not" class="yb-metin" maxlength="24" value="" placeholder="Açabilirsen senin" autocomplete="off" spellcheck="false" />
           <p class="yb-not">Kapağın üstünde kabarık yazılır; Türkçe harfler olduğu gibi basılır. Boş bırakabilirsiniz.</p>
+        </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="lk-yer-satir">
+          <label class="yb-etiket">Yazının yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="lk-yazi-x" min="-60" max="60" step="0.1" value="0" aria-label="Kapak yazısı yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="lk-yazi-y" min="-60" max="60" step="0.1" value="0" aria-label="Kapak yazısı dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="lk-yazi-s" min="30" max="300" step="0.1" value="100" aria-label="Kapak yazısı boyutu" /><span class="unit">%</span></span>
         </div>
         <div class="param-row">
           <label class="yb-etiket" for="lk-yazi-tipi">Yazı tipi</label>

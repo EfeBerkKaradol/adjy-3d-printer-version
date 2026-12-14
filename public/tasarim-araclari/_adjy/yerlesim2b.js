@@ -495,6 +495,7 @@
       var hedefAlan = secili && el(secili.yazi);
       if (!hedefAlan) return;
       hedefAlan.value = yaziKutu.value;
+      hedefAlan.setAttribute("data-adjy-elle", ""); // hazır paket seçilince yazı korunur (kopru.js)
       clearTimeout(yaziSayac);
       yaziSayac = setTimeout(function () {
         hedefAlan.dispatchEvent(new Event("input", { bubbles: true }));

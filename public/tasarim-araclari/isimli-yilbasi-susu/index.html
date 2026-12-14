@@ -38,9 +38,9 @@
           <button type="button" data-hazir="can"><b>Çan</b><small>Kırmızı, altın</small></button>
           <button type="button" data-hazir="pati"><b>Pati</b><small>Evcil dostunuza</small></button>
           <button type="button" data-hazir="aile4"><b>4'lü Aile Kutusu</b><small>4 süs + kutu</small></button>
-          <button type="button" data-hazir="cift2"><b>İkili Çift Seti</b><small>2 madalyon + kutu</small></button>
+          <button type="button" data-hazir="cift2"><b>İkili Çift Seti</b><small>Mürdüm, 2 madalyon</small></button>
           <button type="button" data-hazir="kurumsal4"><b>Kurumsal 4'lü</b><small>Logolu, kutulu</small></button>
-          <button type="button" data-hazir="aile"><b>Aile topu</b><small>Kar taneli, altın</small></button>
+          <button type="button" data-hazir="aile"><b>Aile çelengi</b><small>Uzun isimlere</small></button>
           <button type="button" data-hazir="bebek"><b>İlk yılbaşım</b><small>Yıldız, pembe</small></button>
           <button type="button" data-hazir="cam"><b>Mutlu yıllar</b><small>Yıldızlı çam</small></button>
           <button type="button" data-hazir="ask"><b>Çift kalbi</b><small>İki isim</small></button>
@@ -118,6 +118,7 @@
             <option value="madalyon">Madalyon</option>
             <option value="yildiz8">Kutup yıldızı</option>
             <option value="rozet">Rozet</option>
+            <option value="kemer">Aile çelengi</option>
           </select>
           <div class="yb-sekiller" data-secim="yb-sekil">
             <button type="button" data-v="top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11"/><rect x="13" y="4" width="6" height="4" rx="1"/></svg>Top</button>
@@ -128,6 +129,7 @@
             <button type="button" data-v="madalyon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 3.2a9.8 9.8 0 1 1 0 19.6 9.8 9.8 0 0 1 0-19.6z" fill-rule="evenodd"/><circle cx="16" cy="16" r="6.4"/></svg>Madalyon</button>
             <button type="button" data-v="yildiz8"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l3.4 5.9 6.5-1.8-1.8 6.5L30 16l-5.9 3.4 1.8 6.5-6.5-1.8L16 30l-3.4-5.9-6.5 1.8 1.8-6.5L2 16l5.9-3.4-1.8-6.5 6.5 1.8z"/></svg>Kutup</button>
             <button type="button" data-v="rozet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5l2.3 1.6 2.8-.3 1.6 2.3 2.6 1.1.3 2.8 2.1 1.9-.8 2.7 1.1 2.6-1.9 2.1.3 2.8-2.5 1.3-1.1 2.6-2.8.1-2 2-2.6-1-2.6 1-2-2-2.8-.1-1.1-2.6-2.5-1.3.3-2.8-1.9-2.1 1.1-2.6-.8-2.7 2.1-1.9.3-2.8 2.6-1.1 1.6-2.3 2.8.3z"/></svg>Rozet</button>
+            <button type="button" data-v="kemer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29V16a13 13 0 0 1 26 0v13z"/></svg>Çelenk</button>
           </div>
         </div>
       </section>
@@ -255,13 +257,15 @@
             <option value="halka" selected>Halka</option>
             <option value="delik">Delik</option>
             <option value="yok">Yok</option>
+            <option value="ayak">Masa ayağı</option>
           </select>
           <div class="yb-seg" data-secim="yb-aski">
             <button type="button" data-v="halka">Halka</button>
             <button type="button" data-v="delik">Delik</button>
             <button type="button" data-v="yok">Yok</button>
+            <button type="button" data-v="ayak">Ayak</button>
           </div>
-          <p class="yb-not">Halka ve delik ip ya da kurdele geçecek genişlikte. Yok: hediye paketinin üstüne ya da masaya.</p>
+          <p class="yb-not">Halka ve delik kurdele geçecek genişlikte. Ayak: süs masada dik durur.</p>
         </div>
       </section>
 
@@ -350,6 +354,7 @@
         <button type="button" class="yb-cikti" id="yb-stl-yazi">Yazı ve çerçeve (STL)</button>
         <button type="button" class="yb-cikti" id="yb-stl-kutu">Set kutusu (STL)</button>
         <button type="button" class="yb-cikti" id="yb-stl-kapak">Set kapağı (STL)</button>
+        <button type="button" class="yb-cikti" id="yb-stl-ayak">Masa ayağı (STL)</button>
         <button type="button" class="yb-cikti yb-ikincil" id="yb-stl-tek">Tek parça, tek renk (STL)</button>
         <button type="button" class="yb-cikti yb-ikincil" id="yb-csv">Süs bilgisi (CSV)</button>
         <p class="yb-not">Z yukarı, mm. Gövde tablaya yatar; yazı gövdenin üstünden başlar. Tek memede: tablodaki Z'de duraklatıp filamenti değiştirin. Çok renkli yazıcıda iki STL'i tek nesne olarak yükleyin ya da renkli baskı paketindeki 3MF'i açın. Set: süsler tek tablada dizili; kutu dik, kapak yazısı yukarı (Z = 1,6 mm'de renk değişimi), ikisi de desteksiz.</p>

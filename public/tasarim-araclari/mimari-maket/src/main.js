@@ -5,7 +5,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   ARCHITECTURAL_PRESETS,
   buildArchitecturalScaleModelAssembly,
-  parseScaleDenominator
+  parseScaleDenominator,
+  olcekSinirlari
 } from './dfm-cad-engine.js';
 
 import {
@@ -375,6 +376,7 @@ function rebuildModelAndOutputs() {
 
   state.assembly = assembly;
   const { spec, tiers, sharedGeometries } = assembly;
+  if (!state.customModel) sinirlariUygula(spec);
 
   if (state.selectedTierIndex !== null && state.selectedTierIndex >= tiers.length) {
     state.selectedTierIndex = null;
@@ -784,7 +786,32 @@ const PARAM_KEYS = [
   'Kat_Pim_Toleransi_mm'
 ];
 
+// Parça ≤240 mm: kaydırıcı üst sınırları seçilen ölçeğe göre; motorun
+// kıstığı değer alanlara geri yazılır (gösterilen = basılan).
+function sinirlariAyarla() {
+  const s = olcekSinirlari(state.params);
+  const maks = { Bina_En_m: s.enMaxM, Bina_Boy_m: s.boyMaxM, Balkon_Cikma_m: s.balkonMaxM };
+  for (const key of Object.keys(maks)) {
+    for (const el of [document.getElementById(key), document.getElementById(`${key}_range`)]) {
+      if (el) el.max = String(maks[key]);
+    }
+  }
+}
+
+function sinirlariUygula(spec) {
+  const kisilan = { Bina_En_m: spec.binaEnM, Bina_Boy_m: spec.binaBoyM, Balkon_Cikma_m: spec.balkonCikmaM };
+  const degisen = Object.keys(kisilan).filter((key) => Math.abs(Number(state.params[key]) - kisilan[key]) > 1e-9);
+  for (const key of degisen) state.params[key] = kisilan[key];
+  sinirlariAyarla();
+  for (const key of degisen) {
+    for (const el of [document.getElementById(key), document.getElementById(`${key}_range`)]) {
+      if (el) el.value = kisilan[key];
+    }
+  }
+}
+
 function syncInputsFromState() {
+  sinirlariAyarla();
   for (const key of PARAM_KEYS) {
     const numEl = document.getElementById(key);
     const rngEl = document.getElementById(`${key}_range`);

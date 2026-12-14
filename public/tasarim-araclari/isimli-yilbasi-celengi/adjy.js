@@ -17,10 +17,35 @@
 
     // Aracın kendi hazır çelenkleri (çap ve renkler dâhil)
     hazirSecici: "[data-hazir]",
-    gizle: [".yb-atolye"],
+    gizle: [".yb-atolye", "#yc-yer-satir"],
     gelismis: [".param-row:has(#yc-yaprak)", ".adjy-adim .yb-not:not([id])"],
     kutularHep: true,
-    etiketler: { "yc-isim": "İsim" },
+    etiketler: {
+      "yc-isim": "İsim",
+      "yc-isim-x": "İsim yatay konum (mm)",
+      "yc-isim-y": "İsim dikey konum (mm)",
+      "yc-isim-s": "İsim boyutu (%)",
+    },
+
+    // 2B yerleşim: ismi şeridin üstünde sürükleyerek yerleştirme
+    yerlesim2b: {
+      adim: "İsim",
+      baslik: "İsmi sürükleyin, köşeden büyütün",
+      yuz: function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, kontur: y.kontur, guvenli: y.guvenli } : null;
+      },
+      ogeler: [
+        {
+          id: "isim", ad: "İsim", x: "yc-isim-x", y: "yc-isim-y", s: "yc-isim-s", yazi: "yc-isim",
+          kutu: function () {
+            var y = d() && d().yerlesim && d().yerlesim();
+            return y && y.ogeler.isim ? y.ogeler.isim.kutu : null;
+          },
+          metin: function () { var e = document.getElementById("yc-isim"); return e ? e.value : ""; },
+        },
+      ],
+    },
 
     ozetEk: function () {
       var h = d();

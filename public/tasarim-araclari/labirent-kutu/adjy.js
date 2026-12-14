@@ -17,9 +17,31 @@
 
     // Aracın kendi hazır kutuları (ölçü düğmeleri data-hazir taşımaz)
     hazirSecici: "[data-hazir]",
-    gizle: [".yb-atolye"],
+    gizle: [".yb-atolye", "#lk-yer-satir"],
     // Labirent numarası ince ayar ("Yeni labirent" düğmesi açık kalır)
     gelismis: ['label[for="lk-tohum"]', "#lk-tohum", ".adjy-adim .yb-not:not([id])"],
+    // 2B yerleşim: kapak yazısını (isim + not) kapakta sürükleyip büyütme
+    yerlesim2b: {
+      adim: "Yazı",
+      baslik: "Yerleşim: sürükleyin, köşeden büyütün",
+      yuz: function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, kontur: y.kontur } : null;
+      },
+      ogeler: [
+        {
+          id: "yazi", ad: "Kapak yazısı", x: "lk-yazi-x", y: "lk-yazi-y", s: "lk-yazi-s", yazi: "lk-isim",
+          kutu: function () {
+            var y = d() && d().yerlesim && d().yerlesim();
+            return y && y.ogeler.yazi ? y.ogeler.yazi.kutu : null;
+          },
+          metin: function () {
+            var e = document.getElementById("lk-isim"), n = document.getElementById("lk-not");
+            return (e && e.value) || (n && n.value) || "";
+          },
+        },
+      ],
+    },
     kutularHep: true,
     etiketler: {
       "lk-zorluk": "Zorluk",
@@ -35,6 +57,9 @@
       "lk-renk-kapak": "Kapak rengi",
       "lk-renk-yazi": "Yazı rengi",
       "lk-gorunum": "Önizleme",
+      "lk-yazi-x": "Yazı yatay konum (mm)",
+      "lk-yazi-y": "Yazı dikey konum (mm)",
+      "lk-yazi-s": "Yazı boyutu (%)",
     },
 
     ozetEk: function () {

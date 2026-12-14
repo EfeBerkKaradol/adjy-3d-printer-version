@@ -363,8 +363,12 @@ function bolmeCizgileri(k, N, r0, r1) {
   return k(G.CS.union(parca));
 }
 
-/** Madalyon yazısı: 1–2 satır (ya da logo + bir satır), daireye sığar */
-function madalyonYazisi(k, satirlar, rho, yUst, logo = false) {
+/**
+ * Madalyon yazısı: 1–2 satır (ya da logo + bir satır), daireye sığar.
+ * yer { x, y, s }: 2B yerleşim (mm kaydırma, sığan boya göre oran); varsayılan
+ * (0, 0, 1) eski yerleşimin aynısı. Blok daireden ve ▲ işaretinden taşmaz.
+ */
+function madalyonYazisi(k, satirlar, rho, yUst, logo = false, yer = null) {
   const sat = satirlar.filter(Boolean);
   if (!sat.length) return { cs: null, h: 0 };
   const tek = sat.length === 1;
@@ -383,25 +387,48 @@ function madalyonYazisi(k, satirlar, rho, yUst, logo = false) {
     }
     return kutu;
   };
-  const sigar = (h1) => yerles(h1).every((b) => {
-    const yu = Math.max(Math.abs(b.y0), Math.abs(b.y1));
-    if (yu >= rho || b.y0 < -rho) return false;
-    return b.gen <= 2 * Math.sqrt(rho * rho - yu * yu) - 1.0;
+  const sigar = (h1, dx = 0, dy = 0) => yerles(h1).every((b) => {
+    if (b.y1 + dy > yUst + 1e-6) return false;
+    const yu = Math.max(Math.abs(b.y0 + dy), Math.abs(b.y1 + dy));
+    if (yu >= rho) return false;
+    return Math.abs(dx) + b.gen / 2 <= Math.sqrt(rho * rho - yu * yu) - 0.5;
   });
-  let lo = 0, hi = hTavan;
-  for (let i = 0; i < 30; i++) {
-    const m = (lo + hi) / 2;
-    if (sigar(m)) lo = m; else hi = m;
+  const enBuyuk = (tavan) => {
+    let lo = 0, hi = tavan;
+    for (let i = 0; i < 30; i++) {
+      const m = (lo + hi) / 2;
+      if (sigar(m)) lo = m; else hi = m;
+    }
+    return lo;
+  };
+  const h0 = enBuyuk(hTavan);
+  if (h0 < 1.5) return { cs: null, h: h0 };
+  // 2B yerleşim: boy önce sığan en büyüğe, kaydırma sonra sığdığı kadara sınırlanır
+  const ys = yer ? Math.max(0.3, Number(yer.s) || 1) : 1;
+  let lo = ys <= 1 ? Math.max(Math.min(h0, 1.5), h0 * ys) : Math.max(h0, Math.min(h0 * ys, enBuyuk(rho * 2)));
+  let dx = yer ? Number(yer.x) || 0 : 0, dy = yer ? Number(yer.y) || 0 : 0;
+  if ((dx || dy) && !sigar(lo, dx, dy)) {
+    let a = 0, b = 1;
+    for (let i = 0; i < 24; i++) {
+      const m = (a + b) / 2;
+      if (sigar(lo, dx * m, dy * m)) a = m; else b = m;
+    }
+    dx *= a;
+    dy *= a;
   }
-  if (lo < 1.5) return { cs: null, h: lo };
   const kutular = yerles(lo);
   const parca = [];
   kutular.forEach((b, i) => {
-    const yc = (b.y0 + b.y1) / 2;
-    const c = etiketKesit(k, sat[i], b.h, (u, v) => [u, yc + v]);
+    const yc = (b.y0 + b.y1) / 2 + dy;
+    const c = etiketKesit(k, sat[i], b.h, (u, v) => [u + dx, yc + v]);
     if (c) parca.push(c);
   });
-  return { cs: parca.length ? k(G.CS.union(parca)) : null, h: lo, h2: kutular[1]?.h || 0 };
+  const gen = Math.max(...kutular.map((b) => b.gen));
+  const y0 = Math.min(...kutular.map((b) => b.y0)) + dy, y1 = Math.max(...kutular.map((b) => b.y1)) + dy;
+  return {
+    cs: parca.length ? k(G.CS.union(parca)) : null, h: lo, h2: kutular[1]?.h || 0,
+    yer: { x: dx, y: dy, s: lo / h0, kutu: { cx: dx, cy: (y0 + y1) / 2, w: gen, h: y1 - y0 } },
+  };
 }
 
 /**
@@ -685,7 +712,8 @@ export function modelKur(A) {
     const rho = rm - g / 2 - (P.tik ? wfM + MEK.yarik : MEK.yuvarlak) - 1.6;
     const yUst = bilgi.madalyonIsaretAlt - 1.2;
     const sat = P.madalyon === "yil" ? [(yz.madalyon || [])[0]] : (yz.madalyon || []).slice(0, 2);
-    const { cs: mcs, h, h2 } = madalyonYazisi(k, sat, rho, yUst, P.madalyon === "logo" && !!sat[0]);
+    const { cs: mcs, h, h2, yer } = madalyonYazisi(k, sat, rho, yUst, P.madalyon === "logo" && !!sat[0], A.yer);
+    bilgi.madalyonYer = { r: rm - g / 2, rho, yUst, ...(yer || {}) };
     bilgi.yaziMm.madalyon = h;
     bilgi.yaziMm.madalyon2 = h2 || 0;
     if (mcs) {

@@ -165,6 +165,32 @@ const SEKIL = {
     motifli: { motif: [0, 0.2, 0.27, 0.27], isim: [0, 0.0, 0.52, 0.08], ayrac: [0, -0.08, 0.4], yil: [0, -0.17, 0.24, 0.068] },
     motifTek: [0, 0, 0.56, 0.56],
   },
+  // Aile çelengi: kemerli çerçeve, kemer boyunca boncuk dizisi (a0 → a1
+  // açıları arasında); uzun aile isimleri için geniş alan
+  kemer: {
+    ad: "Aile çelengi",
+    yol(c) {
+      const R = 0.48;
+      c.moveTo(-R, -0.4);
+      c.lineTo(R, -0.4);
+      for (let i = 0; i <= 64; i++) {
+        const t = (i / 64) * Math.PI;
+        c.lineTo(R * Math.cos(t), R * Math.sin(t));
+      }
+      c.closePath();
+    },
+    yuvarla: 0.02,
+    ust: 0.5,
+    alt: -0.42,
+    cerceveIc: 0.025,
+    bant: 0.03,
+    noktalar: { r: 0.4, n: 15, d: 0.022, a0: 0, a1: Math.PI },
+    isim: [0, 0.0, 0.74, 0.15],
+    ayrac: [0, -0.13, 0.46],
+    yil: [0, -0.24, 0.3, 0.08],
+    motifli: { motif: [0, 0.2, 0.3, 0.24], isim: [0, -0.05, 0.7, 0.12], ayrac: [0, -0.16, 0.44], yil: [0, -0.255, 0.28, 0.07] },
+    motifTek: [0, 0.02, 0.5, 0.5],
+  },
   yildiz8: {
     ad: "Kutup yıldızı",
     yol(c) {
@@ -266,7 +292,8 @@ function oku(oge) {
     T: clamp(sayi("yb-kalinlik", 3.6), 2.4, 6),
     tip: YAZI_TIPI[el("yb-yazi-tipi").value] ? el("yb-yazi-tipi").value : "yuvarlak",
     kenar: el("yb-kenar").checked,
-    aski: el("yb-aski").value,
+    // Masa ayağı yalnız tek süste; sette süsler halkalı
+    aski: setAcik() && el("yb-aski").value === "ayak" ? "halka" : el("yb-aski").value,
     H: clamp(sayi("yb-yazi-yuksek", 1.2), 0.6, 2.4),
     kenarG: clamp(sayi("yb-kenar-genislik", 2), 1.2, 4),
     delik: clamp(sayi("yb-delik", 4), 2.5, 6),
@@ -312,9 +339,9 @@ function cerceve(P, S) {
   return { gen, yuk, a };
 }
 
-/** Motif kutusu (birim) ya da null; logo seçili ama yüklenmemişse motif yok sayılır */
+/** Motif kutusu (birim) ya da null. Logo yüklenmemişse yerinde baş harf mührü durur. */
 function motifKutusu(P, S) {
-  if (P.motif === "yok" || (P.motif === "logo" && !LOGO.tuval)) return null;
+  if (P.motif === "yok") return null;
   return P.isim || P.yil ? S.motifli.motif : S.motifTek;
 }
 
@@ -450,6 +477,16 @@ function motifCiz(c, P, kutuB) {
     for (const [dx, dy] of [[0, 0], [0.2, 0], [-0.2, 0], [0, 0.2], [0, -0.2], [0.14, 0.14], [-0.14, 0.14], [0.14, -0.14], [-0.14, -0.14]]) {
       c.drawImage(t, -dw / 2 + dx, -dh / 2 + dy, dw, dh);
     }
+  } else if (P.motif === "logo") {
+    // Logo henüz yok: halka içinde ismin baş harfi (logo gelince yerini alır)
+    const r = s / 2, lw = Math.max(0.9, s * 0.06);
+    c.lineWidth = lw;
+    c.beginPath();
+    c.arc(0, 0, r - lw / 2, 0, Math.PI * 2);
+    c.stroke();
+    const harf = P.isim.match(/\p{L}|\d/u);
+    if (harf) yaziCiz(c, P, harf[0].toLocaleUpperCase("tr"), [0, 0, r * 1.05, r * 0.95]);
+    else yildiz5(c, 0, -0.05 * s, 0.3 * s);
   }
   c.restore();
 }
@@ -716,10 +753,10 @@ function susKur(P) {
     maskeBirlestir(bant, ic, "destination-out");
     maskeBirlestir(yazi, bant, "lighter");
     if (S.noktalar) {
-      const { r, n, d } = S.noktalar;
+      const { r, n, d, a0, a1 } = S.noktalar;
       maskeCiz(yazi, (c) => {
         for (let i = 0; i < n; i++) {
-          const t = Math.PI / 2 + ((i + 0.5) * Math.PI * 2) / n;
+          const t = a0 !== undefined ? a0 + (i * (a1 - a0)) / (n - 1) : Math.PI / 2 + ((i + 0.5) * Math.PI * 2) / n;
           c.beginPath();
           c.arc(Math.cos(t) * r * P.W, Math.sin(t) * r * P.W, Math.max(0.85, (d * P.W) / 2), 0, Math.PI * 2);
           c.fill();
@@ -737,7 +774,7 @@ function susKur(P) {
   }
 
   // 2B düzenleyici için yüzün dış hattı (en büyük kontur, mm)
-  let kontur = null, yw = P.W, yh = P.W;
+  let kontur = null, yw = P.W, yh = P.W, zarf = null;
   {
     const l = konturlar(govde, 0.1);
     let en = null, enA = -1;
@@ -752,6 +789,13 @@ function susKur(P) {
       kontur = en.d.filter((_, i) => i % adim === 0).map((q) => [+q.x.toFixed(2), +q.y.toFixed(2)]);
       yw = 2 * Math.max(Math.abs(en.x0), Math.abs(en.x1)) + 2;
       yh = 2 * Math.max(Math.abs(en.y0), Math.abs(en.y1)) + 2;
+      // Alt zarf: her 0,5 mm'de dış hattın en alt noktası (masa ayağının yuvası)
+      const b = new Map();
+      for (const q of en.d) {
+        const i = Math.round(q.x * 2);
+        if (!b.has(i) || q.y < b.get(i)) b.set(i, q.y);
+      }
+      zarf = [...b].sort((p, q) => p[0] - q[0]).map(([i, y]) => [i / 2, y]);
     }
   }
 
@@ -768,7 +812,7 @@ function susKur(P) {
   gGovde.computeBoundingBox();
   return {
     P, S, gGovde, gYazi, vGovde: hacim(gGovde), vYazi: hacim(gYazi), denetim,
-    harfBoyu: Number.isFinite(harfBoyu) ? harfBoyu : 0, kutular, kontur, yuzW: yw, yuzH: yh,
+    harfBoyu: Number.isFinite(harfBoyu) ? harfBoyu : 0, kutular, kontur, zarf, yuzW: yw, yuzH: yh,
     kutu: gGovde.boundingBox.clone(),
   };
 }
@@ -848,6 +892,8 @@ function setGorunum() {
   const acik = setAcik(), n = setAdet();
   document.querySelectorAll(".yb-set-yalniz").forEach((x) => { x.hidden = !acik; });
   document.querySelectorAll('[data-secim="yb-set-aktif"] [data-v]').forEach((b) => { b.hidden = +b.dataset.v >= n; });
+  // Masa ayağı yalnız tek süste
+  document.querySelectorAll('[data-secim="yb-aski"] [data-v="ayak"]').forEach((b) => { b.hidden = acik; });
 }
 
 function yuvarlakCS(k, w, h, r) {
@@ -905,6 +951,41 @@ function kapakKur(o, P) {
   return sonuc;
 }
 
+/*
+ * Masa ayağı: süs dik durur. Blok, üstten süsün alt hattı biçiminde oyulur
+ * (alt zarf: her x'te en alt nokta, yukarı doğru açık; süs yukarıdan
+ * oturur, yuvarlanmaz). Yuva genişliği gövde + yazı kalınlığı + 0,5 mm.
+ * Desteksiz: oyuğun tabanı yukarı bakar, yan yüzler dik.
+ */
+const AYAK = { D: 28, taban: 5, bosluk: 0.3 };
+function ayakKur(P, r) {
+  const k = izleyici();
+  const z = r.zarf;
+  const yAlt = Math.min(...z.map((p) => p[1]));
+  const susG = z[z.length - 1][0] - z[0][0];
+  // Gömme derinliği: yuvaya giren kısmın iki ucu arası süs eninin en az
+  // %35'i olsun (çan tokmağı, çam gövdesi gibi dar uçlarda süs yan yatmasın)
+  let gom = 5;
+  for (; gom < 16; gom += 0.5) {
+    const ic = z.filter((p) => p[1] < yAlt + gom);
+    if (ic[ic.length - 1][0] - ic[0][0] >= susG * 0.35) break;
+  }
+  gom += 1.5;
+  const H = gom + AYAK.taban;
+  const yUst = yAlt + H + 10; // bloğun üstünü aşan düz tavan
+  const Bw = clamp(Math.round(susG * 0.72), 44, 110);
+  const yol = z.map(([x, y]) => [x, Math.min(y, yUst)]);
+  yol.push([z[z.length - 1][0], yUst], [z[0][0], yUst]);
+  const genis = P.T + P.H + 0.5;
+  const oyuk = k(k(k(k(k(new G.CS([yol], "Positive")).offset(AYAK.bosluk, "Round", 2, 16)).extrude(genis)).rotate([90, 0, 0]))
+    .translate([0, genis / 2, H - gom - yAlt]));
+  const blok = k(yuvarlakCS(k, Bw, AYAK.D, 6).extrude(H));
+  const g = k(blok.subtract(oyuk));
+  const sonuc = { geo: duzGeometri(g), hacim: g.volume(), den: G.denetle(g), Bw, H, gom };
+  k.temizle([]);
+  return sonuc;
+}
+
 /** Tek kayıtlık önbellek: anahtar değişince eski geometri atılır */
 function tekKayit() {
   let a = null, r = null;
@@ -918,7 +999,7 @@ function tekKayit() {
     return r;
   };
 }
-const kutuAl = tekKayit(), kapakAl = tekKayit();
+const kutuAl = tekKayit(), kapakAl = tekKayit(), ayakAl = tekKayit();
 
 /** Süs boyunun tahmini (askı dahil): kutuya sığacak genişliği seçmek için */
 function susBoyTahmini(P, S, W) {
@@ -951,10 +1032,20 @@ function kur() {
   if (!setAcik()) {
     const r = susAl(ortak, kullanilan);
     budama(kullanilan);
-    S_.modeliYaz(susAglari(r));
+    const aglar = susAglari(r);
+    // Masa ayağı: süsün altında, tablada yan yana (ayrı STL, gövde renginde)
+    const ayak = ortak.aski === "ayak" && r.zarf ? ayakAl(JSON.stringify(["ayak", r.zarf, ortak.T, ortak.H]), () => ayakKur(ortak, r)) : null;
+    if (ayak) {
+      const m = ag(ayak.geo, malz(ortak.renkGovde), "ayak");
+      m.position.set(0, r.kutu.min.y - 10 - AYAK.D / 2, 0);
+      aglar.push(m);
+    }
+    S_.modeliYaz(aglar);
     const boyut = S_.kutu.getSize(new THREE.Vector3());
-    const o = olcum(r.vGovde + r.vYazi, r.gYazi ? 1 : 0);
-    SON = { set: null, P: ortak, sus: [r], aktif: r, olcum: o, boyut };
+    const oSus = olcum(r.vGovde + r.vYazi, r.gYazi ? 1 : 0);
+    const oAyak = ayak ? olcum(ayak.hacim) : null;
+    const o = oAyak ? { kutleG: oSus.kutleG + oAyak.kutleG, sureSaat: oSus.sureSaat + oAyak.sureSaat } : oSus;
+    SON = { set: null, P: ortak, sus: [r], aktif: r, olcum: o, boyut, ayak, oAyak };
   } else {
     // Süsler kutuya sığacak genişlikte (en çok müşterinin seçtiği)
     const l = setTamamla(setListe()).slice(0, setAdet());
@@ -967,16 +1058,22 @@ function kur() {
       const S = SEKIL[P.sekil];
       while (W > 50 && (W > icX || susBoyTahmini(P, S, W) > icY)) W -= 1;
     }
-    const Pler = Pler0.map((P) => ({ ...P, W }));
-    const susler = Pler.map((P) => susAl(P, kullanilan));
-    budama(kullanilan);
-
-    // Bölme: en büyük süs + boşluk
-    let bx = 0, by = 0;
-    for (const r of susler) {
-      bx = Math.max(bx, r.kutu.max.x - r.kutu.min.x);
-      by = Math.max(by, r.kutu.max.y - r.kutu.min.y);
+    // Bölme: en büyük süs + boşluk. Tahmin tutmazsa (kutu > 236 mm) süsler küçülür.
+    let susler, bx, by;
+    for (;;) {
+      susler = Pler0.map((P) => susAl({ ...P, W }, kullanilan));
+      bx = 0;
+      by = 0;
+      for (const r of susler) {
+        bx = Math.max(bx, r.kutu.max.x - r.kutu.min.x);
+        by = Math.max(by, r.kutu.max.y - r.kutu.min.y);
+      }
+      const dx = sut * (bx + 2 * KUTU.bos) + (sut - 1) * KUTU.ara + 2 * KUTU.duvar;
+      const dy = sat * (by + 2 * KUTU.bos) + (sat - 1) * KUTU.ara + 2 * KUTU.duvar;
+      if ((dx <= KUTU.enCok && dy <= KUTU.enCok) || W <= 50) break;
+      W = Math.max(50, W - 2);
     }
+    budama(kullanilan);
     const cw = +(bx + 2 * KUTU.bos).toFixed(1), ch = +(by + 2 * KUTU.bos).toFixed(1);
     const Lx = sut * cw + (sut - 1) * KUTU.ara + 2 * KUTU.duvar;
     const Ly = sat * ch + (sat - 1) * KUTU.ara + 2 * KUTU.duvar;
@@ -1033,7 +1130,8 @@ function kur() {
   if (!S_.elleOynandi) S_.ortala();
 
   const den = SON.sus.map((r) => r.denetim);
-  const kapali = den.every((d) => d.birlesik.kapali) && (!SON.set || (SON.set.kutu.den.kapali && SON.set.kapak.den.kapali));
+  const kapali = den.every((d) => d.birlesik.kapali) && (!SON.set || (SON.set.kutu.den.kapali && SON.set.kapak.den.kapali)) &&
+    (!SON.ayak || SON.ayak.den.kapali);
   window.__ADJY_YB = {
     hazir: true,
     olcum: SON.olcum,
@@ -1045,6 +1143,7 @@ function kur() {
       susler: den.map((d) => ({ kapali: d.birlesik.kapali, kabuk: d.birlesik.kabuk })),
       kutu: SON.set ? { kapali: SON.set.kutu.den.kapali, kabuk: SON.set.kutu.den.kabuk } : null,
       kapak: SON.set ? { kapali: SON.set.kapak.den.kapali, kabuk: SON.set.kapak.den.kabuk } : null,
+      ayak: SON.ayak ? { kapali: SON.ayak.den.kapali, kabuk: SON.ayak.den.kabuk } : null,
     },
     set: SON.set ? {
       adet: SON.sus.length, aktif: setAktif(),
@@ -1069,9 +1168,10 @@ const RENK_AD = {
 };
 
 function olcuYazi() {
-  const b = SON.boyut;
   if (SON.set) return `Kutu ${SON.set.Lx.toFixed(0)} × ${SON.set.Ly.toFixed(0)} × ${SON.set.Hk.toFixed(0)} mm · ${SON.sus.length} süs`;
-  return `${b.x.toFixed(0)} × ${b.y.toFixed(0)} × ${b.z.toFixed(1)} mm`;
+  const r = SON.aktif, b = r.kutu.getSize(new THREE.Vector3());
+  const z = SON.P.T + (r.gYazi ? SON.P.H : 0);
+  return `${b.x.toFixed(0)} × ${b.y.toFixed(0)} × ${z.toFixed(1)} mm` + (SON.ayak ? ` · ayak ${SON.ayak.Bw} × ${AYAK.D} mm` : "");
 }
 
 function bilgiYaz() {
@@ -1081,12 +1181,12 @@ function bilgiYaz() {
   const sb = r.kutu.getSize(new THREE.Vector3());
   el("yb-olcu").textContent = set
     ? `${olcuYazi()} · süs ${sb.x.toFixed(0)} × ${sb.y.toFixed(0)} mm`
-    : `${SON.boyut.x.toFixed(0)} × ${SON.boyut.y.toFixed(0)} mm · ${(P.T + (r.gYazi ? P.H : 0)).toFixed(1)} mm kalınlık`;
+    : `${sb.x.toFixed(0)} × ${sb.y.toFixed(0)} mm · ${(P.T + (r.gYazi ? P.H : 0)).toFixed(1)} mm kalınlık` + (SON.ayak ? " · masa ayağıyla" : "");
   const uyarilar = [];
   const kucuk = SON.sus.findIndex((x) => x.gYazi && x.harfBoyu && x.harfBoyu < 4.5);
   if (kucuk >= 0) uyarilar.push(set ? `Süs ${kucuk + 1}: yazı küçük kaldı` : "Yazı küçük kaldı: süsü büyütün ya da yazıyı kısaltın");
   if (!set && !r.P.isim && !r.P.yil && r.P.motif === "yok") uyarilar.push("Yazı yok: süs düz basılır");
-  if (SON.sus.some((x) => x.P.motif === "logo") && !LOGO.tuval) uyarilar.push(LOGO.resim ? "Logoda şekil seçilemedi" : "Logo yükleyin");
+  if (SON.sus.some((x) => x.P.motif === "logo") && !LOGO.tuval) uyarilar.push(LOGO.resim ? "Logoda şekil seçilemedi" : "Logonuzu yükleyin; şimdilik baş harf");
   if (set && set.W < set.Wistenen) uyarilar.push(`Kutuya sığsın diye süsler ${set.W} mm`);
   const u = el("yb-uyari");
   u.hidden = !uyarilar.length;
@@ -1116,6 +1216,11 @@ function bilgiYaz() {
       ["Kapak", `${set.oKapak.kutleG.toFixed(1)} g · ${sureYaz(set.oKapak.sureSaat)}`],
     );
   }
+  if (SON.ayak) {
+    satir.push(["Masa ayağı", `${SON.ayak.Bw} × ${AYAK.D} × ${SON.ayak.H.toFixed(1)} mm, yuva ${(P.T + P.H + 0.5).toFixed(1)} mm geniş, ${SON.ayak.gom.toFixed(1)} mm derin · ${SON.oAyak.kutleG.toFixed(1)} g · ${SON.ayak.den.kapali ? "kapalı" : "AÇIK"}, ${SON.ayak.den.kabuk} kabuk`]);
+  }
+  const tl = tablalar();
+  if (tl.length > 1) satir.push(["Süs tablası", `${tl.length} tabla (her biri ≤ ${TABLA} mm)`]);
   satir.push(["Filament (PLA)", `${o.kutleG.toFixed(1)} g`], ["Baskı süresi ≈", sureYaz(o.sureSaat)]);
   tabloYaz(el("yb-tablo"), satir);
 }
@@ -1126,43 +1231,70 @@ function onEk() {
   const P = SON.aktif.P;
   return `SUS_${P.sekil}_${dosyaAdi(P.isim || "yazisiz")}_${Math.round(P.W)}mm`;
 }
-/** Süslerin baskı tablası: ızgara, 6 mm aralık, tabla ortalı (tekte yerinde) */
-function susTablasi() {
+/**
+ * Süslerin baskı tablaları: ızgara, 6 mm aralık, tabla ortalı (tekte
+ * yerinde). Hepsi 240 mm'ye sığmazsa süsler birden çok tablaya bölünür
+ * (her tabla ayrı STL). [[{ i, x, y }]] döner.
+ */
+const TABLA = 240;
+function tablalar() {
   const l = SON.sus;
-  if (l.length === 1) return [[0, 0]];
-  const sut = Math.ceil(Math.sqrt(l.length));
-  const sat = Math.ceil(l.length / sut);
+  if (l.length === 1) return [[{ i: 0, x: 0, y: 0 }]];
   let bx = 0, by = 0;
   for (const r of l) { bx = Math.max(bx, r.kutu.max.x - r.kutu.min.x); by = Math.max(by, r.kutu.max.y - r.kutu.min.y); }
-  return l.map((r, i) => {
-    const c = i % sut, s = Math.floor(i / sut);
-    const x = (c - (sut - 1) / 2) * (bx + 6), y = ((sat - 1) / 2 - s) * (by + 6);
-    return [x - (r.kutu.min.x + r.kutu.max.x) / 2, y - (r.kutu.min.y + r.kutu.max.y) / 2];
-  });
+  const enX = Math.max(1, Math.floor((TABLA + 6) / (bx + 6))); // tablada en çok sütun
+  const enY = Math.max(1, Math.floor((TABLA + 6) / (by + 6))); // en çok satır
+  const sigar = enX * enY;
+  const sonuc = [];
+  for (let b = 0; b < l.length; b += sigar) {
+    const grup = l.slice(b, b + sigar);
+    let sut = Math.min(enX, Math.ceil(Math.sqrt(grup.length)));
+    if (Math.ceil(grup.length / sut) > enY) sut = enX;
+    const sat = Math.ceil(grup.length / sut);
+    sonuc.push(grup.map((r, j) => {
+      const c = j % sut, s = Math.floor(j / sut);
+      const x = (c - (sut - 1) / 2) * (bx + 6), y = ((sat - 1) / 2 - s) * (by + 6);
+      return { i: b + j, x: x - (r.kutu.min.x + r.kutu.max.x) / 2, y: y - (r.kutu.min.y + r.kutu.max.y) / 2 };
+    }));
+  }
+  return sonuc;
 }
+/** Tabla başına taşınmış geometriler: [[geo]] (boşlar atılır) */
 function tasinmis(geos) {
-  const yer = susTablasi();
-  return geos.map((g, i) => {
-    if (!g) return null;
-    const k = g.clone();
-    k.translate(yer[i][0], yer[i][1], 0);
+  return tablalar().map((t) => t.map(({ i, x, y }) => {
+    if (!geos[i]) return null;
+    const k = geos[i].clone();
+    k.translate(x, y, 0);
     return k;
-  }).filter(Boolean);
+  }).filter(Boolean));
+}
+/** Tablalar ayrı dosya: tek tablada ad aynen, çokta _tabla1, _tabla2… */
+function tablaIndir(tablalarGeo, baslik, ad) {
+  tablalarGeo.forEach((g, t) => {
+    if (!g.length) return;
+    const ek = tablalarGeo.length > 1 ? `_tabla${t + 1}` : "";
+    indir(stl(g, baslik), ad.replace(/\.stl$/, `${ek}.stl`), "model/stl");
+  });
 }
 el("yb-stl-govde").addEventListener("click", () => {
   if (!SON) return;
   const ad = SON.set ? "govdeler" : `govde_${SON.aktif.P.renkGovde}`;
-  indir(stl(tasinmis(SON.sus.map((r) => r.gGovde)), onEk() + " govde"), `${onEk()}_1_${ad}.stl`, "model/stl");
+  tablaIndir(tasinmis(SON.sus.map((r) => r.gGovde)), onEk() + " govde", `${onEk()}_1_${ad}.stl`);
 });
 el("yb-stl-yazi").addEventListener("click", () => {
   if (!SON || !SON.sus.some((r) => r.gYazi)) return;
   const ad = SON.set ? "yazilar" : `yazi_${SON.aktif.P.renkYazi}`;
-  indir(stl(tasinmis(SON.sus.map((r) => r.gYazi)), onEk() + " yazi"), `${onEk()}_2_${ad}.stl`, "model/stl");
+  tablaIndir(tasinmis(SON.sus.map((r) => r.gYazi)), onEk() + " yazi", `${onEk()}_2_${ad}.stl`);
 });
 el("yb-stl-tek").addEventListener("click", () => {
   if (!SON) return;
-  const g = tasinmis(SON.sus.map((r) => r.gGovde)).concat(tasinmis(SON.sus.map((r) => r.gYazi)));
-  indir(stl(g, onEk() + " tek renk"), `${onEk()}_tek_parca.stl`, "model/stl");
+  const yazi = tasinmis(SON.sus.map((r) => r.gYazi));
+  const g = tasinmis(SON.sus.map((r) => r.gGovde)).map((t, i) => t.concat(yazi[i]));
+  tablaIndir(g, onEk() + " tek renk", `${onEk()}_tek_parca.stl`);
+});
+el("yb-stl-ayak").addEventListener("click", () => {
+  if (!SON || !SON.ayak) return;
+  indir(stl([SON.ayak.geo], onEk() + " ayak"), `${onEk()}_5_masa_ayagi_${SON.P.renkGovde}.stl`, "model/stl");
 });
 el("yb-stl-kutu").addEventListener("click", () => {
   if (!SON || !SON.set) return;
@@ -1224,11 +1356,11 @@ const HAZIR = {
     OGE("rozet", "PATİ • 2027", "", "pati", "kahve", "beyaz"),
   ]),
   cift2: SETP([
-    OGE("madalyon", "ELİF", "2027", "kar", "kirmizi", "krem"),
-    OGE("madalyon", "MERT", "2027", "kar", "kirmizi", "krem"),
-  ], { "yb-kutu-renk": "kirmizi", "yb-boyut": 90 }),
+    OGE("madalyon", "ELİF", "2027", "kar", "murdum", "altin"),
+    OGE("madalyon", "MERT", "2027", "kar", "murdum", "altin"),
+  ], { "yb-kutu-renk": "murdum", "yb-boyut": 90 }),
   kurumsal4: SETP([0, 1, 2, 3].map(() => OGE("madalyon", "FİRMA ADI", "2027", "logo", "lacivert", "krem")), { "yb-kutu-renk": "lacivert" }),
-  aile: { ...TEK, "yb-sekil": "top", "yb-motif": "kar", "yb-isim": "Yılmaz Ailesi", "yb-yil": "2027", "yb-yazi-tipi": "elyazisi", "yb-boyut": 85, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "altin", "yb-kenar": true, "yb-aski": "halka" },
+  aile: { ...TEK, "yb-sekil": "kemer", "yb-motif": "kar", "yb-isim": "Yılmaz Ailesi", "yb-yil": "2027", "yb-yazi-tipi": "elyazisi", "yb-boyut": 95, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "altin", "yb-kenar": true, "yb-aski": "halka" },
   bebek: { ...TEK, "yb-sekil": "yildiz", "yb-motif": "yok", "yb-isim": "Defne", "yb-yil": "İlk yılbaşım", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 90, "yb-renk-govde": "beyaz", "yb-renk-yazi": "pembe", "yb-kenar": true, "yb-aski": "halka" },
   cam: { ...TEK, "yb-sekil": "agac", "yb-motif": "yildiz", "yb-isim": "Mutlu Yıllar", "yb-yil": "2027", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 85, "yb-renk-govde": "yesil", "yb-renk-yazi": "altin", "yb-kenar": false, "yb-aski": "halka" },
   ask: { ...TEK, "yb-sekil": "kalp", "yb-motif": "yok", "yb-isim": "Ece & Can", "yb-yil": "2027", "yb-yazi-tipi": "elyazisi", "yb-boyut": 80, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
@@ -1284,7 +1416,7 @@ formBagla((t) => {
   if (t && t.closest && !t.closest("[data-hazir]") && ["yb-sekil", "yb-isim", "yb-yil", "yb-motif"].includes(t.id)) {
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.remove("on"));
   }
-  if (t && ["yb-sekil", "yb-boyut"].includes(t.id) && !setAcik()) S_.elleOynandi = false;
+  if (t && ["yb-sekil", "yb-boyut", "yb-aski"].includes(t.id) && !setAcik()) S_.elleOynandi = false;
   S_.yenile?.();
 });
 sayac();

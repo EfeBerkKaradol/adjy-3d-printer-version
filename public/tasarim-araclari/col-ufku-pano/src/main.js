@@ -45,6 +45,7 @@ function oku() {
     tohum: Math.round(clamp(sayi("cu-tohum", 7), 1, 99)),
     ay: el("cu-ay").value,
     gezgin: el("cu-gezgin").checked,
+    ayYer: { x: sayi("cu-ay-x", 0), y: sayi("cu-ay-y", 0), s: sayi("cu-ay-s", 100) / 100 },
     palet: el("cu-palet").value,
     T0: clamp(sayi("cu-taban", 1.6), 1.2, 3),
     adim: clamp(sayi("cu-adim", 1), 0.6, 2),
@@ -65,6 +66,99 @@ function sekilYolu(c, P) {
     c.closePath();
   } else yuvarlakKutu(c, -W / 2, -H / 2, W, H, 4);
   c.fill();
+}
+
+// ---------------------------------------------------------------- AY YERİ (2B)
+/** Panonun iç alanında mı (çerçeve + pay kadar içeride); şekiller dışbükey */
+function icindeMi(P, e) {
+  const R = P.W / 2 - e;
+  if (P.bicim === "daire") return (x, y) => x * x + y * y <= R * R;
+  const a = P.W / 2 - e, alt = -P.H / 2 + e;
+  if (P.bicim === "kemer") {
+    const y0 = P.H / 2 - P.W / 2;
+    return (x, y) => Math.abs(x) <= a && y >= alt && (y <= y0 || x * x + (y - y0) ** 2 <= R * R);
+  }
+  return (x, y) => Math.abs(x) <= a && Math.abs(y) <= P.H / 2 - e;
+}
+
+/**
+ * Ayların yeri: varsayılan (0 mm, %100) eski yerleşimin aynısı. Kaydırma ve
+ * boyut, diskler panonun iç alanında ve büyük ayın ortası ilk sırtın üstünde
+ * (kumun arkasında kaybolmasın) kalacak kadar sınırlanır.
+ */
+function ayYeri(P, S) {
+  if (P.ay === "yok") return null;
+  const kisa = Math.min(P.W, P.H);
+  const yOrta = P.bicim === "daire" ? P.W * 0.22
+    : P.bicim === "kemer" ? clamp(P.H * 0.5 - P.W * 0.42, P.H * 0.22, P.H * 0.31)
+    : P.H * 0.31;
+  const d0 = [{ x: P.W * 0.1, y: yOrta, r: kisa * 0.115 }];
+  if (P.ay === "cift") d0.push({ x: P.W * 0.1 + kisa * 0.17, y: yOrta + kisa * 0.1, r: kisa * 0.05 });
+  // Grubun kutusu; ölçek kutunun ortasına göre
+  const x0 = Math.min(...d0.map((d) => d.x - d.r)), x1 = Math.max(...d0.map((d) => d.x + d.r));
+  const y0 = Math.min(...d0.map((d) => d.y - d.r)), y1 = Math.max(...d0.map((d) => d.y + d.r));
+  const bx = (x0 + x1) / 2, by = (y0 + y1) / 2;
+  const yap = (cx, cy, s) => d0.map((d) => ({ x: cx + (d.x - bx) * s, y: cy + (d.y - by) * s, r: d.r * s }));
+  const kutu = (cx, cy, s) => ({ cx, cy, w: (x1 - x0) * s, h: (y1 - y0) * s });
+  const { x, y } = P.ayYer;
+  let s = clamp(P.ayYer.s, 0.4, 2.5);
+  if (Math.abs(x) < 0.05 && Math.abs(y) < 0.05 && Math.abs(s - 1) < 0.005) {
+    return { diskler: yap(bx, by, 1), kutu: kutu(bx, by, 1), etkin: { x: 0, y: 0, s: 1 } };
+  }
+  const ic = icindeMi(P, (P.cerceve ? CERCEVE : 0) + 1.2 + 0.4);
+  const sigar = (cx, cy, s) => yap(cx, cy, s).every((d, i) => {
+    if (i === 0 && d.y < S.y(1, d.x) + 1) return false;
+    // Büyük ay bütünüyle içeride; küçük ay (bugünkü gibi) kenarda biraz kırpılabilir
+    const r = i === 0 ? d.r : d.r * 0.5;
+    for (let j = 0; j < 24; j++) {
+      const a = (j / 24) * Math.PI * 2;
+      if (!ic(d.x + r * Math.cos(a), d.y + r * Math.sin(a))) return false;
+    }
+    return true;
+  });
+  // Önce boyut: grup varsayılan yerine sığmalı; sonra kaydırma oradan hedefe doğru kısılır
+  while (s > 0.4 && !sigar(bx, by, s)) s = Math.max(0.4, s * 0.97);
+  // a noktasından b'ye doğru sığan en uzak nokta; sınıra dayanınca kenar boyunca kayar
+  const kis = (a, b) => {
+    if (sigar(b[0], b[1], s)) return b;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 24; i++) {
+      const t = (lo + hi) / 2;
+      if (sigar(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, s)) lo = t; else hi = t;
+    }
+    return [a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo];
+  };
+  const hx = bx + x, hy = by + y;
+  let q = kis([bx, by], [hx, hy]);
+  q = kis(q, [hx, q[1]]);
+  q = kis(q, [q[0], hy]);
+  const [cx, cy] = q;
+  return { diskler: yap(cx, cy, s), kutu: kutu(cx, cy, s), etkin: { x: cx - bx, y: cy - by, s } };
+}
+
+/** Düzenleyicinin alanları etkin (sınırlanmış) değerle eşitlenir; olay tetiklenmez */
+function ayEsitle(Y) {
+  if (!Y) return;
+  const e = Y.etkin;
+  for (const [id, v] of [["cu-ay-x", +e.x.toFixed(1)], ["cu-ay-y", +e.y.toFixed(1)], ["cu-ay-s", Math.round(e.s * 100)]]) {
+    if (Math.abs(sayi(id, 0) - v) > 0.051) el(id).value = String(v);
+  }
+}
+
+/** 2B düzenleyici için panonun yüzü (mm, pano ortası orijin, +Y yukarı) */
+function yerlesimVer(P, Y) {
+  const { W, H } = P;
+  const k = [];
+  if (P.bicim === "daire") {
+    for (let i = 0; i < 48; i++) k.push([(W / 2) * Math.cos((i / 48) * Math.PI * 2), (W / 2) * Math.sin((i / 48) * Math.PI * 2)]);
+  } else if (P.bicim === "kemer") {
+    const y0 = H / 2 - W / 2;
+    k.push([-W / 2, -H / 2], [W / 2, -H / 2]);
+    for (let i = 0; i <= 24; i++) k.push([(W / 2) * Math.cos((i / 24) * Math.PI), y0 + (W / 2) * Math.sin((i / 24) * Math.PI)]);
+  } else {
+    k.push([-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]);
+  }
+  return { w: W, h: H, kontur: k, ogeler: { ay: Y ? { kutu: Y.kutu } : null } };
 }
 
 /** Sırt çizgileri: her kat için x boyunca yükseklik; k. kat (k−1).'nin en az ARA altında */
@@ -174,20 +268,14 @@ function kur() {
     katlar.push(m);
   }
 
-  // Aylar: gökte, ilk kum katının arkasında
+  // Aylar: gökte, ilk kum katının arkasında (yer ve boyut 2B düzenleyiciden)
+  const AY = ayYeri(P, S);
+  ayEsitle(AY);
   const ay = maske(gen, yuk, px, (c) => {
-    if (P.ay === "yok") return;
-    // Gökte, ilk sırtın üstünde kalacak yükseklikte; ölçü kısa kenara göre
-    const kisa = Math.min(P.W, P.H);
-    const yOrta = P.bicim === "daire" ? P.W * 0.22
-      : P.bicim === "kemer" ? clamp(P.H * 0.5 - P.W * 0.42, P.H * 0.22, P.H * 0.31)
-      : P.H * 0.31;
-    c.beginPath();
-    c.arc(P.W * 0.1, yOrta, kisa * 0.115, 0, Math.PI * 2);
-    c.fill();
-    if (P.ay === "cift") {
+    if (!AY) return;
+    for (const d of AY.diskler) {
       c.beginPath();
-      c.arc(P.W * 0.1 + kisa * 0.17, yOrta + kisa * 0.1, kisa * 0.05, 0, Math.PI * 2);
+      c.arc(d.x, d.y, d.r, 0, Math.PI * 2);
       c.fill();
     }
   });
@@ -226,8 +314,10 @@ function kur() {
 
   bilgiYaz();
   if (!S_.elleOynandi) S_.ortala();
+  const yerlesim = yerlesimVer(P, AY);
   window.__ADJY_CU = {
     hazir: true,
+    yerlesim: () => yerlesim,
     olcum: o,
     olcu: `${boyut.x.toFixed(0)} × ${boyut.y.toFixed(0)} × ${boyut.z.toFixed(1)} mm`,
   };
@@ -280,11 +370,13 @@ el("cu-csv").addEventListener("click", () => {
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
+// Hazır panolar ayları varsayılan yerine ve boyuna döndürür
+const AY_SIFIR = { "cu-ay-x": 0, "cu-ay-y": 0, "cu-ay-s": 100 };
 const HAZIR = {
-  ikiay: { "cu-bicim": "kemer", "cu-gen": 130, "cu-yuk": 180, "cu-katman": 5, "cu-dalga": 60, "cu-tohum": 7, "cu-ay": "cift", "cu-gezgin": false, "cu-cerceve": true, "cu-palet": "gunbatimi", "cu-aski": true },
-  gece: { "cu-bicim": "dikdortgen", "cu-gen": 180, "cu-yuk": 120, "cu-katman": 6, "cu-dalga": 70, "cu-tohum": 23, "cu-ay": "cift", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "gece", "cu-aski": true },
-  baharat: { "cu-bicim": "daire", "cu-gen": 150, "cu-yuk": 150, "cu-katman": 6, "cu-dalga": 80, "cu-tohum": 41, "cu-ay": "tek", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "baharat", "cu-aski": true },
-  sessiz: { "cu-bicim": "dikdortgen", "cu-gen": 120, "cu-yuk": 160, "cu-katman": 4, "cu-dalga": 40, "cu-tohum": 64, "cu-ay": "yok", "cu-gezgin": false, "cu-cerceve": false, "cu-palet": "kemik", "cu-aski": true },
+  ikiay: { "cu-bicim": "kemer", "cu-gen": 130, "cu-yuk": 180, "cu-katman": 5, "cu-dalga": 60, "cu-tohum": 7, "cu-ay": "cift", "cu-gezgin": false, "cu-cerceve": true, "cu-palet": "gunbatimi", "cu-aski": true, ...AY_SIFIR },
+  gece: { "cu-bicim": "dikdortgen", "cu-gen": 180, "cu-yuk": 120, "cu-katman": 6, "cu-dalga": 70, "cu-tohum": 23, "cu-ay": "cift", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "gece", "cu-aski": true, ...AY_SIFIR },
+  baharat: { "cu-bicim": "daire", "cu-gen": 150, "cu-yuk": 150, "cu-katman": 6, "cu-dalga": 80, "cu-tohum": 41, "cu-ay": "tek", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "baharat", "cu-aski": true, ...AY_SIFIR },
+  sessiz: { "cu-bicim": "dikdortgen", "cu-gen": 120, "cu-yuk": 160, "cu-katman": 4, "cu-dalga": 40, "cu-tohum": 64, "cu-ay": "yok", "cu-gezgin": false, "cu-cerceve": false, "cu-palet": "kemik", "cu-aski": true, ...AY_SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

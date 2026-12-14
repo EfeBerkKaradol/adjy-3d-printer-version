@@ -1,6 +1,29 @@
 /* Fotoğraflı hediye kutusu — mağaza köprüsü ayarı (bkz. ../_adjy/kopru.js) */
 (function () {
   function d() { return window.__ADJY_FK; }
+  function kutu(ad) {
+    return function () {
+      var y = d() && d().yerlesim && d().yerlesim();
+      return y && y.ogeler[ad] ? y.ogeler[ad].kutu : null;
+    };
+  }
+  // Fotoğraf kutusu büyüdükçe yüz (tuval ölçeği) de büyür: sürüklerken sabit
+  // kalsın, yoksa ölçek fareyle birlikte kayar.
+  function donukYuz(hesap) {
+    var basili = false, donuk = null;
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target && e.target.closest && e.target.closest(".adjy-y2-tuval")) basili = true;
+    }, true);
+    ["pointerup", "pointercancel"].forEach(function (t) {
+      document.addEventListener(t, function () { basili = false; donuk = null; }, true);
+    });
+    return function () {
+      if (basili && donuk) return donuk;
+      var y = hesap();
+      if (basili) donuk = y;
+      return y;
+    };
+  }
 
   window.ADJY_ARAC = {
     id: "foto-kutu",
@@ -25,7 +48,22 @@
       ".param-row:has(#fk-kenarlik)",
       ".param-row:has(#fk-parlak)",
       ".param-row:has(#fk-kontrast)",
+      // Kaydırma düzenleyicide sürüklenerek yapılır; kaydırıcılar yedek
+      "#fk-kx-satir",
+      "#fk-ky-satir",
     ],
+    // 2B yerleşim: fotoğrafı kapakta sürükleyip kaydırma, köşeden yakınlaştırma
+    yerlesim2b: {
+      adim: "Fotoğraf",
+      baslik: "Fotoğrafı sürükleyin, köşeden büyütün",
+      yuz: donukYuz(function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, kontur: y.kontur, guvenli: y.guvenli } : null;
+      }),
+      ogeler: [
+        { id: "foto", ad: "Fotoğraf", x: "fk-foto-x", y: "fk-foto-y", s: "fk-zoom", kutu: kutu("foto"), metin: "Fotoğraf" },
+      ],
+    },
     kutularHep: false,
     etiketler: { "fk-foto": "Fotoğraf" },
 

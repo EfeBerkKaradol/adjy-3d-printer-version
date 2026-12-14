@@ -49,6 +49,8 @@ function oku() {
     renkGunes: el("ns-renk-gunes").value,
     renkPalmiye: el("ns-renk-palmiye").value,
     renkYazi: el("ns-renk-yazi").value,
+    renkLogo: el("ns-renk-logo").value,
+    logo: LOGO.tuval,
     T: clamp(sayi("ns-kalin", 2.4), 1.6, 4),
     kab: clamp(sayi("ns-kabartma", 1.6), 0.8, 3),
     px: clamp(sayi("ns-px", 7), 5, 10),
@@ -56,6 +58,7 @@ function oku() {
       isim: yerOku("ns-isim"),
       alt: yerOku("ns-alt"),
       gunes: yerOku("ns-gunes"),
+      logo: yerOku("ns-logo"),
     },
   };
 }
@@ -75,7 +78,7 @@ const guvenliYari = (P) => {
 };
 /** Alanlar etkin (sığdırılmış) değerle eşitlenir; olay tetiklenmez */
 function yerEsitle(ogeler) {
-  for (const [ad, on] of [["isim", "ns-isim"], ["alt", "ns-alt"], ["gunes", "ns-gunes"]]) {
+  for (const [ad, on] of [["isim", "ns-isim"], ["alt", "ns-alt"], ["gunes", "ns-gunes"], ["logo", "ns-logo"]]) {
     const v = ogeler[ad];
     if (!v) continue;
     for (const [id, d] of [[`${on}-x`, +v.etkin.x.toFixed(1)], [`${on}-y`, +v.etkin.y.toFixed(1)], [`${on}-s`, Math.round(v.etkin.s * 100)]]) {
@@ -205,6 +208,93 @@ function palmiyeCiz(c, x0, y0, h, yon) {
   c.fill();
 }
 
+// ---------------------------------------------------------------- LOGO
+/**
+ * Müşterinin logosu: küçültülür, eşiklenir (şeffaf PNG'de saydam olmayan
+ * yerler, ötekilerde Otsu eşiğinden koyu yerler; "Açık yerler kabarsın"
+ * ile açık yerler). Sonuç beyaz + alfa tuval, mürekkebin kutusuna kırpılmış.
+ * Logo yazı kabartmasıyla aynı yükseklikte, kendi renginde basılır.
+ * Dosya köprüyle siparişe eklenir; atölyede aynı girişe geri yüklenir.
+ */
+const LOGO = { resim: null, tuval: null, ad: "" };
+function logoEsikle() {
+  const img = LOGO.resim;
+  LOGO.tuval = null;
+  if (!img) return;
+  const enBoy = 480;
+  const w0 = img.naturalWidth || img.width || enBoy, h0 = img.naturalHeight || img.height || enBoy;
+  const k = Math.min(1, enBoy / Math.max(w0, h0));
+  const w = Math.max(8, Math.round(w0 * k)), h = Math.max(8, Math.round(h0 * k));
+  const kaynak = document.createElement("canvas");
+  kaynak.width = w;
+  kaynak.height = h;
+  const kc = kaynak.getContext("2d", { willReadFrequently: true });
+  kc.drawImage(img, 0, 0, w, h);
+  const d = kc.getImageData(0, 0, w, h).data;
+  const hist = new Array(256).fill(0);
+  let saydam = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) { saydam++; continue; }
+    hist[Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2])]++;
+    n++;
+  }
+  let top = 0;
+  for (let t = 0; t < 256; t++) top += t * hist[t];
+  let sB = 0, wB = 0, en = 0, otsu = 128;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t];
+    if (!wB) continue;
+    const wF = n - wB;
+    if (!wF) break;
+    sB += t * hist[t];
+    const fark = sB / wB - (top - sB) / wF;
+    const v = wB * wF * fark * fark;
+    if (v > en) { en = v; otsu = t; }
+  }
+  const esik = clamp(otsu + (sayi("ns-logo-esik", 50) - 50) * 2.4, 8, 247);
+  const ters = el("ns-logo-ters").checked;
+  const seffaf = saydam > w * h * 0.08;
+  const cikti = kc.createImageData(w, h);
+  let x0 = w, x1 = -1, y0 = h, y1 = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const L = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      const dolu = d[i + 3] >= 128;
+      const murekkep = ters ? dolu && L > esik + 0.5 : seffaf ? dolu : dolu && L <= esik + 0.5;
+      cikti.data[i] = cikti.data[i + 1] = cikti.data[i + 2] = 255;
+      cikti.data[i + 3] = murekkep ? 255 : 0;
+      if (murekkep) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+  }
+  if (x1 < 0) return;
+  kc.putImageData(cikti, 0, 0);
+  const t = document.createElement("canvas");
+  t.width = x1 - x0 + 1;
+  t.height = y1 - y0 + 1;
+  t.getContext("2d").drawImage(kaynak, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
+  LOGO.tuval = t;
+}
+
+/** Logonun otomatik boyu (ölçek 1): en çok 0,2 H yüksek, 0,4 W geniş */
+function logoTaban(P) {
+  const a = P.logo.width / P.logo.height;
+  const h = Math.min(P.H * 0.2, (P.W * 0.4) / a);
+  return { a, h };
+}
+/** Logonun yeri: otomatik güvenli alanın üst ortası (yazının üstü); taşmaz */
+function logoYeri(P, [gx, gy]) {
+  if (!P.logo) return null;
+  const { a, h } = logoTaban(P);
+  const y = P.yer.logo;
+  const tabanY = gy - h / 2 - 0.5;
+  const s = Math.max(0.05, Math.min(y.s, (2 * gx) / (h * a), (2 * gy) / h));
+  const w1 = h * a * s, h1 = h * s;
+  const cx = clamp(y.x, -gx + w1 / 2, gx - w1 / 2);
+  const cy = clamp(tabanY + y.y, -gy + h1 / 2, gy - h1 / 2);
+  return { cx, cy, w: w1, h: h1, kutu: { cx, cy, w: w1, h: h1 }, etkin: { x: cx, y: cy - tabanY, s } };
+}
+
 /** Masa ayağı: eğik yarıklı takoz. Kesit (derinlik, yükseklik), boy X boyunca. */
 function ayakKur(P) {
   const { derin: D, yuk: Y, egim } = AYAK;
@@ -237,7 +327,7 @@ const S_ = sahneKur({ tuval: el("ns-tuval"), kutu: document.querySelector(".yb-s
 S_.bakis.set(-0.1, -0.62, 0.95);
 const mat = {
   zemin: malzeme(RENK.gece), gunes: malzeme(RENK.turuncu), palmiye: malzeme(RENK.siyah),
-  yazi: malzeme(RENK.pembe), ayak: malzeme(RENK.gece),
+  yazi: malzeme(RENK.pembe), logo: malzeme(RENK.sari), ayak: malzeme(RENK.gece),
 };
 let SON = null;
 
@@ -266,7 +356,14 @@ function kur() {
   const yer = {};
   const yazi = maske(gen, yuk, px, (c) => {
     const tek = !P.alt;
-    const a = yaziYerles(c, P.isim, [0, tek ? 0 : P.H * 0.08, P.W * 0.74, P.H * (tek ? 0.5 : 0.42)], tip, 0.5, P.yer.isim, gy_);
+    let yc = tek ? 0 : P.H * 0.08, yh = P.H * (tek ? 0.5 : 0.42);
+    if (P.logo) {
+      // Logo varsa üst ortada durur: yazının kutusu logonun altında biter
+      const sinir = gy_[1] - logoTaban(P).h - 2;
+      const alt = yc - yh / 2;
+      if (yc + yh / 2 > sinir) { yh = sinir - alt; yc = (sinir + alt) / 2; }
+    }
+    const a = yaziYerles(c, P.isim, [0, yc, P.W * 0.74, yh], tip, 0.5, P.yer.isim, gy_);
     const b = yaziYerles(c, P.alt, [0, -P.H * 0.31, P.W * 0.6, P.H * 0.12], YAZI_TIPI.retro, 0.4, P.yer.alt, gy_);
     for (const [ad, r] of [["isim", a], ["alt", b]]) {
       if (!r) continue;
@@ -277,6 +374,26 @@ function kur() {
   maskeBirlestir(yazi, icAlan, "destination-in");
   const yaziCevresi = genislet(maskeKopya(yazi), 0.9);
 
+  // Logo: yazıyla aynı katta, kendi renginde; yazıyla çakışırsa yazı kalır
+  const lY = logoYeri(P, gy_);
+  let logo = null, logoCevresi = null;
+  if (lY) {
+    yer.logo = { kutu: lY.kutu, etkin: lY.etkin };
+    logo = maske(gen, yuk, px, (c) => {
+      c.save();
+      c.translate(lY.cx, lY.cy);
+      c.scale(1, -1); // tuval mm'de ters; logo düz dursun
+      c.imageSmoothingQuality = "high";
+      c.drawImage(P.logo, -lY.w / 2, -lY.h / 2, lY.w, lY.h);
+      c.restore();
+    });
+    maskeBirlestir(logo, icAlan, "destination-in");
+    maskeBirlestir(logo, yaziCevresi, "destination-out");
+    genislet(asindir(logo, 0.3), 0.3); // basılamayacak kıl payı uçlar gider
+    if (maskeDoluMu(logo)) logoCevresi = genislet(maskeKopya(logo), 0.9);
+    else logo = null;
+  }
+
   // Palmiyeler
   const palmiye = maske(gen, yuk, px, (c) => {
     const h = P.H * 0.86;
@@ -286,6 +403,7 @@ function kur() {
   });
   maskeBirlestir(palmiye, icAlan, "destination-in");
   maskeBirlestir(palmiye, yaziCevresi, "destination-out");
+  if (logoCevresi) maskeBirlestir(palmiye, logoCevresi, "destination-out");
   // Yazı palmiyenin üstüne kaydırılınca kesikte kıl payı uçlar kalır; açma ile temizlenir
   genislet(asindir(palmiye, 0.35), 0.35);
 
@@ -296,6 +414,7 @@ function kur() {
   const gunes = maske(gen, yuk, px, (c) => { if (P.gunes) gunesCiz(c, P, gY); });
   maskeBirlestir(gunes, icAlan, "destination-in");
   maskeBirlestir(gunes, yaziCevresi, "destination-out");
+  if (logoCevresi) maskeBirlestir(gunes, logoCevresi, "destination-out");
   maskeBirlestir(gunes, genislet(maskeKopya(palmiye), 0.5), "destination-out");
 
   // Neon çerçeve: yazı renginde, kenar boyunca
@@ -309,6 +428,7 @@ function kur() {
   const gGunes = maskeDoluMu(gunes) ? maskedenKati(gunes, 0.8, P.T) : null;
   const gPalmiye = maskeDoluMu(palmiye) ? pahliKati(palmiye, 1.2, P.T, 0.3, 2) : null;
   const gYazi = maskeDoluMu(yazi) ? pahliKati(yazi, P.kab, P.T, Math.min(0.4, P.kab * 0.4), 2) : null;
+  const gLogo = logo ? pahliKati(logo, P.kab, P.T, Math.min(0.4, P.kab * 0.4), 2) : null;
   const gAyak = P.durus === "ayak" ? ayakKur(P) : null;
 
   mat.zemin.color.setHex(RENK[P.renkZemin] ?? RENK.gece);
@@ -316,17 +436,19 @@ function kur() {
   mat.gunes.color.setHex(RENK[P.renkGunes] ?? RENK.turuncu);
   mat.palmiye.color.setHex(RENK[P.renkPalmiye] ?? RENK.siyah);
   mat.yazi.color.setHex(RENK[P.renkYazi] ?? RENK.pembe);
+  mat.logo.color.setHex(RENK[P.renkLogo] ?? RENK.sari);
   const aglar = [ag(gZemin, mat.zemin, "levha")];
   if (gGunes) aglar.push(ag(gGunes, mat.gunes, "gunes"));
   if (gPalmiye) aglar.push(ag(gPalmiye, mat.palmiye, "palmiye"));
   if (gYazi) aglar.push(ag(gYazi, mat.yazi, "yazi"));
+  if (gLogo) aglar.push(ag(gLogo, mat.logo, "logo"));
   if (gAyak) aglar.push(ag(gAyak, mat.ayak, "ayak"));
   S_.modeliYaz(aglar);
 
-  const v = { zemin: hacim(gZemin), gunes: hacim(gGunes), palmiye: hacim(gPalmiye), yazi: hacim(gYazi), ayak: hacim(gAyak) };
-  const renkSayisi = new Set([P.renkZemin, gGunes && P.renkGunes, gPalmiye && P.renkPalmiye, gYazi && P.renkYazi].filter(Boolean)).size;
-  const o = olcum(v.zemin + v.gunes + v.palmiye + v.yazi + v.ayak, renkSayisi - 1);
-  SON = { P, gZemin, gGunes, gPalmiye, gYazi, gAyak, v, olcum: o, renkSayisi, harfBoyu: Number.isFinite(harfBoyu) ? harfBoyu : 0 };
+  const v = { zemin: hacim(gZemin), gunes: hacim(gGunes), palmiye: hacim(gPalmiye), yazi: hacim(gYazi), logo: hacim(gLogo), ayak: hacim(gAyak) };
+  const renkSayisi = new Set([P.renkZemin, gGunes && P.renkGunes, gPalmiye && P.renkPalmiye, gYazi && P.renkYazi, gLogo && P.renkLogo].filter(Boolean)).size;
+  const o = olcum(v.zemin + v.gunes + v.palmiye + v.yazi + v.logo + v.ayak, renkSayisi - 1);
+  SON = { P, gZemin, gGunes, gPalmiye, gYazi, gLogo, gAyak, v, olcum: o, renkSayisi, harfBoyu: Number.isFinite(harfBoyu) ? harfBoyu : 0 };
 
   bilgiYaz();
   if (!S_.elleOynandi) S_.ortala();
@@ -362,19 +484,25 @@ function bilgiYaz() {
   el("ns-serit-satir").hidden = !P.gunes;
   el("ns-renk-gunes-satir").hidden = !P.gunes;
   el("ns-renk-palmiye-satir").hidden = P.palmiye === "yok";
+  el("ns-renk-logo-satir").hidden = !SON.gLogo;
+  el("ns-logo-ayar").hidden = !LOGO.resim;
+  // Logosuz siparişin özetinde logo ayarları görünmesin (köprü: devreDisiAtla)
+  for (const id of ["ns-logo-ters", "ns-logo-esik"]) el(id).disabled = !LOGO.resim;
+  el("ns-renk-logo").disabled = !SON.gLogo;
   const uyarilar = [];
   if (!P.isim && !P.alt) uyarilar.push("Yazı boş: tabela yalnız sahneyle basılır");
   else if (harfBoyu && harfBoyu < 5) uyarilar.push("Yazı çok küçük kaldı: kısaltın ya da tabelayı büyütün");
   const u = el("ns-uyari");
   u.hidden = !uyarilar.length;
   u.textContent = uyarilar.join(" · ");
-  for (const [id, g] of [["ns-stl-gunes", SON.gGunes], ["ns-stl-palmiye", SON.gPalmiye], ["ns-stl-yazi", SON.gYazi], ["ns-stl-ayak", SON.gAyak]]) el(id).hidden = !g;
+  for (const [id, g] of [["ns-stl-gunes", SON.gGunes], ["ns-stl-palmiye", SON.gPalmiye], ["ns-stl-yazi", SON.gYazi], ["ns-stl-logo", SON.gLogo], ["ns-stl-ayak", SON.gAyak]]) el(id).hidden = !g;
   tabloYaz(el("ns-tablo"), [
     ["Dış ölçü", `${P.W} × ${P.H} × ${(P.T + P.kab).toFixed(1)} mm`],
     ["Renk", `${renkSayisi} filament`],
     ["Zemin", `${(v.zemin / 1000).toFixed(1)} cm³`],
     ["Güneş + palmiye", `${((v.gunes + v.palmiye) / 1000).toFixed(1)} cm³`],
     ["Yazı", `${(v.yazi / 1000).toFixed(1)} cm³ · harf ${SON.harfBoyu.toFixed(0)} mm`],
+    ["Logo", SON.gLogo ? `${(v.logo / 1000).toFixed(1)} cm³ · ${LOGO.ad}` : "yok"],
     ["Ayak", SON.gAyak ? `${(v.ayak / 1000).toFixed(1)} cm³, ${AYAK.egim}° yatık` : "yok"],
     ["Filament (PLA)", `${o.kutleG.toFixed(0)} g`],
     ["Baskı süresi ≈", sureYaz(o.sureSaat)],
@@ -385,7 +513,7 @@ function onEk() {
   const P = SON.P;
   return `NEON_SAHIL_${dosyaAdi(P.isim || "tabela")}_${P.W}x${P.H}`;
 }
-for (const [id, anahtar, ad] of [["ns-stl-zemin", "gZemin", "zemin"], ["ns-stl-gunes", "gGunes", "gunes"], ["ns-stl-palmiye", "gPalmiye", "palmiye"], ["ns-stl-yazi", "gYazi", "yazi"], ["ns-stl-ayak", "gAyak", "ayak"]]) {
+for (const [id, anahtar, ad] of [["ns-stl-zemin", "gZemin", "zemin"], ["ns-stl-gunes", "gGunes", "gunes"], ["ns-stl-palmiye", "gPalmiye", "palmiye"], ["ns-stl-yazi", "gYazi", "yazi"], ["ns-stl-logo", "gLogo", "logo"], ["ns-stl-ayak", "gAyak", "ayak"]]) {
   el(id).addEventListener("click", () => {
     if (!SON || !SON[anahtar]) return;
     indir(stl([SON[anahtar]], ad), `${onEk()}_${ad}.stl`, "model/stl");
@@ -398,11 +526,11 @@ el("ns-csv").addEventListener("click", () => {
     ["Alan", "Deger"], ["Yazi", P.isim], ["Alt_satir", P.alt], ["Yazi_tipi", P.tip], ["Genislik_mm", P.W], ["Yukseklik_mm", P.H],
     ["Gunes", P.gunes ? `${P.serit} serit` : "yok"], ["Palmiye", P.palmiye], ["Cerceve", P.cerceve ? "evet" : "hayir"], ["Durus", P.durus],
     ["Zemin_mm", P.T], ["Kabartma_mm", P.kab], ["Renk_zemin", P.renkZemin], ["Renk_gunes", P.renkGunes],
-    ["Renk_palmiye", P.renkPalmiye], ["Renk_yazi", P.renkYazi], ["Kutle_g_PLA", o.kutleG.toFixed(0)], ["Sure_sa", o.sureSaat.toFixed(2)],
+    ["Renk_palmiye", P.renkPalmiye], ["Renk_yazi", P.renkYazi], ["Logo", SON.gLogo ? LOGO.ad : "yok"], ["Renk_logo", SON.gLogo ? P.renkLogo : "-"], ["Kutle_g_PLA", o.kutleG.toFixed(0)], ["Sure_sa", o.sureSaat.toFixed(2)],
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
-const SIFIR = { "ns-isim-x": 0, "ns-isim-y": 0, "ns-isim-s": 100, "ns-alt-x": 0, "ns-alt-y": 0, "ns-alt-s": 100, "ns-gunes-x": 0, "ns-gunes-y": 0, "ns-gunes-s": 100 };
+const SIFIR = { "ns-isim-x": 0, "ns-isim-y": 0, "ns-isim-s": 100, "ns-alt-x": 0, "ns-alt-y": 0, "ns-alt-s": 100, "ns-gunes-x": 0, "ns-gunes-y": 0, "ns-gunes-s": 100, "ns-logo-x": 0, "ns-logo-y": 0, "ns-logo-s": 100 };
 const HAZIR = {
   gunbatimi: { "ns-isim": "Kaan", "ns-alt": "OYUN ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 5, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "gece", "ns-renk-gunes": "turuncu", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
   gece: { "ns-isim": "Deniz", "ns-alt": "GECE KULÜBÜ", "ns-gen": 180, "ns-yuk": 90, "ns-tip": "retro", "ns-gunes": true, "ns-serit": 6, "ns-palmiye": "sag", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "mor", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
@@ -417,6 +545,52 @@ document.querySelectorAll("[data-hazir]").forEach((b) => {
   });
 });
 
+// Logo dosyası: seçilince ya da sayfaya bırakılınca okunur (köprü siparişe ekler)
+function logoNot(metin) {
+  el("ns-logo-not").textContent = metin || (LOGO.tuval ? `${LOGO.ad}: hazır. Aşağıdaki düzende sürükleyin.` : LOGO.resim ? "Bu görselde şekil seçilemedi: ayrıntıyı değiştirin." : "PNG, JPG ya da SVG. Koyu yerler kabarır.");
+}
+el("ns-logo").addEventListener("change", () => {
+  const f = el("ns-logo").files && el("ns-logo").files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    LOGO.resim = img;
+    LOGO.ad = f.name || "logo";
+    logoEsikle();
+    logoNot();
+    S_.yenile?.();
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    LOGO.resim = null;
+    LOGO.tuval = null;
+    logoNot("Görsel okunamadı: PNG, JPG ya da SVG yükleyin.");
+    S_.yenile?.();
+  };
+  img.src = url;
+});
+el("ns-logo-kaldir").addEventListener("click", () => {
+  LOGO.resim = null;
+  LOGO.tuval = null;
+  LOGO.ad = "";
+  el("ns-logo").value = "";
+  window.ADJY?.dosyalariBirak?.("ns-logo");
+  logoNot();
+  S_.yenile?.();
+});
+document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types?.includes("Files")) e.preventDefault(); });
+document.addEventListener("drop", (e) => {
+  const f = [...(e.dataTransfer?.files || [])].find((x) => /^image\//.test(x.type));
+  if (!f) return;
+  e.preventDefault();
+  const dt = new DataTransfer();
+  dt.items.add(f);
+  el("ns-logo").files = dt.files;
+  el("ns-logo").dispatchEvent(new Event("change", { bubbles: true }));
+});
+
 function sayac() {
   // Köprü müşteri etiketini yeniden yazınca sayaç düşebilir
   const e = el("ns-isim-sayac");
@@ -424,6 +598,8 @@ function sayac() {
 }
 formBagla((t) => {
   if (t && t.id === "ns-isim") sayac();
+  if (t && t.id === "ns-logo") return; // dosya okununca yenilenir
+  if (t && ["ns-logo-esik", "ns-logo-ters"].includes(t.id)) { logoEsikle(); logoNot(); }
   if (t && ["ns-gen", "ns-yuk", "ns-durus"].includes(t.id)) S_.elleOynandi = false;
   S_.yenile?.();
 });

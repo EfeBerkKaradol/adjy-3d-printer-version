@@ -152,15 +152,31 @@ function yaziBandiCiz(b, cols) {
   if (!s1 && !s2) return null;
   const iki = !!(s1 && s2);
   const ust = iki ? s1 : (s1 || s2);
-  const harf1 = iki ? 7.0 : 8.0;
-  const harf2 = 4.6;
+  const aile = '"Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif';
+  const genMm = cols * b.mmSutun;
+  const enFazlaMm = Math.min(genMm * 0.92, b.enFazlaGenMm || genMm);
+
+  // 2B yerleşim: boyut (b.olcek) ve yatay kayma (b.kaymaMm). Varsayılan 1 / 0 eski bandın aynısı.
+  const olc = olcuTuvali();
+  olc.font = `700 100px ${aile}`;
+  const capOlc = Math.max(0.55, Math.min(0.85, (olc.measureText('H').actualBoundingBoxAscent || 70) / 100));
+  const birim = (m) => olc.measureText(m).width / 100 / capOlc; // genişlik (mm) / harf boyu (mm)
+  const satirlar = iki ? [[ust, 7.0], [s2, 4.6]] : [[ust, 8.0]];
+  let olcek = Math.max(0.6, Math.min(1.4, b.olcek ?? 1));
+  // Büyütme en geniş satır bandın en fazla genişliğine değince durur
+  if (olcek > 1) olcek = Math.min(olcek, Math.max(1, Math.min(...satirlar.map(([m, h]) => enFazlaMm / Math.max(1e-6, birim(m) * h)))));
+  const harf1 = satirlar[0][1] * olcek;
+  const harf2 = 4.6 * olcek;
+  const araMm = 1.8 * olcek;
   const cizgiMm = 0.9;
   const bosMm = 1.6;
   const altPayMm = 3.0; // alt çerçeve geçişinde kalır
-  const bandMm = cizgiMm + bosMm + harf1 + (iki ? 1.8 + harf2 : 0) + bosMm + altPayMm;
+  const bandMm = cizgiMm + bosMm + harf1 + (iki ? araMm + harf2 : 0) + bosMm + altPayMm;
+  const metinW = Math.max(...satirlar.map(([m, h]) => Math.min(enFazlaMm, birim(m) * h * olcek)));
+  const sinir = Math.max(0, Math.max(enFazlaMm, b.sinirGenMm || 0) / 2 - metinW / 2);
+  const kaymaMm = Math.max(-sinir, Math.min(sinir, b.kaymaMm || 0));
 
   const pxMm = 10;
-  const genMm = cols * b.mmSutun;
   const W = Math.max(16, Math.round(genMm * pxMm));
   const H = Math.max(8, Math.round(bandMm * pxMm));
   const tuval = document.createElement('canvas');
@@ -175,11 +191,10 @@ function yaziBandiCiz(b, cols) {
   ctx.fillRect(0, 0, W, Math.round(cizgiMm * pxMm));
   ctx.fillRect(0, H - Math.round(altPayMm * pxMm), W, Math.round(altPayMm * pxMm));
 
-  const aile = '"Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif';
   ctx.font = `700 100px ${aile}`;
   const capOran = Math.max(0.55, Math.min(0.85, (ctx.measureText('H').actualBoundingBoxAscent || 70) / 100));
-  const enFazla = Math.min(genMm * 0.92, b.enFazlaGenMm || genMm) * pxMm;
-  const merkezX = Math.round((b.merkezU ?? 0.5) * W);
+  const enFazla = enFazlaMm * pxMm;
+  const merkezX = Math.round((b.merkezU ?? 0.5) * W + kaymaMm * pxMm);
 
   const yaz = (metin, harfMm, tabanY) => {
     let px = (harfMm * pxMm) / capOran;
@@ -196,7 +211,7 @@ function yaziBandiCiz(b, cols) {
   ctx.textBaseline = 'alphabetic';
   const taban1 = (cizgiMm + bosMm + harf1) * pxMm;
   yaz(ust, harf1, taban1);
-  if (iki) yaz(s2, harf2, taban1 + (1.8 + harf2) * pxMm);
+  if (iki) yaz(s2, harf2, taban1 + (araMm + harf2) * pxMm);
 
   const satirSayisi = Math.max(4, Math.round(bandMm / b.mmSatir));
   const kucuk = document.createElement('canvas');
@@ -209,7 +224,14 @@ function yaziBandiCiz(b, cols) {
   const veri = kctx.getImageData(0, 0, cols, satirSayisi).data;
   const lum = new Float32Array(cols * satirSayisi);
   for (let i = 0; i < lum.length; i++) lum[i] = veri[i * 4] / 255;
-  return { satirSayisi, lum };
+  const yer = { olcek, kaymaMm, metinW, metinH: harf1 + (iki ? araMm + harf2 : 0), ustMm: cizgiMm + bosMm, mmSutun: b.mmSutun };
+  return { satirSayisi, lum, yer };
+}
+
+let _olcuTuvali = null;
+function olcuTuvali() {
+  if (!_olcuTuvali) _olcuTuvali = document.createElement('canvas').getContext('2d');
+  return _olcuTuvali;
 }
 
 /**
@@ -359,7 +381,8 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     wrapMode = 'full_360',
     targetAspect = cols / rows,
     previewCanvas = null,
-    yaziBandi = null
+    yaziBandi = null,
+    kirp = null // 2B yerleşim: { zoom, xMm, yMm, mmSutun, mmSatir }; yoksa eski ortalanmış kırpma
   } = options;
 
   // Alt yazı bandı ızgaranın en alt satırlarını alır; fotoğraf üstte kalan alana sığar
@@ -378,6 +401,24 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
   const srcH = sourceCanvas.height;
   const srcAspect = srcW / srcH;
 
+  // 2B yerleşim: kaplama kırpmasına yakınlaştırma ve kaydırma (mm). Kaydırma,
+  // fotoğraf pencereyi hep dolduracak kadar sınırlanır; etkin değer fotoYer'e yazılır.
+  let fotoYer = null;
+  const kirpUygula = (sx, sy, sw, sh, dx, dy, dw, dh, kaydet) => {
+    if (!kirp) return [sx, sy, sw, sh];
+    const z = Math.max(1, Math.min(3, kirp.zoom || 1));
+    const sw2 = sw / z, sh2 = sh / z;
+    const wMm = dw * kirp.mmSutun, hMm = dh * kirp.mmSatir;
+    const imgW = (srcW * wMm) / sw2, imgH = (srcH * hMm) / sh2;
+    const limX = Math.max(0, (imgW - wMm) / 2), limY = Math.max(0, (imgH - hMm) / 2);
+    const xMm = Math.max(-limX, Math.min(limX, kirp.xMm || 0));
+    const yMm = Math.max(-limY, Math.min(limY, kirp.yMm || 0));
+    if (kaydet) fotoYer = { zoom: z, xMm, yMm, wMm, hMm, imgW, imgH, dx, dy, dw, dh };
+    if (z === 1 && xMm === 0 && yMm === 0) return [sx, sy, sw, sh];
+    const cx = srcW / 2 - (xMm * sw2) / wMm, cy = srcH / 2 + (yMm * sh2) / hMm;
+    return [cx - sw2 / 2, cy - sh2 / 2, sw2, sh2];
+  };
+
   // Helper to draw cover-fitted image into a sub-rectangle [dx, dy, dw, dh]
   const drawCoverRect = (dx, dy, dw, dh) => {
     const boxAspect = dw / Math.max(1, dh);
@@ -391,6 +432,7 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
         sy = (srcH - sh) * 0.5;
       }
     }
+    [sx, sy, sw, sh] = kirpUygula(sx, sy, sw, sh, dx, dy, dw, dh, true);
     sctx.drawImage(sourceCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
   };
 
@@ -426,6 +468,7 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
       sh = srcW / boxAspect;
       sy = (srcH - sh) * 0.5;
     }
+    [sx, sy, sw, sh] = kirpUygula(sx, sy, sw, sh, 0, 0, panelW, pRows, false);
     octx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, panelW, pRows);
 
     const halfP = Math.floor(panelW * 0.5);
@@ -571,6 +614,8 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     minLum,
     maxLum,
     meanLum: sumLum / lum.length,
-    bantSatir
+    bantSatir,
+    // 2B yerleşim düzenleyicisi için: fotoğrafın ve alt yazının etkin yeri
+    yer: { foto: fotoYer, bant: bant ? bant.yer : null, pRows }
   };
 }

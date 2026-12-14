@@ -403,6 +403,11 @@
     "sel-smooth-pass": "1",
     "Alt_Yazi": "",
     "Alt_Tarih": "",
+    "Foto_X": "0",
+    "Foto_Y": "0",
+    "Foto_Olcek": "100",
+    "Yazi_X": "0",
+    "Yazi_Olcek": "100",
     "Capi_veya_En_mm_num": "120",
     "Capi_veya_En_mm": "120",
     "Yukseklik_mm_num": "150",
@@ -491,6 +496,7 @@
     "num-katman-yukseklik": "0.20",
     "rng-nfc-cap": "26",
     "num-nfc-cap": "26",
+    "sel-nfc-tip": "Arka_Cep",
     "rng-siparis-adedi": "100",
     "num-siparis-adedi": "100",
     "rng-tabla-boyutu": "220",
@@ -505,6 +511,8 @@
     "sel-layout": "Cift_Satir_Simetrik",
     "inp-ust-baslik-2": "MENÜ & NFC",
     "inp-alt-metin": "TELEFONU YAKLAŞTIR",
+    "chk-yildiz": false,
+    "chk-nfc-simge": false,
     "sel-font": "Kalin_Tabela",
     "sel-align": "Orta",
     "sel-icon": "Kahve_Fincan",
@@ -536,6 +544,7 @@
    "gruplar": {
     ".preset-grid|data-preset": "kafe_menu",
     "#seg-urun-tipi|data-val": "Angled_Stand",
+    "#seg-stand-tipi|data-stand": "Taban_Blok",
     "#shape-selector-grid|data-shape": "Kemer_Stand",
     "#seg-duzen|data-duzen": "QR_Yazi",
     "#seg-aspect|data-aspect": "3:4"
@@ -547,6 +556,10 @@
    {
     "ad": "Ürün tipi",
     "deger": "Masa standı"
+   },
+   {
+    "ad": "Stand tabanı",
+    "deger": "Taban bloğu"
    },
    {
     "ad": "Gövde şekli",
@@ -682,8 +695,8 @@
    }
   ],
   "olcum": {
-   "kutleG": 35.7,
-   "sureSaat": 0.84
+   "kutleG": 62.07,
+   "sureSaat": 1.46
   }
  },
  "lazer-uv-fikstur": {
@@ -842,8 +855,8 @@
    }
   ],
   "olcum": {
-   "kutleG": 660.2,
-   "sureSaat": 17
+   "kutleG": 643.5,
+   "sureSaat": 16.6
   }
  },
  "moduler-dolap": {
@@ -2173,7 +2186,7 @@
     "yb-kutu-renk": "yesil",
     "yb-kapak-yazi": "MUTLU YILLAR",
     "yb-kapak-alt": "2027",
-    "yb-sekil": "top",
+    "yb-sekil": "kemer",
     "yb-isim": "Yılmaz Ailesi",
     "yb-yil": "2027",
     "yb-yazi-tipi": "elyazisi",
@@ -2189,7 +2202,7 @@
     "yb-yil-s": "100",
     "yb-yil-x": "0",
     "yb-yil-y": "0",
-    "yb-boyut": "85",
+    "yb-boyut": "95",
     "yb-kalinlik": "3.6",
     "yb-kenar": true,
     "yb-aski": "halka",
@@ -2227,7 +2240,7 @@
    },
    {
     "ad": "Şekil",
-    "deger": "Top"
+    "deger": "Aile çelengi"
    },
    {
     "ad": "İsim",
@@ -2256,7 +2269,7 @@
    },
    {
     "ad": "Genişlik",
-    "deger": "85 mm"
+    "deger": "95 mm"
    },
    {
     "ad": "Kenar çerçevesi",
@@ -2276,12 +2289,12 @@
    },
    {
     "ad": "Süs ölçüsü",
-    "deger": "87 × 98 × 4.8 mm"
+    "deger": "95 × 94 × 4.8 mm"
    }
   ],
   "olcum": {
-   "kutleG": 28.75,
-   "sureSaat": 1.03
+   "kutleG": 34.73,
+   "sureSaat": 1.2
   }
  },
  "kar-tanesi-susu": {
@@ -2832,7 +2845,14 @@
     "yf-yogun": "55",
     "yf-isim": "Yılmaz Ailesi",
     "yf-alt": "2027",
+    "yf-isim-x": "0",
+    "yf-isim-y": "0",
+    "yf-isim-s": "100",
+    "yf-alt-x": "0",
+    "yf-alt-y": "0",
+    "yf-alt-s": "100",
     "yf-yazi-tipi": "elyazisi",
+    "yf-govde": "klasik",
     "yf-cap": "90",
     "yf-yuk": "136",
     "yf-renk": "kirmizi",
@@ -2887,6 +2907,10 @@
     "deger": "El yazısı"
    },
    {
+    "ad": "Gövde",
+    "deger": "Klasik"
+   },
+   {
     "ad": "Genişlik",
     "deger": "90 mm"
    },
@@ -2932,6 +2956,11 @@
     "ns-gunes-x": "0",
     "ns-gunes-y": "0",
     "ns-gunes-s": "100",
+    "ns-logo-x": "0",
+    "ns-logo-y": "0",
+    "ns-logo-s": "100",
+    "ns-logo-ters": false,
+    "ns-logo-esik": "50",
     "ns-gunes": true,
     "ns-serit": "6",
     "ns-palmiye": "sag",
@@ -2943,6 +2972,7 @@
     "ns-renk-gunes": "mor",
     "ns-renk-palmiye": "turkuaz",
     "ns-renk-yazi": "pembe",
+    "ns-renk-logo": "sari",
     "ns-kalin": "2.4",
     "ns-kabartma": "1.6",
     "ns-px": "7"
@@ -3024,6 +3054,9 @@
     "cu-tohum": "23",
     "cu-ay": "cift",
     "cu-gezgin": true,
+    "cu-ay-x": "0",
+    "cu-ay-y": "0",
+    "cu-ay-s": "100",
     "cu-palet": "gece",
     "cu-taban": "1.6",
     "cu-adim": "1",
@@ -3265,6 +3298,9 @@
     "yc-serit": true,
     "yc-isim": "Yılmaz Ailesi",
     "yc-tip": "yuvarlak",
+    "yc-isim-x": "0",
+    "yc-isim-y": "0",
+    "yc-isim-s": "100",
     "yc-cap": "160",
     "yc-yaprak": "26",
     "yc-meyve": "8",
@@ -3518,11 +3554,13 @@
    },
    {
     "ad": "Yatay kaydır",
-    "deger": "0"
+    "deger": "0",
+    "ayrinti": true
    },
    {
     "ad": "Dikey kaydır",
-    "deger": "0"
+    "deger": "0",
+    "ayrinti": true
    },
    {
     "ad": "Biçim",
@@ -3650,11 +3688,13 @@
    },
    {
     "ad": "Yatay kaydır",
-    "deger": "0"
+    "deger": "0",
+    "ayrinti": true
    },
    {
     "ad": "Dikey kaydır",
-    "deger": "0"
+    "deger": "0",
+    "ayrinti": true
    },
    {
     "ad": "Genişlik",
@@ -4431,6 +4471,9 @@
     "lk-yuk": "82",
     "lk-isim": "İyi ki doğdun",
     "lk-not": "",
+    "lk-yazi-x": "0",
+    "lk-yazi-y": "0",
+    "lk-yazi-s": "100",
     "lk-yazi-tipi": "yuvarlak",
     "lk-doku": "dalga",
     "lk-renk-govde": "orman",
@@ -4523,6 +4566,9 @@
     "tk-satir1": "Kuzey Tasarım",
     "tk-satir2": "2027",
     "tk-yil": "2027",
+    "tk-ort-x": "0",
+    "tk-ort-y": "0",
+    "tk-ort-s": "100",
     "tk-alt": "",
     "tk-yazi-tipi": "modern",
     "tk-yazistil": "kabarik",

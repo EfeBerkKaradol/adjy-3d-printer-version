@@ -172,8 +172,24 @@ function drawProceduralIcon(ctx, iconType, cx, cy, size) {
     }
     ctx.closePath();
     ctx.fill();
+  } else if (iconType === 'Saglik_Arti') {
+    // Halka içinde artı (klinik, eczane)
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.92, 0, Math.PI * 2);
+    ctx.lineWidth = Math.max(3.2, lw * 0.7);
+    ctx.stroke();
+    const k = r * 0.5;
+    const t = r * 0.19;
+    ctx.fillRect(cx - t, cy - k, 2 * t, 2 * k);
+    ctx.fillRect(cx - k, cy - t, 2 * k, 2 * t);
   }
   ctx.restore();
+}
+
+/** İnce kenar çizgisinin dış hattan içeri uzaklığı ve kalınlığı (mm); çizgi iki nozül izinden kalın */
+function inceCerceveOlcusu(W, L) {
+  const k = Math.min(W, L);
+  return { ic: +Math.max(2.4, k * 0.036).toFixed(2), kalin: +Math.max(1.0, k * 0.012).toFixed(2) };
 }
 
 /**
@@ -342,7 +358,8 @@ function extractVectorGraphicsContourTree({
   layoutBlocks,
   logoMask = null, // tuval: alfa 255 = kabartılacak; logoBox'a gerilir
   footerIcon = null, // alt yazının solundaki simge (ör. NFC_Dalga)
-  inceCerceve = null // { yol: [Vector2], ic, kalin }: kenarı izleyen ince çizgi (mm)
+  inceCerceve = null, // { yol: [Vector2], ic, kalin }: kenarı izleyen ince çizgi (mm)
+  altKesY = null // bu y'nin (mm) altına kabartma yok (bloklu standın yarığı)
 }) {
   const spanX = xGfxMax - xGfxMin;
   const spanY = yGfxMax - yGfxMin;
@@ -529,6 +546,12 @@ function extractVectorGraphicsContourTree({
     const qy0 = Math.floor(mmToPxY(qrExcludeRect.yMax)) - 3;
     const qy1 = Math.ceil(mmToPxY(qrExcludeRect.yMin)) + 3;
     ctx.clearRect(qx0, qy0, qx1 - qx0, qy1 - qy0);
+  }
+
+  // Bloklu standda blok üstünün altı yarıkta kalır: oraya kabartma çizilmez (dil ince kalır, yarığa girer)
+  if (altKesY != null && Number.isFinite(altKesY)) {
+    const ky = Math.floor(mmToPxY(altKesY + 0.4));
+    if (ky < ch) ctx.clearRect(0, ky, cw, ch - ky);
   }
 
   // Extract alpha field & apply 1 pass of 3x3 [1,2,1] binomial smoothing
@@ -1044,9 +1067,10 @@ export function plakaOlculeri(params) {
  * buildPrintableSlabsGeometry). Plakanın altında bir dil (zıvana) var; dil bloğun
  * eğik yarığına girer, plaka omzuyla bloğun üstüne oturur. Ölçüler oradan:
  * dil eni min(0,52·W, 52), dil boyu 8, yarık derinliği 9, yanlarda 0,25 boşluk,
- * blok eni W+8 (daire 0,8·W + yaka), derinliği 56, yüksekliği 14, eğim 70°.
+ * blok eni W+8 (daire 0,8·W + yaka), derinliği 56, yüksekliği 16, eğim 70°.
  */
-export const BLOK = { dilBoy: 8, yarikDerin: 9, bosluk: 0.25, derin: 56, H: 14, yakaH: 5, egimDer: 70 };
+// H: kaynak kod Math.max(16, baseH); printable_stand_set.stl bloğu 103 × 56 × 18 (95 mm plaka için)
+export const BLOK = { dilBoy: 8, yarikDerin: 9, bosluk: 0.25, derin: 56, H: 16, yakaH: 5, egimDer: 70 };
 export function standBlokMu(params) {
   return params.Urun_Tipi === 'Angled_Stand' && params.Stand_Tipi === 'Taban_Blok';
 }
@@ -1078,8 +1102,14 @@ function dilOmzu(silhouette, W) {
 /** Çokgen ∪ dikdörtgen (manifold-3d CrossSection); dış hat CCW döner */
 function dilEkle(poly, W) {
   const yari = dilEni(W) * 0.5;
-  const yOmuz = dilOmzu(poly, W);
-  const dil = [[-yari, yOmuz - BLOK.dilBoy], [yari, yOmuz - BLOK.dilBoy], [yari, yOmuz + 3], [-yari, yOmuz + 3]];
+  const yOmuz0 = dilOmzu(poly, W);
+  // Sivri altlı biçimde (kalkan, elmas, dik altıgen) uç omuzdan çok aşağı iner; blok üstü
+  // en çok dil boyu kadar ucun üstüne konur, yarık ucun 1 mm altında biter. Omuzla blok
+  // arasında dil gövdeyi taşıyan boyun olur.
+  let minY = Infinity;
+  for (const p of poly) minY = Math.min(minY, p.y);
+  const yOmuz = Math.min(yOmuz0, minY + BLOK.dilBoy);
+  const dil = [[-yari, yOmuz - BLOK.dilBoy], [yari, yOmuz - BLOK.dilBoy], [yari, yOmuz0 + 3], [-yari, yOmuz0 + 3]];
   const cs = G.kesit([poly.map((p) => [p.x, p.y])]).add(G.kesit([dil]));
   const parcalar = cs.toPolygons();
   cs.delete && cs.delete();
@@ -1090,7 +1120,8 @@ function dilEkle(poly, W) {
     if (!enIyi || Math.abs(alan) > Math.abs(enIyi.alan)) enIyi = { pts, alan };
   }
   const pts = enIyi.alan < 0 ? enIyi.pts.reverse() : enIyi.pts;
-  return { pts: subdividePolygonEdges(dedupContour(pts), 5.0), yOmuz };
+  // Bölme yok: ara noktalar zaten atılıyor (dropCollinearPoints), yuvarlanmış ara noktalar kapakta açık kenar bırakıyordu
+  return { pts: dedupContour(pts), yOmuz };
 }
 
 // Anahtarlıkta deliğin gövdenin içinde durduğu biçimler (kaynak: kc_tag, kc_hotel): kulakçık yok
@@ -1155,16 +1186,18 @@ function outerLoopWithLug(params, baseSilhouetteCCW, L) {
   // üçgene koyuyor, yan duvar ise her parçayı kullanıyordu → açık kenar (altıgen, kalkan).
   // Bloklu stand: alttaki dil gövdeyle birleşir
   let yOmuz = null;
+  let dilYari = null;
   if (standBlokMu(params)) {
     let minX = Infinity, maxX = -Infinity;
     for (const p of baseSilhouetteCCW) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); }
     const d = dilEkle(outerLoopCCW, maxX - minX);
     outerLoopCCW = d.pts;
     yOmuz = d.yOmuz;
+    dilYari = dilEni(maxX - minX) * 0.5;
   }
   // İç deliğin altı: yazı/QR alanı bunun altında kalır
   const yuzUstSiniri = ic ? keyholeCenter.y - ic.r - 1.4 : Infinity;
-  return { outerLoopCCW: dropCollinearPoints(outerLoopCCW), keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, yuzUstSiniri };
+  return { outerLoopCCW: dropCollinearPoints(outerLoopCCW), keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, dilYari, yuzUstSiniri };
 }
 
 function dropCollinearPoints(pts) {
@@ -1184,7 +1217,10 @@ function dropCollinearPoints(pts) {
       const lb = Math.hypot(bcx, bcy);
       const cross = abx * bcy - aby * bcx;
       const dot = abx * bcx + aby * bcy;
-      if (la > 1e-9 && lb > 1e-9 && Math.abs(cross) < 1e-6 * la * lb && dot > 0) continue;
+      // b'nin a–c doğrusuna uzaklığı (mm): 4 haneye yuvarlanmış noktalar da doğrudaş sayılır
+      const lac = Math.hypot(c.x - a.x, c.y - a.y);
+      const sapma = lac > 1e-9 ? Math.abs(cross) / lac : 0;
+      if (la > 1e-9 && lb > 1e-9 && (Math.abs(cross) < 1e-6 * la * lb || sapma < 2e-4) && dot > 0) continue;
       yeni.push(b);
     }
     if (yeni.length === out.length || yeni.length < 3) break;
@@ -1679,7 +1715,7 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan, ekler = 
 
   // 1. Base outer silhouette + optional Keychain Lug union
   const baseSilhouetteCCW = buildBaseShapeSilhouette(W, L, shapeType, cornerR);
-  const { outerLoopCCW, keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, yuzUstSiniri } =
+  const { outerLoopCCW, keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, dilYari, yuzUstSiniri } =
     outerLoopWithLug(params, baseSilhouetteCCW, L);
 
   // 2. Fit safe inscribed interior canvas Root = [-Wx, +Wx] x [-Ly, +Ly] (4 vertices!)
@@ -1791,7 +1827,8 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan, ekler = 
         iconPlacement: params.Ikon_Konumu || 'Baslik_Solu',
         borderStyle,
         layoutBlocks: layoutBoxes,
-        logoMask: logoMaske
+        logoMask: logoMaske,
+        altKesY: yOmuz
       })
     : [];
 
@@ -1874,14 +1911,23 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan, ekler = 
     }
   }
 
+  // Tam yüzde anahtarlık deliği ince çizginin içinde kalırsa o iç zeminin deliğidir (kök kapağın değil)
+  let delikSahibi = null;
+  if (tamYuz && wantKeyhole && keyholeCenter) {
+    for (const node of vectorContours) {
+      if (node.depth % 2 === 1 && pointInPolygon2D(keyholeCenter.x, keyholeCenter.y, node.pts)) delikSahibi = node;
+    }
+  }
+
   const rootHoles = vectorContours.filter((n) => n.depth === 0).map((n) => n.pts);
   if (qrCollarCCW && !qrFloorOwner) rootHoles.push(qrCollarCCW);
-  if (tamYuz && wantKeyhole) rootHoles.push(keyholeLoopCCW);
+  if (tamYuz && wantKeyhole && !delikSahibi) rootHoles.push(keyholeLoopCCW);
   triangulateCapWithExactWinding(acc, tamYuz ? outerLoopCCW : rootRectCCW, rootHoles, zBase, true, 0);
 
   for (const node of vectorContours) {
     const childHoles = node.children.map((ch) => ch.pts);
     if (node === qrFloorOwner) childHoles.push(qrCollarCCW);
+    if (node === delikSahibi) childHoles.push(keyholeLoopCCW);
 
     if (node.depth % 2 === 0) {
       // Raised smooth vector glyph / icon / frame stroke (z = zTop, matIdx = 1)
@@ -2035,6 +2081,7 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan, ekler = 
       zNfcTop,
       nfcArkaCep: arkaCep,
       yOmuz,
+      dilYari,
       Wx,
       Ly,
       cornerR,
@@ -2123,6 +2170,79 @@ export function buildStandFootManifoldGeometry(params, slicerPlan) {
       slotAnchorLocalY: +(sBotY - cy).toFixed(3),
       baseYOffset: +(-cy).toFixed(3),
       tiltDeg: 68
+    }
+  };
+}
+
+/**
+ * Yarıklı taban bloğu (kaynak: yeni/js/configurator3d.js buildSlottedBaseGeometry).
+ * Blok tablaya düz yatar (z = 0…H), üst kenarları pahlı. Yarık plakanın dilini
+ * BLOK.egimDer eğimle tutar: plakanın kendi ekseninde dil + yanlarda/önde-arkada
+ * BLOK.bosluk boşluklu kutu, plakayla aynı dönüşümle bloktan çıkarılır. Yarığın ön
+ * duvarı dikeyden 20° yatık (≤45°), taban zemindir: destek gerekmez.
+ * Dönüş: geometry (indekssiz, three) + meta.yerlesim (plakanın bloktaki yeri:
+ * rotation.x = egim, position = p0; plaka yerel (0, yOmuz, 0) → bloğun üstü).
+ */
+export function buildSlottedBlockGeometry(params, slicerPlan, plaqueMeta) {
+  const isRaisedBezel = (params.Cerceve_Stili || 'Kabartma_Cerceve') === 'Kabartma_Cerceve';
+  const rimT = isRaisedBezel ? slicerPlan.totalHeightMm : slicerPlan.actualBaseMm;
+  const W = plaqueMeta.nominalW;
+  const dilY = plaqueMeta.dilYari || dilEni(W) * 0.5;
+  const yOmuz = plaqueMeta.yOmuz || 0;
+  const yaka = 7;
+  const daire = params.Govde_Sekli === 'Daire_Madalyon';
+  const bW = +Math.max(2 * dilY + 2 * yaka, daire ? W * 0.8 : W + 8).toFixed(2);
+  const bD = BLOK.derin;
+  const H = BLOK.H;
+  const pah = 1.2;
+  const r = 6;
+  const th = (BLOK.egimDer * Math.PI) / 180;
+  // Plakanın arka omzu bloğun üstünde, önden 17 mm içeride: plaka arkaya yaslanınca ağırlığı bloğun üstünde kalır
+  const ys = -bD / 2 + 17;
+  const p0 = [0, +(ys - yOmuz * Math.cos(th)).toFixed(4), +(H - yOmuz * Math.sin(th)).toFixed(4)];
+
+  // Yuvarlak köşeli taban kesiti
+  const kontur = [];
+  const hw = bW / 2;
+  const hd = bD / 2;
+  for (const [cx, cy, a0] of [[hw - r, -hd + r, -0.5], [hw - r, hd - r, 0], [-hw + r, hd - r, 0.5], [-hw + r, -hd + r, 1]]) {
+    for (let i = 0; i <= 8; i++) {
+      const a = (a0 + (i / 8) * 0.5) * Math.PI;
+      kontur.push([+(cx + Math.cos(a) * r).toFixed(4), +(cy + Math.sin(a) * r).toFixed(4)]);
+    }
+  }
+  const cs = G.kesit([kontur]);
+  const govde = cs.extrude(H - pah);
+  const ust = cs.extrude(pah, 0, 0, [(bW - 2 * pah) / bW, (bD - 2 * pah) / bD]).translate([0, 0, H - pah]);
+  const blok = govde.add(ust);
+  // Yarık: plakanın yerel ekseninde dil + boşluk; üstten taşar, dilin ucundan 1 mm derin
+  const b = BLOK.bosluk;
+  const yAlt = yOmuz - BLOK.dilBoy - 1.0;
+  const yUst = yOmuz + 8;
+  const yarik = G.M.cube([2 * (dilY + b), yUst - yAlt, rimT + 2 * b])
+    .translate([-(dilY + b), yAlt, -b])
+    .rotate([BLOK.egimDer, 0, 0])
+    .translate(p0);
+  const sonuc = blok.subtract(yarik);
+  const ig = G.geometri(THREE, sonuc);
+  const geometry = ig.toNonIndexed();
+  ig.dispose();
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  [cs, govde, ust, blok, yarik, sonuc].forEach((x) => x.delete && x.delete());
+
+  return {
+    geometry,
+    footMeta: {
+      blok: true,
+      adet: 1,
+      widthX: bW,
+      heightY: bD,
+      thicknessZ: H,
+      plaqueOuterRimT: rimT,
+      baseYOffset: 0,
+      tiltDeg: BLOK.egimDer,
+      yerlesim: { egimRad: th, p0 }
     }
   };
 }

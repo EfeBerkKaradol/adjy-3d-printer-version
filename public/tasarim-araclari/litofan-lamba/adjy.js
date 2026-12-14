@@ -21,15 +21,15 @@ window.ADJY_ARAC = {
   // Tek tıkla tam ürünler (biçim düğmesi önce basılır, alanlar sonra yazılır)
   hazirlar: [
     { ad: "Ay lambası", alt: "Ay yüzeyi", tikla: ['.seg-btn[data-form="Moon_Sphere"]'],
-      alanlar: { "preset-specimen-select": "ay_yuzeyi", Duy_Tipi: "USB", Capi_veya_En_mm: 140, Alt_Yazi: "", Alt_Tarih: "" } },
+      alanlar: { "preset-specimen-select": "ay_yuzeyi", Duy_Tipi: "USB", Capi_veya_En_mm: 140, Alt_Yazi: "", Alt_Tarih: "", Foto_X: 0, Foto_Y: 0, Foto_Olcek: 100, Yazi_X: 0, Yazi_Olcek: 100 } },
     { ad: "Doğum günü", alt: "Portre silindir", tikla: ['.seg-btn[data-form="Cylinder"]'],
-      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E14", Capi_veya_En_mm: 120, Yukseklik_mm: 160, Alt_Yazi: "İyi ki doğdun", Alt_Tarih: "14.12.2026" } },
+      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E14", Capi_veya_En_mm: 120, Yukseklik_mm: 160, Alt_Yazi: "İyi ki doğdun", Alt_Tarih: "14.12.2026", Foto_X: 0, Foto_Y: 0, Foto_Olcek: 100, Yazi_X: 0, Yazi_Olcek: 100 } },
     { ad: "İstanbul hatırası", alt: "Altıgen fener", tikla: ['.seg-btn[data-form="Hexagon"]'],
-      alanlar: { "preset-specimen-select": "galata_bosphorus", Duy_Tipi: "E27", Capi_veya_En_mm: 140, Yukseklik_mm: 170, Alt_Yazi: "İstanbul", Alt_Tarih: "" } },
+      alanlar: { "preset-specimen-select": "galata_bosphorus", Duy_Tipi: "E27", Capi_veya_En_mm: 140, Yukseklik_mm: 170, Alt_Yazi: "İstanbul", Alt_Tarih: "", Foto_X: 0, Foto_Y: 0, Foto_Olcek: 100, Yazi_X: 0, Yazi_Olcek: 100 } },
     { ad: "Dağ manzarası", alt: "Kavisli panel", tikla: ['.seg-btn[data-form="Curved_Panel"]'],
-      alanlar: { "preset-specimen-select": "kackar_alpine", Duy_Tipi: "USB", Capi_veya_En_mm: 160, Yukseklik_mm: 130, Alt_Yazi: "Kaçkar", Alt_Tarih: "" } },
+      alanlar: { "preset-specimen-select": "kackar_alpine", Duy_Tipi: "USB", Capi_veya_En_mm: 160, Yukseklik_mm: 130, Alt_Yazi: "Kaçkar", Alt_Tarih: "", Foto_X: 0, Foto_Y: 0, Foto_Olcek: 100, Yazi_X: 0, Yazi_Olcek: 100 } },
     { ad: "Anı küresi", alt: "Fotoğraflı ay", tikla: ['.seg-btn[data-form="Moon_Sphere"]'],
-      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E27", Capi_veya_En_mm: 150, Alt_Yazi: "Sevgiyle", Alt_Tarih: "2026" } },
+      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E27", Capi_veya_En_mm: 150, Alt_Yazi: "Sevgiyle", Alt_Tarih: "2026", Foto_X: 0, Foto_Y: 0, Foto_Olcek: 100, Yazi_X: 0, Yazi_Olcek: 100 } },
   ],
 
   // Düğmelerdeki değişken adları — iki kipte de okunur adla gösterilir
@@ -69,7 +69,35 @@ window.ADJY_ARAC = {
     ".vp-subbar",
     ".kelvin-pills",
     ".param-sub",
+    ".lf-yer-satir",
   ],
+
+  // 2B yerleşim: fotoğrafı lambanın önden açınımında sürükleme / büyütme,
+  // alt yazıyı bantta kaydırma / büyütme (alanlar main.js'te sınırlanır)
+  yerlesim2b: {
+    adim: "Fotoğraf",
+    baslik: "Fotoğrafı sürükleyin, köşeden büyütün",
+    yuz: function () {
+      var L = window.__ADJY_LITOFAN;
+      var y = L && L.yerlesim && L.yerlesim();
+      return y ? { w: y.w, h: y.h, kontur: y.kontur, guvenli: y.guvenli } : null;
+    },
+    ogeler: (function () {
+      function kutu(ad) {
+        return function () {
+          var L = window.__ADJY_LITOFAN;
+          var y = L && L.yerlesim && L.yerlesim();
+          return y && y.ogeler[ad] ? y.ogeler[ad].kutu : null;
+        };
+      }
+      function deger(id) { var e = document.getElementById(id); return e ? e.value : ""; }
+      return [
+        { id: "foto", ad: "Fotoğraf", x: "Foto_X", y: "Foto_Y", s: "Foto_Olcek", kutu: kutu("foto"), metin: "Fotoğraf" },
+        { id: "yazi", ad: "Alt yazı", x: "Yazi_X", s: "Yazi_Olcek", yazi: "Alt_Yazi", kutu: kutu("yazi"),
+          metin: function () { return (deger("Alt_Yazi") || deger("Alt_Tarih")).toLocaleUpperCase("tr"); } },
+      ];
+    })(),
+  },
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"
   // derse açılır; atölye kipinde hep açıktır ve sipariş metnine her
@@ -99,6 +127,11 @@ window.ADJY_ARAC = {
     Duy_Tipi: "Duy",
     Alt_Yazi: "Alt yazı",
     Alt_Tarih: "Tarih",
+    Foto_X: "Fotoğraf yatay konum (mm)",
+    Foto_Y: "Fotoğraf dikey konum (mm)",
+    Foto_Olcek: "Fotoğraf boyutu (%)",
+    Yazi_X: "Yazı yatay konum (mm)",
+    Yazi_Olcek: "Yazı boyutu (%)",
     "wrap-mode": "Fotoğraf yerleşimi",
     "invert-image": "Negatif görüntü",
     "image-contrast": "Kontrast",

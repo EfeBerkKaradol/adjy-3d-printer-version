@@ -3,7 +3,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
-import { computeMeshMetrology, parseScaleDenominator } from './dfm-cad-engine.js';
+import { computeMeshMetrology, parseScaleDenominator, PARCA_SINIR_MM } from './dfm-cad-engine.js';
 
 /**
  * Özel 3B Mimari Model Yükleyici (.STL / .OBJ / .GLB / .GLTF),
@@ -820,7 +820,7 @@ function makeDfmFloorTrayAndPins(footprint, heightMm, minWallMm, dosemeMm, botto
  */
 export function buildCustomModelAssembly(customData, rawParams) {
   const t0 = performance.now();
-  const scale = parseScaleDenominator(rawParams.Maket_Olcegi);
+  let scale = parseScaleDenominator(rawParams.Maket_Olcegi);
   const katSayisi = Math.round(clamp(Number(rawParams.Kat_Sayisi) || 8, 3, 25));
   const minWallMm = clamp(Number(rawParams.Min_Basilir_Duvar_mm) || 1.2, 0.8, 3.0);
   const pimTolMm = clamp(Number(rawParams.Kat_Pim_Toleransi_mm) || 0.20, 0.05, 0.50);
@@ -880,6 +880,18 @@ export function buildCustomModelAssembly(customData, rawParams) {
   const realEnM = rawSize.x * realMetersPerUnit;
   const realBoyM = rawSize.z * realMetersPerUnit;
   const realYukseklikM = rawSize.y * realMetersPerUnit;
+
+  // Parça ≤240 mm: model seçilen ölçekte sığmıyorsa ölçek büyütülür
+  // (önce 1:100 / 1:200 / 1:500, o da yetmezse 50'nin katı).
+  const marjMinMm = Math.max(3.2, minWallMm * 2.5);
+  const plakaMm = Math.max(minWallMm, 1.4);
+  const siganMm = PARCA_SINIR_MM - 6 * marjMinMm - plakaMm;
+  const yatayMm = (maxHorizRaw * realMetersPerUnit * 1000) / scale;
+  const istenenOlcek = scale;
+  if (yatayMm > siganMm) {
+    const gereken = (scale * yatayMm) / siganMm;
+    scale = [50, 100, 200, 500].find((o) => o >= gereken) || Math.ceil(gereken / 50) * 50;
+  }
 
   const unitToMaketMm = (realMetersPerUnit * 1000) / scale;
 
@@ -951,7 +963,8 @@ export function buildCustomModelAssembly(customData, rawParams) {
 
   // 5. Kademeli Vaziyet Bazası İnşası (00_Ozel_Vaziyet_Bazasi)
   const bazaKademeYukseklikMm = clamp(Math.max(minWallMm * 1.6, 2.2), 1.8, 4.5);
-  const bazaAdimMarjMm = clamp(Math.max(enMm, boyMm) * 0.055, Math.max(3.2, minWallMm * 2.5), 14.0);
+  const bazaMarjSigan = (PARCA_SINIR_MM - plakaMm - Math.max(enMm, boyMm)) / 6;
+  const bazaAdimMarjMm = Math.max(marjMinMm, Math.min(clamp(Math.max(enMm, boyMm) * 0.055, marjMinMm, 14.0), bazaMarjSigan));
   const bazaUstEnMm = enMm + 2 * bazaAdimMarjMm;
   const bazaUstBoyMm = boyMm + 2 * bazaAdimMarjMm;
   const bazaToplamEnMm = bazaUstEnMm + 4 * bazaAdimMarjMm;
@@ -1088,13 +1101,12 @@ export function buildCustomModelAssembly(customData, rawParams) {
 
   const toplamMaketYukseklikMm = bazaToplamYukseklikMm + binaGovdeYukseklikMm;
   const perimeterCount = Math.floor((duvarMm + 1e-6) / nozzleMm);
-  const maxFootprintMm = Math.max(bazaToplamEnMm, bazaToplamBoyMm);
+  const maxFootprintMm = Math.max(bazaToplamEnMm, bazaToplamBoyMm + plakaMm);
+  const olcekNotu = scale !== istenenOlcek ? ` · ÖLÇEK 1:${istenenOlcek} → 1:${scale}` : '';
   const bedStatus =
-    maxFootprintMm <= 256
-      ? { ok: true, label: 'ÖZEL MODEL: 256×256MM TABLAYA UYGUN' }
-      : maxFootprintMm <= 350
-      ? { ok: true, label: 'ÖZEL MODEL: 350×350MM TABLAYA UYGUN' }
-      : { ok: false, label: '350MM ÜSTÜ — ÖLÇEK KÜÇÜLTME (ÖRN. 1:200 / 1:500) ÖNERİLİR' };
+    maxFootprintMm <= PARCA_SINIR_MM + 0.05
+      ? { ok: true, label: `ÖZEL MODEL: TABLAYA SIĞAR (${Math.round(maxFootprintMm)} MM)${olcekNotu}` }
+      : { ok: false, label: `ÖZEL MODEL: ${Math.round(maxFootprintMm)} MM — TABLAYA SIĞMAZ` };
 
   const primaryPins = interfacePins[0];
   const pinOffsetX = Math.abs(primaryPins[1].x - primaryPins[0].x) * 0.5;

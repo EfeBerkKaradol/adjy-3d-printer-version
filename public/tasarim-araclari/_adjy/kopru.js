@@ -1361,8 +1361,44 @@
     window.parent.postMessage({ kaynak: "adjy-arac", tur: "hazir", arac: AYAR.id }, location.origin);
   }
 
+  // Müşterinin yazdığı yazı hazır paket ya da stil değişince silinmesin:
+  // elle yazılan alanlar işaretlenir (data-adjy-elle; secim.js ve
+  // yerlesim2b.js de işaretler), paket düğmesine basılınca paketin
+  // koyduğu yazının üstüne müşterininki geri yazılır.
+  function yaziKoru() {
+    var secici = AYAR.hazirSecici || ".adjy-hazir";
+    document.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!e.isTrusted || !t || !t.id) return;
+      if (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && /^(text|url|search|email|tel)$/i.test(t.type || "text"))) {
+        t.setAttribute("data-adjy-elle", "");
+      }
+    }, true);
+    document.addEventListener("click", function (e) {
+      var b = e.isTrusted && e.target && e.target.closest && e.target.closest(secici);
+      if (!b) return;
+      var kayit = [];
+      Array.prototype.forEach.call(document.querySelectorAll("[data-adjy-elle]"), function (el) {
+        if (el.id) kayit.push([el.id, el.value]);
+      });
+      if (!kayit.length) return;
+      function geriKoy() {
+        kayit.forEach(function (k) {
+          var el = document.getElementById(k[0]);
+          if (!el || el.value === k[1]) return;
+          el.value = k[1];
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      }
+      setTimeout(geriKoy, 0);
+      setTimeout(geriKoy, 300);
+    }, true);
+  }
+
   function hazir() {
     yuklendi = true;
+    if (!URETIM) yaziKoru();
     musteriMetinleri();
     if (typeof AYAR.hazir === "function") {
       try { AYAR.hazir({ uretim: URETIM }); } catch (e) { /* yok say */ }

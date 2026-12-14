@@ -953,3 +953,10 @@ select {
   border-left: 3px solid var(--accent-amber);
   background: var(--bg-elevated);
 }
+
+/* Beş yıldız / NFC simgesi seçenekleri yan yana */
+.nfc-secenekler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}

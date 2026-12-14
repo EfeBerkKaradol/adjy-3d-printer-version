@@ -43,32 +43,32 @@ export const ARCHITECTURAL_PRESETS = {
   pavyon_50: {
     id: 'pavyon_50',
     shortTitle: '03 · Müze & Kültür Pavyonu',
-    subSpec: '1:50 · 4 Kat · 12×16m',
-    badge: 'DETAY 1:50',
-    label: '03 · Müze & Kültür Pavyonu (1:50 · 4 Kat · Detay Maketi)',
+    subSpec: '1:100 · 4 Kat · 12×16m',
+    badge: 'DETAY 1:100',
+    label: '03 · Müze & Kültür Pavyonu (1:100 · 4 Kat · Detay Maketi)',
     Bina_En_m: 12,
     Bina_Boy_m: 16,
     Kat_Sayisi: 4,
     Kat_Yuksekligi_m: 4.0,
     Balkon_Cikma_m: 1.8,
     Pencere_Orani_Yuzde: 58,
-    Maket_Olcegi: 50,
+    Maket_Olcegi: 100,
     Min_Basilir_Duvar_mm: 1.2,
     Kat_Pim_Toleransi_mm: 0.20
   },
   karma_100: {
     id: 'karma_100',
     shortTitle: '04 · Kentsel Karma Rezidans',
-    subSpec: '1:100 · 10 Kat · 18×30m',
-    badge: 'YARIŞMA 1:100',
-    label: '04 · Kentsel Karma Yaşam Bloğu (1:100 · 10 Kat)',
+    subSpec: '1:200 · 10 Kat · 18×30m',
+    badge: 'YARIŞMA 1:200',
+    label: '04 · Kentsel Karma Yaşam Bloğu (1:200 · 10 Kat)',
     Bina_En_m: 18,
     Bina_Boy_m: 30,
     Kat_Sayisi: 10,
     Kat_Yuksekligi_m: 3.5,
     Balkon_Cikma_m: 1.4,
     Pencere_Orani_Yuzde: 50,
-    Maket_Olcegi: 100,
+    Maket_Olcegi: 200,
     Min_Basilir_Duvar_mm: 1.2,
     Kat_Pim_Toleransi_mm: 0.20
   },
@@ -218,13 +218,45 @@ function solveFacadeBays(clearSpanMm, windowRatio, targetBayMm, minWallMm) {
  * 0.4mm FDM nozulun çevre (perimetre) atlamaması için tüm ince duvar/parapet/dikmeleri
  * >= Min_Basilir_Duvar_mm değerine kelepçeler ve 0.20mm toleranslı köşe pimlerini çözer.
  */
+// Kobra S1 tablası 250 mm: kaide dahil her basılan parça en çok 240 mm.
+// Kaidenin basamak payı önce daraltılır; yetmezse bina ölçüsü ve balkon
+// seçilen ölçekte sığacak kadar kısılır (kaydırıcı üst sınırları da buradan).
+export const PARCA_SINIR_MM = 240;
+
+function bazaMarjMinMm(minWallMm) {
+  return Math.max(3.2, minWallMm * 2.5);
+}
+
+function balkonMmHesap(balkonM, scale, minWallMm) {
+  return balkonM > 0.001 ? Math.max((balkonM * 1000) / scale, minWallMm) : 0;
+}
+
+/** Seçilen ölçekte tablaya sığan en büyük bina eni/boyu (m) ve balkon çıkması (m). */
+export function olcekSinirlari(rawParams) {
+  const scale = parseScaleDenominator(rawParams.Maket_Olcegi);
+  const minWallMm = clamp(Number(rawParams.Min_Basilir_Duvar_mm) || 1.2, 0.8, 3.0);
+  const k = 1000 / scale;
+  const plakaMm = Math.max(minWallMm, 1.4);
+  const bosMm = PARCA_SINIR_MM - 6 * bazaMarjMinMm(minWallMm);
+  const asagi = (v, adim) => Math.floor(v / adim + 1e-6) * adim;
+
+  const enMaxM = clamp(asagi(bosMm / k, 0.5), 10, 60);
+  const balkonIlkM = clamp(Number(rawParams.Balkon_Cikma_m) ?? 1.5, 0, 2.0);
+  const boyMaxM = clamp(asagi((bosMm - plakaMm - 2 * balkonMmHesap(balkonIlkM, scale, minWallMm)) / k, 0.5), 10, 60);
+  const boyM = Math.min(clamp(Number(rawParams.Bina_Boy_m) || 36, 10, 60), boyMaxM);
+  const balkonBosMm = (bosMm - plakaMm - boyM * k) / 2;
+  const balkonMaxM = balkonBosMm < minWallMm ? 0 : clamp(asagi(balkonBosMm / k, 0.1), 0, 2.0);
+  return { enMaxM, boyMaxM, balkonMaxM };
+}
+
 export function solveScaleDfmSpec(rawParams) {
   const scale = parseScaleDenominator(rawParams.Maket_Olcegi);
-  const binaEnM = clamp(Number(rawParams.Bina_En_m) || 24, 10, 60);
-  const binaBoyM = clamp(Number(rawParams.Bina_Boy_m) || 36, 10, 60);
+  const sinir = olcekSinirlari(rawParams);
+  const binaEnM = Math.min(clamp(Number(rawParams.Bina_En_m) || 24, 10, 60), sinir.enMaxM);
+  const binaBoyM = Math.min(clamp(Number(rawParams.Bina_Boy_m) || 36, 10, 60), sinir.boyMaxM);
   const katSayisi = Math.round(clamp(Number(rawParams.Kat_Sayisi) || 8, 3, 25));
   const katYuksekligiM = clamp(Number(rawParams.Kat_Yuksekligi_m) || 3.4, 3.0, 4.5);
-  const balkonCikmaM = clamp(Number(rawParams.Balkon_Cikma_m) ?? 1.5, 0, 2.0);
+  const balkonCikmaM = Math.min(clamp(Number(rawParams.Balkon_Cikma_m) ?? 1.5, 0, 2.0), sinir.balkonMaxM);
   const pencereYuzde = clamp(Number(rawParams.Pencere_Orani_Yuzde) || 45, 20, 70);
   const minWallMm = clamp(Number(rawParams.Min_Basilir_Duvar_mm) || 1.2, 0.8, 3.0);
   const pimTolMm = clamp(Number(rawParams.Kat_Pim_Toleransi_mm) || 0.20, 0.05, 0.50);
@@ -343,7 +375,12 @@ export function solveScaleDfmSpec(rawParams) {
 
   // 7. Kademeli Vaziyet Bazası (3 Basamaklı Topografik Kaide)
   const bazaKademeYukseklikMm = clamp(Math.max(minWallMm * 1.6, 2.2), 1.8, 4.5);
-  const bazaAdimMarjMm = clamp(Math.max(enMm, boyMm) * 0.055, Math.max(3.2, minWallMm * 2.5), 14.0);
+  const plakaMm = Math.max(minWallMm, 1.4);
+  const bazaMarjSigan = Math.min(PARCA_SINIR_MM - enMm, PARCA_SINIR_MM - plakaMm - boyMm - 2 * balkonCikmaMm) / 6;
+  const bazaAdimMarjMm = Math.max(
+    bazaMarjMinMm(minWallMm),
+    Math.min(clamp(Math.max(enMm, boyMm) * 0.055, bazaMarjMinMm(minWallMm), 14.0), bazaMarjSigan)
+  );
   const bazaUstEnMm = enMm + 2 * bazaAdimMarjMm;
   const bazaUstBoyMm = boyMm + 2 * (balkonCikmaMm + bazaAdimMarjMm);
   const bazaToplamEnMm = bazaUstEnMm + 4 * bazaAdimMarjMm;
@@ -366,13 +403,11 @@ export function solveScaleDfmSpec(rawParams) {
   if (balkonClamped) clampedItems.push(`Balkon Çıkma/Korkuluk (≥${minWallMm.toFixed(2)}mm)`);
   if (baysX.mullionClamped || baysZ.mullionClamped) clampedItems.push(`Pencere Dikmeleri (≥${minWallMm.toFixed(2)}mm)`);
 
-  const maxFootprintMm = Math.max(bazaToplamEnMm, bazaToplamBoyMm);
+  const maxFootprintMm = Math.max(bazaToplamEnMm, bazaToplamBoyMm + plakaMm);
   const bedStatus =
-    maxFootprintMm <= 256
-      ? { ok: true, label: 'STANDART 256×256MM TABLAYA UYGUN' }
-      : maxFootprintMm <= 350
-      ? { ok: true, label: 'GENİŞ 350×350MM TABLAYA UYGUN' }
-      : { ok: false, label: '350MM ÜSTÜ — ÖLÇEK KÜÇÜLTME VEYA BÖLÜMLÜ BAZA ÖNERİLİR' };
+    maxFootprintMm <= PARCA_SINIR_MM + 0.05
+      ? { ok: true, label: `TABLAYA SIĞAR · EN BÜYÜK PARÇA ${Math.round(maxFootprintMm)} MM` }
+      : { ok: false, label: `${Math.round(maxFootprintMm)} MM — ÖLÇEĞİ BÜYÜTÜN (ÖRN. 1:200 / 1:500)` };
 
   return {
     scale,

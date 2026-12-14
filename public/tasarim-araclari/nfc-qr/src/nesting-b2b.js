@@ -116,7 +116,8 @@ export function computePlateNesting(params, plaqueMeta, footMeta) {
           if (topH > 4) {
             freeRects.push({ x: startX, y: startY + gridH + partGap, w: gridW, h: topH });
           }
-          const packedFeet = packFreeRectangles(freeRects, footMeta.widthX, footMeta.heightY, count * 2, partGap);
+          // İki ayaklı standda plaka başına 2 ayak, taban bloklu standda 1 blok
+          const packedFeet = packFreeRectangles(freeRects, footMeta.widthX, footMeta.heightY, count * (footMeta.adet || 2), partGap);
           if (!packedFeet) continue;
           feetPlacements = packedFeet;
         }
@@ -223,7 +224,7 @@ export function computePlateNesting(params, plaqueMeta, footMeta) {
         ? [
             { index: 1, cx: -footMeta.widthX * 0.55, cy: pH * 0.58, w: footMeta.widthX, h: footMeta.heightY, rotZDeg: 0 },
             { index: 2, cx: footMeta.widthX * 0.55, cy: pH * 0.58, w: footMeta.widthX, h: footMeta.heightY, rotZDeg: 0 }
-          ]
+          ].slice(0, footMeta.adet || 2)
         : [],
       envelopeW: pW,
       envelopeH: pH
@@ -262,7 +263,7 @@ export function computeB2BPricing(params, plaqueMetrology, footMetrology, slicer
 
   const infillFactor = 0.84;
   const plaqueVolCm3 = plaqueMetrology.volCm3;
-  const feetVolCm3 = isStand && footMetrology ? footMetrology.volCm3 * 2 : 0;
+  const feetVolCm3 = isStand && footMetrology ? footMetrology.volCm3 * (footMetrology.adet || 2) : 0;
   const unitTotalVolCm3 = plaqueVolCm3 + feetVolCm3;
 
   const unitMassG = +(unitTotalVolCm3 * mat.density * infillFactor).toFixed(2);
@@ -543,7 +544,7 @@ export function generateImalatAntetiSvg(params, qrData, plaqueMeta, slicerPlan, 
   ${nestedItemsSvg}
   <text x="${mapCx}" y="${mapTop + mapSizePx + 22}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="700" font-size="11.5" fill="#111214">Maks. Kapasite: ${nesting.maxPerPlate} Adet / Tabla (%${nesting.bedUtilizationPct} Doluluk)</text>
   <text x="${mapCx}" y="${mapTop + mapSizePx + 40}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#474A52">Sipariş: ${nesting.orderQty} Adet → Toplam ${nesting.totalPlates} Tabla Baskı</text>
-  ${isStand ? `<text x="${mapCx}" y="${mapTop + mapSizePx + 57}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#D9381E">+ ${nesting.feet.length} Adet 68° Geçmeli Stand Ayağı Dahil</text>` : ''}
+  ${isStand ? `<text x="${mapCx}" y="${mapTop + mapSizePx + 57}" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#D9381E">+ ${nesting.feet.length} Adet ${params.Stand_Tipi === 'Taban_Blok' ? '70° Yarıklı Taban Bloğu' : '68° Geçmeli Stand Ayağı'} Dahil</text>` : ''}
 
   <line x1="28" y1="472" x2="1162" y2="472" stroke="#111214" stroke-width="1.6"/>
 
@@ -615,7 +616,7 @@ export function generateB2BPricingCsv(params, qrData, slicerPlan, nesting, prici
     ['Oluşturma Tarihi', new Date().toISOString().slice(0, 19).replace('T', ' ')],
     [],
     ['1. PARAMETRİK ÜRÜN, TASARIM VE SLICER ÖZETİ', 'DEĞER', 'BİRİM / AÇIKLAMA'],
-    ['Urun_Tipi', params.Urun_Tipi, params.Urun_Tipi === 'Angled_Stand' ? '68° Masaüstü Stand (+2 Geçmeli Ayak)' : 'Anahtarlık / Rozet'],
+    ['Urun_Tipi', params.Urun_Tipi, params.Urun_Tipi === 'Angled_Stand' ? (params.Stand_Tipi === 'Taban_Blok' ? '70° Masaüstü Stand (+1 Yarıklı Taban Bloğu)' : '68° Masaüstü Stand (+2 Geçmeli Ayak)') : 'Anahtarlık / Rozet'],
     ['Govde_Sekli & En_Boy_Orani', `${params.Govde_Sekli || 'Yuvarlatilmis_Kare'} (${params.En_Boy_Orani || '1:1'})`, `Çerçeve: ${params.Cerceve_Stili || 'Kabartma_Cerceve'} | Halka: ${params.Halka_Konumu || '-'}`],
     ['QR_Baglanti_URL', qrData.text, `QR Versiyon V${qrData.version}-${qrData.ecLevel} (${qrData.size}x${qrData.size} Modül)`],
     ['Ust_Baslik_Metni', params.Ust_Baslik_Metni || '-', `Font: ${params.Yazi_Fontu || 'Modern_Sans'} | İkon: ${params.Sembol_Ikon || 'Yok'}`],

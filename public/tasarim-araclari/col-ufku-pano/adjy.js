@@ -18,9 +18,34 @@
     hazirSecici: ".yb-hazirlar [data-hazir]",
 
     // Gök levhası, kat kalınlığı ve kontur hassasiyeti atölyede (.yb-atolye) sabit
-    gizle: [".yb-atolye"],
+    gizle: [".yb-atolye", "#cu-ay-yer-satir"],
     gelismis: [".param-row:has(#cu-tohum)", ".param-row:has(#cu-aski)"],
     kutularHep: true,
+
+    // 2B yerleşim: ayları gökte sürükleyerek yerleştirme, köşeden büyütme
+    yerlesim2b: {
+      adim: "Gök",
+      baslik: "Ayları sürükleyin, köşeden büyütün",
+      yuz: function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, kontur: y.kontur } : null;
+      },
+      ogeler: [
+        {
+          id: "ay", ad: "Ay", x: "cu-ay-x", y: "cu-ay-y", s: "cu-ay-s",
+          kutu: function () {
+            var y = d() && d().yerlesim && d().yerlesim();
+            return y && y.ogeler.ay ? y.ogeler.ay.kutu : null;
+          },
+          metin: "Ay",
+        },
+      ],
+    },
+    etiketler: {
+      "cu-ay-x": "Ay yatay konum (mm)",
+      "cu-ay-y": "Ay dikey konum (mm)",
+      "cu-ay-s": "Ay boyutu (%)",
+    },
 
     ozetEk: function () {
       var h = d();

@@ -51,6 +51,12 @@ const YAZI_YUK = 1.0; // kabarık yazı
 const KESIK_PAY = 1.6; // kesikler çerçeveden bu kadar içeride
 const CATI = { sacak: 2, egim: 1.12, ic: 1.08, alin: 3, baca: 5 }; // 48,2° dış, 47,2° iç
 const HALKA = { R: 6.5, r: 3.2, kal: 3.6, aci: 40 }; // ip halkası; teğetler dikeyle 40°
+// Gövde biçimi. Nordik: kaide ve saçak dikmelerden 5 mm taşar, kaidenin
+// üst pahı geniş, saçak kalın; plaka alçak, pencere büyük (sahne görseli)
+const GOVDE = {
+  klasik: { marj: MARJ, sacak: CATI.sacak, alin: CATI.alin, pah: 1.2, plaka: 0.24 },
+  nordik: { marj: 5, sacak: 0, alin: 4, pah: 2, plaka: 0.18 },
+};
 const TABLA = 250, ARA = 6;
 const PX = 8; // motif tuvali px/mm
 const PX_YAZI = 10;
@@ -60,8 +66,17 @@ function oku() {
   const desen = DESENLER.includes(el("yf-desen").value) ? el("yf-desen").value : "kar";
   const b = el("yf-bicim").value;
   const W = clamp(sayi("yf-cap", 84), 70, 96);
-  const ol = olculer(W, clamp(sayi("yf-yuk", 132), 100, 160));
+  const govde = GOVDE[el("yf-govde")?.value] ? el("yf-govde").value : "klasik";
+  const bo = clamp(sayi("yf-adim", 0.5), 0.3, 1);
+  const ol = olculer(W, clamp(sayi("yf-yuk", 132), 100, 160), govde, bo);
+  // Plaka yazısının yeri ve boyu (2B düzenleyici yazar): mm ve %
+  const yer = (id, yedek, a, b2) => clamp(sayi(id, yedek), a, b2);
   return {
+    govde,
+    yaziYer: {
+      isim: { x: yer("yf-isim-x", 0, -40, 40), y: yer("yf-isim-y", 0, -12, 12), s: yer("yf-isim-s", 100, 40, 160) / 100 },
+      alt: { x: yer("yf-alt-x", 0, -40, 40), y: yer("yf-alt-y", 0, -12, 12), s: yer("yf-alt-s", 100, 40, 160) / 100 },
+    },
     desen,
     pencere: ["kare", "kemer", "sivri"].includes(b) ? b : PENCERE_ESKI[b] || "kemer",
     tohum: Math.round(clamp(sayi("yf-tohum", 8), 1, 99)),
@@ -77,32 +92,43 @@ function oku() {
     renkYazi: RENK[el("yf-renk-yazi")?.value] !== undefined ? el("yf-renk-yazi").value : null,
     perdeT: clamp(sayi("yf-ince", 0.6), 0.4, 1.4),
     T: clamp(sayi("yf-kalin", 2.2), 1.8, 3.4),
-    bo: clamp(sayi("yf-adim", 0.5), 0.3, 1),
+    bo,
     ...ol,
   };
 }
 
-/** Genişlikten bütün ölçüler; yükseklik tek tablaya sığacak aralıkta tutulur */
-function olculer(W, Histenen) {
+/**
+ * Genişlikten bütün ölçüler; yükseklik tek tablaya sığacak aralıkta tutulur.
+ * Tabla iki türlü dizilir (bkz. tablaDizimi): üç sıra (gövde + çatı, 2 + 2
+ * pano) ya da solda gövde ile çatı alt alta, sağda 2 × 2 pano. İkincisi
+ * sığıyorsa panolar daha uzun olabilir.
+ */
+function olculer(W, Histenen, govde = "klasik", bo = 0.5) {
+  const g = GOVDE[govde];
   const p = clamp(Math.round(W * 0.19) / 2, 7.5, 9.5); // dikme kesiti
-  const a = W / 2 - MARJ; // dikme dış yüzü
+  const a = W / 2 - g.marj; // dikme dış yüzü
   const ic = a - p; // dikme iç yüzü
   const c = a - p / 2; // pano düzlemi
-  const R0 = W / 2 + CATI.sacak;
+  const R0 = W / 2 + g.sacak;
   const Rn = Math.max(10, W * 0.2);
   const Rc = Rn * 0.72;
   const hF = (R0 - Rn) * CATI.egim;
-  const catiUst = CATI.alin + hF + CATI.baca;
+  const catiUst = g.alin + hF + CATI.baca;
   const halkaM = catiUst + 4.5;
   const catiBoy = halkaM + HALKA.R;
   const hpanMin = Math.max(40, W * 0.55);
-  const hpanMax = (TABLA - 2 * R0 - 4 * ARA) / 2;
+  const kol = Math.max(W, 2 * R0); // gövde ve çatının tabladaki eni
+  const wp = 2 * (ic + OLUK) - bo; // pano eni
+  const sinir = TABLA - 2 * ARA;
+  const hpanUc = (sinir - kol - 2 * ARA) / 2; // üç sıra
+  const hpanYan = kol + 2 * wp + 2 * ARA <= sinir ? (sinir - ARA) / 2 : 0; // yan yana
+  const hpanMax = Math.max(hpanUc, hpanYan);
   const Hmin = TABAN + hpanMin - KANAL + 0.4 + catiBoy;
   const Hmax = TABAN + hpanMax - KANAL + 0.4 + catiBoy;
   const H = clamp(Histenen, Hmin, Hmax);
   const Hp = H - TABAN - catiBoy; // dikme boyu
   const hpan = Hp + KANAL - 0.4;
-  return { W, p, a, ic, c, R0, Rn, Rc, hF, catiUst, halkaM, catiBoy, H, Hp, hpan, Hmin, Hmax, Histenen };
+  return { W, p, a, ic, c, R0, Rn, Rc, hF, catiUst, halkaM, catiBoy, H, Hp, hpan, Hmin, Hmax, Histenen, alin: g.alin, pah: g.pah, plakaOran: g.plaka };
 }
 
 // ---------------------------------------------------------------- MANIFOLD YARDIMCI
@@ -154,12 +180,12 @@ function kayit(ad, man) {
 function govdeKur(P) {
   const k = izleyici();
   try {
-    const { W, p, a, ic, c, Hp, T, bo } = P;
+    const { W, p, a, ic, c, Hp, T, bo, pah } = P;
     const kos = k(k(G.CS.square([W - 6, W - 6], true)).offset(3, "Round", 2, 32));
-    const s = (W - 2.4) / W;
+    const s = (W - 2 * pah) / W; // üst kenarda 45°'lik pah
     const taban = birlesM(k, [
-      k(kos.extrude(TABAN - 1.2)),
-      k(k(kos.extrude(1.2, 0, 0, [s, s])).translate([0, 0, TABAN - 1.2])),
+      k(kos.extrude(TABAN - pah)),
+      k(k(kos.extrude(pah, 0, 0, [s, s])).translate([0, 0, TABAN - pah])),
     ]);
     const parca = [taban];
     const pc = a - 1.3 - PIM.r;
@@ -192,11 +218,11 @@ function govdeKur(P) {
 function catiKur(P) {
   const k = izleyici();
   try {
-    const { R0, Rn, Rc, hF, catiUst, halkaM, ic, a } = P;
+    const { R0, Rn, Rc, hF, catiUst, halkaM, ic, a, alin } = P;
     const parca = [
-      k(kareCS(k, 2 * R0, 2 * R0).extrude(CATI.alin)),
-      k(k(kareCS(k, 2 * R0, 2 * R0).extrude(hF, 0, 0, [Rn / R0, Rn / R0])).translate([0, 0, CATI.alin - 0.01])),
-      k(k(kareCS(k, 2 * Rc, 2 * Rc).extrude(CATI.baca + 0.01)).translate([0, 0, CATI.alin + hF - 0.01])),
+      k(kareCS(k, 2 * R0, 2 * R0).extrude(alin)),
+      k(k(kareCS(k, 2 * R0, 2 * R0).extrude(hF, 0, 0, [Rn / R0, Rn / R0])).translate([0, 0, alin - 0.01])),
+      k(k(kareCS(k, 2 * Rc, 2 * Rc).extrude(CATI.baca + 0.01)).translate([0, 0, alin + hF - 0.01])),
     ];
     // İp halkası (XZ düzleminde): dış hat sivri tabanlı, delik sivri tepeli
     const sin = Math.sin((HALKA.aci * Math.PI) / 180);
@@ -278,7 +304,7 @@ function panoDuzen(P, on) {
   const uF = P.ic - 0.3;
   const yazili = on && (P.isim || P.alt);
   const v0 = KANAL;
-  const plakaH = yazili ? clamp(P.hpan * 0.24, 13, 19) : 0;
+  const plakaH = yazili ? clamp(P.hpan * P.plakaOran, 13, 19) : 0;
   const plaka = yazili ? { x0: -uF + CERCEVE.en, x1: uF - CERCEVE.en, y0: v0 + CERCEVE.en, y1: v0 + CERCEVE.en + plakaH } : null;
   const pY0 = yazili ? plaka.y1 + CERCEVE.en : v0 + CERCEVE.en;
   const pen = { x0: -uF + CERCEVE.en, x1: uF - CERCEVE.en, y0: pY0, y1: P.hpan - CERCEVE.en - 0.6 };
@@ -300,8 +326,14 @@ function nokta(c, x, y, r) {
   c.arc(x, y, Math.max(0.95, r), 0, Math.PI * 2);
   c.fill();
 }
+/**
+ * Kar tanesi. Dallar arasında kalan malzeme her ölçüde en az ~2 mm: büyük
+ * tanede iki dal çifti, ortada tek çift, küçükte dalsız. (Eski oranlarda
+ * dal uçları arasında 1 mm'lik köprüler kalıyor, baskıda kopuyordu.)
+ */
 function karTanesi(c, x, y, r) {
-  const lw = Math.max(1.5, r * 0.15);
+  const lw = Math.max(1.5, r * 0.12);
+  const dallar = r >= 16 ? [[0.34, 0.22], [0.74, 0.2]] : r > 7 ? [[0.6, 0.28]] : [];
   c.save();
   c.translate(x, y);
   c.lineCap = "round";
@@ -313,12 +345,10 @@ function karTanesi(c, x, y, r) {
     c.beginPath();
     c.moveTo(0, 0);
     c.lineTo(0, r - lw / 2);
-    if (r > 7) {
-      for (const [d, l] of [[0.42, 0.3], [0.7, 0.2]]) {
-        const bx = Math.sin(0.7) * l * r, by = Math.cos(0.7) * l * r;
-        c.moveTo(0, d * r); c.lineTo(bx, d * r + by);
-        c.moveTo(0, d * r); c.lineTo(-bx, d * r + by);
-      }
+    for (const [d, l] of dallar) {
+      const bx = Math.sin(0.7) * l * r, by = Math.cos(0.7) * l * r;
+      c.moveTo(0, d * r); c.lineTo(bx, d * r + by);
+      c.moveTo(0, d * r); c.lineTo(-bx, d * r + by);
     }
     c.stroke();
     c.restore();
@@ -398,7 +428,9 @@ function geyikSicrayan(c, x, y, s, sx) {
  * Ev: gövde, çatı ve baca ayrı ayrı doldurulur (birleşim). Tek yolda
  * doldurulunca ters yönde çizilen çatıyla baca üst üste geldiği yerde
  * birbirini götürür, bacanın dibinde kopuk bir yama kalırdı. Baca tabanı
- * çatının içine iner.
+ * çatının içine iner (her iki kenarı da eğimin altında başlar); en az
+ * 2,8 mm geniş: daha ince baca 2,2 mm'lik panoda yandan bakınca ışığı
+ * kesip çatıdan ayrı bir yama gibi görünüyordu.
  */
 function ev(c, x, y0, w, h, baca) {
   c.beginPath();
@@ -411,9 +443,12 @@ function ev(c, x, y0, w, h, baca) {
   c.closePath();
   c.fill();
   if (baca) {
-    const bw = Math.max(1.8, w * 0.14);
+    const bw = Math.min(Math.max(2.8, w * 0.22), w * 0.4);
+    const bx = x + w * 0.15;
+    // sağ kenarın altındaki çatı yüksekliği: taban bunun altında kalmalı
+    const sag = w * 0.5 * (1 - (bx + bw - x) / (w * 0.6));
     c.beginPath();
-    c.rect(x + w * 0.18, y0 + h + w * 0.04, bw, w * 0.42);
+    c.rect(bx, y0 + h + Math.min(w * 0.05, sag * 0.5), bw, w * 0.48 - Math.min(w * 0.05, sag * 0.5));
     c.fill();
   }
 }
@@ -428,6 +463,19 @@ function ay(c, x, y, r) {
   c.fill();
   c.restore();
 }
+/** (x, y) çokgenin içinde ve kenarlarına en az r uzakta mı */
+function polIcinde(pts, x, y, r) {
+  let ic = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ic = !ic;
+    const dx = xj - xi, dy = yj - yi, L = dx * dx + dy * dy;
+    const t = L ? clamp(((x - xi) * dx + (y - yi) * dy) / L, 0, 1) : 0;
+    if (Math.hypot(x - xi - t * dx, y - yi - t * dy) < r) return false;
+  }
+  return ic;
+}
+
 /** Bir panonun motif sahnesi. k: 0 ön, 1 sağ, 2 arka, 3 sol */
 function sahneCiz(c, P, k, B) {
   const R = rastgele(P.tohum * 31 + k * 7 + DESENLER.indexOf(P.desen) * 101);
@@ -439,7 +487,8 @@ function sahneCiz(c, P, k, B) {
     for (let i = 0, d = 0; i < n && d < n * 30; d++) {
       const r = r0 + R() * (r1 - r0);
       const x = B.x0 + r + R() * (B.w - 2 * r), y = yAlt + r + R() * (B.y1 - yAlt - 2 * r);
-      if (!bos(x, y, r)) continue;
+      // Kemer / sivri pencerenin köşelerinde yarım kesilmiş parça kalmasın
+      if (!bos(x, y, r) || (B.poly && !polIcinde(B.poly, x, y, r + 1))) continue;
       koy(x, y, r);
       ciz(x, y, r);
       i++;
@@ -495,7 +544,8 @@ function sahneCiz(c, P, k, B) {
         // Çam – zıplayan geyik – çam: oranlar pencere enine göre (sahne görseli)
         const sx = k === 0 ? 1 : -1;
         const X = (f) => (sx > 0 ? B.x0 + f * B.w : B.x1 - f * B.w);
-        const m2 = Math.min(B.w, B.h);
+        // Uzun pencerede (Nordik) sahne yukarı doğru büyür, üstü boş kalmasın
+        const m2 = Math.min(B.w * 1.12, B.h);
         const hL = 0.53 * m2, hR = 0.43 * m2;
         cam(c, X(0.23), taban, hL, false, 0.46);
         koy(X(0.23), taban + hL * 0.35, hL * 0.26);
@@ -516,8 +566,10 @@ function sahneCiz(c, P, k, B) {
     } else {
       // Yıldızlı gece: hilal (ön, arka) ya da büyük yıldız, pervazda ev ve çam
       const w = Math.min(0.2 * B.w, 0.26 * B.h);
+      // Yer kaydı çatıyı ve bacayı da kapsar: yıldız ve nokta bacanın
+      // dibine düşmesin (yakın plan bacadan kopmuş yama gibi görünüyordu)
       const evN = (we, hb, baca) => ({ w: we * 1.2, h: hb + we * 0.5, ciz: (x) => ev(c, x, taban, we, hb, baca),
-        yer: (x) => koy(x, taban + hb * 0.6, we * 0.7) });
+        yer: (x) => { koy(x, taban + hb * 0.6, we * 0.7); koy(x + we * 0.1, taban + hb + we * 0.3, we * 0.5); } });
       if (cift) {
         const r = 0.15 * m, x = B.x0 + B.w * 0.27, y = B.y1 - B.h * 0.24;
         ay(c, x, y, r);
@@ -568,6 +620,7 @@ function panoKur(P, k) {
     // Kesikler: motif sahnesi, pencerenin içine kırpılır
     const B = { x0: pen.x0 + KESIK_PAY, x1: pen.x1 - KESIK_PAY, y0: pen.y0 + KESIK_PAY, y1: pen.y1 - KESIK_PAY };
     B.w = B.x1 - B.x0; B.h = B.y1 - B.y0; B.xm = (B.x0 + B.x1) / 2; B.ym = (B.y0 + B.y1) / 2;
+    B.poly = penIc;
     const mk = maske(wp, hpan, PX, (c) => {
       c.translate(0, -hpan / 2);
       sahneCiz(c, P, k, B);
@@ -634,19 +687,41 @@ function panoKur(P, k) {
     // İsim plakası: kabarık yazı
     let harf = 0;
     let yaziM = null;
+    let yerlesim = null;
     if (D.plaka) {
       const pl = D.plaka;
       const pw = pl.x1 - pl.x0 - 3, ph = pl.y1 - pl.y0 - 2.6;
       const pm = (pl.y0 + pl.y1) / 2;
       const tip = YAZI_TIPI[P.tip];
+      // Satır kutuları: varsayılan yer + 2B düzenleyicinin kaydırma ve ölçeği
+      const satirlar = [];
+      const ekle = (id, metin, cx, cy, w, h) => {
+        const y = P.yaziYer[id];
+        satirlar.push({ id, metin, kutu: [cx + y.x, cy + y.y, w * y.s, h * y.s] });
+      };
+      if (P.isim && P.alt) {
+        const h1 = ph * 0.6, h2 = ph * 0.34;
+        ekle("isim", P.isim, 0, pl.y1 - 1.3 - h1 / 2, pw, h1);
+        ekle("alt", P.alt, 0, pl.y0 + 1.3 + h2 / 2, pw * 0.7, h2);
+      } else if (P.isim) {
+        ekle("isim", P.isim, 0, pm, pw, ph * 0.8);
+      } else {
+        ekle("alt", P.alt, 0, pm, pw, ph * 0.8);
+      }
       const ym = maske(wp, hpan, PX_YAZI, (c) => {
         c.translate(0, -hpan / 2);
-        if (P.isim && P.alt) {
-          const h1 = ph * 0.6, h2 = ph * 0.34;
-          const y1 = pl.y1 - 1.3 - h1 / 2, y2 = pl.y0 + 1.3 + h2 / 2;
-          harf = Math.min(yaziSigdir(c, P.isim, [0, y1, pw, h1], tip, 0.4), yaziSigdir(c, P.alt, [0, y2, pw * 0.7, h2], tip, 0.4));
-        } else {
-          harf = yaziSigdir(c, P.isim || P.alt, [0, pm, pw, ph * 0.8], tip, 0.4);
+        harf = Infinity;
+        for (const s of satirlar) {
+          const k4 = s.kutu;
+          s.boy = yaziSigdir(c, s.metin, k4, tip, 0.4);
+          // Gerçek yazı eni (düzenleyicideki kutu için)
+          c.save();
+          c.font = `${tip.agirlik} ${k4[3] * 1.25}px ${tip.aile}`;
+          const m = c.measureText(s.metin);
+          const y0 = (m.actualBoundingBoxAscent || k4[3]) + (m.actualBoundingBoxDescent || 0);
+          s.en = m.width * Math.min(1, k4[2] / Math.max(1e-6, m.width), k4[3] / Math.max(1e-6, y0));
+          c.restore();
+          harf = Math.min(harf, s.boy);
         }
         // Plakanın dışına taşmasın
         c.globalCompositeOperation = "destination-in";
@@ -654,6 +729,11 @@ function panoKur(P, k) {
       });
       const yz = maskeKesit(t, ym, hpan / 2, 0.025);
       if (yz) yaziM = t(t(yz.extrude(YAZI_YUK + 0.01)).translate([0, 0, zYazi - 0.01]));
+      // 2B düzenleyici: yüz = plaka (merkez 0, y yukarı), öğeler satırlar
+      const ox = (pl.x0 + pl.x1) / 2, oy = (pl.y0 + pl.y1) / 2;
+      const ogeler = {};
+      for (const s of satirlar) ogeler[s.id] = { kutu: { cx: s.kutu[0] - ox, cy: s.kutu[1] - oy, w: s.en || 0, h: s.boy || 0 } };
+      yerlesim = { w: pl.x1 - pl.x0, h: pl.y1 - pl.y0, guvenli: { w: pl.x1 - pl.x0 - 1.6, h: pl.y1 - pl.y0 - 1.6 }, ogeler };
     }
     let r;
     if (P.siluet) {
@@ -677,7 +757,8 @@ function panoKur(P, k) {
     }
     r.ada = ada;
     r.kopru = kopru;
-    r.harf = harf;
+    r.harf = harf === Infinity ? 0 : harf;
+    r.yerlesim = yerlesim;
     r.wp = wp;
     return r;
   } finally {
@@ -760,10 +841,10 @@ function kur() {
   const P = oku();
   const kullanilan = new Set();
   const al = (a, f) => { kullanilan.add(a); return parca(a, f); };
-  const kG = JSON.stringify(["g", P.W, P.Hp, P.T, P.bo]);
-  const kC = JSON.stringify(["c", P.W]);
-  const panoAnahtar = (k) => JSON.stringify(["p", k, P.W, P.hpan, P.T, P.bo, P.perde, P.siluet, P.perdeT, P.desen, P.pencere, P.tohum, P.yogun,
-    k === 0 ? [P.isim, P.alt, P.tip, document.fonts ? document.fonts.status : ""] : 0]);
+  const kG = JSON.stringify(["g", P.govde, P.W, P.Hp, P.T, P.bo]);
+  const kC = JSON.stringify(["c", P.govde, P.W]);
+  const panoAnahtar = (k) => JSON.stringify(["p", k, P.govde, P.W, P.hpan, P.T, P.bo, P.perde, P.siluet, P.perdeT, P.desen, P.pencere, P.tohum, P.yogun,
+    k === 0 ? [P.isim, P.alt, P.tip, P.yaziYer, document.fonts ? document.fonts.status : ""] : 0]);
   const govde = al(kG, () => govdeKur(P));
   const cati = al(kC, () => catiKur(P));
   const panolar = [0, 1, 2, 3].map((k) => al(panoAnahtar(k), () => panoKur(P, k)));
@@ -834,7 +915,9 @@ function kur() {
     olcum: SON.olcum,
     olcu: olcuYazi(),
     parcalar: parcalar.map((r) => ({ ad: r.ad, kapali: r.den.kapali, kabuk: r.den.kabuk, hacimCm3: r.hacim / 1000, ada: r.ada || 0, kopru: r.kopru || null })),
-    tabla: { w: yerlesim.w, h: yerlesim.h },
+    tabla: { w: yerlesim.w, h: yerlesim.h, dizim: yerlesim.dizim },
+    // 2B yerleşim düzenleyicisi (adjy.js): ön panonun isim plakası
+    yerlesim: () => panolar[0].yerlesim,
     baskiGeo: () => parcalar.flatMap((r) => [r.geo, ...(r.ekler || []).map((x) => x.geo)]),
   };
 }
@@ -844,30 +927,43 @@ function olcuYazi() {
   return `${b.x.toFixed(0)} × ${b.y.toFixed(0)} × ${b.z.toFixed(0)} mm`;
 }
 
-/** Baskı tablası: 1. sıra gövde + çatı, 2. ve 3. sıra ikişer pano; tabla ortalı */
+/**
+ * Baskı tablası, tabla ortalı. Önce üç sıra denenir (1. sıra gövde + çatı,
+ * 2. ve 3. sıra ikişer pano); sığmazsa solda gövde ile çatı alt alta, sağda
+ * 2 × 2 pano (uzun panolu fenerler).
+ */
 function tablaDizimi(parcalar) {
   const kut = parcalar.map((r) => r.kutu);
-  const sira = [[0, 1], [2, 3], [4, 5]];
-  const konum = new Array(parcalar.length);
-  let y = 0, w = 0;
-  const satirlar = sira.map((s) => {
-    const gen = s.reduce((t, i) => t + (kut[i].max.x - kut[i].min.x), 0) + ARA * (s.length - 1);
-    const yuk = Math.max(...s.map((i) => kut[i].max.y - kut[i].min.y));
-    w = Math.max(w, gen);
-    return { s, gen, yuk };
-  });
-  const h = satirlar.reduce((t, r) => t + r.yuk, 0) + ARA * (satirlar.length - 1);
-  for (const r of satirlar) {
-    let x = -r.gen / 2;
-    for (const i of r.s) {
-      const kw = kut[i].max.x - kut[i].min.x, kh = kut[i].max.y - kut[i].min.y;
-      const yTop = h / 2 - y;
-      konum[i] = [x - kut[i].min.x, yTop - (r.yuk - kh) / 2 - kh - kut[i].min.y];
-      x += kw + ARA;
+  const en = (i) => kut[i].max.x - kut[i].min.x;
+  const boy = (i) => kut[i].max.y - kut[i].min.y;
+  /** Bir blok: satırlar (her satır yan yana dizili parçalar), blok sol üstü (bx, by) */
+  const blok = (sira) => {
+    const satirlar = sira.map((s) => ({ s, gen: s.reduce((t, i) => t + en(i), 0) + ARA * (s.length - 1), yuk: Math.max(...s.map(boy)) }));
+    return { satirlar, w: Math.max(...satirlar.map((r) => r.gen)), h: satirlar.reduce((t, r) => t + r.yuk, 0) + ARA * (satirlar.length - 1) };
+  };
+  const yerlestir = (b, bx, by, konum) => {
+    let y = by;
+    for (const r of b.satirlar) {
+      let x = bx + (b.w - r.gen) / 2;
+      for (const i of r.s) {
+        konum[i] = [x - kut[i].min.x, y - (r.yuk - boy(i)) / 2 - boy(i) - kut[i].min.y];
+        x += en(i) + ARA;
+      }
+      y -= r.yuk + ARA;
     }
-    y += r.yuk + ARA;
+  };
+  const sinir = TABLA - 2 * ARA;
+  const konum = new Array(parcalar.length);
+  const uc = blok([[0, 1], [2, 3], [4, 5]]);
+  if (uc.w <= sinir && uc.h <= sinir) {
+    yerlestir(uc, -uc.w / 2, uc.h / 2, konum);
+    return { konum, w: uc.w, h: uc.h, dizim: "uc-sira" };
   }
-  return { konum, w, h };
+  const sol = blok([[0], [1]]), sag = blok([[2, 3], [4, 5]]);
+  const w = sol.w + ARA + sag.w, h = Math.max(sol.h, sag.h);
+  yerlestir(sol, -w / 2, sol.h / 2, konum);
+  yerlestir(sag, -w / 2 + sol.w + ARA, sag.h / 2, konum);
+  return { konum, w, h, dizim: "yan-yana" };
 }
 
 function bilgiYaz() {
@@ -888,7 +984,8 @@ function bilgiYaz() {
     ["Dikme", `${P.p} × ${P.p} × ${P.Hp.toFixed(1)} mm, oluk ${OLUK} mm, boşluk ${P.bo} mm`],
     ["Yükseklik", P.Histenen !== P.H ? `${P.H.toFixed(0)} mm (istenen ${P.Histenen}, tabla sınırı)` : `${P.H.toFixed(0)} mm`],
     ["Çay mumu yuvası", `Ø${YUVA.r * 2} × ${YUVA.h} mm, ışık ağzı Ø${YUVA.bogaz * 2} mm`],
-    ["Tabla dizimi", `${yerlesim.w.toFixed(0)} × ${yerlesim.h.toFixed(0)} mm${sigar ? "" : " — SIĞMIYOR"}`],
+    ["Tabla dizimi", `${yerlesim.w.toFixed(0)} × ${yerlesim.h.toFixed(0)} mm, ${yerlesim.dizim === "uc-sira" ? "üç sıra" : "gövde + çatı solda, panolar sağda"}${sigar ? "" : " — SIĞMIYOR"}`],
+    ["Gövde", P.govde === "nordik" ? "Nordik: kaide ve saçak dikmelerden 5 mm taşar" : "Klasik"],
     ["Denetim", den],
     ["Katı hacim", `${(hacimTop / 1000).toFixed(1)} cm³ (dolgulu ≈ ${(vEtkin / 1000).toFixed(1)} cm³)`],
     ["Filament (PLA)", `${o.kutleG.toFixed(0)} g`],
@@ -916,7 +1013,7 @@ el("yf-csv").addEventListener("click", () => {
   indir(csv([
     ["Alan", "Deger"], ["Motif", DESEN_AD[P.desen]], ["Desen_no", P.tohum], ["Yogunluk", P.yogun], ["Pencere", P.pencere],
     ["Perde", P.siluet ? `siluet (zemin ${P.perdeT} mm)` : P.perde ? `evet (${P.perdeT} mm)` : "hayir"], ["Isim", P.isim], ["Alt_satir", P.alt], ["Yazi_tipi", YAZI_TIPI[P.tip].ad],
-    ["Genislik_mm", P.W], ["Yukseklik_mm", P.H.toFixed(1)], ["Renk", P.renk], ["Pano_renk", P.renkPano || P.renk], ["Olcu_mm", olcuYazi()],
+    ["Govde", P.govde], ["Genislik_mm", P.W], ["Yukseklik_mm", P.H.toFixed(1)], ["Renk", P.renk], ["Pano_renk", P.renkPano || P.renk], ["Olcu_mm", olcuYazi()],
     ...(P.siluet ? [["Renk_degisimi_pano", `Z=${P.perdeT} mm → ${P.renk}; Z=${(P.T + CERCEVE.yuk).toFixed(1)} mm → ${P.renkYazi || P.renk} (yazi)`]] : []),
     ["Parcalar", "govde (dik), cati (dik), 4 pano (yatik, dis yuz yukari)"],
     ["Cay_mumu_yuvasi", `D${YUVA.r * 2} x ${YUVA.h} mm`],
@@ -926,8 +1023,13 @@ el("yf-csv").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------- HAZIR FENERLER
+// Her pakette gövde biçimi ve plaka yazısının yeri de sıfırlanır
+const HAZIR_TABAN = { "yf-govde": "klasik", "yf-isim-x": 0, "yf-isim-y": 0, "yf-isim-s": 100, "yf-alt-x": 0, "yf-alt-y": 0, "yf-alt-s": 100 };
 const HAZIR = {
-  ceviz: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 0, "yf-ters": false, "yf-isim": "MUTLU YILLAR", "yf-alt": "2027", "yf-yazi-tipi": "modern", "yf-cap": 90, "yf-yuk": 136, "yf-siluet": true, "yf-renk-pano": "buzlu", "yf-renk-yazi": "altin", "yf-renk": "kahve" },
+  // Nordik fener (ürün sahnesi): ceviz gövde, geniş kaide ve saçak, uzun
+  // buzlu pano; çam – zıplayan geyik – çam; plakada küçük altın yazı
+  ceviz: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 0, "yf-ters": false, "yf-isim": "MUTLU YILLAR", "yf-alt": "2027", "yf-yazi-tipi": "modern", "yf-cap": 90, "yf-yuk": 154, "yf-siluet": true, "yf-renk-pano": "buzlu", "yf-renk-yazi": "altin", "yf-renk": "kahve",
+    "yf-govde": "nordik", "yf-isim-s": 72, "yf-alt-s": 90 },
   kar: { "yf-desen": "kar", "yf-bicim": "kemer", "yf-tohum": 8, "yf-yogun": 60, "yf-ters": false, "yf-isim": "Mutlu Yıllar", "yf-alt": "2027", "yf-yazi-tipi": "yuvarlak", "yf-cap": 84, "yf-yuk": 132, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "beyaz" },
   geyik: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 55, "yf-ters": false, "yf-isim": "Yılmaz Ailesi", "yf-alt": "2027", "yf-yazi-tipi": "elyazisi", "yf-cap": 90, "yf-yuk": 136, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "kirmizi" },
   orman: { "yf-desen": "orman", "yf-bicim": "sivri", "yf-tohum": 21, "yf-yogun": 70, "yf-ters": false, "yf-isim": "", "yf-alt": "", "yf-yazi-tipi": "yuvarlak", "yf-cap": 80, "yf-yuk": 130, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "yesil" },
@@ -937,7 +1039,7 @@ const HAZIR = {
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
-    alanlariYaz(HAZIR[b.dataset.hazir] || {});
+    alanlariYaz({ ...HAZIR_TABAN, ...(HAZIR[b.dataset.hazir] || {}) });
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.toggle("on", x === b));
   });
 });

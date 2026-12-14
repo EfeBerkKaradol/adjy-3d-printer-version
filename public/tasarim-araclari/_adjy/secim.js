@@ -234,6 +234,7 @@
       var sayac = null;
       g.addEventListener("input", function () {
         el.value = g.value;
+        el.setAttribute("data-adjy-elle", ""); // hazır paket seçilince yazı korunur (kopru.js)
         clearTimeout(sayac);
         sayac = setTimeout(function () {
           el.dispatchEvent(new Event("input", { bubbles: true }));

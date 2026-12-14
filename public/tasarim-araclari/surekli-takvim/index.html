@@ -134,6 +134,13 @@
           <label class="yb-etiket" for="tk-yil">Yıl</label>
           <input type="text" id="tk-yil" class="yb-metin" maxlength="6" value="2027" inputmode="numeric" autocomplete="off" spellcheck="false" />
         </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="tk-ort-yer-satir">
+          <label class="yb-etiket">Ortadaki yazının yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="tk-ort-x" min="-60" max="60" step="0.1" value="0" aria-label="Ortadaki yazı yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="tk-ort-y" min="-60" max="60" step="0.1" value="0" aria-label="Ortadaki yazı dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="tk-ort-s" min="30" max="300" step="0.1" value="100" aria-label="Ortadaki yazı boyutu" /><span class="unit">%</span></span>
+        </div>
         <div class="param-row" id="tk-alt-satir">
           <label class="yb-etiket" for="tk-alt">Alt kenar yazısı</label>
           <input type="text" id="tk-alt" class="yb-metin" maxlength="24" value="" placeholder="İyi ki varsınız" autocomplete="off" spellcheck="false" />

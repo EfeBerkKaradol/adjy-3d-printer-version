@@ -93,6 +93,12 @@
               <button class="preset-btn" data-preset="kartvizit">Dijital kartvizit</button>
               <button class="preset-btn" data-preset="sade_nfc">Sade NFC</button>
               <button class="preset-btn" data-preset="kalkan_anahtarlik">Kalkan anahtarlık</button>
+              <button class="preset-btn" data-preset="yorum_standi">Yorum standı</button>
+              <button class="preset-btn" data-preset="klinik_standi">Klinik standı</button>
+              <button class="preset-btn" data-preset="logolu_kemer">Logolu kemer</button>
+              <button class="preset-btn" data-preset="altigen_stand">Altıgen stand</button>
+              <button class="preset-btn" data-preset="elmas_fob">Elmas fob</button>
+              <button class="preset-btn" data-preset="hap_anahtarlik">Hap anahtarlık</button>
             </div>
           </div>
 
@@ -114,6 +120,18 @@
               <input type="hidden" id="inp-urun-tipi" value="Angled_Stand" />
             </div>
 
+            <!-- 1b. Stand_Tipi: yarıklı taban bloğu ya da iki geçmeli ayak -->
+            <div class="param-group" id="grp-stand-tipi">
+              <div class="param-label-row">
+                <label>Stand_Tipi</label>
+                <span class="param-code">Taban_Blok / Iki_Ayak</span>
+              </div>
+              <div class="segmented-toggle" id="seg-stand-tipi">
+                <button type="button" class="seg-btn active" data-stand="Taban_Blok">Taban bloğu</button>
+                <button type="button" class="seg-btn" data-stand="Iki_Ayak">İki ayak</button>
+              </div>
+            </div>
+
             <!-- 2. QR_Baglanti_URL -->
             <div class="param-group">
               <div class="param-label-row">
@@ -124,6 +142,7 @@
                 <input type="text" id="inp-qr-url" class="text-input" value="https://menu.ornekfirma.com.tr/masa-12" placeholder="https://..." spellcheck="false" />
                 <canvas id="qr-2d-preview" width="54" height="54" title="Gerçek Taranabilir QR Önizleme"></canvas>
               </div>
+              <p id="qr-uyari" class="renk-uyari nfc-gizli" role="status"></p>
             </div>
 
             <!-- 3. Ust_Baslik_Metni (Synced with Tab 3) -->
@@ -193,6 +212,18 @@
                 <input type="range" id="rng-nfc-cap" min="18" max="38" step="0.5" value="26" />
                 <input type="number" id="num-nfc-cap" min="18" max="38" step="0.5" value="26" />
               </div>
+            </div>
+
+            <!-- 8b. NFC_Yuva_Tipi: arka cep (Ø25–30 × 0,8 mm, duraklatmasız) ya da içte kapalı yuva -->
+            <div class="param-group">
+              <div class="param-label-row">
+                <label for="sel-nfc-tip">NFC_Yuva_Tipi</label>
+                <span class="param-code">Arka_Cep / Ic_Yuva</span>
+              </div>
+              <select id="sel-nfc-tip" class="select-input">
+                <option value="Arka_Cep" selected>Arka cep 0,8 mm (çıkartma sonradan yapıştırılır)</option>
+                <option value="Ic_Yuva">İç yuva (baskı duraklatılıp etiket bırakılır)</option>
+              </select>
             </div>
 
             <!-- 9. Siparis_Adedi -->
@@ -272,6 +303,14 @@
                 <svg viewBox="0 0 36 36"><polygon points="18,4 30,11 30,25 18,32 6,25 6,11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
                 <span>Dik Altıgen</span>
               </button>
+              <button type="button" class="shape-card" data-shape="Elmas_Fob">
+                <svg viewBox="0 0 36 36"><path d="M13,4 L23,4 L30,13 L28,20 L18,33 L8,20 L6,13 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="18" cy="9" r="1.8" fill="currentColor"/></svg>
+                <span>Elmas Fob</span>
+              </button>
+              <button type="button" class="shape-card" data-shape="Hap_Anahtarlik">
+                <svg viewBox="0 0 36 36"><rect x="11" y="3" width="14" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="9" r="1.8" fill="currentColor"/></svg>
+                <span>Hap</span>
+              </button>
             </div>
 
             <!-- En / Boy Oranı -->
@@ -309,6 +348,7 @@
                 <option value="Kabartma_Cerceve" selected>Kabartma Çerçeve (M600 Kontrast)</option>
                 <option value="Duz_Cercevesiz">Çerçevesiz Minimalist (Düz Zemin)</option>
                 <option value="Cift_Cizgi_Cerceve">İnce İç Çizgi Çerçeve (Pinstripe)</option>
+                <option value="Ince_Cerceve">Kenarı İzleyen İnce Çizgi</option>
               </select>
             </div>
 
@@ -359,6 +399,21 @@
               </button>
               <button type="button" class="swatch-pair" data-base="#162B24" data-emboss="#F3EFE6" title="Koyu Zümrüt + Krem">
                 <span style="background:#162B24"></span><span style="background:#F3EFE6"></span>
+              </button>
+              <button type="button" class="swatch-pair" data-base="#17181C" data-emboss="#CFA54E" title="Siyah + Altın">
+                <span style="background:#17181C"></span><span style="background:#CFA54E"></span>
+              </button>
+              <button type="button" class="swatch-pair" data-base="#F4F1EA" data-emboss="#C0603A" title="Beyaz + Terracotta">
+                <span style="background:#F4F1EA"></span><span style="background:#C0603A"></span>
+              </button>
+              <button type="button" class="swatch-pair" data-base="#4E6A55" data-emboss="#E2C36E" title="Adaçayı + Altın">
+                <span style="background:#4E6A55"></span><span style="background:#E2C36E"></span>
+              </button>
+              <button type="button" class="swatch-pair" data-base="#142238" data-emboss="#F4F1EA" title="Lacivert + Beyaz">
+                <span style="background:#142238"></span><span style="background:#F4F1EA"></span>
+              </button>
+              <button type="button" class="swatch-pair" data-base="#5A3A22" data-emboss="#F1E6CF" title="Ceviz + Krem">
+                <span style="background:#5A3A22"></span><span style="background:#F1E6CF"></span>
               </button>
             </div>
 
@@ -466,6 +521,12 @@
               <input type="text" id="inp-alt-metin" class="text-input" value="" maxlength="30" placeholder="TELEFONU YAKLAŞTIR / MASA 12" />
             </div>
 
+            <!-- Yorum standı ayrıntıları: beş yıldız, alt yazıda NFC simgesi -->
+            <div class="param-group nfc-secenekler">
+              <label class="logo-ters"><input type="checkbox" id="chk-yildiz" /> Beş yıldız</label>
+              <label class="logo-ters"><input type="checkbox" id="chk-nfc-simge" /> Alt yazıda NFC simgesi</label>
+            </div>
+
             <!-- Font & Hizalama -->
             <div class="two-col-row">
               <div class="param-group">
@@ -499,6 +560,7 @@
                   <option value="Instagram_Kamera">Instagram / Kamera</option>
                   <option value="Konum_Pin">Konum / Harita</option>
                   <option value="Yildiz_VIP">VIP Yıldız</option>
+                  <option value="Saglik_Arti">Sağlık / Klinik</option>
                   <option value="Yok">İkon Yok</option>
                 </select>
               </div>

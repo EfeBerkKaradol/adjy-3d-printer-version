@@ -50,6 +50,8 @@ function oku() {
     satir2: el("tk-satir2").value.trim().slice(0, 22),
     yil: el("tk-yil").value.trim().slice(0, 6),
     alt: el("tk-alt").value.trim().slice(0, 24),
+    // 2B yerleşim: ortadaki yazının kaydırması (mm) ve boyu (sığan boya göre %)
+    yer: { x: sayi("tk-ort-x", 0), y: sayi("tk-ort-y", 0), s: clamp(sayi("tk-ort-s", 100), 30, 300) / 100 },
     tip: YAZI_TIPI[el("tk-yazi-tipi").value] ? el("tk-yazi-tipi").value : "modern",
     yaziStil: sec("tk-yazistil", ["kabarik", "gomme"], "kabarik"),
     tirtik: el("tk-tirtik").checked,
@@ -321,7 +323,7 @@ function kur() {
   const yazilar = yazilariHazirla(P);
   const ayarlar = {
     bicim: P.bicim, D: P.D, aci: P.aci, hafta: P.hafta, adStil: P.adStil, dil: P.dil, yaziStil: P.yaziStil,
-    kab: P.kab, tirtik: P.tirtik, tik: P.tik, madalyon: P.madalyon, yazilar,
+    kab: P.kab, tirtik: P.tirtik, tik: P.tik, madalyon: P.madalyon, yazilar, yer: P.yer,
   };
   const anahtar = JSON.stringify({ ...ayarlar, yazilar: [P.tip, P.pxMm, P.satir1, P.satir2, P.yil, P.alt, P.madalyon, LOGO.no], m: P.malzeme });
   if (anahtar === sonAnahtar) {
@@ -369,11 +371,30 @@ function uygula(m, P) {
   S_.izgara.visible = !VITRIN;
   bilgiYaz();
   if (!S_.elleOynandi) S_.ortala();
+  yerEsitle(m.bilgi.madalyonYer);
   window.__ADJY_TK = {
+    yerlesim: () => yerlesimVer(SON),
     hazir: !bekleyen,
     olcum: { kutleG: m.olcum.kutleG, sureSaat: m.olcum.sureSaat },
     olcu: `${m.olcu.x.toFixed(0)} × ${m.olcu.y.toFixed(0)} × ${m.olcu.z.toFixed(0)} mm`,
   };
+}
+
+// ---------------------------------------------------------------- 2B YERLEŞİM
+/** Düzenleyicinin alanları etkin (sığdırılmış) değerle eşitlenir; olay tetiklenmez */
+function yerEsitle(y) {
+  if (!y || !y.kutu) return;
+  for (const [id, v] of [["tk-ort-x", +y.x.toFixed(1)], ["tk-ort-y", +y.y.toFixed(1)], ["tk-ort-s", Math.round(y.s * 1000) / 10]]) {
+    if (Math.abs(sayi(id, 0) - v) > 0.051) el(id).value = String(v);
+  }
+}
+/** 2B düzenleyici için madalyonun yüzü (mm, takvim ortası orijin, +Y yukarı) */
+function yerlesimVer(son) {
+  const y = son && son.m.bilgi.madalyonYer;
+  if (!y) return null;
+  const kontur = [];
+  for (let i = 0; i < 64; i++) kontur.push([y.r * Math.cos((i / 64) * 2 * Math.PI), y.r * Math.sin((i / 64) * 2 * Math.PI)]);
+  return { w: 2 * y.r, h: 2 * y.r, kontur, ogeler: y.kutu ? { orta: { kutu: y.kutu } } : {} };
 }
 
 // ---------------------------------------------------------------- TARİH (yalnız ekranda)
@@ -515,7 +536,8 @@ const HAZIR = {
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
-    alanlariYaz(HAZIR[b.dataset.hazir] || {});
+    // Ortadaki yazının yeri de sıfırlanır (hazır takvim kendi düzeniyle gelsin)
+    alanlariYaz({ "tk-ort-x": 0, "tk-ort-y": 0, "tk-ort-s": 100, ...(HAZIR[b.dataset.hazir] || {}) });
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.toggle("on", x === b));
     S_.elleOynandi = false;
   });

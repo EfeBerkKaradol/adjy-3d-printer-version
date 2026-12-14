@@ -85,10 +85,69 @@ let SON = null;
 const yenile = gecikmeli(() => S_.yenile?.(), 120);
 const FOTO = fotoModeli("fp", yenile, ORNEK);
 
+// ---------------------------------------------------------------- 2B YERLEŞİM
+// Fotoğrafın panodaki kutusu (mm, pano ortası 0, y yukarı). Asıl durum
+// zoom / kx / ky; düzenleyici gizli fp-foto-x/y alanlarına mm yazar, burada
+// kx / ky'ye çevrilir (o alanlar kayda girmez, hep buradan türetilir).
+// Fotoğraf panoyu hep kaplar: kaydırma kx / ky ile -1..1'de sınırlı.
+function fotoKutusu(P) {
+  const r = FOTO.resim;
+  if (!r) return null;
+  const s = Math.max(P.W / r.width, P.H / r.height) * clamp(sayi("fp-zoom", 1), 1, 3);
+  const w = r.width * s, h = r.height * s;
+  const px = Math.max(0, (w - P.W) / 2), py = Math.max(0, (h - P.H) / 2);
+  return { w, h, px, py, cx: -clamp(sayi("fp-kx", 0), -1, 1) * px, cy: -clamp(sayi("fp-ky", 0), -1, 1) * py };
+}
+function kirpmaEsitle() {
+  const k = fotoKutusu(oku());
+  if (!k) return;
+  for (const [id, p, c] of [["fp-foto-x", k.px, k.cx], ["fp-foto-y", k.py, k.cy]]) {
+    const e = el(id), m = Math.floor(p * 10) / 10;
+    e.min = String(-m);
+    e.max = String(m);
+    e.value = String(Math.round(c * 10) / 10);
+  }
+}
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id !== "fp-foto-x" && t.id !== "fp-foto-y") return kirpmaEsitle();
+  const k = fotoKutusu(oku());
+  if (!k) return;
+  const yatay = t.id === "fp-foto-x", p = yatay ? k.px : k.py;
+  const hedef = el(yatay ? "fp-kx" : "fp-ky");
+  hedef.value = String(p > 0.05 ? Math.round(clamp(-sayi(t.id, 0) / p, -1, 1) * 1000) / 1000 : 0);
+  const bagli = document.querySelector(`[data-bagli="${hedef.id}"]`);
+  if (bagli) bagli.value = hedef.value;
+});
+function yerlesim() {
+  const P = oku();
+  const f = fotoKutusu(P);
+  if (!f) return null;
+  // Yüz: pano; fotoğraf panodan büyükse tuval onu da kapsar
+  return {
+    w: 2 * Math.max(P.W / 2, Math.abs(f.cx) + f.w / 2),
+    h: 2 * Math.max(P.H / 2, Math.abs(f.cy) + f.h / 2),
+    kontur: yuvarlakKontur(P.W, P.H, Math.max(0.4, P.kose)),
+    guvenli: { w: P.W, h: P.H },
+    ogeler: { foto: { kutu: { cx: f.cx, cy: f.cy, w: f.w, h: f.h } } },
+  };
+}
+/** Köşeleri r yuvarlak dikdörtgenin konturu (mm, merkez 0) */
+function yuvarlakKontur(W, H, r) {
+  const p = [];
+  const k = [[W / 2 - r, H / 2 - r, 0], [-W / 2 + r, H / 2 - r, 90], [-W / 2 + r, -H / 2 + r, 180], [W / 2 - r, -H / 2 + r, 270]];
+  for (const [x, y, a0] of k) for (let i = 0; i <= 6; i++) {
+    const a = ((a0 + (90 * i) / 6) * Math.PI) / 180;
+    p.push([x + r * Math.cos(a), y + r * Math.sin(a)]);
+  }
+  return p;
+}
+
 function kur() {
   if (!FOTO.hazir) return;
   const P = oku();
   const R = FOTO.etiketle(P.W, P.H, 0.5);
+  kirpmaEsitle();
   if (P.govde >= R.n) P.govde = 0;
   if (P.renkKenarlik >= R.n) P.renkKenarlik = 0;
 
@@ -165,6 +224,7 @@ function kur() {
     olcu: P.n > 1 ? `${P.W} × ${P.H} mm · ${P.n} panel (her biri ${P.pw.toFixed(0)} mm)` : `${P.W} × ${P.H} mm`,
     renkler: R.slot.map((k) => FILAMENT_AD[k]).join(", "),
     enUzun: Math.max(P.pw, P.H),
+    yerlesim,
   };
 }
 
