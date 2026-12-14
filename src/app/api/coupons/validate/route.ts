@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { validateCouponSchema } from "@/lib/validations/coupon";
+import { applyShippingCoupon } from "@/lib/shipping";
 
 // POST /api/coupons/validate — Kupon kodunu dogrula ve indirim hesapla
 export async function POST(request: NextRequest) {
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ valid: false, error: "Gecersiz veri" }, { status: 400 });
   }
 
-  const { code, orderTotal } = parsed.data;
+  const { code, orderTotal, shippingCost } = parsed.data;
 
   // Kuponu bul
   const coupon = await prisma.coupon.findUnique({
@@ -59,7 +60,12 @@ export async function POST(request: NextRequest) {
   const couponValue = Number(coupon.value);
   let calculatedDiscount = 0;
 
-  if (coupon.type === "PERCENTAGE") {
+  let shippingDiscount = 0;
+  if (coupon.type === "FREE_SHIPPING") {
+    // Ürünlere dokunmaz; kargodan düşülecek tutar ayrı döner
+    const kargo = shippingCost ?? 0;
+    shippingDiscount = Math.round((kargo - applyShippingCoupon(kargo, couponValue)) * 100) / 100;
+  } else if (coupon.type === "PERCENTAGE") {
     calculatedDiscount = Math.min((orderTotal * couponValue) / 100, orderTotal);
   } else {
     calculatedDiscount = Math.min(couponValue, orderTotal);
@@ -75,6 +81,7 @@ export async function POST(request: NextRequest) {
       type: coupon.type,
       value: couponValue,
       calculatedDiscount,
+      shippingDiscount,
       description: coupon.description,
     },
   });

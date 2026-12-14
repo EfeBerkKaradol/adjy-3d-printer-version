@@ -7,7 +7,7 @@ export const createCouponSchema = z.object({
     .max(20, "Kupon kodu en fazla 20 karakter olmali")
     .regex(/^[A-Z0-9_-]+$/i, "Kupon kodu yalnizca harf, rakam, tire ve alt cizgi icermeli"),
   description: z.string().optional(),
-  type: z.enum(["PERCENTAGE", "FIXED"]),
+  type: z.enum(["PERCENTAGE", "FIXED", "FREE_SHIPPING"]),
   value: z.number().positive("Deger pozitif olmali"),
   minOrderAmount: z.number().positive().optional().nullable(),
   maxUses: z.number().int().positive().optional().nullable(),
@@ -19,6 +19,7 @@ export const createCouponSchema = z.object({
 export const validateCouponSchema = z.object({
   code: z.string().min(1, "Kupon kodu gerekli"),
   orderTotal: z.number().positive("Siparis tutari gerekli"),
+  shippingCost: z.number().min(0).optional(),
 });
 
 export type CreateCouponInput = z.infer<typeof createCouponSchema>;

@@ -12,7 +12,7 @@ import {
   skudanArac,
   tasarimiCoz,
 } from "@/lib/tasarim/order";
-import { getShippingPrice } from "@/lib/shipping";
+import { applyShippingCoupon, getShippingPrice } from "@/lib/shipping";
 import { parseAttachmentIds, getAttachmentPriceMap } from "@/lib/panelAttachmentPricing";
 import { CUSTOM_PRINT_SLUG, isCustomPrintParams } from "@/lib/customPrint";
 import { estimatePrint, calculatePrintPrice } from "@/lib/slicer";
@@ -291,7 +291,7 @@ export async function POST(request: NextRequest) {
       );
 
       // Kargo ücreti
-      const shippingCost = getShippingPrice(
+      let shippingCost = getShippingPrice(
         validatedData.shippingMethod,
         totalAmount
       );
@@ -313,10 +313,16 @@ export async function POST(request: NextRequest) {
 
           if (validDate && validUses && minOk) {
             const val = Number(coupon.value);
-            discountAmount = coupon.type === "PERCENTAGE"
-              ? Math.min((totalAmount * val) / 100, totalAmount)
-              : Math.min(val, totalAmount);
-            discountAmount = Math.round(discountAmount * 100) / 100;
+            if (coupon.type === "FREE_SHIPPING") {
+              // Kargo kuponu ürünlere değil kargoya uygulanır;
+              // sipariş kaydında kargo ücreti indirimli hâliyle durur.
+              shippingCost = applyShippingCoupon(shippingCost, val);
+            } else {
+              discountAmount = coupon.type === "PERCENTAGE"
+                ? Math.min((totalAmount * val) / 100, totalAmount)
+                : Math.min(val, totalAmount);
+              discountAmount = Math.round(discountAmount * 100) / 100;
+            }
             couponCode = coupon.code;
             // Kullanım sayısı burada artmıyor: ödeme onaylanınca
             // (lib/paymentResult → markPaymentPaid) artar. Eskiden
