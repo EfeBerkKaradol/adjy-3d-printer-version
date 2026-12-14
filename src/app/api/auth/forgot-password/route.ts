@@ -48,8 +48,12 @@ export async function POST(request: NextRequest) {
       select: { id: true, fullName: true, email: true, passwordHash: true },
     });
 
-    // Kullanıcı yoksa veya OAuth hesabı (şifresi yok) ise sessizce dön
-    if (!user || !user.passwordHash) {
+    // Kullanıcı yoksa sessizce dön. Şifresi olmayan hesaplar (misafir
+    // alışverişte açılan ya da Google ile girilen) da bağlantıyı alır:
+    // bağlantı yalnızca o adrese gittiği için e-postanın sahibi şifre
+    // belirleyebilir. Eskiden bu hesaplar ne kayıt olabiliyor (e-posta
+    // kayıtlı) ne de şifre alabiliyordu.
+    if (!user || !user.email) {
       return successResponse;
     }
 

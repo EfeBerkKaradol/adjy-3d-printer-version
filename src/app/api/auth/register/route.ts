@@ -25,7 +25,11 @@ export async function POST(request: NextRequest) {
 
     if (existingUser) {
       return NextResponse.json(
-        { error: "Bu e-posta adresi zaten kayıtlı" },
+        {
+          error: existingUser.passwordHash
+            ? "Bu e-posta adresi zaten kayıtlı"
+            : "Bu e-postayla daha önce alışveriş yapılmış. Şifre belirlemek için giriş sayfasındaki \"Şifremi Unuttum\" bağlantısını kullanın.",
+        },
         { status: 409 }
       );
     }
