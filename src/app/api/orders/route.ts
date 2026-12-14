@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { randomUUID } from "node:crypto";
 import { createOrderSchema } from "@/lib/validations/order";
-import { calculatePrice } from "@/lib/priceCalculator";
+import { calculatePrice, clampParameterValues } from "@/lib/priceCalculator";
 import { mobilyaUrunuMu, yapilandirmayiCoz } from "@/lib/furniture/order";
 import {
   durumuSinirla,
@@ -15,7 +15,7 @@ import {
 import { getShippingPrice } from "@/lib/shipping";
 import { parseAttachmentIds, getAttachmentPriceMap } from "@/lib/panelAttachmentPricing";
 import { CUSTOM_PRINT_SLUG, isCustomPrintParams } from "@/lib/customPrint";
-import { estimatePrint, calculatePrintPrice } from "@/lib/slicer";
+import { estimatePrint, calculatePrintPrice, MAX_MODEL_DIMENSION_MM } from "@/lib/slicer";
 import { ZodError } from "zod";
 import { invalidateCache, CACHE_KEYS } from "@/lib/cache";
 
@@ -158,9 +158,15 @@ export async function POST(request: NextRequest) {
         slug: true,
         sku: true,
         basePrice: true,
+        isActive: true,
+        stockQty: true,
+        customMouldFee: true,
         parameters: {
           select: {
             name: true,
+            type: true,
+            minValue: true,
+            maxValue: true,
             affectsPrice: true,
             priceFormula: true,
             defaultValue: true,
@@ -170,6 +176,39 @@ export async function POST(request: NextRequest) {
     });
 
     const productMap = new Map(products.map((p) => [p.id, p]));
+
+    // ==========================================
+    // SATIŞTA MI, STOK YETİYOR MU?
+    // Pasif ürün siparişe girmesin; aynı ürün sepette birkaç
+    // satırda olabileceği için adetler toplanarak bakılır.
+    // Özel baskı (müşteri yüklemesi) stoktan düşmez.
+    // ==========================================
+    const istenenAdet = new Map<string, number>();
+    for (const item of validatedData.items) {
+      istenenAdet.set(item.productId, (istenenAdet.get(item.productId) ?? 0) + item.quantity);
+    }
+    for (const [productId, adet] of istenenAdet) {
+      const product = productMap.get(productId);
+      // Özel baskı ürünü bilerek pasif (katalogda görünmesin diye);
+      // yalnızca fiyat hesaplayıcıdan sipariş alır.
+      if (!product || (!product.isActive && product.slug !== CUSTOM_PRINT_SLUG)) {
+        return NextResponse.json(
+          { error: `Sepetteki bir ürün artık satışta değil${product ? `: ${product.name}` : ""}` },
+          { status: 409 }
+        );
+      }
+      if (product.slug !== CUSTOM_PRINT_SLUG && product.stockQty < adet) {
+        return NextResponse.json(
+          {
+            error:
+              product.stockQty > 0
+                ? `${product.name} için stokta ${product.stockQty} adet var`
+                : `${product.name} stokta yok`,
+          },
+          { status: 409 }
+        );
+      }
+    }
 
     // customizationId'lerin gerçekte DB'de var olduğunu doğrula
     const customizationIds = validatedData.items
@@ -205,11 +244,28 @@ export async function POST(request: NextRequest) {
         let unitPrice: number;
 
         if (product.slug === CUSTOM_PRINT_SLUG && isCustomPrintParams(customParams)) {
-          // Müşteri yüklemesi: slicer motoru ile KDV dahil birim fiyat
+          // Müşteri yüklemesi: slicer motoru ile KDV dahil birim fiyat.
+          //
+          // Dosya yalnızca bizim Cloudinary hesabımızdan olabilir.
+          // Hacim/yüzey/yükseklik hâlâ tarayıcıda ölçülüyor; burada
+          // en azından fiziksel olarak mümkün aralığa oturtulur
+          // (baskı alanından büyük, sıfır ya da negatif olamaz).
+          const bulut = process.env.CLOUDINARY_CLOUD_NAME;
+          if (
+            bulut &&
+            !String(customParams.fileUrl).startsWith(`https://res.cloudinary.com/${bulut}/`)
+          ) {
+            throw new Error("Model dosyası doğrulanamadı");
+          }
+          const kenar = MAX_MODEL_DIMENSION_MM;
+          const sinirla = (v: unknown, min: number, max: number, yedek: number) => {
+            const n = Number(v);
+            return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : yedek;
+          };
           const estimate = estimatePrint({
-            volumeMm3: Number(customParams.volumeMm3) || 0,
-            areaMm2: Number(customParams.areaMm2) || 0,
-            heightMm: Number(customParams.heightMm) || 1,
+            volumeMm3: sinirla(customParams.volumeMm3, 1, kenar ** 3, 1),
+            areaMm2: sinirla(customParams.areaMm2, 1, 6 * kenar ** 2, 1),
+            heightMm: sinirla(customParams.heightMm, 0.1, kenar, 1),
             infillPercent: Number(customParams.infillPercent) || 20,
             layerHeight: Number(customParams.layerHeight) || 0.6,
             materialId: String(customParams.materialId),
@@ -258,8 +314,15 @@ export async function POST(request: NextRequest) {
           }
           unitPrice = cozum.fiyat;
         } else {
+          // Ölçüler ürünün aralığına oturtulur; aksi hâlde fiyat
+          // formülü sınırsız bir değerle 0'a kadar düşebiliyordu.
+          // Kalıp ücreti ürün sayfasındaki fiyatla aynı hesaplanır.
+          if (customParams) {
+            customParams = clampParameterValues(product.parameters, customParams);
+          }
+          const mouldFee = product.customMouldFee ? Number(product.customMouldFee) : null;
           unitPrice = customParams
-            ? calculatePrice(basePrice, product.parameters, customParams)
+            ? calculatePrice(basePrice, product.parameters, customParams, { mouldFee })
             : basePrice;
 
           // Seçili panel eklentilerinin güncel ürün fiyatlarını ekle
@@ -308,7 +371,24 @@ export async function POST(request: NextRequest) {
         if (coupon && coupon.isActive) {
           const now = new Date();
           const validDate = (!coupon.validTo || now <= coupon.validTo) && now >= coupon.validFrom;
-          const validUses = !coupon.maxUses || coupon.usedCount < coupon.maxUses;
+          // Hak ödeme onaylanınca düşüyor; o yüzden ödemesi süren
+          // siparişler de ayrılmış sayılır. Aksi hâlde tek kullanımlık
+          // bir kupon önce birkaç sipariş açılıp sonra hepsi ödenerek
+          // birden çok kez kullanılabiliyordu. Alıcının kendi yarım
+          // kalan denemeleri sayılmaz ki yeniden deneyebilsin.
+          let ayrilmis = 0;
+          if (coupon.maxUses) {
+            ayrilmis = await tx.order.count({
+              where: {
+                couponCode: coupon.code,
+                paymentStatus: { not: "PAID" },
+                status: { not: "CANCELLED" },
+                userId: { not: buyerId },
+                createdAt: { gte: new Date(now.getTime() - 48 * 60 * 60 * 1000) },
+              },
+            });
+          }
+          const validUses = !coupon.maxUses || coupon.usedCount + ayrilmis < coupon.maxUses;
           const minOk = !coupon.minOrderAmount || totalAmount >= Number(coupon.minOrderAmount);
 
           if (validDate && validUses && minOk) {

@@ -10,6 +10,7 @@
 // ==========================================
 
 import type { NextRequest } from "next/server";
+import { randomBytes } from "node:crypto";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
@@ -111,7 +112,9 @@ export async function prepareOrderPayment(
     return { ok: false, status: 400, error: "Bu sipariş zaten ödenmiş" };
   }
 
-  const conversationId = `adjy_${order.id}_${Date.now()}`;
+  // Tahmin edilemesin: 3DS callback'i bu kimlikle ödeme kaydını
+  // bulur; zaman damgası tek başına kolay tahmin ediliyordu.
+  const conversationId = `adjy_${order.id}_${randomBytes(8).toString("hex")}`;
   const ip = clientIp(request);
 
   const fullName = order.user.fullName || "Müşteri";

@@ -21,6 +21,17 @@ import { tasarimSiparisiniBildir } from "@/lib/tasarim/bildirim";
 const CUSTOM_ORDER_NOTIFY_EMAIL =
   process.env.CUSTOM_ORDER_NOTIFY_EMAIL || "efeberkkaradol@gmail.com";
 
+const escapeHtml = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
+  );
+
+/** Yalnızca http(s) bağlantısı; javascript: vb. e-postaya girmesin */
+const guvenliLink = (v: unknown) => {
+  const u = String(v ?? "");
+  return /^https?:\/\//i.test(u) ? u : "#";
+};
+
 /**
  * Ödemesi tamamlanan siparişte müşterinin kendi yüklediği model varsa
  * dosya bağlantısını ve tüm baskı özelleştirmelerini üretim e-postasına
@@ -49,12 +60,12 @@ export async function notifyCustomPrintItems(orderId: string) {
       const layer = LAYER_HEIGHTS.find((l) => l.value === Number(p.layerHeight));
       return `
         <div style="border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:12px;">
-          <p style="margin:0 0 8px;font-weight:bold;">${String(p.fileName || "model.stl")} × ${item.quantity} adet</p>
-          <p style="margin:0 0 8px;"><a href="${String(p.fileUrl)}">STL dosyasını indir</a></p>
+          <p style="margin:0 0 8px;font-weight:bold;">${escapeHtml(p.fileName || "model.stl")} × ${item.quantity} adet</p>
+          <p style="margin:0 0 8px;"><a href="${escapeHtml(guvenliLink(p.fileUrl))}">STL dosyasını indir</a></p>
           <table style="font-size:13px;color:#333;">
-            <tr><td style="padding-right:12px;">Boyutlar</td><td><b>${dims ? `${dims.x} × ${dims.y} × ${dims.z} mm` : "-"}</b></td></tr>
-            <tr><td style="padding-right:12px;">Malzeme</td><td><b>${String(p.materialName || p.materialId)}</b></td></tr>
-            <tr><td style="padding-right:12px;">Renk</td><td><b>${String(p.colorName || p.colorId)}</b></td></tr>
+            <tr><td style="padding-right:12px;">Boyutlar</td><td><b>${dims ? `${Number(dims.x)} × ${Number(dims.y)} × ${Number(dims.z)} mm` : "-"}</b></td></tr>
+            <tr><td style="padding-right:12px;">Malzeme</td><td><b>${escapeHtml(p.materialName || p.materialId)}</b></td></tr>
+            <tr><td style="padding-right:12px;">Renk</td><td><b>${escapeHtml(p.colorName || p.colorId)}</b></td></tr>
             <tr><td style="padding-right:12px;">Baskı kalitesi</td><td><b>${Number(p.layerHeight)}mm${layer ? ` (${layer.label})` : ""}</b></td></tr>
             <tr><td style="padding-right:12px;">Doluluk</td><td><b>%${Number(p.infillPercent)}</b></td></tr>
             <tr><td style="padding-right:12px;">Birim fiyat</td><td><b>${Number(item.unitPrice).toFixed(2)} TL</b></td></tr>
@@ -68,8 +79,8 @@ export async function notifyCustomPrintItems(orderId: string) {
     subject: `Özel baskı siparişi — ${order.orderNumber}`,
     html: `
       <h2>Özel 3D Baskı Siparişi</h2>
-      <p>Sipariş No: <b>${order.orderNumber}</b></p>
-      <p>Müşteri: <b>${order.user?.fullName || "-"}</b> (${order.user?.email || "-"})</p>
+      <p>Sipariş No: <b>${escapeHtml(order.orderNumber)}</b></p>
+      <p>Müşteri: <b>${escapeHtml(order.user?.fullName || "-")}</b> (${escapeHtml(order.user?.email || "-")})</p>
       ${itemsHtml}
       <p style="color:#666;font-size:12px;">Bu e-posta, ödemesi tamamlanan siparişteki müşteri yüklemesi modeller için otomatik gönderildi.</p>
     `,
@@ -80,10 +91,6 @@ export async function notifyCustomPrintItems(orderId: string) {
 // ORDER_NOTIFY_EMAIL ayarlanmazsa iletişim e-postasına gider.
 const ORDER_NOTIFY_EMAIL = process.env.ORDER_NOTIFY_EMAIL || COMPANY.email;
 
-const escapeHtml = (v: unknown) =>
-  String(v ?? "").replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!
-  );
 
 /**
  * Ödeme onaylanınca: müşteriye "siparişiniz alındı" e-postası,
@@ -180,6 +187,17 @@ export async function markPaymentPaid(
       },
       select: { couponCode: true },
     });
+
+    // Stok ödeme onaylanınca düşer (sıfırın altına inmez).
+    // Özel baskı müşteri yüklemesidir, stoğu yoktur.
+    const kalemler = await tx.orderItem.findMany({
+      where: { orderId: payment.orderId },
+      select: { productId: true, quantity: true, product: { select: { slug: true } } },
+    });
+    for (const k of kalemler) {
+      if (k.product.slug === CUSTOM_PRINT_SLUG) continue;
+      await tx.$executeRaw`UPDATE "products" SET "stockQty" = GREATEST("stockQty" - ${k.quantity}, 0) WHERE "id" = ${k.productId}`;
+    }
 
     // Kupon hakkı ödeme onaylanınca harcanır (sipariş
     // oluşturulurken değil — yarım kalan ödemeler hak yemesin)
