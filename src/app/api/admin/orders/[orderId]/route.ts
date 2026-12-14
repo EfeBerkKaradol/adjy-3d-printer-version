@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, isUnauthorized } from "@/lib/admin";
 import { sendStatusUpdate } from "@/lib/email";
@@ -148,11 +148,15 @@ export async function PATCH(
     return updatedOrder;
   });
 
-  // E-posta bildirimi gönder (async, response'u bekletmez)
+  // E-posta bildirimi yanıttan sonra gönderilir. Eskiden sözü
+  // beklenmeden bırakılıyordu; Vercel işlevi yanıtla birlikte
+  // durduğu için e-posta çoğu zaman hiç çıkmıyordu.
   if (order.user.email) {
+    const email = order.user.email;
+    after(() =>
     sendStatusUpdate({
       customerName: order.user.fullName || "Müşteri",
-      customerEmail: order.user.email,
+      customerEmail: email,
       orderNumber: order.orderNumber,
       orderId: order.id,
       oldStatus: currentStatus,
@@ -160,7 +164,8 @@ export async function PATCH(
       notes: notes || undefined,
       trackingNumber: order.shipment?.trackingNumber || undefined,
       carrier: order.shipment?.carrier || undefined,
-    }).catch(() => {});
+    }).catch(() => {})
+    );
   }
 
   return NextResponse.json({
