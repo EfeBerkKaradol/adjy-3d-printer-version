@@ -34,7 +34,8 @@
 import { G } from "../../_adjy/geo.js";
 
 export const KAT = 0.2;
-export const SINIR = { D: [90, 200], aci: [60, 75], kab: [0.4, 1.0], haftaMinD: 130 };
+// D 195: ayak / kaideyle dış ölçü ≈ 1,21 × D ≤ 240 mm
+export const SINIR = { D: [90, 195], aci: [60, 75], kab: [0.4, 1.0], haftaMinD: 130 };
 export const BICIMLER = ["daire", "dik"];
 
 /** Mekanizma ölçüleri */

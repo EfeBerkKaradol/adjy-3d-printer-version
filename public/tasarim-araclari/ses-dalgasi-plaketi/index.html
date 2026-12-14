@@ -99,6 +99,17 @@
             <button type="button" data-v="blok">Blok</button>
           </div>
         </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="sd-yer-satir">
+          <label class="yb-etiket">Dalga yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="sd-dlg-x" min="-120" max="120" step="0.1" value="0" aria-label="Dalga yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sd-dlg-y" min="-120" max="120" step="0.1" value="0" aria-label="Dalga dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sd-dlg-s" min="30" max="250" step="1" value="100" aria-label="Dalga boyutu" /><span class="unit">%</span></span>
+          <label class="yb-etiket">Yazı yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="sd-yz-x" min="-120" max="120" step="0.1" value="0" aria-label="Yazı yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sd-yz-y" min="-120" max="120" step="0.1" value="0" aria-label="Yazı dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sd-yz-s" min="30" max="250" step="1" value="100" aria-label="Yazı boyutu" /><span class="unit">%</span></span>
+        </div>
       </section>
 
       <section class="yb-grup" id="grup-olcu">

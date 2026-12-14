@@ -33,7 +33,7 @@ const ARA = 1.6; // iki sırt arasında en az görünen şerit (mm)
 function oku() {
   const bicim = el("cu-bicim").value;
   const W = clamp(sayi("cu-gen", 130), 80, 220);
-  let H = clamp(sayi("cu-yuk", 180), 80, 240);
+  let H = clamp(sayi("cu-yuk", 180), 80, 230); // askı ~8 mm ekler: dış boy ≤ 240
   if (bicim === "daire") H = W;
   if (bicim === "kemer") H = Math.max(H, Math.round(W * 0.8));
   return {
@@ -281,10 +281,10 @@ el("cu-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  ikiay: { "cu-bicim": "kemer", "cu-gen": 130, "cu-yuk": 180, "cu-katman": 5, "cu-dalga": 60, "cu-tohum": 7, "cu-ay": "cift", "cu-gezgin": false, "cu-cerceve": true, "cu-palet": "gunbatimi" },
-  gece: { "cu-bicim": "dikdortgen", "cu-gen": 180, "cu-yuk": 120, "cu-katman": 6, "cu-dalga": 70, "cu-tohum": 23, "cu-ay": "cift", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "gece" },
-  baharat: { "cu-bicim": "daire", "cu-gen": 150, "cu-katman": 6, "cu-dalga": 80, "cu-tohum": 41, "cu-ay": "tek", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "baharat" },
-  sessiz: { "cu-bicim": "dikdortgen", "cu-gen": 120, "cu-yuk": 160, "cu-katman": 4, "cu-dalga": 40, "cu-tohum": 64, "cu-ay": "yok", "cu-gezgin": false, "cu-cerceve": false, "cu-palet": "kemik" },
+  ikiay: { "cu-bicim": "kemer", "cu-gen": 130, "cu-yuk": 180, "cu-katman": 5, "cu-dalga": 60, "cu-tohum": 7, "cu-ay": "cift", "cu-gezgin": false, "cu-cerceve": true, "cu-palet": "gunbatimi", "cu-aski": true },
+  gece: { "cu-bicim": "dikdortgen", "cu-gen": 180, "cu-yuk": 120, "cu-katman": 6, "cu-dalga": 70, "cu-tohum": 23, "cu-ay": "cift", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "gece", "cu-aski": true },
+  baharat: { "cu-bicim": "daire", "cu-gen": 150, "cu-yuk": 150, "cu-katman": 6, "cu-dalga": 80, "cu-tohum": 41, "cu-ay": "tek", "cu-gezgin": true, "cu-cerceve": true, "cu-palet": "baharat", "cu-aski": true },
+  sessiz: { "cu-bicim": "dikdortgen", "cu-gen": 120, "cu-yuk": 160, "cu-katman": 4, "cu-dalga": 40, "cu-tohum": 64, "cu-ay": "yok", "cu-gezgin": false, "cu-cerceve": false, "cu-palet": "kemik", "cu-aski": true },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

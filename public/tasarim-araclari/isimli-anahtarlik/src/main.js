@@ -52,7 +52,23 @@ function oku() {
     tip: YAZI_TIPI[tip] ? tip : "yuvarlak",
     px: clamp(Math.round(sayi("an-cozunurluk", 10)), 6, 16),
     adet: Math.round(clamp(sayi("an-adet", 1), 1, 40)),
+    yer: {
+      isim: { x: sayi("an-isim-x", 0), y: sayi("an-isim-y", 0), s: sayi("an-isim-s", 100) / 100 },
+      alt: { x: sayi("an-alt-x", 0), y: sayi("an-alt-y", 0), s: sayi("an-alt-s", 100) / 100 },
+    },
   };
+}
+
+// 2B düzenleyici: alanlar etkin (güvenli alana sığdırılmış) değerle eşitlenir, olay tetiklenmez
+const YER_ALAN = { isim: ["an-isim-x", "an-isim-y", "an-isim-s"], alt: ["an-alt-x", "an-alt-y", "an-alt-s"] };
+function yerEsitle(yer) {
+  for (const [ad, [ax, ay, as]] of Object.entries(YER_ALAN)) {
+    const v = yer.ogeler[ad];
+    if (!v) continue;
+    for (const [id, d] of [[ax, +v.etkin.x.toFixed(1)], [ay, +v.etkin.y.toFixed(1)], [as, Math.round(v.etkin.s * 100)]]) {
+      if (Math.abs(sayi(id, 0) - d) > 0.051) el(id).value = String(d);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- YAZI → KONTUR
@@ -119,6 +135,7 @@ function kur() {
     return;
   }
   if (SON) SON.m.sil();
+  yerEsitle(m.yerlesim);
 
   matGovde.color.setHex(RENK[P.renkGovde]);
   matYazi.color.setHex(RENK[P.renkYazi]);
@@ -142,6 +159,7 @@ function kur() {
     hazir: true,
     olcum: SON.olcum,
     olcu: `${o.x.toFixed(0)} × ${o.y.toFixed(0)} × ${o.z.toFixed(1).replace(".", ",")} mm`,
+    yerlesim: () => m.yerlesim,
   };
 }
 
@@ -285,6 +303,7 @@ el("an-csv").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------- HAZIR ANAHTARLIKLAR
+const SIFIR = { "an-isim-x": 0, "an-isim-y": 0, "an-isim-s": 100, "an-alt-x": 0, "an-alt-y": 0, "an-alt-s": 100 };
 const HAZIR = {
   isim: { "an-bicim": "dikdortgen", "an-satir1": "Defne", "an-satir2": "", "an-yazi-tipi": "yuvarlak", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "lacivert", "an-renk-yazi": "beyaz" },
   kalp: { "an-bicim": "kalp", "an-satir1": "Ece & Can", "an-satir2": "14.02.2027", "an-yazi-tipi": "elyazisi", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "kirmizi", "an-renk-yazi": "beyaz" },
@@ -294,7 +313,7 @@ const HAZIR = {
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
-    alanlariYaz(HAZIR[b.dataset.hazir] || {});
+    alanlariYaz({ ...SIFIR, ...(HAZIR[b.dataset.hazir] || {}) });
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.toggle("on", x === b));
     S_.elleOynandi = false;
   });

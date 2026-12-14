@@ -15,11 +15,23 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Model","baslik":"Modeli seçin","ipucu":"Modüler Ray: kulaklık, telefon, cep ve kablo modüllerini takıp çıkarın. Ya da sabit kancalı modellerden birini seçin.","yer":"sol","sec":[".panel-left .arch-grid"]},
-    {"ad":"Modül","baslik":"Modülleri ekleyin","ipucu":"Masa kenarına nasıl takılacağını seçin. Yan panele modül ekleyin, × ile çıkarın, ↑ ↓ ile sırasını değiştirin; masa üstü raya bir modül takın. Ölçüler seçtiğiniz modüllere göre açılır.","yer":"sag","sec":["#panel-moduller"]},
-    {"ad":"Masa","baslik":"Masanıza göre ayarlayın","ipucu":"Masa tablasının kalınlığını girin; kelepçe ona göre açılır.","yer":"sol","sec":[".param-row:has(#rng-Maks_Masa_Kalinligi_mm)",".param-row:has(#rng-Aparat_Eni_mm)"]},
-    {"ad":"Askı","baslik":"Askı ölçüsü","ipucu":"Kolun uzunluğu ve alt kancanın derinliği.","yer":"sag","sec":[".param-row:has(#rng-Aski_Kolu_Uzunlugu_mm)","#row-Alt_J_Derinlik_mm"]},
-    {"ad":"Malzeme","baslik":"Malzemeyi seçin","ipucu":"PETG darbeye ve ısıya daha dayanıklıdır.","yer":"alt","sec":[".sub-grid:has(#sel-material)"]},
+    {"ad":"Model","baslik":"Model","ipucu":"Askının gövde biçimi.","yer":"sol","sec":[".panel-left .arch-grid"],"odak":[0.3,0.85,0.5]},
+    {"ad":"Modül","baslik":"Modüller","ipucu":"Modül ekleyin, sırasını değiştirin.","yer":"sag","sec":["#panel-moduller"],"odak":[0.85,0.55,0.5]},
+    {"ad":"Masa","baslik":"Masanız","ipucu":"Masa tablasının kalınlığını girin.","yer":"sol","sec":[".param-row:has(#rng-Maks_Masa_Kalinligi_mm)",".param-row:has(#rng-Aparat_Eni_mm)"],"odak":[0.25,0.45,0.5]},
+    {"ad":"Askı","baslik":"Askı ölçüsü","ipucu":"Kol uzunluğu ve kanca derinliği.","yer":"sag","sec":[".param-row:has(#rng-Aski_Kolu_Uzunlugu_mm)","#row-Alt_J_Derinlik_mm"],"odak":[0.6,0.05,0.5]},
+    {"ad":"Malzeme","baslik":"Malzeme","ipucu":"PETG darbeye ve ısıya dayanıklı.","yer":"alt","sec":[".sub-grid:has(#sel-material)"],"odak":[0.15,0.7,0.5]},
+  ],
+
+  // Aracın şablon listesi bir açılır kutu; tek tıkla tam askı olarak sunulur.
+  // Vida, cidar ve boşluk şablondan gelir; masa kalınlığı her pakette açıkça
+  // yazılır ki aynı şablona dönen paket de onu geri alsın.
+  hazirlar: [
+    { ad: "Modüler ray", alt: "Kulaklık, cep, kablo", alanlar: { "preset-selector": "moduler_istasyon", "num-Maks_Masa_Kalinligi_mm": 42 } },
+    { ad: "Çift kanca", alt: "Kulaklık ve çanta", alanlar: { "preset-selector": "cift_j_istasyon", "num-Maks_Masa_Kalinligi_mm": 42 } },
+    { ad: "Çanta kancası", alt: "Derin alt kanca", alanlar: { "preset-selector": "derin_canta_j", "num-Maks_Masa_Kalinligi_mm": 45 } },
+    { ad: "Kafes askı", alt: "Ağır yük", alanlar: { "preset-selector": "aero_truss_agir", "num-Maks_Masa_Kalinligi_mm": 55 } },
+    { ad: "Kulaklık askısı", alt: "Tek kulaklık", alanlar: { "preset-selector": "standart_studyo", "num-Maks_Masa_Kalinligi_mm": 42 } },
+    { ad: "İnce masa", alt: "22 mm tabla", alanlar: { "preset-selector": "ince_masa_kompakt", "num-Maks_Masa_Kalinligi_mm": 22 } },
   ],
 
   // Başlık ve düğmelerdeki teknik adlar — okunur adla gösterilir
@@ -52,9 +64,15 @@ window.ADJY_ARAC = {
     ".topbar-controls .seg-group",
     ".hud-top-right",
     ".param-row:has(#rng-Sikma_Pozisyonu_pct)",
+    // Masa kalınlığı hazır paketten gelir (42 mm; "İnce masa" 22 mm); müşteri ölçmesin
+    ".param-row:has(#rng-Maks_Masa_Kalinligi_mm)",
     ".toggle-grid",
     ".param-desc",
     ".section-idx",
+    // Şablon listesi yerine hazır paketler
+    ".preset-wrap",
+    // Başlık çubuğunda müşteriye kalan bir şey yok
+    ".topbar",
   ],
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"
@@ -62,6 +80,8 @@ window.ADJY_ARAC = {
   // durumda girer.
   gelismis: [
     ".param-row:has(#num-Aparat_Eni_mm)",
+    // Gövde biçimi hazır paketlerle seçilir; elle değiştirmek ayrıntı
+    ".arch-grid",
   ],
 
   gruplar: [{ kap: ".arch-grid", oz: "data-style", etiket: "Model" }],

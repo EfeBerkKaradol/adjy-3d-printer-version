@@ -10,11 +10,20 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Kart","baslik":"Kartınızın ölçüsü","ipucu":"Kartın enini, boyunu ve üstündeki en yüksek parçayı girin.","yer":"sol","sec":[".param-control:has(#rng-pcb-en)",".param-control:has(#rng-pcb-boy)",".param-control:has(#rng-ic-yukseklik)"]},
-    {"ad":"Gövde","baslik":"Gövde ve vidalar","ipucu":"Duvar kalınlığı ve kartı tutan vida yuvaları.","yer":"sol","sec":[".param-control:has(#rng-duvar)",".param-control:has(#insert-type-group)",".param-control:has(#rng-kenar-mesafe)"]},
-    {"ad":"Hava ve USB","baslik":"Havalandırma ve USB","ipucu":"Izgarayı ve USB kesitini açıp kapatın.","yer":"sag","sec":[".left-panel label.toggle-row","#usb-config-box"]},
-    {"ad":"Kesitler","baslik":"Yan kesitler","ipucu":"Güç, anten ya da düğme için duvarlara delik ekleyin.","yer":"sag","sec":[".left-panel .io-builder"]},
-    {"ad":"Malzeme","baslik":"Malzemeyi seçin","ipucu":"Kutunun basılacağı malzeme.","yer":"alt","sec":[".material-row"]},
+    {"ad":"Kart","baslik":"Kartınızın ölçüsü","ipucu":"Kartın eni, boyu ve en yüksek parçası.","yer":"sol","sec":[".param-control:has(#rng-pcb-en)",".param-control:has(#rng-pcb-boy)",".param-control:has(#rng-ic-yukseklik)"],"odak":[[1,0.5,0.5],[0.5,1,0.5]]},
+    {"ad":"Hava ve USB","baslik":"Havalandırma ve USB","ipucu":"Izgara ve USB deliğini açıp kapatın.","yer":"sag","sec":[".left-panel label.toggle-row","#usb-config-box"],"odak":[[0.5,0.97,0.35],[0.5,0.3,1]]},
+    {"ad":"Delikler","baslik":"Yan delikler","ipucu":"Güç, anten ya da düğme deliği ekleyin.","yer":"sag","sec":[".left-panel .io-builder"],"odak":[0.3,0.3,0]},
+    {"ad":"Malzeme","baslik":"Malzeme","ipucu":"Kutunun basılacağı malzeme.","yer":"alt","sec":[".material-row"],"odak":[0.08,0.2,0.92]},
+  ],
+
+  // Aracın şablon listesi bir açılır kutu; tek tıkla tam kutu olarak sunulur.
+  // Ölçüler her pakette açıkça yazılır: aynı şablona dönen paket de ölçüyü geri alsın.
+  hazirlar: [
+    { ad: "Mini sensör", alt: "52×38 mm kart", alanlar: { "preset-select": "esp32_sensor", "num-pcb-en": 52, "num-pcb-boy": 38, "num-ic-yukseklik": 24 } },
+    { ad: "Küçük kart", alt: "69×54 mm kart", alanlar: { "preset-select": "rpi_iot", "num-pcb-en": 69, "num-pcb-boy": 54, "num-ic-yukseklik": 28 } },
+    { ad: "Orta kart", alt: "85×56 mm kart", alanlar: { "preset-select": "rpi_iot", "num-pcb-en": 85, "num-pcb-boy": 56, "num-ic-yukseklik": 32 } },
+    { ad: "Ethernetli kutu", alt: "120×80 mm kart", alanlar: { "preset-select": "stm32_plc", "num-pcb-en": 120, "num-pcb-boy": 80, "num-ic-yukseklik": 44 } },
+    { ad: "Güç kutusu", alt: "150×105 mm kart", alanlar: { "preset-select": "power_psu", "num-pcb-en": 150, "num-pcb-boy": 105, "num-ic-yukseklik": 56 } },
   ],
 
   // Düğmelerdeki değişken adları — iki kipte de okunur adla gösterilir
@@ -26,6 +35,12 @@ window.ADJY_ARAC = {
   },
 
   tema: { oznitelik: "data-theme", acik: "paper", koyu: "dark", ilk: "dark", dugme: "#btn-theme-toggle" },
+
+  // Açma düğmelerinin teknik açıklamaları kısa ve sade
+  metinler: [
+    { sec: 'label[for="chk-havalandirma"] .toggle-desc', metin: "Kapakta ve yanlarda hava delikleri" },
+    { sec: 'label[for="chk-usb"] .toggle-desc', metin: "Kablo için USB deliği" },
+  ],
 
   // Malzeme seçimi üretici panelinde duruyor ama müşterinin seçimi
   musteriAlanlari: ["sel-material"],
@@ -49,14 +64,21 @@ window.ADJY_ARAC = {
     ".cad-rig-bar.bottom-overlay",
     ".section-idx",
     "#insert-bore-badge",
+    // Şablon listesi yerine hazır paketler; duvar, vida yuvası ve delik
+    // mesafesi şablondan gelir, müşteri değiştirmez
+    ".preset-group",
+    // Ölçü ipuçları teknik. .topbar gizlenmez: sayfa ızgarasında satırı ayrılı,
+    // gizlenince sahne 0 yüksekliğe çöker.
+    ".param-control .param-hint",
+    ".param-control:has(#num-duvar)",
+    ".param-control:has(#insert-type-group)",
+    ".param-control:has(#num-kenar-mesafe)",
   ],
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"
   // derse açılır; atölye kipinde hep açıktır ve sipariş metnine her
   // durumda girer.
   gelismis: [
-    ".param-control:has(#num-duvar)",
-    ".param-control:has(#num-kenar-mesafe)",
     ".io-builder",
   ],
 

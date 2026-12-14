@@ -22,12 +22,17 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Biçim ve ölçü", ipucu: "Hazır bir vazoyla başlayın; biçimi, boyu ve çapı sonra değiştirirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-bicim .param-row"] },
-      { ad: "Dalga", baslik: "Dalgaları kurun", ipucu: "Yivler dikey durabilir, sağa ya da sola burulabilir, yatay halkalara dönebilir; gövdenin yalnız bir bölümünde de kalabilir.", yer: "sag", sec: ["#grup-dalga .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Vazo tek renk, tek parça basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir vazoyla başlayın", ipucu: "Tek tıkla bitmiş vazo.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Biçim", baslik: "Biçim ve ölçü", ipucu: "Lilyum, lale ya da sütun.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.97, 0.5, 0.12] },
+      { ad: "Dalga", baslik: "Dalgalar", ipucu: "Dikey, burgulu ya da yatay.", yer: "sag", sec: ["#grup-dalga .param-row"], odak: [0.5, 0.32, 0.8] },
+      { ad: "Renk", baslik: "Renk ve yüzey", ipucu: "Tek renk, tek parça.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.2, 0.2, 0.3] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Duvar ve taban kalınlığı atölyede (.yb-atolye) sabit
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#dv-yer)", ".param-row:has(#dv-derin)"],
     kutularHep: true,
 
     ozetEk: function () {

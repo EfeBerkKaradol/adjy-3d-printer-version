@@ -310,10 +310,10 @@ el("yc-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  klasik: { "yc-serit": true, "yc-tip": "elyazisi", "yc-yaprak": 22, "yc-meyve": 6, "yc-fiyonk": "alt", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi", "yc-renk-serit": "krem", "yc-renk-yazi": "kirmizi" },
-  altin: { "yc-serit": true, "yc-tip": "yuvarlak", "yc-yaprak": 26, "yc-meyve": 8, "yc-fiyonk": "alt", "yc-renk-yaprak": "koyuyesil", "yc-renk-meyve": "altin", "yc-renk-serit": "krem", "yc-renk-yazi": "yesil" },
-  kar: { "yc-serit": true, "yc-tip": "modern", "yc-yaprak": 20, "yc-meyve": 5, "yc-fiyonk": "ust", "yc-renk-yaprak": "beyaz", "yc-renk-meyve": "lacivert", "yc-renk-serit": "kirmizi", "yc-renk-yazi": "beyaz" },
-  sade: { "yc-serit": false, "yc-yaprak": 24, "yc-meyve": 7, "yc-fiyonk": "ust", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi" },
+  klasik: { "yc-cap": 140, "yc-aski": true, "yc-serit": true, "yc-tip": "elyazisi", "yc-yaprak": 22, "yc-meyve": 6, "yc-fiyonk": "alt", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi", "yc-renk-serit": "krem", "yc-renk-yazi": "kirmizi" },
+  altin: { "yc-cap": 160, "yc-aski": true, "yc-serit": true, "yc-tip": "yuvarlak", "yc-yaprak": 26, "yc-meyve": 8, "yc-fiyonk": "alt", "yc-renk-yaprak": "koyuyesil", "yc-renk-meyve": "altin", "yc-renk-serit": "krem", "yc-renk-yazi": "yesil" },
+  kar: { "yc-cap": 130, "yc-aski": true, "yc-serit": true, "yc-tip": "modern", "yc-yaprak": 20, "yc-meyve": 5, "yc-fiyonk": "ust", "yc-renk-yaprak": "beyaz", "yc-renk-meyve": "lacivert", "yc-renk-serit": "kirmizi", "yc-renk-yazi": "beyaz" },
+  sade: { "yc-cap": 120, "yc-aski": true, "yc-serit": false, "yc-yaprak": 24, "yc-meyve": 7, "yc-fiyonk": "ust", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

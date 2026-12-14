@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>3B Litofan Lamba &amp; Snap-Fit LED/E14 Taban CAD &amp; İmalat Stüdyosu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -103,6 +104,7 @@
                 <option value="rembrandt_portrait">02 · Stüdyo Rembrandt Portre (Yüksek Detay)</option>
                 <option value="kackar_alpine">03 · Kaçkar Zirveleri &amp; Ayna Göl</option>
                 <option value="marble_botanical">04 · Osmanlı Mermer Rumi &amp; Lotus Rölyefi</option>
+                <option value="ay_yuzeyi">05 · Ay yüzeyi</option>
               </select>
             </div>
 
@@ -154,8 +156,22 @@
                 <strong>Hexagon</strong>
                 <span>6-Gen Prizma</span>
               </button>
+              <button type="button" class="seg-btn" data-form="Moon_Sphere">
+                <strong>Moon_Sphere</strong>
+                <span>Gece lambası</span>
+              </button>
             </div>
             <input type="hidden" id="Form_Tipi" value="Cylinder" />
+
+            <!-- Duy: müşteri yalnız türü seçer; yuva ölçüleri koddan gelir -->
+            <div class="sub-ctrl-row duy-satiri">
+              <label for="Duy_Tipi" class="mini-lbl">Duy</label>
+              <select id="Duy_Tipi" class="cad-select">
+                <option value="E14" selected>E14 duy</option>
+                <option value="E27">E27 duy</option>
+                <option value="USB">USB LED</option>
+              </select>
+            </div>
 
             <!-- Ic_Isik_Test_Slider -->
             <div class="backlight-box">
@@ -175,6 +191,18 @@
                   <button type="button" class="k-pill" data-kelvin="2200">2200K Mum</button>
                 </div>
               </div>
+            </div>
+          </section>
+
+          <!-- Alt yazı + tarih bandı (ışıkta okunur) -->
+          <section class="ctrl-group yazi-grubu">
+            <div class="sub-ctrl-row">
+              <label for="Alt_Yazi" class="mini-lbl">Yazı</label>
+              <input type="text" id="Alt_Yazi" class="cad-select" maxlength="24" placeholder="Örn. İyi ki doğdun" autocomplete="off" />
+            </div>
+            <div class="sub-ctrl-row">
+              <label for="Alt_Tarih" class="mini-lbl">Tarih</label>
+              <input type="text" id="Alt_Tarih" class="cad-select" maxlength="16" placeholder="Örn. 14.12.2026" autocomplete="off" />
             </div>
           </section>
 
@@ -345,6 +373,12 @@
         <!-- WebGL Canvas Container -->
         <div id="webgl-container" class="webgl-container">
           <canvas id="webgl-canvas"></canvas>
+
+          <!-- Gündüz / gece: arkadan ışığı aç-kapa -->
+          <button type="button" id="btn-gece-gunduz" class="gece-dugme" aria-pressed="true" title="Işığı aç / kapat">
+            <span class="gece-ikon" aria-hidden="true"></span>
+            <span class="gece-yazi">Işık açık</span>
+          </button>
 
           <!-- Live 3D Engineering Metrology Overlay -->
           <div class="vp-hud-bottom">

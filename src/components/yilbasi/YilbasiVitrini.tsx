@@ -35,9 +35,8 @@ export function YilbasiVitrini({ urunler }: { urunler: RailProduct[] }) {
               Yılbaşı atölyeden çıkıyor.
             </h2>
             <p className="mt-6 text-[17px] leading-relaxed">
-              Fındıkkıran asker, ışıklı minyatür evler, masaüstü yılbaşı
-              ağacı, ağaç tepesine fiyonk ve isme özel süs setleri. Hepsi
-              kendi atölyemizde, siparişinize göre basılıyor.
+              İsimli süsler, kutulu süs setleri, ışıklı fener, çelenk ve
+              masaüstü ağaç. Siparişinize göre atölyede basılır.
             </p>
             <Link
               href={YILBASI_KOLEKSIYON_ADRESI}

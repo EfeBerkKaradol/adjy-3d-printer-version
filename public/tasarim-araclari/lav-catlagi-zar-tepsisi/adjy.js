@@ -8,14 +8,18 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Tarz", baslik: "Bir tepsiyle başlayın", ipucu: "Hazır tepsilerden birini seçin; biçimi, çatlakları ve rünleri sonra değiştirirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "Biçim", baslik: "Tepsinin biçimi ve ölçüsü", ipucu: "Çap zarların yuvarlanacağı alanı, duvar yüksekliği zarların dışarı kaçmamasını belirler.", yer: "sol", sec: ["#grup-bicim .param-row"] },
-      { ad: "Çatlak", baslik: "Çatlak ağı", ipucu: "Taş sayısı arttıkça çatlaklar sıklaşır. Desen numarası ağı baştan kurar.", yer: "sag", sec: ["#grup-catlak .param-row"] },
-      { ad: "Rün", baslik: "Rün halkası ve mühür", ipucu: "İşaretler taşı boydan boya keser; altından lav rengi görünür.", yer: "sag", sec: ["#grup-run .param-row"] },
-      { ad: "Renk", baslik: "Taş ve lav rengi", ipucu: "İki renk: çatlaklardan görünen lav ve üstündeki taş.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Tarz", baslik: "Bir tepsi seçin", ipucu: "Sonra her şeyi değiştirebilirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"], odak: [0.22, 0.25, 0.12] },
+      { ad: "Biçim", baslik: "Biçim ve ölçü", ipucu: "Çap ve duvar yüksekliği.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.02, 0.5, 0.75] },
+      { ad: "Çatlak", baslik: "Çatlaklar", ipucu: "Taş arttıkça çatlaklar sıklaşır.", yer: "sag", sec: ["#grup-catlak .param-row"], odak: [0.78, 0.72, 0.12] },
+      { ad: "Rün", baslik: "Rün ve mühür", ipucu: "İşaretlerin altından lav görünür.", yer: "sag", sec: ["#grup-run .param-row"], odak: [0.5, 0.5, 0.12] },
+      { ad: "Renk", baslik: "Taş ve lav", ipucu: "Çatlaklardan lav rengi görünür.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.3, 0.75, 0.12] },
     ],
 
+    // Aracın kendi hazır tepsileri
+    hazirSecici: "[data-hazir]",
     gizle: [".yb-atolye"],
+    // Çatlak genişliği ve desen numarası ince ayar
+    gelismis: [".param-row:has(#lt-genis)", ".param-row:has(#lt-tohum)", ".adjy-adim .yb-not:not([id])"],
     kutularHep: true,
 
     ozetEk: function () {

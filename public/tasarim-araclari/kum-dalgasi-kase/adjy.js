@@ -7,13 +7,17 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Bir kaseyle başlayın", ipucu: "Meyve kasesinden anahtarlık tabağına; her biri sonra değiştirilebilir.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar","#grup-hazir .param-row"] },
-      { ad: "Ölçü", baslik: "Ölçüsünü verin", ipucu: "Taban oranı tabanın ağıza göre genişliğidir; dar taban daha zarif, geniş taban daha sağlam.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Doku", baslik: "Kum dalgaları", ipucu: "Dalgalar rüzgârın kumda bıraktığı sırtlar gibi bir yüzü yumuşak, öbür yüzü dik iner; burgu onları gövde boyunca döndürür.", yer: "sag", sec: ["#grup-dalga .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Kase tek parça, bu renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Biçim", baslik: "Bir kase seçin", ipucu: "Sonra her şeyi değiştirebilirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar","#grup-hazir .param-row"], odak: [0.5, 0.5, 0.1] },
+      { ad: "Ölçü", baslik: "Ölçü", ipucu: "Ağız çapı ve yükseklik.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.98, 0.5, 0.98] },
+      { ad: "Doku", baslik: "Kum dalgaları", ipucu: "Burgu dalgaları gövde boyunca döndürür.", yer: "sag", sec: ["#grup-dalga .param-row"], odak: [0.45, 0.09, 0.5] },
+      { ad: "Renk", baslik: "Renk", ipucu: "Tek parça, bu renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.1, 0.5, 0.6] },
     ],
 
+    // Aracın kendi hazır kaseleri (renk dâhil)
+    hazirSecici: "[data-hazir]",
     gizle: [".yb-atolye"],
+    // Taban oranı ve dalga eğikliği ince ayar
+    gelismis: [".param-row:has(#kd-taban-oran)", ".param-row:has(#kd-kayma)", ".adjy-adim .yb-not:not([id])"],
     devreDisiAtla: true,
     kutularHep: true,
 

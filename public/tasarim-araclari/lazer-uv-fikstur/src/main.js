@@ -240,6 +240,15 @@ function getActiveClipPlanes() {
 function rebuildAll() {
   const spec = computeJigSpec(state);
   currentSpec = spec;
+  // Motor 240 mm plakaya sığmayan satır/sütunu azaltır: form da onu göstersin
+  for (const [k, v] of [['Satir_Adedi', spec.satirAdedi], ['Sutun_Adedi', spec.sutunAdedi]]) {
+    if (state[k] === v) continue;
+    state[k] = v;
+    for (const p of ['num_', 'rng_']) {
+      const e = document.getElementById(p + k);
+      if (e) e.value = v;
+    }
+  }
 
   // Önceki 3D nesneleri temizle
   while (rootCadGroup.children.length > 0) {

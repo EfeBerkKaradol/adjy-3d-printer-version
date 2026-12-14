@@ -16,7 +16,7 @@
 import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, maske, maskeBirlestir, maskeDoluMu, asindir,
   maskedenKati, hacim, olcum, stl, indir, dosyaAdi, csv, formBagla, alanlariYaz, tabloYaz, sureYaz,
-  pahliKati, maskeCiz, maskeKopya, genislet, yaziSigdir, yuvarlakKutu, yaziTipleriniBekle,
+  pahliKati, maskeCiz, maskeKopya, genislet, yuvarlakKutu, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
@@ -52,7 +52,77 @@ function oku() {
     T: clamp(sayi("ns-kalin", 2.4), 1.6, 4),
     kab: clamp(sayi("ns-kabartma", 1.6), 0.8, 3),
     px: clamp(sayi("ns-px", 7), 5, 10),
+    yer: {
+      isim: yerOku("ns-isim"),
+      alt: yerOku("ns-alt"),
+      gunes: yerOku("ns-gunes"),
+    },
   };
+}
+
+// ---------------------------------------------------------------- 2B YERLEŞİM
+// Her öğe otomatik yerinden kaydırılır (mm, y yukarı) ve kendi merkezinde
+// ölçeklenir (%). Alanları 2B düzenleyici yazar; müşteriye gizli.
+const yerOku = (on) => ({
+  x: clamp(sayi(`${on}-x`, 0), -150, 150),
+  y: clamp(sayi(`${on}-y`, 0), -150, 150),
+  s: clamp(sayi(`${on}-s`, 100), 30, 250) / 100,
+});
+/** Güvenli alan yarı ölçüleri: kenardan (ve çerçeveden) içeride */
+const guvenliYari = (P) => {
+  const pay = P.cerceve ? 4.4 : 2.6;
+  return [P.W / 2 - pay, P.H / 2 - pay];
+};
+/** Alanlar etkin (sığdırılmış) değerle eşitlenir; olay tetiklenmez */
+function yerEsitle(ogeler) {
+  for (const [ad, on] of [["isim", "ns-isim"], ["alt", "ns-alt"], ["gunes", "ns-gunes"]]) {
+    const v = ogeler[ad];
+    if (!v) continue;
+    for (const [id, d] of [[`${on}-x`, +v.etkin.x.toFixed(1)], [`${on}-y`, +v.etkin.y.toFixed(1)], [`${on}-s`, Math.round(v.etkin.s * 100)]]) {
+      if (Math.abs(sayi(id, 0) - d) > 0.051) el(id).value = String(d);
+    }
+  }
+}
+
+/**
+ * Yazıyı yaziSigdir gibi [kx, ky, kw, kh] kutusuna sığdırır, sonra müşterinin
+ * kaydırma/ölçeğini uygular; güvenli alandan (yarı ölçüler gx, gy) taşmaz.
+ * Kutu ölçülen mürekkep sınırından (measureText) gelir.
+ */
+function yaziYerles(c, metin, kutu, tip, kalin, yer, [gx, gy]) {
+  if (!metin) return null;
+  const [kx, ky, kw, kh] = kutu;
+  const olc = (boy) => {
+    c.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
+    const m = c.measureText(metin);
+    const asc = m.actualBoundingBoxAscent || boy * 0.72;
+    const desc = m.actualBoundingBoxDescent || 0;
+    const L = Number.isFinite(m.actualBoundingBoxLeft) ? m.actualBoundingBoxLeft : m.width / 2;
+    const R = Number.isFinite(m.actualBoundingBoxRight) ? m.actualBoundingBoxRight : m.width / 2;
+    return { boy, asc, desc, w: L + R + kalin, h: asc + desc + kalin, ox: (R - L) / 2, adv: m.width };
+  };
+  c.save();
+  c.textAlign = "center"; // ölçüm de çizimle aynı hizada (mürekkep sınırı merkeze göre)
+  c.textBaseline = "alphabetic";
+  let boy = kh * 1.25;
+  let m = olc(boy);
+  boy *= Math.min(1, kw / Math.max(1e-6, m.adv), kh / Math.max(1e-6, m.asc + m.desc));
+  const m1 = olc(boy); // otomatik yerleşim (ölçek 1)
+  const s = Math.max(0.05, Math.min(yer.s, (2 * gx) / m1.w, (2 * gy) / m1.h));
+  m = olc(boy * s);
+  const tabanX = kx + m1.ox; // mürekkep merkezi (ölçek 1)
+  const cx = clamp(tabanX + yer.x, -gx + m.w / 2, gx - m.w / 2);
+  const cy = clamp(ky + yer.y, -gy + m.h / 2, gy - m.h / 2);
+  c.translate(cx - m.ox, cy);
+  c.scale(1, -1); // tuval mm'de ters; yazı düz okunsun
+  c.fillText(metin, 0, (m.asc - m.desc) / 2);
+  if (kalin > 0) {
+    c.lineJoin = "round";
+    c.lineWidth = kalin;
+    c.strokeText(metin, 0, (m.asc - m.desc) / 2);
+  }
+  c.restore();
+  return { boy: m.asc + m.desc, kutu: { cx, cy, w: m.w, h: m.h }, etkin: { x: cx - tabanX, y: cy - ky, s } };
 }
 
 /** Duvar delikleri: üst köşelerde iki vida deliği */
@@ -62,12 +132,30 @@ function delikler(P) {
   return [[-x, y], [x, y]];
 }
 
+/** Güneşin yeri: otomatik merkez (0, −0,14 H), R = 0,45 H; merkez güvenli alanda kalır */
+function gunesYeri(P) {
+  const [gx, gy] = guvenliYari(P);
+  const y = P.yer.gunes;
+  const s = clamp(y.s, 0.3, 2.5);
+  const R = P.H * 0.45 * s;
+  const tabanY = -P.H * 0.14;
+  const cx = clamp(y.x, -gx, gx);
+  const cy = clamp(tabanY + y.y, -gy, gy);
+  // Düzenleyici kutusu: dairenin levhada görünen kısmı
+  const x0 = Math.max(-gx, cx - R), x1 = Math.min(gx, cx + R);
+  const y0 = Math.max(-gy, cy - R), y1 = Math.min(gy, cy + R);
+  return {
+    cx, cy, R,
+    kutu: { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) },
+    etkin: { x: cx, y: cy - tabanY, s },
+  };
+}
+
 /** Şeritli güneş: alt yarıda aşağı doğru kalınlaşan boşluklar */
-function gunesCiz(c, P) {
-  const R = P.H * 0.45;
-  const cy = -P.H * 0.14;
+function gunesCiz(c, P, g) {
+  const { R, cy, cx } = g;
   c.beginPath();
-  c.arc(0, cy, R, 0, Math.PI * 2);
+  c.arc(cx, cy, R, 0, Math.PI * 2);
   c.fill();
   c.save();
   c.globalCompositeOperation = "destination-out";
@@ -75,7 +163,7 @@ function gunesCiz(c, P) {
     const t = (i + 0.5) / P.serit;
     const y = cy + R * 0.12 - R * 1.1 * t;
     const kalin = Math.max(1.0, R * (0.035 + 0.075 * t));
-    c.fillRect(-R - 1, y - kalin / 2, 2 * R + 2, kalin);
+    c.fillRect(cx - R - 1, y - kalin / 2, 2 * R + 2, kalin);
   }
   c.restore();
 }
@@ -171,13 +259,20 @@ function kur() {
   // Süslerin durabileceği alan: kenardan (ve çerçeveden) içeride
   const icAlan = delikKes(asindir(maske(gen, yuk, px, govdeYolu), P.cerceve ? 3.4 : 1.6), 4.2);
 
-  // Yazı
+  // Yazı (müşterinin 2B yerleşimiyle)
   let harfBoyu = Infinity;
   const tip = YAZI_TIPI[P.tip];
+  const gy_ = guvenliYari(P);
+  const yer = {};
   const yazi = maske(gen, yuk, px, (c) => {
     const tek = !P.alt;
-    if (P.isim) harfBoyu = Math.min(harfBoyu, yaziSigdir(c, P.isim, [0, tek ? 0 : P.H * 0.08, P.W * 0.74, P.H * (tek ? 0.5 : 0.42)], tip, 0.5));
-    if (P.alt) harfBoyu = Math.min(harfBoyu, yaziSigdir(c, P.alt, [0, -P.H * 0.31, P.W * 0.6, P.H * 0.12], YAZI_TIPI.retro, 0.4));
+    const a = yaziYerles(c, P.isim, [0, tek ? 0 : P.H * 0.08, P.W * 0.74, P.H * (tek ? 0.5 : 0.42)], tip, 0.5, P.yer.isim, gy_);
+    const b = yaziYerles(c, P.alt, [0, -P.H * 0.31, P.W * 0.6, P.H * 0.12], YAZI_TIPI.retro, 0.4, P.yer.alt, gy_);
+    for (const [ad, r] of [["isim", a], ["alt", b]]) {
+      if (!r) continue;
+      harfBoyu = Math.min(harfBoyu, r.boy);
+      yer[ad] = { kutu: r.kutu, etkin: r.etkin };
+    }
   });
   maskeBirlestir(yazi, icAlan, "destination-in");
   const yaziCevresi = genislet(maskeKopya(yazi), 0.9);
@@ -191,9 +286,14 @@ function kur() {
   });
   maskeBirlestir(palmiye, icAlan, "destination-in");
   maskeBirlestir(palmiye, yaziCevresi, "destination-out");
+  // Yazı palmiyenin üstüne kaydırılınca kesikte kıl payı uçlar kalır; açma ile temizlenir
+  genislet(asindir(palmiye, 0.35), 0.35);
 
   // Güneş
-  const gunes = maske(gen, yuk, px, (c) => { if (P.gunes) gunesCiz(c, P); });
+  const gY = gunesYeri(P);
+  if (P.gunes) yer.gunes = { kutu: gY.kutu, etkin: gY.etkin };
+  yerEsitle(yer);
+  const gunes = maske(gen, yuk, px, (c) => { if (P.gunes) gunesCiz(c, P, gY); });
   maskeBirlestir(gunes, icAlan, "destination-in");
   maskeBirlestir(gunes, yaziCevresi, "destination-out");
   maskeBirlestir(gunes, genislet(maskeKopya(palmiye), 0.5), "destination-out");
@@ -234,7 +334,26 @@ function kur() {
     hazir: true,
     olcum: o,
     olcu: `${P.W} × ${P.H} × ${(P.T + P.kab).toFixed(1)} mm`,
+    // 2B düzenleyici: levha yüzü (merkez 0, y yukarı, mm), güvenli alan, öğe kutuları
+    yerlesim: () => ({
+      w: P.W,
+      h: P.H,
+      kontur: yuvarlakKontur(P.W, P.H, KOSE),
+      guvenli: { w: 2 * gy_[0], h: 2 * gy_[1] },
+      ogeler: yer,
+    }),
   };
+}
+
+function yuvarlakKontur(W, H, r) {
+  const n = 8, pts = [];
+  for (const [cx, cy, a0] of [[W / 2 - r, H / 2 - r, 0], [-W / 2 + r, H / 2 - r, 90], [-W / 2 + r, -H / 2 + r, 180], [W / 2 - r, -H / 2 + r, 270]]) {
+    for (let i = 0; i <= n; i++) {
+      const a = ((a0 + (90 * i) / n) * Math.PI) / 180;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  }
+  return pts;
 }
 
 function bilgiYaz() {
@@ -283,11 +402,13 @@ el("ns-csv").addEventListener("click", () => {
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
+const SIFIR = { "ns-isim-x": 0, "ns-isim-y": 0, "ns-isim-s": 100, "ns-alt-x": 0, "ns-alt-y": 0, "ns-alt-s": 100, "ns-gunes-x": 0, "ns-gunes-y": 0, "ns-gunes-s": 100 };
 const HAZIR = {
-  gunbatimi: { "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 5, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "gece", "ns-renk-gunes": "turuncu", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe" },
-  gece: { "ns-tip": "retro", "ns-gunes": true, "ns-serit": 6, "ns-palmiye": "sag", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "mor", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe" },
-  sahil: { "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 4, "ns-palmiye": "sol", "ns-cerceve": false, "ns-renk-zemin": "beyaz", "ns-renk-gunes": "sari", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "mercan" },
-  sade: { "ns-tip": "blok", "ns-gunes": false, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "sari" },
+  gunbatimi: { "ns-isim": "Kaan", "ns-alt": "OYUN ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 5, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "gece", "ns-renk-gunes": "turuncu", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
+  gece: { "ns-isim": "Deniz", "ns-alt": "GECE KULÜBÜ", "ns-gen": 180, "ns-yuk": 90, "ns-tip": "retro", "ns-gunes": true, "ns-serit": 6, "ns-palmiye": "sag", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "mor", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
+  sahil: { "ns-isim": "Ece", "ns-alt": "YAZ ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 4, "ns-palmiye": "sol", "ns-cerceve": false, "ns-renk-zemin": "beyaz", "ns-renk-gunes": "sari", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "mercan", ...SIFIR },
+  sade: { "ns-isim": "Mert", "ns-alt": "", "ns-gen": 180, "ns-yuk": 70, "ns-tip": "blok", "ns-gunes": false, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "sari", ...SIFIR },
+  pastel: { "ns-isim": "Defne", "ns-alt": "PRENSES ODASI", "ns-gen": 160, "ns-yuk": 90, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 3, "ns-palmiye": "yok", "ns-cerceve": true, "ns-renk-zemin": "mor", "ns-renk-gunes": "pembe", "ns-renk-palmiye": "beyaz", "ns-renk-yazi": "beyaz", ...SIFIR, "ns-gunes-y": 8 },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
@@ -297,7 +418,9 @@ document.querySelectorAll("[data-hazir]").forEach((b) => {
 });
 
 function sayac() {
-  el("ns-isim-sayac").textContent = `${el("ns-isim").value.length}/14`;
+  // Köprü müşteri etiketini yeniden yazınca sayaç düşebilir
+  const e = el("ns-isim-sayac");
+  if (e) e.textContent = `${el("ns-isim").value.length}/14`;
 }
 formBagla((t) => {
   if (t && t.id === "ns-isim") sayac();

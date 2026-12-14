@@ -8,14 +8,34 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Ölçek","baslik":"Ölçeği seçin","ipucu":"Maket, binanın kaçta kaçı olsun.","yer":"sol","sec":[".ctrl-group.highlight-scale"]},
-    {"ad":"Bina","baslik":"Bina ölçüsü","ipucu":"Binanın gerçek eni ve boyu (metre).","yer":"sol","sec":[".ctrl-group:has(#Bina_En_m_range)",".ctrl-group:has(#Bina_Boy_m_range)"]},
-    {"ad":"Katlar","baslik":"Katlar","ipucu":"Kat sayısı ve kat yüksekliği; her kat ayrı basılır ve sökülür.","yer":"sag","sec":[".ctrl-group:has(#Kat_Sayisi_range)",".ctrl-group:has(#Kat_Yuksekligi_m_range)"]},
-    {"ad":"Cephe","baslik":"Cephe","ipucu":"Balkonların çıkması ve pencerelerin oranı.","yer":"sag","sec":[".ctrl-group:has(#Balkon_Cikma_m_range)",".ctrl-group:has(#Pencere_Orani_Yuzde_range)"]},
-    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz varsa","ipucu":"Binanızın 3B dosyasını yükleyin; katlarına ayrılıp ölçeklenir.","yer":"alt","sec":[".ctrl-group.upload-card"]},
+    {"ad":"Hazır","baslik":"Hazır bir bina seçin","ipucu":"Beğendiğinizi seçin, sonra değiştirin.","yer":"sol","sec":[".examples-showcase"]},
+    {"ad":"Ölçek","baslik":"Ölçek","ipucu":"Maket binanın kaçta kaçı olsun.","yer":"sol","sec":[".ctrl-group.highlight-scale"],"odak":[0.5,0.02,1]},
+    {"ad":"Bina","baslik":"Bina ölçüsü","ipucu":"Binanın gerçek eni ve boyu.","yer":"sol","sec":[".ctrl-group:has(#Bina_En_m_range)",".ctrl-group:has(#Bina_Boy_m_range)"],"odak":[1,0.3,0.5]},
+    {"ad":"Katlar","baslik":"Katlar","ipucu":"Her kat ayrı basılır, sökülür.","yer":"sag","sec":[".ctrl-group:has(#Kat_Sayisi_range)",".ctrl-group:has(#Kat_Yuksekligi_m_range)"],"odak":[0.5,0.97,0.5]},
+    {"ad":"Cephe","baslik":"Cephe","ipucu":"Balkon çıkması ve pencere oranı.","yer":"sag","sec":[".ctrl-group:has(#Balkon_Cikma_m_range)",".ctrl-group:has(#Pencere_Orani_Yuzde_range)"],"odak":[0.25,0.6,0.97]},
+    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz","ipucu":"Binanızın 3B dosyasını yükleyin.","yer":"sag","sec":[".ctrl-group.upload-card"],"odak":[0.5,0.5,0.5]},
   ],
 
+  // Aracın kendi hazır binaları: köprü küçük resimleri bu sırayla bağlar
+  hazirSecici: "#example-cards-strip .example-card",
+
   // Başlık ve düğmelerdeki teknik adlar — okunur adla gösterilir
+  // Hazır binalar: kısa ad ve kat sayısı
+  metinler: [
+    { sec: '[data-example="konut_200"] .ex-meta strong', metin: "Konut bloğu" },
+    { sec: '[data-example="konut_200"] .ex-meta span', metin: "8 kat, balkonlu" },
+    { sec: '[data-example="kule_500"] .ex-meta strong', metin: "Ofis kulesi" },
+    { sec: '[data-example="kule_500"] .ex-meta span', metin: "22 kat" },
+    { sec: '[data-example="pavyon_50"] .ex-meta strong', metin: "Müze pavyonu" },
+    { sec: '[data-example="pavyon_50"] .ex-meta span', metin: "4 kat, ayrıntılı" },
+    { sec: '[data-example="karma_100"] .ex-meta strong', metin: "Rezidans" },
+    { sec: '[data-example="karma_100"] .ex-meta span', metin: "10 kat" },
+    { sec: '[data-example="apartman_200"] .ex-meta strong', metin: "Köşe apartmanı" },
+    { sec: '[data-example="apartman_200"] .ex-meta span', metin: "5 kat" },
+    { sec: '[data-example="kampus_500"] .ex-meta strong', metin: "Kampüs" },
+    { sec: '[data-example="kampus_500"] .ex-meta span', metin: "4 kat, geniş" },
+  ],
+
   ceviri: {
       "01 · MODEL YÜKLE & PARAMETRİK DFM": "Maketinizi kurun",
       "00 · Kendi 3B Modelini Yükle": "Kendi 3B modelini yükle",
@@ -51,6 +71,8 @@ window.ADJY_ARAC = {
     "#tier-Floating-Inspector",
     "section.ctrl-group.compact",
     ".tr-desc",
+    // Hazır binalar kendi adımında; şeridin başlığı gereksiz
+    ".examples-head",
   ],
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"

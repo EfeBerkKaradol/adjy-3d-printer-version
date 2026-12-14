@@ -140,6 +140,13 @@
             <button type="button" data-v="elyazisi">El yazısı</button>
           </div>
         </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="hk-yer-satir">
+          <label class="yb-etiket">Yazı yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="hk-yazi-x" min="-100" max="100" step="0.1" value="0" aria-label="Yazı yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="hk-yazi-y" min="-40" max="40" step="0.1" value="0" aria-label="Yazı dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="hk-yazi-s" min="40" max="300" step="1" value="100" aria-label="Yazı boyutu" /><span class="unit">%</span></span>
+        </div>
       </section>
 
       <section class="yb-grup" id="grup-olcu">
@@ -165,10 +172,10 @@
         <h2 class="yb-baslik">Renkler</h2>
         <div class="param-row">
           <div class="yb-hazirlar">
-            <button type="button" data-hazir="antrasit" class="on"><b>Antrasit</b><small>Krem binalar, kırmızı kalp</small></button>
-            <button type="button" data-hazir="gece"><b>Gece</b><small>Lacivert, beyaz, altın</small></button>
-            <button type="button" data-hazir="kagit"><b>Kâğıt</b><small>Beyaz zemin, koyu binalar</small></button>
-            <button type="button" data-hazir="ahsap"><b>Ahşap</b><small>Sıcak ve yumuşak</small></button>
+            <button type="button" data-hazir="antrasit" class="on"><b>Antrasit</b><small>Kare · 15 cm</small></button>
+            <button type="button" data-hazir="gece"><b>Gece</b><small>Yuvarlak · 16 cm</small></button>
+            <button type="button" data-hazir="kagit"><b>Kâğıt</b><small>Kare · 13 cm</small></button>
+            <button type="button" data-hazir="ahsap"><b>Ahşap</b><small>Yuvarlak · 14 cm</small></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">

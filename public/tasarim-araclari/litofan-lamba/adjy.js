@@ -9,11 +9,27 @@ window.ADJY_ARAC = {
 
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
+  // odak: modelin dünya kutusunda [x, y, z] kesirleri (y yukarı, z önü).
   adimlar: [
-    {"ad":"Fotoğraf","baslik":"Fotoğrafınızı yükleyin","ipucu":"Kendi fotoğrafınızı seçin ya da örneklerden biriyle deneyin.","yer":"sol","sec":[".ctrl-group:has(#Fotograf_Yukle)"]},
-    {"ad":"Biçim","baslik":"Lambanın biçimi","ipucu":"Silindir, kavisli panel ya da altıgen.","yer":"sag","sec":[".segmented-form"]},
-    {"ad":"Ölçü","baslik":"Ölçüyü ayarlayın","ipucu":"Çap ve yükseklik; fotoğraf bu yüzeye yayılır.","yer":"sag","sec":[".controls-scroll > .ctrl-group:has(> .param-field)"]},
-    {"ad":"Işık","baslik":"Işık ve malzeme","ipucu":"Işığı açıp fotoğrafın nasıl belirdiğine bakın.","yer":"alt","sec":[".backlight-box",".dual-mini-grid"]},
+    {"ad":"Fotoğraf","baslik":"Fotoğrafınızı yükleyin","ipucu":"Kendi fotoğrafınız ya da örneklerden biri.","yer":"sol","sec":[".ctrl-group:has(#Fotograf_Yukle)"],"odak":[0.5,0.6,1.0]},
+    {"ad":"Biçim","baslik":"Lambanın biçimi","ipucu":"Silindir, kavisli panel, altıgen ya da ay küre.","yer":"sag","sec":[".segmented-form"],"odak":[1.0,0.75,0.5]},
+    {"ad":"Yazı","baslik":"Alt yazı ve tarih","ipucu":"Işık yanınca fotoğrafın altında okunur.","yer":"sol","sec":[".yazi-grubu"],"odak":[0.5,0.2,1.0],"yazilar":["Alt_Yazi","Alt_Tarih"]},
+    {"ad":"Ölçü","baslik":"Ölçüyü ayarlayın","ipucu":"Çap ve yükseklik.","yer":"sag","sec":[".controls-scroll > .ctrl-group:has(> .param-field)"],"odak":[0.0,0.5,0.5]},
+    {"ad":"Işık","baslik":"Işık ve duy","ipucu":"Duyu seçin, ışığı açıp kapatarak bakın.","yer":"alt","sec":[".backlight-box",".duy-satiri",".dual-mini-grid"],"odak":[0.5,0.05,0.9]},
+  ],
+
+  // Tek tıkla tam ürünler (biçim düğmesi önce basılır, alanlar sonra yazılır)
+  hazirlar: [
+    { ad: "Ay lambası", alt: "Ay yüzeyi", tikla: ['.seg-btn[data-form="Moon_Sphere"]'],
+      alanlar: { "preset-specimen-select": "ay_yuzeyi", Duy_Tipi: "USB", Capi_veya_En_mm: 140, Alt_Yazi: "", Alt_Tarih: "" } },
+    { ad: "Doğum günü", alt: "Portre silindir", tikla: ['.seg-btn[data-form="Cylinder"]'],
+      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E14", Capi_veya_En_mm: 120, Yukseklik_mm: 160, Alt_Yazi: "İyi ki doğdun", Alt_Tarih: "14.12.2026" } },
+    { ad: "İstanbul hatırası", alt: "Altıgen fener", tikla: ['.seg-btn[data-form="Hexagon"]'],
+      alanlar: { "preset-specimen-select": "galata_bosphorus", Duy_Tipi: "E27", Capi_veya_En_mm: 140, Yukseklik_mm: 170, Alt_Yazi: "İstanbul", Alt_Tarih: "" } },
+    { ad: "Dağ manzarası", alt: "Kavisli panel", tikla: ['.seg-btn[data-form="Curved_Panel"]'],
+      alanlar: { "preset-specimen-select": "kackar_alpine", Duy_Tipi: "USB", Capi_veya_En_mm: 160, Yukseklik_mm: 130, Alt_Yazi: "Kaçkar", Alt_Tarih: "" } },
+    { ad: "Anı küresi", alt: "Fotoğraflı ay", tikla: ['.seg-btn[data-form="Moon_Sphere"]'],
+      alanlar: { "preset-specimen-select": "rembrandt_portrait", Duy_Tipi: "E27", Capi_veya_En_mm: 150, Alt_Yazi: "Sevgiyle", Alt_Tarih: "2026" } },
   ],
 
   // Düğmelerdeki değişken adları — iki kipte de okunur adla gösterilir
@@ -22,6 +38,7 @@ window.ADJY_ARAC = {
       "Cylinder": "Silindir",
       "Curved_Panel": "Kavisli panel",
       "Hexagon": "Altıgen",
+      "Moon_Sphere": "Ay küre",
       "Ic_Isik_Test_Slider": "Işık önizlemesi",
       "Fotograf_Yukle": "Fotoğrafınız",
       "01 · PARAMETRİK KONTROLLER": "Lambanızı kurun",
@@ -69,11 +86,19 @@ window.ADJY_ARAC = {
   // Fotoğraf yüklendiyse örnek seçici yazılmaz; yazılırsa araç örneği
   // yeniden yükleyip müşterinin fotoğrafının üstüne koyar.
   dosyaVarkenAtla: ["preset-specimen-select"],
+  // Ay lambası fotoğrafsız üretilir (yüzey koddan): sepette fotoğraf istenmez
+  dosyaGereksiz: function () {
+    var s = document.getElementById("preset-specimen-select");
+    return !!s && s.value === "ay_yuzeyi";
+  },
 
   etiketler: {
     Fotograf_Yukle: "Fotoğraf",
     Capi_veya_En_mm: "Çap / genişlik",
     Yukseklik_mm: "Yükseklik",
+    Duy_Tipi: "Duy",
+    Alt_Yazi: "Alt yazı",
+    Alt_Tarih: "Tarih",
     "wrap-mode": "Fotoğraf yerleşimi",
     "invert-image": "Negatif görüntü",
     "image-contrast": "Kontrast",

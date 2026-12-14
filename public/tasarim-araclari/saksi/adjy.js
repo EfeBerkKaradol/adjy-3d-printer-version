@@ -8,11 +8,14 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Boy","baslik":"Hazır bir boyla başlayın","ipucu":"Size en yakın boyu seçin; ölçüyü sonra ince ayarlarsınız.","yer":"sol","sec":[".panel-left .preset-row"]},
-    {"ad":"Ölçü","baslik":"Ölçüyü ayarlayın","ipucu":"Çapı bitkinize, yüksekliği rafınıza göre verin.","yer":"sol","sec":[".param-control:has(#rng-Saksi_Capi_mm)",".param-control:has(#rng-Saksi_Yuksekligi_mm)",".param-control:has(#rng-Alt_Tabak_Yukseklik_mm)"]},
-    {"ad":"Doku","baslik":"Dokuyu kurun","ipucu":"Dilim sayısı ve burgu açısı gövdenin görünüşünü belirler.","yer":"sag","sec":[".param-control:has(#rng-Doku_Kanat_Sayisi)",".param-control:has(#rng-Kanat_Derinligi_mm)",".param-control:has(#rng-Burulma_Acisi_Derece)"]},
-    {"ad":"Renk","baslik":"Malzeme ve renk seçin","ipucu":"Renk kutusuna tıklayın; model anında o renge döner.","yer":"alt","sec":[".panel-left .mat-row"]},
+    {"ad":"Hazır","baslik":"Hazır bir saksı seçin","ipucu":"Beğendiğinizi seçin, sonra ince ayar yapın.","yer":"sol","sec":[".panel-left .preset-row"]},
+    {"ad":"Ölçü","baslik":"Ölçü","ipucu":"Çap bitkiye, yükseklik rafa göre.","yer":"sol","sec":[".param-control:has(#rng-Saksi_Capi_mm)",".param-control:has(#rng-Saksi_Yuksekligi_mm)",".param-control:has(#rng-Alt_Tabak_Yukseklik_mm)"],"odak":[[0.5,0.97,1],[0.5,0.05,1]]},
+    {"ad":"Doku","baslik":"Doku","ipucu":"Dilim sayısı ve burgu gövdeyi değiştirir.","yer":"sag","sec":[".param-control:has(#rng-Doku_Kanat_Sayisi)",".param-control:has(#rng-Kanat_Derinligi_mm)",".param-control:has(#rng-Burulma_Acisi_Derece)"],"odak":[1,0.55,0.5]},
+    {"ad":"Renk","baslik":"Renk","ipucu":"Bir renge dokunun.","yer":"alt","sec":[".panel-left .mat-row"],"odak":[0.15,0.35,0.85]},
   ],
+
+  // Aracın kendi hazır boyları: köprü küçük resimleri bu sırayla bağlar
+  hazirSecici: ".preset-row .preset-btn",
 
   tema: { oznitelik: "data-theme", acik: "light", koyu: "dark", ilk: "dark", dugme: "#btn-theme-toggle" },
 
@@ -70,6 +73,12 @@ window.ADJY_ARAC = {
     { sec: ".controls-scroll > .section-header:first-child .mono-label", metin: "Ölçü ve doku" },
     { sec: ".controls-scroll > .section-header.mt-sm .mono-label", metin: "Malzeme ve renk" },
     { sec: "#btn-reset-params", metin: "Sıfırla" },
+    // Hazır saksılar: kısa ad ve ölçü
+    { sec: '[data-preset="S"] strong', metin: "Küçük" },
+    { sec: '[data-preset="M"] strong', metin: "Orta" },
+    { sec: '[data-preset="L"] strong', metin: "Büyük" },
+    { sec: '[data-preset="SPIRAL"] strong', metin: "Burgulu" },
+    { sec: '[data-preset="PLEATED"] strong', metin: "Yivli" },
   ],
 
   ozetHaric: ["section", "section-axis", "section-offset", "sale-price", "filament-kg", "pack-cost"],
@@ -77,6 +86,18 @@ window.ADJY_ARAC = {
   olcum: {
     kutleG: { sec: "#kpi-mass", desen: "([\\d.]+)\\s*g" },
     sureSaat: { sec: "#kpi-mass-split", desen: "~\\s*([\\d.]+)\\s*sa" },
+  },
+
+  // Hazır saksı tam bir ürün: boyla birlikte rengi de gelir
+  hazir: function (o) {
+    if (o.uretim) return;
+    var RENK = { S: "bone", M: "terracotta", L: "sage", SPIRAL: "charcoal", PLEATED: "bone" };
+    Array.prototype.forEach.call(document.querySelectorAll(".preset-row .preset-btn"), function (b) {
+      b.addEventListener("click", function () {
+        var r = document.querySelector('#swatch-group [data-finish="' + RENK[b.getAttribute("data-preset")] + '"]');
+        if (r) r.click();
+      });
+    });
   },
 
   // Sayfadaki ilk değerler örnek metin; gerçek ölçüm model kurulunca yazılır

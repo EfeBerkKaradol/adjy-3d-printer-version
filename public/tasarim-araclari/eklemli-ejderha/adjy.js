@@ -7,14 +7,19 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Tür", baslik: "Hayvanı seçin", ipucu: "Hazır bir modelle başlayabilir ya da ejderha, yılan ve kertenkele arasından seçebilirsiniz. Hepsi tek parça basılır, kutudan oynar hâlde çıkar.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-tur .param-row"] },
-      { ad: "Boyut", baslik: "Boyunu seçin", ipucu: "Boğum arttıkça hayvan uzar ve daha çok kıvrılır. Uzun gövde baskıda kıvrılmış durur; elinize alınca açılır.", yer: "sol", sec: ["#grup-boyut .param-row"] },
-      { ad: "Sırt", baslik: "Sırtını ve yüzünü seçin", ipucu: "Sırttaki dikenler, gövdenin pul dokusu ve göz biçimi.", yer: "sag", sec: ["#grup-sirt .param-row"] },
-      { ad: "İsim", baslik: "İsmini yazın", ipucu: "Her sırt plakasına bir harf kabartılır. Türkçe harfler olduğu gibi basılır.", yer: "sag", sec: ["#grup-isim .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Tek renk, gövde ve sırt iki renk ya da isim ve gözler de ayrı renk: üç renk.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir hayvanla başlayın", ipucu: "Tek parça basılır, kutudan oynar çıkar.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Tür", baslik: "Hayvan", ipucu: "Ejderha, yılan ya da kertenkele.", yer: "sol", sec: ["#grup-tur .param-row"], odak: [0.12, 0.07, 0.5], ag: "goz" },
+      { ad: "Boyut", baslik: "Boy", ipucu: "Boğum arttıkça hayvan uzar.", yer: "sol", sec: ["#grup-boyut .param-row"], odak: [0.9, 0.88, 0.5] },
+      { ad: "Sırt", baslik: "Sırt ve yüz", ipucu: "Diken, pul ve göz biçimi.", yer: "sag", sec: ["#grup-sirt .param-row"], odak: [0.38, 0.25, 0.8], ag: "plaka" },
+      { ad: "İsim", baslik: "İsim", ipucu: "Her plakaya bir harf.", yer: "sag", sec: ["#grup-isim .param-row"], odak: [0.65, 0.43, 0.64], yazilar: ["ej-isim"], ag: "yazi" },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Tek, iki ya da üç renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.75, 0.62, 0.4] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Üretim tablosu ve çıktılar atölyede
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#ej-goz)", ".param-row:has(#ej-doku)"],
     devreDisiAtla: true,
     kutularHep: true,
     etiketler: {

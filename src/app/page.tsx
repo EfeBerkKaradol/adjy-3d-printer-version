@@ -345,9 +345,7 @@ export default async function HomePage() {
             action={{ label: `${TASARIM_ARACLARI.length} ürünün hepsi`, href: "/tasarla" }}
           />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Bu ürünlerin hazır bir hâli yok. Ses kaydınızı yükleyin, fotoğrafınızı
-            seçin ya da adınızı yazın; model ekranda anında değişir, fiyatı da
-            onunla birlikte. Kurduğunuz hâliyle, çok renkli basıp kargolarız.
+            Hazırını seçin ya da kendiniz kurun; ekranda gördüğünüz basılır.
           </p>
           <div className="mt-8">
             <TasarimAracKartlari
@@ -403,11 +401,6 @@ export default async function HomePage() {
             <h2 className="adjy-display text-[clamp(1.4rem,2.6vw,2rem)]">
               ADJY nasıl çalışır?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Siparişiniz atölyeye düştüğü andan kargoya verildiği güne kadar ne
-              olduğunu, hangi malzemeyle ürettiğimizi ve neleri yapamadığımızı
-              anlattık.
-            </p>
           </div>
           <Link
             href="/about"

@@ -2440,18 +2440,18 @@
           </div>
 
           <div class="param-row">
-            <div class="field-label"><span>Oda_En_mm</span><span class="unit">60 – 240 mm</span></div>
+            <div class="field-label"><span>Oda_En_mm</span><span class="unit">60 – 238 mm</span></div>
             <div class="slider-wrap">
-              <input type="range" id="rng_Oda_En_mm" min="60" max="240" step="2" value="144" />
-              <input type="number" id="num_Oda_En_mm" min="60" max="240" step="2" value="144" />
+              <input type="range" id="rng_Oda_En_mm" min="60" max="238" step="2" value="144" />
+              <input type="number" id="num_Oda_En_mm" min="60" max="238" step="2" value="144" />
             </div>
           </div>
 
           <div class="param-row">
-            <div class="field-label"><span>Oda_Boy_mm</span><span class="unit">60 – 240 mm</span></div>
+            <div class="field-label"><span>Oda_Boy_mm</span><span class="unit">60 – 238 mm</span></div>
             <div class="slider-wrap">
-              <input type="range" id="rng_Oda_Boy_mm" min="60" max="240" step="2" value="120" />
-              <input type="number" id="num_Oda_Boy_mm" min="60" max="240" step="2" value="120" />
+              <input type="range" id="rng_Oda_Boy_mm" min="60" max="238" step="2" value="120" />
+              <input type="number" id="num_Oda_Boy_mm" min="60" max="238" step="2" value="120" />
             </div>
           </div>
 
@@ -4848,7 +4848,23 @@
         const rawMod = activeList[i];
         const cat = MODULE_CATALOG[rawMod.type] || MODULE_CATALOG.Mutfak_Alt_Dolap;
         const shortLabel = `${cat.shortCode}-${i + 1}`;
-        const built = buildSingleParametricModule({ ...rawMod, shortLabel }, { panelT, tol });
+        let built = buildSingleParametricModule({ ...rawMod, shortLabel }, { panelT, tol });
+        // Kurulu maket en çok 240 mm yüksek (Kobra S1 tablası 250 mm): zemin + kot +
+        // modül (TV panosu, ayna gibi ekleriyle) 240'ı geçerse modülün boyu kısalır.
+        const tepeSiniri = 240 - yRoomFloor - (Number(rawMod.y) || 0);
+        for (let deneme = 0; deneme < 4; deneme++) {
+          let y0 = Infinity, y1 = -Infinity;
+          for (const g of [...built.p03List, ...built.p04List, ...built.p05List]) {
+            g.computeBoundingBox();
+            y0 = Math.min(y0, g.boundingBox.min.y);
+            y1 = Math.max(y1, g.boundingBox.max.y);
+          }
+          if (!(y1 - y0 > tepeSiniri)) break;
+          const h0 = Number(rawMod.h) || cat.defH;
+          rawMod.h = Math.max(10, Math.floor((h0 * tepeSiniri) / (y1 - y0)) - 1);
+          [built.p03List, built.p04List, built.p05List, built.pinList].forEach((l) => l.forEach((g) => g.dispose()));
+          built = buildSingleParametricModule({ ...rawMod, shortLabel }, { panelT, tol });
+        }
 
         const rotDeg = ((Number(rawMod.rotDeg) || 0) % 360 + 360) % 360;
         const rotRad = -THREE.MathUtils.degToRad(rotDeg);
@@ -6073,8 +6089,8 @@
       if (!raycaster.ray.intersectPlane(dragFloorPlane, dragHitVec)) return;
 
       if (activeDrag.kind === 'room') {
-        const nextW = Math.max(60, Math.min(240, Math.round(dragHitVec.x * 2 / 2) * 2));
-        const nextD = Math.max(60, Math.min(240, Math.round(dragHitVec.z * 2 / 2) * 2));
+        const nextW = Math.max(60, Math.min(238, Math.round(dragHitVec.x * 2 / 2) * 2));
+        const nextD = Math.max(60, Math.min(238, Math.round(dragHitVec.z * 2 / 2) * 2));
         if (nextW !== state.Oda_En_mm || nextD !== state.Oda_Boy_mm) {
           scaleRoomWithWallPinning(nextW, nextD, state.Duvar_Yukseklik_mm, true);
           if (!dragRafPending) {
@@ -6799,8 +6815,8 @@
     function scaleRoomWithWallPinning(nextW, nextD, nextH, skipRebuild = false) {
       const oldW = state.Oda_En_mm;
       const oldD = state.Oda_Boy_mm;
-      const clampedW = Math.max(60, Math.min(240, Math.round(nextW)));
-      const clampedD = Math.max(60, Math.min(240, Math.round(nextD)));
+      const clampedW = Math.max(60, Math.min(238, Math.round(nextW)));
+      const clampedD = Math.max(60, Math.min(238, Math.round(nextD)));
       const clampedH = Math.max(45, Math.min(160, Math.round(nextH)));
 
       const wallT = Math.max(state.Min_Et_Kalinligi_mm * 1.6, 2.8);

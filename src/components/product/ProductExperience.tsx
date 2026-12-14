@@ -191,10 +191,7 @@ export function ProductExperience({
                   Özel ölçü kalıp ücreti: {formatTRY(kalipFarki)}
                 </p>
                 <p className="mt-1 text-muted-foreground">
-                  Bu ürün silikon kalıptan dökülüyor. Standart ölçünün kalıbı
-                  hazır; seçtiğiniz ölçü için yeni bir kalıp çıkarılması gerekiyor
-                  ve bu bir kerelik maliyet siparişe ekleniyor. Standart ölçüye
-                  dönerseniz ücret kalkar.
+                  Tek seferlik; standart ölçüde ücret yok.
                 </p>
               </div>
             </div>

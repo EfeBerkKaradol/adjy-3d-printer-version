@@ -15,8 +15,13 @@ import {
 
 import {
   buildLithophaneLampAssembly,
-  createCreasedDisplayGeometry
+  createCreasedDisplayGeometry,
+  computeAssemblySpec,
+  enKucukCap,
+  tamDenetim
 } from './lithophane-cad.js';
+
+import { geoHazir } from '../../_adjy/geo.js';
 
 import {
   computeCanliMetrajTablosu,
@@ -41,8 +46,15 @@ const state = {
     Maks_Cidar_mm: 3.20,
     Cerceve_Kalinlik_mm: 3.0,
     Taban_Gecme_Toleransi_mm: 0.20,
-    Ic_Isik_Test_Slider: 82
+    Ic_Isik_Test_Slider: 82,
+    Duy_Tipi: 'E14'
   },
+  altYazi: '',
+  altTarih: '',
+  // Gece (ışık açık) / gündüz (ışık kapalı) önizlemesi; seviye yumuşak geçer
+  isikAcik: true,
+  isikSeviye: 1,
+  presetId: 'galata_bosphorus',
   kelvin: 2700,
   wrapMode: 'framed_window',
   invertImage: false,
@@ -606,33 +618,56 @@ function rebuildHardwareReference(spec) {
   cobFilamentMat.clippingPlanes = activePlanes;
   bulbGlassMat.clippingPlanes = activePlanes;
 
-  const socketGeom = new THREE.CylinderGeometry(13.9, 13.9, 36, 48);
-  socketGeom.translate(0, 25.2, 0);
-  hardwareRefGroup.add(new THREE.Mesh(socketGeom, phenolicMat));
+  const ayMi = spec.formType === 'Moon_Sphere';
+  const govdeMerkezY = ayMi ? spec.grooveFloorYMm + spec.ay.yC : spec.grooveFloorYMm + spec.heightMm * 0.5;
+  let bulbCenterY;
 
-  const nutGeom = new THREE.CylinderGeometry(18.1, 18.1, 4.4, 24);
-  nutGeom.translate(0, 17.2, 0);
-  hardwareRefGroup.add(new THREE.Mesh(nutGeom, phenolicMat));
+  if (spec.duyKodu === 'USB') {
+    // Dokunmatik USB LED modülü: üstteki çanağa oturan yassı disk
+    const modulGeom = new THREE.CylinderGeometry(spec.duy.ampulR, spec.duy.ampulR, 8, 48);
+    modulGeom.translate(0, 18.6, 0);
+    hardwareRefGroup.add(new THREE.Mesh(modulGeom, phenolicMat));
+    const ledGeom = new THREE.CylinderGeometry(spec.duy.ampulR - 4, spec.duy.ampulR - 4, 1.2, 48);
+    ledGeom.translate(0, 23.2, 0);
+    hardwareRefGroup.add(new THREE.Mesh(ledGeom, cobFilamentMat));
+    bulbCenterY = Math.min(govdeMerkezY, 24 + spec.heightMm * 0.3);
+  } else {
+    const e27 = spec.duyKodu === 'E27';
+    const socketR = e27 ? 20.0 : 13.9;
+    const socketH = e27 ? 40 : 36;
+    const socketGeom = new THREE.CylinderGeometry(socketR, socketR, socketH, 48);
+    socketGeom.translate(0, spec.wiringCavityHeightMm + socketH * 0.5, 0);
+    hardwareRefGroup.add(new THREE.Mesh(socketGeom, phenolicMat));
 
-  const bulbBaseY = Math.max(44, spec.grooveFloorYMm + spec.heightMm * 0.26);
-  const screwGeom = new THREE.CylinderGeometry(7.0, 6.6, 15, 32);
-  screwGeom.translate(0, bulbBaseY, 0);
-  hardwareRefGroup.add(new THREE.Mesh(screwGeom, brassMat));
+    const nutR = spec.duy.seatR - 0.5;
+    const nutGeom = new THREE.CylinderGeometry(nutR, nutR, 4.4, 24);
+    nutGeom.translate(0, 17.2, 0);
+    hardwareRefGroup.add(new THREE.Mesh(nutGeom, phenolicMat));
 
-  const bulbCenterY = bulbBaseY + 28;
-  const glassGeom = new THREE.SphereGeometry(16.5, 36, 28);
-  glassGeom.scale(1, 1.62, 1);
-  glassGeom.translate(0, bulbCenterY, 0);
-  hardwareRefGroup.add(new THREE.Mesh(glassGeom, bulbGlassMat));
+    const socketTop = spec.wiringCavityHeightMm + socketH;
+    const bulbBaseY = ayMi ? socketTop + 4 : Math.max(socketTop + 1, spec.grooveFloorYMm + spec.heightMm * 0.26);
+    const screwR = e27 ? 13.2 : 7.0;
+    const screwGeom = new THREE.CylinderGeometry(screwR, screwR - 0.4, 15, 32);
+    screwGeom.translate(0, bulbBaseY, 0);
+    hardwareRefGroup.add(new THREE.Mesh(screwGeom, brassMat));
 
-  for (let f = 0; f < 4; f++) {
-    const ang = (f / 4) * Math.PI * 2 + Math.PI / 4;
-    const filGeom = new THREE.CylinderGeometry(0.65, 0.65, 22, 8);
-    filGeom.translate(Math.cos(ang) * 4.2, bulbCenterY - 1, Math.sin(ang) * 4.2);
-    hardwareRefGroup.add(new THREE.Mesh(filGeom, cobFilamentMat));
+    const camR = e27 ? spec.duy.ampulR : 16.5;
+    const camBoy = e27 ? 1.12 : 1.62;
+    bulbCenterY = bulbBaseY + 7.5 + camR * camBoy * 0.82;
+    const glassGeom = new THREE.SphereGeometry(camR, 36, 28);
+    glassGeom.scale(1, camBoy, 1);
+    glassGeom.translate(0, bulbCenterY, 0);
+    hardwareRefGroup.add(new THREE.Mesh(glassGeom, bulbGlassMat));
+
+    for (let f = 0; f < 4; f++) {
+      const ang = (f / 4) * Math.PI * 2 + Math.PI / 4;
+      const filGeom = new THREE.CylinderGeometry(0.65, 0.65, 22, 8);
+      filGeom.translate(Math.cos(ang) * 4.2, bulbCenterY - 1, Math.sin(ang) * 4.2);
+      hardwareRefGroup.add(new THREE.Mesh(filGeom, cobFilamentMat));
+    }
   }
 
-  interiorPointLight.position.set(0, bulbCenterY, 0);
+  interiorPointLight.position.set(0, ayMi ? govdeMerkezY : bulbCenterY, 0);
 
   const rearR = spec.outerBoundingDepthMm * 0.5 + 48;
   const cordCurve = new THREE.CatmullRomCurve3([
@@ -641,7 +676,7 @@ function rebuildHardwareReference(spec) {
     new THREE.Vector3(0, 3.4, -rearR * 0.55),
     new THREE.Vector3(0, 2.8, -rearR)
   ]);
-  const cordGeom = new THREE.TubeGeometry(cordCurve, 36, 2.75, 14, false);
+  const cordGeom = new THREE.TubeGeometry(cordCurve, 36, spec.duyKodu === 'USB' ? 1.8 : 2.75, 14, false);
   const cordMesh = new THREE.Mesh(cordGeom, phenolicMat);
   cordMesh.castShadow = true;
   cordMesh.receiveShadow = true;
@@ -806,8 +841,13 @@ function applyRenderAndAssemblyModes() {
   updateBacklightSimulation();
 }
 
+const GUNDUZ_FON = new THREE.Color(0x23252c);
+const GECE_FON = new THREE.Color(0x07080b);
+
 function updateBacklightSimulation() {
-  const pct = state.params.Ic_Isik_Test_Slider / 100;
+  // L: 0 gündüz (ışık kapalı, oda aydınlık), 1 gece (ışık açık, oda karanlık)
+  const L = state.isikSeviye;
+  const pct = (state.params.Ic_Isik_Test_Slider / 100) * L;
   const col = KELVIN_COLORS[state.kelvin] || KELVIN_COLORS[2700];
   const isOptical = state.renderMode === 'optical';
 
@@ -861,6 +901,15 @@ function updateBacklightSimulation() {
   }
   keySpotLight.target.updateMatrixWorld();
 
+  // Gündüz ↔ gece: oda ışığı kısılır, fon kararır (yalnız gerçekçi görünümde)
+  if (isOptical) {
+    keySpotLight.intensity *= 1 - 0.68 * L;
+    hemiLight.intensity = THREE.MathUtils.lerp(0.36, hemiLight.intensity * 0.5, L);
+    rimDirLight.intensity = THREE.MathUtils.lerp(0.32, rimDirLight.intensity * 0.5, L);
+    scene.background.copy(GUNDUZ_FON).lerp(GECE_FON, L);
+    scene.fog.color.copy(scene.background);
+  }
+
   lithoOpticalMaterial.envMapIntensity = isOptical ? Math.max(0.14, 0.78 - pct * 0.62) : 0.82;
   interiorPointLight.color.copy(col);
   interiorPointLight.intensity = isOptical ? pct * 1.85 : 0.15;
@@ -876,13 +925,48 @@ function rebuildLuminanceFromSource() {
 
   const form = state.params.Form_Tipi;
   const span = state.params.Capi_veya_En_mm;
-  const h = state.params.Yukseklik_mm;
+  const spec = computeAssemblySpec(state.params);
+  const ayMi = form === 'Moon_Sphere';
 
-  const circumferenceOrArcMm = form === 'Curved_Panel' ? span * 1.18 : Math.PI * span;
+  // Fotoğrafın yayıldığı yüzeyin fiziksel ölçüleri (mm)
+  const fotoYukMm = ayMi
+    ? spec.ay.Rc * (spec.ay.phiMax - spec.ay.phiMin)
+    : spec.heightMm - spec.bottomRimHeightMm - spec.topRimHeightMm;
+  const cevreMm = form === 'Curved_Panel'
+    ? spec.outerRimRefMm * spec.panelArcRad
+    : form === 'Hexagon'
+      ? 3 * span
+      : ayMi
+        ? Math.PI * 2 * spec.ay.Rc
+        : Math.PI * span;
+  const h = ayMi ? fotoYukMm : state.params.Yukseklik_mm;
+  const circumferenceOrArcMm = form === 'Curved_Panel' ? span * 1.18 : ayMi ? cevreMm : Math.PI * span;
   const targetAspect = Math.max(0.5, Math.min(3.8, circumferenceOrArcMm / h));
 
   const cols = state.meshQuality === 'ultra' ? 468 : state.meshQuality === 'fast' ? 240 : 360;
   const rows = state.meshQuality === 'ultra' ? 312 : state.meshQuality === 'fast' ? 160 : 240;
+
+  // Alt yazı bandı: kürede bant alt enlemlerde, çevre orada daha kısa
+  let yaziBandi = null;
+  if (state.altYazi.trim() || state.altTarih.trim()) {
+    const bantCevre = ayMi ? cevreMm * Math.cos(spec.ay.phiMin * 0.75) : cevreMm;
+    const enFazlaGenMm = form === 'Curved_Panel'
+      ? cevreMm * 0.85
+      : form === 'Hexagon'
+        ? span * 0.45 // tek yüze sığsın (kenar = çap / 2)
+        : Math.min(bantCevre * 0.3, span * 0.95);
+    yaziBandi = {
+      satir1: state.altYazi,
+      satir2: state.altTarih,
+      mmSutun: bantCevre / cols,
+      mmSatir: fotoYukMm / rows,
+      enFazlaGenMm,
+      merkezU: 0.5
+    };
+  }
+
+  // Ay yüzeyi dokusu küreyi kesintisiz sarar
+  const wrapMode = state.presetId === 'ay_yuzeyi' && !state.yuklenenFoto ? 'full_360' : state.wrapMode;
 
   const previewCanvas = document.getElementById('luminance-preview-canvas');
   state.luminanceGrid = buildLuminanceGrid(state.sourceCanvas, {
@@ -893,9 +977,10 @@ function rebuildLuminanceFromSource() {
     smoothingPasses: state.smoothPasses,
     invert: state.invertImage,
     wrapHorizontal: form !== 'Curved_Panel',
-    wrapMode: state.wrapMode,
+    wrapMode,
     targetAspect,
-    previewCanvas
+    previewCanvas,
+    yaziBandi
   });
 
   document.getElementById('active-photo-stats').textContent =
@@ -945,7 +1030,55 @@ function rebuildFullCadAssembly() {
 
   const elapsedMs = Math.round(performance.now() - t0);
   updateTelemetryAndDOM(elapsedMs);
+  state.sonKurmaMs = elapsedMs;
+  state.kurmaSayaci = (state.kurmaSayaci || 0) + 1;
 }
+
+/** Denetim / test için salt-okunur özet (atölye ve otomatik testler) */
+function parcaKutusu(geom) {
+  geom.computeBoundingBox();
+  const b = geom.boundingBox;
+  return { x: b.max.x - b.min.x, y: b.max.y - b.min.y, z: b.max.z - b.min.z };
+}
+window.__ADJY_LITOFAN = {
+  durum() {
+    const a = state.assembly;
+    if (!a) return null;
+    const t = a.lithophaneGeom.attributes.aThickness.array;
+    let tMin = Infinity, tMax = 0;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] < tMin) tMin = t[i];
+      if (t[i] > tMax) tMax = t[i];
+    }
+    const g = state.luminanceGrid;
+    return {
+      form: a.spec.formType,
+      duy: a.spec.duyKodu,
+      sungu: a.spec.sungu,
+      cap: a.spec.spanMm,
+      yukseklik: a.spec.heightMm,
+      denetim: a.denetim,
+      kenar: { govde: a.lithoManifold, taban: a.baseManifold },
+      kutu: { govde: parcaKutusu(a.lithophaneGeom), taban: parcaKutusu(a.baseGeom) },
+      kalinlik: { min: tMin, max: tMax, cidarMin: a.spec.minWallMm, cidarMax: a.spec.maxWallMm },
+      bantSatir: g ? g.bantSatir : 0,
+      kurmaMs: state.sonKurmaMs,
+      sayac: state.kurmaSayaci,
+      isikSeviye: state.isikSeviye
+    };
+  },
+  // Parçalar (yalnız okuma; montaj denetimi için)
+  parcalar() {
+    const a = state.assembly;
+    return a ? { govde: a.lithophaneGeom, taban: a.baseGeom, spec: a.spec } : null;
+  },
+  // Her iki parçanın tam manifold-3d denetimi (yavaş; test ve atölye için)
+  tamDenetim() {
+    const a = state.assembly;
+    if (!a) return null;
+    return { govde: tamDenetim(a.lithophaneGeom), taban: tamDenetim(a.baseGeom) };
+  }
+};
 
 function updateTelemetryAndDOM(elapsedMs) {
   const { spec, lithoManifold, baseManifold } = state.assembly;
@@ -954,7 +1087,10 @@ function updateTelemetryAndDOM(elapsedMs) {
   document.getElementById('build-ms-tag').textContent = `${elapsedMs} ms · ≤52° DFM`;
 
   const manifoldBadge = document.getElementById('manifold-badge');
-  const allManifold = lithoManifold.isWatertight && baseManifold.isWatertight;
+  const { denetim } = state.assembly;
+  const gb = denetim.govdeBant;
+  const allManifold = lithoManifold.isWatertight && baseManifold.isWatertight &&
+    denetim.taban.kapali && denetim.taban.kabuk === 1 && (!gb || (gb.kapali && gb.kabuk === 1));
   manifoldBadge.textContent = allManifold
     ? 'DFM & 2-MANIFOLD ONAYLI (0 AÇIK KENAR)'
     : `KONTROL: ${lithoManifold.boundaryEdges + baseManifold.boundaryEdges} KENAR`;
@@ -1096,6 +1232,8 @@ let rebuildTimer = null;
 function scheduleCadRebuild(rebuildImage = false) {
   clearTimeout(rebuildTimer);
   rebuildTimer = setTimeout(() => {
+    // İlk kurulum (manifold + yazı tipi) bitmeden kurma; açılış zaten güncel durumla kurar
+    if (!state.acildi) return;
     if (rebuildImage) rebuildLuminanceFromSource();
     rebuildFullCadAssembly();
   }, 40);
@@ -1109,7 +1247,8 @@ function bindSyncedSlider(paramName, minVal, maxVal, rebuildImg = false, customH
   const applyVal = (raw) => {
     let val = parseFloat(raw);
     if (Number.isNaN(val)) return;
-    val = Math.max(minVal, Math.min(maxVal, val));
+    // Alt sınır biçim/duy ile değişebilir (rng.min güncellenir)
+    val = Math.max(Math.max(minVal, parseFloat(rng.min) || minVal), Math.min(maxVal, val));
 
     if (paramName === 'Min_Cidar_mm' && val > state.params.Maks_Cidar_mm - 0.25) {
       val = Math.max(minVal, +(state.params.Maks_Cidar_mm - 0.25).toFixed(2));
@@ -1143,6 +1282,23 @@ bindSyncedSlider('Ic_Isik_Test_Slider', 0, 100, false, () => {
   updateBacklightSimulation();
 });
 
+/** Biçim + duy en küçük çapı belirler; ay kürede yükseklik çaptan gelir */
+function olcuSinirlari() {
+  const enAz = enKucukCap(state.params);
+  const rng = document.getElementById('Capi_veya_En_mm');
+  const num = document.getElementById('Capi_veya_En_mm_num');
+  rng.min = String(enAz);
+  num.min = String(enAz);
+  const ipucu = rng.parentElement.querySelector('.range-hints span');
+  if (ipucu) ipucu.textContent = `${enAz} mm`;
+  if (state.params.Capi_veya_En_mm < enAz) {
+    state.params.Capi_veya_En_mm = enAz;
+    rng.value = enAz;
+    num.value = enAz;
+  }
+  document.body.classList.toggle('bicim-ay', state.params.Form_Tipi === 'Moon_Sphere');
+}
+
 document.querySelectorAll('.seg-btn[data-form]').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.seg-btn[data-form]').forEach((b) => b.classList.remove('active'));
@@ -1150,8 +1306,49 @@ document.querySelectorAll('.seg-btn[data-form]').forEach((btn) => {
     const form = btn.dataset.form;
     state.params.Form_Tipi = form;
     document.getElementById('Form_Tipi').value = form;
+    olcuSinirlari();
     scheduleCadRebuild(true);
   });
+});
+
+document.getElementById('Duy_Tipi').addEventListener('change', (e) => {
+  state.params.Duy_Tipi = e.target.value;
+  olcuSinirlari();
+  scheduleCadRebuild(true);
+});
+
+// Alt yazı: yazı tipi yüklenmeden bant çizilmez (harfler yanlış yazı tipiyle kabarmasın)
+const YAZI_FONTU = '700 64px "Space Grotesk"';
+let fontSozu = null;
+function yaziFontuHazir() {
+  if (!fontSozu) {
+    const yukle = document.fonts && document.fonts.load
+      ? document.fonts.load(YAZI_FONTU, 'İĞÜŞÖÇ0123').catch(() => [])
+      : Promise.resolve([]);
+    fontSozu = Promise.race([yukle, new Promise((r) => setTimeout(r, 3000))]);
+  }
+  return fontSozu;
+}
+
+['Alt_Yazi', 'Alt_Tarih'].forEach((id) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', async () => {
+    state.altYazi = document.getElementById('Alt_Yazi').value;
+    state.altTarih = document.getElementById('Alt_Tarih').value;
+    await yaziFontuHazir();
+    scheduleCadRebuild(true);
+  });
+});
+
+// Gündüz / gece: arkadan ışık açılır-kapanır, oda ışığı yumuşak geçer
+const geceDugme = document.getElementById('btn-gece-gunduz');
+function geceDugmesiYaz() {
+  geceDugme.setAttribute('aria-pressed', state.isikAcik ? 'true' : 'false');
+  geceDugme.querySelector('.gece-yazi').textContent = state.isikAcik ? 'Işık açık' : 'Işık kapalı';
+}
+geceDugme.addEventListener('click', () => {
+  state.isikAcik = !state.isikAcik;
+  geceDugmesiYaz();
 });
 
 document.querySelectorAll('.k-pill[data-kelvin]').forEach((pill) => {
@@ -1172,9 +1369,9 @@ async function handleUploadedPhotoFile(file) {
     const res = await loadImageFileToCanvas(file, 1600);
     state.sourceCanvas = res.canvas;
     state.imageName = res.name;
+    state.yuklenenFoto = true;
     document.getElementById('active-photo-name').textContent = res.name;
-    rebuildLuminanceFromSource();
-    rebuildFullCadAssembly();
+    scheduleCadRebuild(true);
   } catch (err) {
     alert(err.message);
   }
@@ -1207,10 +1404,11 @@ document.getElementById('preset-specimen-select').addEventListener('change', asy
   const opt = e.target.selectedOptions[0];
   const res = await loadPresetPhotoCanvas(presetId, 1440);
   state.sourceCanvas = res.canvas;
+  state.presetId = presetId;
+  state.yuklenenFoto = false;
   state.imageName = opt ? opt.textContent : res.name;
   document.getElementById('active-photo-name').textContent = state.imageName;
-  rebuildLuminanceFromSource();
-  rebuildFullCadAssembly();
+  scheduleCadRebuild(true);
 });
 
 document.getElementById('sel-wrap-mode').addEventListener('change', (e) => {
@@ -1433,8 +1631,21 @@ function handleResize() {
 const resizeObserver = new ResizeObserver(() => handleResize());
 resizeObserver.observe(container);
 
+let sonKare = performance.now();
 function animate() {
   requestAnimationFrame(animate);
+  const simdi = performance.now();
+  const dt = Math.min(0.1, (simdi - sonKare) / 1000);
+  sonKare = simdi;
+  // Gündüz/gece geçişi ~0.7 sn
+  const hedef = state.isikAcik ? 1 : 0;
+  if (state.isikSeviye !== hedef) {
+    const adim = dt / 0.7;
+    state.isikSeviye = hedef > state.isikSeviye
+      ? Math.min(hedef, state.isikSeviye + adim)
+      : Math.max(hedef, state.isikSeviye - adim);
+    updateBacklightSimulation();
+  }
   controls.update();
   composer.render();
 }
@@ -1454,13 +1665,19 @@ async function initStudio() {
 
   handleResize();
   animate();
+  geceDugmesiYaz();
   try {
     const initialPhoto = await loadPresetPhotoCanvas(initialPreset, 1440);
     state.sourceCanvas = initialPhoto.canvas;
     state.imageName = initialPhoto.name;
+    state.presetId = initialPreset;
   } catch {
     state.sourceCanvas = renderFallbackCanvas(960, 640);
   }
+  // Süngü birleşimi manifold-3d ister; alt yazı yazı tipini bekler
+  await Promise.all([geoHazir(), yaziFontuHazir()]);
+  olcuSinirlari();
+  state.acildi = true;
   rebuildLuminanceFromSource();
   rebuildFullCadAssembly();
 }

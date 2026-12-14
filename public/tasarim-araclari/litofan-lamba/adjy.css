@@ -24,6 +24,59 @@ html[data-adjy-mod="musteri"] .workspace-grid {
   grid-template-columns: 344px minmax(0, 1fr) !important;
   height: 100vh;
 }
+
+/* Dört biçim: 2 × 2 */
+.segmented-form {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* Ay kürede yükseklik çaptan gelir */
+body.bicim-ay .param-field:has(#Yukseklik_mm) {
+  display: none;
+}
+.yazi-grubu input[type="text"] {
+  text-transform: uppercase;
+}
+.yazi-grubu input[type="text"]::placeholder {
+  text-transform: none;
+}
+
+/* Gündüz / gece düğmesi (önizlemenin sağ üstü) */
+.seg-btn.active strong {
+  color: var(--ink-primary);
+}
+.gece-dugme {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong, rgba(255, 255, 255, 0.2));
+  background: rgba(12, 13, 17, 0.72);
+  color: #f3efe6;
+  font: 600 12px/1 var(--font-body, sans-serif);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.gece-dugme:focus-visible {
+  outline: 2px solid var(--accent-amber, #f2a93b);
+  outline-offset: 2px;
+}
+.gece-ikon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4d27a;
+  box-shadow: 0 0 10px 2px rgba(255, 190, 90, 0.75);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+.gece-dugme[aria-pressed="false"] .gece-ikon {
+  background: #6b6f7a;
+  box-shadow: none;
+}
 @media (max-width: 980px) {
   html[data-adjy-mod="musteri"] .workspace-grid {
     height: auto;

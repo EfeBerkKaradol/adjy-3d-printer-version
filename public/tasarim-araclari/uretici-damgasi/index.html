@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Üretici Damgası — Sabun, Seramik ve Mum İçin</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Baloo+2:wght@800&family=Roboto+Slab:wght@800&family=Dancing+Script:wght@700&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    .ud-dosya { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .ud-dosya input[type="file"] { font-size: 12px; max-width: 100%; }
+    .ud-ince { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--a-amber-soluk, rgba(154, 98, 18, .08)); color: var(--a-amber, #9a6212); font-size: 12.5px; }
+    .ud-ince[hidden] { display: none; }
+    .ud-ince button { border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; padding: 3px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ud-gorunum { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); font-size: 12px; font-weight: 600; }
+    .ud-gorunum button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ud-gorunum button[aria-pressed="true"] { border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); color: var(--a-vurgu, #5b34d6); }
+    .yb-sekiller svg.ud-cizgi { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .yb-seg button.ud-yt-klasik { font-family: "Roboto Slab", serif; font-weight: 800; }
+    .yb-seg button.ud-yt-modern { font-family: "Geist", sans-serif; font-weight: 800; }
+    .yb-seg button.ud-yt-yuvarlak { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+    .yb-seg button.ud-yt-el { font-family: "Dancing Script", cursive; font-weight: 700; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-malzeme">
+        <h2 class="yb-baslik">Ne damgalayacaksınız?</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-malzeme">Malzeme</label>
+          <select id="ud-malzeme" class="yb-gizli-secim">
+            <option value="sabun" selected>Sabun</option>
+            <option value="seramik">Seramik / kil</option>
+            <option value="mum">Mum</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ud-malzeme">
+            <button type="button" data-v="sabun"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="15" rx="6"/><circle cx="24" cy="6" r="2.4"/><circle cx="28" cy="3.4" r="1.4"/></svg>Sabun</button>
+            <button type="button" data-v="seramik"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12v3c0 2-3 3-3 6 0 4 7 5 7 11 0 3-3 5-10 5S6 27 6 24c0-6 7-7 7-11 0-3-3-4-3-6z"/></svg>Seramik / kil</button>
+            <button type="button" data-v="mum"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z"/><rect x="9" y="15" width="14" height="15" rx="2"/></svg>Mum</button>
+          </div>
+          <p class="yb-not" id="ud-malzeme-not"></p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-bicim">
+        <h2 class="yb-baslik">Biçim ve ölçü</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-bicim">Damganın biçimi</label>
+          <select id="ud-bicim" class="yb-gizli-secim">
+            <option value="daire" selected>Daire</option>
+            <option value="kare">Kare</option>
+            <option value="dikdortgen">Dikdörtgen</option>
+            <option value="oval">Oval</option>
+            <option value="altigen">Altıgen</option>
+            <option value="sekizgen">Sekizgen</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ud-bicim">
+            <button type="button" data-v="daire"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/></svg>Daire</button>
+            <button type="button" data-v="kare"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="4.5" width="23" height="23" rx="5"/></svg>Kare</button>
+            <button type="button" data-v="dikdortgen"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="7" width="27" height="18" rx="3.5"/></svg>Dikdörtgen</button>
+            <button type="button" data-v="oval"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="9.4"/></svg>Oval</button>
+            <button type="button" data-v="altigen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16l6.5-11.3h13L29 16l-6.5 11.3h-13z"/></svg>Altıgen</button>
+            <button type="button" data-v="sekizgen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 3.5h10l7.5 7.5v10L21 28.5H11L3.5 21V11z"/></svg>Sekizgen</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-olcu">Ölçü (en geniş yeri)</label>
+          <div class="yb-kaydir"><input type="range" id="ud-olcu" min="25" max="60" step="1" value="40" /><span class="num-wrap"><input type="number" data-bagli="ud-olcu" min="25" max="60" step="1" value="40" aria-label="Ölçü" /><span class="unit">mm</span></span></div>
+          <p class="yb-not">Küçük sabun ve seramik imzası için 25–30 mm, kalıp sabun için 40–50 mm.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-kenar">Kenar çizgisi</label>
+          <select id="ud-kenar" class="yb-gizli-secim">
+            <option value="yok">Yok</option>
+            <option value="tek" selected>Tek</option>
+            <option value="cift">Çift</option>
+            <option value="kalin">Kalın</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ud-kenar">
+            <button type="button" data-v="yok"><svg class="ud-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke-dasharray="2 3"/></svg>Yok</button>
+            <button type="button" data-v="tek"><svg class="ud-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/></svg>Tek</button>
+            <button type="button" data-v="cift"><svg class="ud-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><circle cx="16" cy="16" r="9"/></svg>Çift</button>
+            <button type="button" data-v="kalin"><svg class="ud-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke-width="4"/><circle cx="16" cy="16" r="7.5"/></svg>Kalın</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Yazı</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-satir1">Marka ya da ad</label>
+          <input type="text" id="ud-satir1" class="yb-metin" maxlength="24" value="Zeytin Evi" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-satir2">İkinci satır</label>
+          <input type="text" id="ud-satir2" class="yb-metin" maxlength="28" value="El yapımı" placeholder="Şehir, yıl ya da kısa bir söz" autocomplete="off" spellcheck="false" />
+          <p class="yb-not">Boş bırakabilirsiniz. Türkçe harfler olduğu gibi basılır.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-yazi-tipi">Yazı tipi</label>
+          <select id="ud-yazi-tipi" class="yb-gizli-secim">
+            <option value="klasik">Klasik</option>
+            <option value="modern" selected>Modern</option>
+            <option value="yuvarlak">Yuvarlak</option>
+            <option value="el">El yazısı</option>
+          </select>
+          <div class="yb-seg" data-secim="ud-yazi-tipi">
+            <button type="button" data-v="klasik" class="ud-yt-klasik">Klasik</button>
+            <button type="button" data-v="modern" class="ud-yt-modern">Modern</button>
+            <button type="button" data-v="yuvarlak" class="ud-yt-yuvarlak">Yuvarlak</button>
+            <button type="button" data-v="el" class="ud-yt-el">El yazısı</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="ud-buyuk" checked /> <span>BÜYÜK HARF</span></label>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-logo">
+        <h2 class="yb-baslik">Logo</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-logo">Simge ya da kendi logonuz</label>
+          <select id="ud-logo" class="yb-gizli-secim">
+            <option value="lotus">Lotus</option>
+            <option value="filiz">Filiz</option>
+            <option value="vazo">Vazo</option>
+            <option value="zeytin" selected>Zeytin dalı</option>
+            <option value="yaprak">Yaprak</option>
+            <option value="cicek">Çiçek</option>
+            <option value="lavanta">Lavanta</option>
+            <option value="petek">Petek</option>
+            <option value="alev">Alev</option>
+            <option value="dosya">Kendi logom</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ud-logo">
+            <button type="button" data-v="lotus"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c2.6 3 3 7.5 0 11.5-3-4-2.6-8.5 0-11.5zM7.5 8c3.6.8 6.4 4 6.6 8-3.8-1-6.6-4-6.6-8zM24.5 8c0 4-2.8 7-6.6 8 .2-4 3-7.2 6.6-8zM3 14c3 0 6 1.6 7.5 4.2C7.2 18.6 4.4 17 3 14zM29 14c-1.4 3-4.2 4.6-7.5 4.2C23 15.6 26 14 29 14zM3.5 18.5C6 24 10.6 27 16 27s10-3 12.5-8.5C25 21.8 21 23.4 16 23.4S7 21.8 3.5 18.5z"/></svg>Lotus</button>
+            <button type="button" data-v="filiz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-3 4-5.5 8-5.5 12a5.5 5.5 0 0 0 11 0c0-4-2.5-8-5.5-12zM9.5 18c-3.6.6-5.6 3.6-5.4 7.4 3.4-.4 5.8-3.2 5.4-7.4zM22.5 18c-.4 4.2 2 7 5.4 7.4.2-3.8-1.8-6.8-5.4-7.4z"/><circle cx="8" cy="6" r="1.6"/><circle cx="24" cy="6" r="1.6"/><circle cx="16" cy="28" r="1.6"/></svg>Filiz</button>
+            <button type="button" data-v="vazo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.6 25.4A12 12 0 1 1 24.4 25.4l-1.8-1.8A9.5 9.5 0 1 0 9.4 23.6z"/><path d="M12.5 9.5h7v1.6l-1.2 2.4 3.4 4.4-2.4 5.6h-6.6l-2.4-5.6 3.4-4.4-1.2-2.4z"/></svg>Vazo</button>
+            <button type="button" data-v="zeytin"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28C10 21 15 13 26 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="10" cy="17" rx="5.5" ry="2.2" transform="rotate(-70 10 17)"/><ellipse cx="17" cy="21" rx="5.5" ry="2.2" transform="rotate(10 17 21)"/><ellipse cx="15" cy="9" rx="5.5" ry="2.2" transform="rotate(-80 15 9)"/><ellipse cx="22" cy="14" rx="5.5" ry="2.2" transform="rotate(5 22 14)"/><circle cx="25" cy="21" r="2.6"/></svg>Zeytin</button>
+            <button type="button" data-v="yaprak"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 4C12 4 5 11 6.5 22.5L4 26.5l1.8 1.3 2.4-3.6C20 25.5 27 18 26 4zM9.6 22.4C12 16 16 11.6 21.6 8.6 16.8 12.4 13.4 16.8 11.2 23z"/></svg>Yaprak</button>
+            <button type="button" data-v="cicek"><svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(16 16)"><ellipse cx="0" cy="-8" rx="4" ry="6.5"/><ellipse cx="0" cy="-8" rx="4" ry="6.5" transform="rotate(60)"/><ellipse cx="0" cy="-8" rx="4" ry="6.5" transform="rotate(120)"/><ellipse cx="0" cy="-8" rx="4" ry="6.5" transform="rotate(180)"/><ellipse cx="0" cy="-8" rx="4" ry="6.5" transform="rotate(240)"/><ellipse cx="0" cy="-8" rx="4" ry="6.5" transform="rotate(300)"/></g></svg>Çiçek</button>
+            <button type="button" data-v="lavanta"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V10M16 30L9 8M16 30l7-22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="16" cy="6" rx="2" ry="3.4"/><ellipse cx="16" cy="12" rx="2" ry="3"/><ellipse cx="8.5" cy="5" rx="1.8" ry="3"/><ellipse cx="10" cy="11" rx="1.8" ry="2.8"/><ellipse cx="23.5" cy="5" rx="1.8" ry="3"/><ellipse cx="22" cy="11" rx="1.8" ry="2.8"/></svg>Lavanta</button>
+            <button type="button" data-v="petek"><svg class="ud-cizgi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9.5l5.6 3.2v6.6L16 22.5l-5.6-3.2v-6.6zM16 9.5V3M21.6 12.7l5.6-3.2M21.6 19.3l5.6 3.2M16 22.5V29M10.4 19.3l-5.6 3.2M10.4 12.7L4.8 9.5"/></svg>Petek</button>
+            <button type="button" data-v="alev"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c6 7 9 11 9 16a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6 0-5 0-9 2-13z"/></svg>Alev</button>
+            <button type="button" data-v="dosya"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l7 7h-5v9h-4v-9H9zM5 22h4v4h14v-4h4v8H5z"/></svg>Kendi logom</button>
+          </div>
+        </div>
+        <div class="param-row" id="ud-dosya-satir">
+          <label class="yb-etiket" for="ud-logo-dosya">Logo dosyası</label>
+          <input type="file" id="ud-logo-dosya" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          <p class="yb-not" id="ud-logo-not">Tek renkli, sade bir logo en iyi sonucu verir (PNG, JPG ya da SVG). Koyu yerler kabarır.</p>
+        </div>
+        <div class="param-row" id="ud-esik-satir">
+          <label class="yb-etiket" for="ud-logo-esik">Logo koyuluk ayarı</label>
+          <div class="yb-kaydir"><input type="range" id="ud-logo-esik" min="15" max="85" step="1" value="50" /><span class="num-wrap"><input type="number" data-bagli="ud-logo-esik" min="15" max="85" step="1" value="50" aria-label="Logo koyuluk ayarı" /><span class="unit">%</span></span></div>
+          <label class="yb-kutu"><input type="checkbox" id="ud-logo-ters" /> <span>Açık renkli yerler kabarsın</span></label>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yerlesim">
+        <h2 class="yb-baslik">Yerleşim</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="ud-duzen">Yüzde ne olsun?</label>
+          <select id="ud-duzen" class="yb-gizli-secim">
+            <option value="yazi">Yalnız yazı</option>
+            <option value="logo">Yalnız logo</option>
+            <option value="logo-alt">Logo, altında yazı</option>
+            <option value="logo-cevre" selected>Logo, çevresinde yazı</option>
+          </select>
+          <div class="yb-sekiller" data-secim="ud-duzen">
+            <button type="button" data-v="yazi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18v3H7zM9 17h14v3H9z"/></svg>Yalnız yazı</button>
+            <button type="button" data-v="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26S5 19 5 12c0-4 3-6 6-6 2.5 0 4 1.5 5 3.5C17 7.5 18.5 6 21 6c3 0 6 2 6 6 0 7-11 14-11 14z"/></svg>Yalnız logo</button>
+            <button type="button" data-v="logo-alt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 18S9 13.5 9 9c0-2.5 2-4 4-4 1.5 0 2.4 1 3 2.2C16.6 6 17.5 5 19 5c2 0 4 1.5 4 4 0 4.5-7 9-7 9zM8 22h16v3H8z"/></svg>Logo + alt yazı</button>
+            <button type="button" data-v="logo-cevre"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21s-5-3.2-5-6.4c0-1.8 1.4-2.8 2.8-2.8 1 0 1.7.7 2.2 1.5.5-.8 1.2-1.5 2.2-1.5 1.4 0 2.8 1 2.8 2.8 0 3.2-5 6.4-5 6.4z"/><path d="M5.5 16a10.5 10.5 0 0 1 21 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.6 1.6"/><path d="M8 23.5a10.5 10.5 0 0 0 16 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.6 1.6"/></svg>Logo + çevre yazı</button>
+          </div>
+          <p class="yb-not">Yazı ve logo damgada aynalı kabarır; basınca düz okunur. Aşağıdaki düzende sürükleyerek yerini değiştirin.</p>
+        </div>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="ud-kalin" /> <span>Çizgileri kalınlaştır</span></label>
+          <div class="ud-ince" id="ud-ince" hidden><span id="ud-ince-metin"></span><button type="button" id="ud-ince-oneri">Kalınlaştır</button></div>
+        </div>
+        <div class="param-row" id="ud-ince-ayar">
+          <label class="yb-etiket" for="ud-logo-s">Logo boyu</label>
+          <div class="yb-kaydir"><input type="range" id="ud-logo-s" min="50" max="160" step="1" value="100" /><span class="num-wrap"><input type="number" data-bagli="ud-logo-s" min="50" max="160" step="1" value="100" aria-label="Logo boyu" /><span class="unit">%</span></span></div>
+          <label class="yb-etiket" for="ud-logo-x">Logo yatay</label>
+          <div class="yb-kaydir"><input type="range" id="ud-logo-x" min="-25" max="25" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="ud-logo-x" min="-25" max="25" step="0.5" value="0" aria-label="Logo yatay" /><span class="unit">mm</span></span></div>
+          <label class="yb-etiket" for="ud-logo-y">Logo dikey</label>
+          <div class="yb-kaydir"><input type="range" id="ud-logo-y" min="-25" max="25" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="ud-logo-y" min="-25" max="25" step="0.5" value="0" aria-label="Logo dikey" /><span class="unit">mm</span></span></div>
+          <label class="yb-etiket" for="ud-yazi-s">Yazı boyu</label>
+          <div class="yb-kaydir"><input type="range" id="ud-yazi-s" min="50" max="160" step="1" value="100" /><span class="num-wrap"><input type="number" data-bagli="ud-yazi-s" min="50" max="160" step="1" value="100" aria-label="Yazı boyu" /><span class="unit">%</span></span></div>
+          <label class="yb-etiket" for="ud-yazi-x">Yazı yatay</label>
+          <div class="yb-kaydir"><input type="range" id="ud-yazi-x" min="-25" max="25" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="ud-yazi-x" min="-25" max="25" step="0.5" value="0" aria-label="Yazı yatay" /><span class="unit">mm</span></span></div>
+          <label class="yb-etiket" for="ud-yazi-y">Yazı dikey</label>
+          <div class="yb-kaydir"><input type="range" id="ud-yazi-y" min="-25" max="25" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="ud-yazi-y" min="-25" max="25" step="0.5" value="0" aria-label="Yazı dikey" /><span class="unit">mm</span></span></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="ud-renk-bas">Damga başı</label>
+          <select id="ud-renk-bas" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="acikgri">Açık gri</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="kahve">Kahverengi</option>
+            <option value="bakir">Bakır</option>
+            <option value="ten">Ten</option>
+            <option value="toprak">Pişmiş toprak</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="altin">Altın</option>
+            <option value="sari">Sarı</option>
+            <option value="yesil" selected>Yeşil</option>
+            <option value="adacayi">Adaçayı</option>
+            <option value="acikyesil">Açık yeşil</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="mavi">Mavi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="mor">Mor</option>
+            <option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="ud-renk-bas">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
+            <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
+            <button type="button" data-v="bakir" style="--r:#b5845c" title="Bakır"></button>
+            <button type="button" data-v="ten" style="--r:#e0b48c" title="Ten"></button>
+            <button type="button" data-v="toprak" style="--r:#c45a3a" title="Pişmiş toprak"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#f07a1f" title="Turuncu"></button>
+            <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın"></button>
+            <button type="button" data-v="sari" style="--r:#f6c927" title="Sarı"></button>
+            <button type="button" data-v="yesil" style="--r:#2f8f46" title="Yeşil"></button>
+            <button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı"></button>
+            <button type="button" data-v="acikyesil" style="--r:#8cc152" title="Açık yeşil"></button>
+            <button type="button" data-v="turkuaz" style="--r:#21b5b0" title="Turkuaz"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="ud-renk-kabartma">Yazı ve logo</label>
+          <select id="ud-renk-kabartma" class="yb-gizli-secim">
+            <option value="ayni" selected>Başla aynı</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="acikgri">Açık gri</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="kahve">Kahverengi</option>
+            <option value="bakir">Bakır</option>
+            <option value="ten">Ten</option>
+            <option value="toprak">Pişmiş toprak</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="altin">Altın</option>
+            <option value="sari">Sarı</option>
+            <option value="yesil">Yeşil</option>
+            <option value="adacayi">Adaçayı</option>
+            <option value="acikyesil">Açık yeşil</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="mavi">Mavi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="mor">Mor</option>
+            <option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="ud-renk-kabartma">
+            <button type="button" data-v="ayni" style="--r:conic-gradient(var(--a-yuzey, #fff) 0 50%, var(--a-cizgi-koyu, #cfccc2) 0)" title="Başla aynı"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
+            <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
+            <button type="button" data-v="bakir" style="--r:#b5845c" title="Bakır"></button>
+            <button type="button" data-v="ten" style="--r:#e0b48c" title="Ten"></button>
+            <button type="button" data-v="toprak" style="--r:#c45a3a" title="Pişmiş toprak"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#f07a1f" title="Turuncu"></button>
+            <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın"></button>
+            <button type="button" data-v="sari" style="--r:#f6c927" title="Sarı"></button>
+            <button type="button" data-v="yesil" style="--r:#2f8f46" title="Yeşil"></button>
+            <button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı"></button>
+            <button type="button" data-v="acikyesil" style="--r:#8cc152" title="Açık yeşil"></button>
+            <button type="button" data-v="turkuaz" style="--r:#21b5b0" title="Turkuaz"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+          <p class="yb-not">Başka renk seçerseniz yazı, logo ve kenar çizgisi o renkte basılır.</p>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="ud-renk-sap">Sap</label>
+          <select id="ud-renk-sap" class="yb-gizli-secim">
+            <option value="beyaz" selected>Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="acikgri">Açık gri</option>
+            <option value="antrasit">Antrasit</option>
+            <option value="siyah">Siyah</option>
+            <option value="kahve">Kahverengi</option>
+            <option value="bakir">Bakır</option>
+            <option value="ten">Ten</option>
+            <option value="toprak">Pişmiş toprak</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="turuncu">Turuncu</option>
+            <option value="altin">Altın</option>
+            <option value="sari">Sarı</option>
+            <option value="yesil">Yeşil</option>
+            <option value="adacayi">Adaçayı</option>
+            <option value="acikyesil">Açık yeşil</option>
+            <option value="turkuaz">Turkuaz</option>
+            <option value="mavi">Mavi</option>
+            <option value="lacivert">Lacivert</option>
+            <option value="mor">Mor</option>
+            <option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="ud-renk-sap">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
+            <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
+            <button type="button" data-v="bakir" style="--r:#b5845c" title="Bakır"></button>
+            <button type="button" data-v="ten" style="--r:#e0b48c" title="Ten"></button>
+            <button type="button" data-v="toprak" style="--r:#c45a3a" title="Pişmiş toprak"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="turuncu" style="--r:#f07a1f" title="Turuncu"></button>
+            <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın"></button>
+            <button type="button" data-v="sari" style="--r:#f6c927" title="Sarı"></button>
+            <button type="button" data-v="yesil" style="--r:#2f8f46" title="Yeşil"></button>
+            <button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı"></button>
+            <button type="button" data-v="acikyesil" style="--r:#8cc152" title="Açık yeşil"></button>
+            <button type="button" data-v="turkuaz" style="--r:#21b5b0" title="Turkuaz"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+          <p class="yb-not">Sap ayrı basılır, damga başının arkasındaki kanala kayarak oturur; vida ya da yapıştırıcı gerekmez.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="ud-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="ud-olcu-yazi">—</span>
+        <span class="yb-uyari" id="ud-uyari" hidden></span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="ud-gorunum" role="group" aria-label="Önizleme">
+          <span>Önizleme</span>
+          <button type="button" id="ud-gor-damga" aria-pressed="true">Damga</button>
+          <button type="button" id="ud-gor-iz" aria-pressed="false">Basılınca böyle görünür</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="ud-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="ud-tol">Kırlangıç geçme boşluğu (her yan)</label><span class="num-wrap"><input type="number" id="ud-tol" min="0.1" max="0.45" step="0.05" value="0.25" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="ud-cozunurluk">Yazı konturu çözünürlüğü</label><span class="num-wrap"><input type="number" id="ud-cozunurluk" min="6" max="16" step="1" value="10" /><span class="unit">px/mm</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="ud-stl-bas">Damga başı (STL)</button>
+        <button type="button" class="yb-cikti" id="ud-stl-sap">Sap (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="ud-stl-tum">İki parça, tek dosya (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="ud-csv">Damga bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm; iki parça tablaya dizili. Baş: arka yüz tablada, kabartma (aynalı) yukarı; kanal tavanı 14,4 mm köprü. Sap: topuz tablada, ray yukarı. Destek yok. PLA, 0,2 mm katman, 3 çevre, %20 dolgu. Sap kanalın açık ucundan (yazının alt yanı) sürülür.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -52,7 +52,6 @@ interface Props {
   kompakt?: boolean;
 }
 
-const KISA_AYAR = 3;
 
 export function TasarimAracKartlari({
   araclar,
@@ -84,8 +83,6 @@ export function TasarimAracKartlari({
         const ikinci = resolvePublicImage(`/tasarim-araclari/_gorsel/${a.id}-2.jpg`);
         const animasyon = aracAnimasyonu(a);
         const oneCikan = ONE_CIKANLAR.includes(a.id);
-        const ayarlar = buyuk ? a.ayarlar : a.ayarlar.slice(0, KISA_AYAR);
-        const kalan = a.ayarlar.length - ayarlar.length;
         return (
           <li
             key={a.id}
@@ -185,28 +182,11 @@ export function TasarimAracKartlari({
                   className={cn(
                     "mt-1.5 leading-relaxed text-muted-foreground",
                     buyuk ? "text-sm lg:text-base" : "text-sm",
-                    kompakt && "line-clamp-2 flex-1 text-[13px]"
+                    kompakt ? "line-clamp-2 flex-1 text-[13px]" : "line-clamp-1 flex-1"
                   )}
                 >
                   {a.ozet}
                 </p>
-                {!kompakt && (
-                  <ul className="mt-3 flex flex-1 flex-wrap content-start gap-1.5">
-                    {ayarlar.map((ayar) => (
-                      <li
-                        key={ayar}
-                        className="rounded-full bg-muted px-2.5 py-1 text-[11px] text-muted-foreground"
-                      >
-                        {ayar}
-                      </li>
-                    ))}
-                    {kalan > 0 && (
-                      <li className="rounded-full border border-dashed border-foreground/25 px-2.5 py-1 text-[11px] text-muted-foreground">
-                        +{kalan} ayar
-                      </li>
-                    )}
-                  </ul>
-                )}
                 <p className="mt-4 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
                     Kendin kur

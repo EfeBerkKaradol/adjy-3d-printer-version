@@ -64,6 +64,7 @@ export function ayarlariDuzenle(A = {}) {
     cerceveRenk: A.cerceveRenk === "plaka" ? "plaka" : "yazi",
     renkPlaka: A.renkPlaka ?? 0x1d2a52,
     renkYazi: A.renkYazi ?? 0xf3f1ea,
+    yer: { numara: yerDuzenle(A.yer && A.yer.numara), yazi: yerDuzenle(A.yer && A.yer.yazi) },
   };
   P.uyarilar = [];
   if (P.montaj === "anahtar" && P.T < ANAHTAR_MIN_T) {
@@ -72,6 +73,30 @@ export function ayarlariDuzenle(A = {}) {
   }
   if (P.bicim === "rakam") P.cerceve = false;
   return P;
+}
+
+/** Öğe yerleşimi: otomatik yerden kaydırma (mm, y yukarı) ve ölçek (oran) */
+function yerDuzenle(y = {}) {
+  return { x: kis(+y.x || 0, -150, 150), y: kis(+y.y || 0, -150, 150), s: kis(+y.s || 1, 0.3, 2.5) };
+}
+
+/**
+ * Öğe grubunu kendi merkezinde ölçekler, kaydırır; güvenli alandan (sinir:
+ * [x0, y0, x1, y1]) taşmaz. Etkin değerleri ve son kutuyu döner.
+ */
+function yerUygula(k, liste, yer, sinir) {
+  if (!liste.length) return null;
+  const cs = k(G.CS.union(liste));
+  if (bos(cs)) return null;
+  const b = cs.bounds();
+  const w = b.max[0] - b.min[0], h = b.max[1] - b.min[1];
+  const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2;
+  const [x0, y0, x1, y1] = sinir;
+  const s = Math.max(0.05, Math.min(yer.s, (x1 - x0) / w, (y1 - y0) / h));
+  const nx = kis(cx + yer.x, x0 + (w * s) / 2, x1 - (w * s) / 2);
+  const ny = kis(cy + yer.y, y0 + (h * s) / 2, y1 - (h * s) / 2);
+  const son = k(k(k(cs.translate([-cx, -cy])).scale(s)).translate([nx, ny]));
+  return { cs: son, etkin: { x: nx - cx, y: ny - cy, s }, kutu: { cx: nx, cy: ny, w: w * s, h: h * s } };
 }
 
 // ---------------------------------------------------------------- 2B YARDIMCILAR
@@ -279,16 +304,19 @@ const ogeOran = (oge) => (oge.kutu.x1 - oge.kutu.x0) / (oge.kutu.y1 - oge.kutu.y
 
 function yerlesim(k, P, bolge, ustSinir, o) {
   const polys = bolge.toPolygons();
+  // Numara grubu (numara + simge) ve yazı satırları ayrı toplanır:
+  // müşteri ikisini 2B düzenleyicide ayrı ayrı kaydırıp ölçekler.
   const cikti = [];
+  const ciktiY = [];
   const bilgi = { numaraMm: 0, satirMm: [] };
   const grupVar = !!(o.numara || o.simge);
   const satirlar = o.satirlar;
-  if (!grupVar && !satirlar.length) return { cikti, bilgi };
+  if (!grupVar && !satirlar.length) return { cikti, ciktiY, bilgi };
 
   const ds = dikeyKesisim(polys, 1e-4);
   let dik = araliktaki(ds, 0);
   for (let i = 0; !dik && i + 1 < ds.length; i += 2) if (!dik || ds[i + 1] - ds[i] > dik[1] - dik[0]) dik = [ds[i], ds[i + 1]];
-  if (!dik) return { cikti, bilgi };
+  if (!dik) return { cikti, ciktiY, bilgi };
   const yb = dik[0], yt = Math.min(dik[1], ustSinir);
   const orta = (yb + yt) / 2;
   const span = yt - yb;
@@ -332,19 +360,19 @@ function yerlesim(k, P, bolge, ustSinir, o) {
     let y = orta + yuk / 2;
     for (const s of satirlar) {
       y -= hT;
-      cikti.push(ogeYerles(k, s, xT, y, hT));
+      ciktiY.push(ogeYerles(k, s, xT, y, hT));
       bilgi.satirMm.push(hT);
       y -= araT;
     }
     bilgi.numaraMm = o.numara ? hN : 0;
-    return { cikti, bilgi };
+    return { cikti, ciktiY, bilgi };
   }
 
   // ---------- Alt alta (ortalı ya da sola dayalı)
   const satirAgirlik = grupVar ? (satirlar.length > 1 ? 0.3 : 0.36) : (satirlar.length > 1 ? 0.5 : 0.62);
   const sira = [];
   if (grupVar) sira.push({ agirlik: 1, gen: (h) => grupGen(o, h), yerles: (x, y, h) => grupYerles(k, o, x, y, h, cikti), tur: "grup" });
-  for (const s of satirlar) sira.push({ agirlik: satirAgirlik, gen: (h) => ogeOran(s) * h, yerles: (x, y, h) => cikti.push(ogeYerles(k, s, x, y, h)), tur: "satir" });
+  for (const s of satirlar) sira.push({ agirlik: satirAgirlik, gen: (h) => ogeOran(s) * h, yerles: (x, y, h) => ciktiY.push(ogeYerles(k, s, x, y, h)), tur: "satir" });
   const araOran = 0.13;
   const toplamAgirlik = sira.reduce((t, r) => t + r.agirlik, 0) + araOran * (sira.length - 1);
   const u = span / toplamAgirlik;
@@ -391,7 +419,7 @@ function yerlesim(k, P, bolge, ustSinir, o) {
     if (r.tur === "grup") bilgi.numaraMm = o.numara ? r.h : 0;
     else bilgi.satirMm.push(r.h);
   }
-  return { cikti, bilgi };
+  return { cikti, ciktiY, bilgi };
 }
 
 // ---------------------------------------------------------------- 3B YARDIMCILAR
@@ -467,6 +495,8 @@ export function modelKur(A) {
   const anahtarlar = [];
   let icerik = [];
   let bilgi = { numaraMm: 0, satirMm: [] };
+  const yer = {}; // 2B düzenleyici için: öğe kutuları ve etkin kaydırma/ölçek
+  let guvenli = null;
   const havsaR = (P.delikCap + HAVSA_EK) / 2;
 
   if (P.bicim === "rakam" && (o.numara || o.simge)) {
@@ -523,8 +553,19 @@ export function modelKur(A) {
     let bolge = ofs(k, hat, -pay, 64);
     for (const [x, y] of delikler) bolge = k(bolge.subtract(tasi(k, k(G.CS.circle(havsaR + 3, 40)), x, y)));
     const y_ = yerlesim(k, P, bolge, ustSinir, o);
-    icerik = y_.cikti;
     bilgi = y_.bilgi;
+    // Müşterinin 2B yerleşimi: otomatik yerden kaydır, ölçekle; içerik bölgesinde kal
+    const bb = bolge.bounds();
+    const sinir = [bb.min[0], bb.min[1], bb.max[0], Math.min(bb.max[1], ustSinir)];
+    guvenli = sinir;
+    for (const [ad, liste] of [["numara", y_.cikti], ["yazi", y_.ciktiY]]) {
+      const r = yerUygula(k, liste, P.yer[ad], sinir);
+      if (!r) continue;
+      icerik.push(r.cs);
+      yer[ad] = { etkin: r.etkin, kutu: r.kutu };
+      if (ad === "numara") bilgi.numaraMm *= r.etkin.s;
+      else bilgi.satirMm = bilgi.satirMm.map((h) => h * r.etkin.s);
+    }
   }
 
   // ----- içerik kesiti: ince çizgileri ayıkla, kenara ve deliklere taşmasın
@@ -638,11 +679,25 @@ export function modelKur(A) {
     y: pb.max[1] - pb.min[1],
     z: Math.max(pb.max[2], top.max[2]),
   };
+  // 2B düzenleyici: yüz konturu (en büyük dış hat), güvenli alan, öğe kutuları (plaka merkezli)
+  let kontur = [];
+  for (const p of hat.toPolygons()) if (Math.abs(alanIsaretli(p)) > Math.abs(alanIsaretli(kontur))) kontur = p;
+  const kaydir = (b) => ({ ...b, cx: b.cx + dx, cy: b.cy + dy });
+  const yerlesimBilgi = {
+    w: olcu.x,
+    h: olcu.y,
+    kontur: kontur.map(([x, y]) => [x + dx, y + dy]),
+    guvenli: guvenli
+      ? { w: 2 * Math.min(-(guvenli[0] + dx), guvenli[2] + dx), h: 2 * Math.min(-(guvenli[1] + dy), guvenli[3] + dy) }
+      : null,
+    ogeler: Object.fromEntries(Object.entries(yer).map(([ad, v]) => [ad, { etkin: v.etkin, kutu: kaydir(v.kutu) }])),
+  };
   k.temizle(tut);
   return {
     P,
     parcalar,
     olcu,
+    yerlesim: yerlesimBilgi,
     bilgi: {
       ...bilgi,
       T,

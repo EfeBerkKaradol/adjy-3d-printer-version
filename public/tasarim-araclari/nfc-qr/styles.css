@@ -870,3 +870,86 @@ select {
   .topbar-telemetry { display: none; }
   .workspace-grid { grid-template-columns: 305px 1fr 300px; }
 }
+
+/* DÜZEN & LOGO */
+.nfc-gizli { display: none !important; }
+
+.duzen-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.duzen-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.duzen-btn svg { width: 30px; height: 30px; }
+.duzen-btn:hover { color: var(--ink-primary); border-color: var(--hairline-strong); }
+.duzen-btn.active {
+  color: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+}
+
+.logo-yukle-satir {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#logo-onizleme {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.logo-yukle-sag {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.logo-yukle-btn {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-vermilion);
+  color: var(--accent-vermilion);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.logo-yukle-btn:hover { background: var(--bg-elevated); }
+#logo-durum {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+#logo-durum.uyari { color: var(--accent-amber); }
+.logo-ters {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.renk-uyari {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  border-left: 3px solid var(--accent-amber);
+  background: var(--bg-elevated);
+}

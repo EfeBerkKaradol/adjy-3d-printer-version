@@ -207,10 +207,10 @@ el("kd-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  meyve: { "kd-profil": "kase", "kd-cap": 170, "kd-yuk": 65, "kd-taban-oran": 60, "kd-dalga": 22, "kd-derin": 2.6, "kd-burgu": 55, "kd-dalgali-agiz": false },
-  anahtar: { "kd-profil": "kase", "kd-cap": 110, "kd-yuk": 30, "kd-taban-oran": 72, "kd-dalga": 16, "kd-derin": 1.8, "kd-burgu": 30, "kd-dalgali-agiz": true },
-  derin: { "kd-profil": "silindir", "kd-cap": 130, "kd-yuk": 90, "kd-taban-oran": 90, "kd-dalga": 28, "kd-derin": 3, "kd-burgu": 90, "kd-dalgali-agiz": false },
-  vazo: { "kd-profil": "lale", "kd-cap": 110, "kd-yuk": 170, "kd-taban-oran": 55, "kd-dalga": 14, "kd-derin": 4, "kd-burgu": 160, "kd-dalgali-agiz": true },
+  meyve: { "kd-profil": "kase", "kd-cap": 170, "kd-yuk": 65, "kd-taban-oran": 60, "kd-dalga": 22, "kd-derin": 2.6, "kd-burgu": 55, "kd-kayma": 65, "kd-dalgali-agiz": false, "kd-renk": "kum" },
+  anahtar: { "kd-profil": "kase", "kd-cap": 110, "kd-yuk": 30, "kd-taban-oran": 72, "kd-dalga": 16, "kd-derin": 1.8, "kd-burgu": 30, "kd-kayma": 60, "kd-dalgali-agiz": true, "kd-renk": "antrasit" },
+  derin: { "kd-profil": "silindir", "kd-cap": 130, "kd-yuk": 90, "kd-taban-oran": 90, "kd-dalga": 28, "kd-derin": 3, "kd-burgu": 90, "kd-kayma": 70, "kd-dalgali-agiz": false, "kd-renk": "pas" },
+  vazo: { "kd-profil": "lale", "kd-cap": 110, "kd-yuk": 170, "kd-taban-oran": 55, "kd-dalga": 14, "kd-derin": 4, "kd-burgu": 160, "kd-kayma": 65, "kd-dalgali-agiz": true, "kd-renk": "kemik" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

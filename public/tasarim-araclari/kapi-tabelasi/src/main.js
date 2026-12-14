@@ -60,7 +60,23 @@ function oku() {
     malzeme: YOGUNLUK[el("kt-malzeme").value] ? el("kt-malzeme").value : "petg",
     delikCap: clamp(sayi("kt-delik-cap", 4), 3.5, 5),
     pxMm: clamp(sayi("kt-cozunurluk", 9), 6, 14),
+    yer: {
+      numara: { x: sayi("kt-num-x", 0), y: sayi("kt-num-y", 0), s: sayi("kt-num-s", 100) / 100 },
+      yazi: { x: sayi("kt-yazi-x", 0), y: sayi("kt-yazi-y", 0), s: sayi("kt-yazi-s", 100) / 100 },
+    },
   };
+}
+
+// 2B düzenleyici: alanlar etkin (güvenli alana sığdırılmış) değerle eşitlenir, olay tetiklenmez
+const YER_ALAN = { numara: ["kt-num-x", "kt-num-y", "kt-num-s"], yazi: ["kt-yazi-x", "kt-yazi-y", "kt-yazi-s"] };
+function yerEsitle(yer) {
+  for (const [ad, [ax, ay, as]] of Object.entries(YER_ALAN)) {
+    const v = yer.ogeler[ad];
+    if (!v) continue;
+    for (const [id, d] of [[ax, +v.etkin.x.toFixed(1)], [ay, +v.etkin.y.toFixed(1)], [as, Math.round(v.etkin.s * 100)]]) {
+      if (Math.abs(sayi(id, 0) - d) > 0.051) el(id).value = String(d);
+    }
+  }
 }
 
 // ---------------------------------------------------------------- YAZI → KONTUR
@@ -252,8 +268,9 @@ function kur() {
   const m = modelKur({
     bicim: P.bicim, W: P.W, H: P.H, T: P.T, cerceve: P.cerceve, cEn: P.cEn, kab: P.kab,
     hiza: P.hiza, simge: P.simge, montaj: P.montaj, delik: P.delik, delikCap: P.delikCap,
-    cerceveRenk: P.cerceveRenk, renkPlaka: hex(P.renkPlaka), renkYazi: hex(P.renkYazi), yazilar,
+    cerceveRenk: P.cerceveRenk, renkPlaka: hex(P.renkPlaka), renkYazi: hex(P.renkYazi), yazilar, yer: P.yer,
   });
+  yerEsitle(m.yerlesim);
   const aglar = [];
   const geos = {};
   for (const p of m.parcalar) {
@@ -290,6 +307,7 @@ function kur() {
     hazir: true,
     olcum: { kutleG: olcum.kutleG, sureSaat: olcum.sureSaat },
     olcu: `${m.olcu.x.toFixed(0)} × ${m.olcu.y.toFixed(0)} × ${m.olcu.z.toFixed(1)} mm`,
+    yerlesim: () => m.yerlesim,
   };
 }
 
@@ -373,11 +391,12 @@ el("kt-csv").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------- HAZIR TABELALAR
+const SIFIR = { "kt-num-x": 0, "kt-num-y": 0, "kt-num-s": 100, "kt-yazi-x": 0, "kt-yazi-y": 0, "kt-yazi-s": 100 };
 const HAZIR = {
-  klasik: { "kt-bicim": "dikdortgen", "kt-gen": 180, "kt-boy": 120, "kt-numara": "12", "kt-satir1": "Yılmaz Ailesi", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "klasik", "kt-simge": "yok", "kt-cerceve": true, "kt-renk-plaka": "lacivert", "kt-renk-yazi": "beyaz", "kt-montaj": "vida" },
-  bahce: { "kt-bicim": "kemer", "kt-gen": 200, "kt-boy": 140, "kt-numara": "7B", "kt-satir1": "Hoş geldiniz", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "yaprak", "kt-cerceve": true, "kt-renk-plaka": "yesil", "kt-renk-yazi": "krem", "kt-montaj": "vida" },
-  yuva: { "kt-bicim": "ev", "kt-gen": 180, "kt-boy": 170, "kt-numara": "4", "kt-satir1": "Şahin", "kt-satir2": "Yeni yuvamız", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "kalp", "kt-cerceve": true, "kt-renk-plaka": "krem", "kt-renk-yazi": "bordo", "kt-montaj": "anahtar" },
-  modern: { "kt-bicim": "rakam", "kt-gen": 200, "kt-boy": 110, "kt-numara": "27", "kt-yazi-tipi": "modern", "kt-simge": "yok", "kt-renk-plaka": "antrasit", "kt-renk-yazi": "beyaz", "kt-montaj": "vida" },
+  klasik: { "kt-bicim": "dikdortgen", "kt-gen": 180, "kt-boy": 120, "kt-numara": "12", "kt-satir1": "Yılmaz Ailesi", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "klasik", "kt-simge": "yok", "kt-cerceve": true, "kt-renk-plaka": "lacivert", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
+  bahce: { "kt-bicim": "kemer", "kt-gen": 200, "kt-boy": 140, "kt-numara": "7B", "kt-satir1": "Hoş geldiniz", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "yaprak", "kt-cerceve": true, "kt-renk-plaka": "yesil", "kt-renk-yazi": "krem", "kt-montaj": "vida", ...SIFIR },
+  yuva: { "kt-bicim": "ev", "kt-gen": 180, "kt-boy": 170, "kt-numara": "4", "kt-satir1": "Şahin", "kt-satir2": "Yeni yuvamız", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "kalp", "kt-cerceve": true, "kt-renk-plaka": "krem", "kt-renk-yazi": "bordo", "kt-montaj": "anahtar", ...SIFIR },
+  modern: { "kt-bicim": "rakam", "kt-gen": 200, "kt-boy": 110, "kt-numara": "27", "kt-yazi-tipi": "modern", "kt-simge": "yok", "kt-renk-plaka": "antrasit", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

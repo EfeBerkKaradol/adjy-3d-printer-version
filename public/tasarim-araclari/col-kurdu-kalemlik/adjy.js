@@ -7,14 +7,18 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Bir kurtla başlayın", ipucu: "Hazır biçimlerden birini seçin; sonra boğumları, ağzı ve dişleri değiştirin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "Gövde", baslik: "Gövdenin ölçüsü", ipucu: "Eğrilik gövdeyi kum içinden yükselir gibi bir yana büker.", yer: "sag", sec: ["#grup-govde .param-row"] },
-      { ad: "Boğum", baslik: "Boğumları ayarlayın", ipucu: "Boğumlar gövdeyi halka halka böler; derinleştikçe kurt yaşlanır.", yer: "sag", sec: ["#grup-bogum .param-row"] },
-      { ad: "Ağız", baslik: "Ağız ve dişler", ipucu: "Dişler ağzın içine doğru eğilir; kalemleri tutar, dışarı taşmaz.", yer: "sag", sec: ["#grup-agiz .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Kalemlik tek parça, bu renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Bir kurtla başlayın", ipucu: "Tek tıkla bitmiş kalemlik.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Gövde", baslik: "Gövde", ipucu: "Boy, çap ve eğrilik.", yer: "sag", sec: ["#grup-govde .param-row"], odak: [0.95, 0.5, 0.4] },
+      { ad: "Boğum", baslik: "Boğumlar", ipucu: "Derin boğum, yaşlı kurt.", yer: "sag", sec: ["#grup-bogum .param-row"], odak: [0.5, 0.05, 0.55] },
+      { ad: "Ağız", baslik: "Ağız ve dişler", ipucu: "Dişler içe eğilir, kalemi tutar.", yer: "sol", sec: ["#grup-agiz .param-row"], odak: [0.7, 0.5, 0.98] },
+      { ad: "Renk", baslik: "Renk", ipucu: "Tek parça, tek renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.3, 0.2, 0.3] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Duvar ve taban kalınlığı atölyede (.yb-atolye) sabit
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#ck-dis-egim)", ".param-row:has(#ck-pul)"],
     devreDisiAtla: true,
     kutularHep: true,
 

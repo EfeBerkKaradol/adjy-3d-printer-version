@@ -8,14 +8,19 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Gökyüzü", baslik: "Hangi gece, nerede?", ipucu: "Hazır bir lambayla başlayın ya da tarihi, saati ve yeri girin. Kubbeye o anda o yerden görünen gökyüzü işlenir.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-gok .param-row"] },
-      { ad: "Yıldızlar", baslik: "Yıldızlar ve çizgiler", ipucu: "Parlak yıldızlar büyük, sönükler küçük delik olur. Işık yanınca tavanda ve duvarlarda belirirler.", yer: "sag", sec: ["#grup-yildiz .param-row"] },
-      { ad: "Yazı", baslik: "Kaideye ne yazılsın?", ipucu: "İsimler ve tarih kaidenin önündeki yazı dilinde, kubbenin önünde yay boyunca ayrı renkte kabarık basılır. Türkçe harfler olduğu gibi çıkar.", yer: "sag", sec: ["#grup-yazi .param-row"] },
-      { ad: "Ölçü", baslik: "Lambanın boyu", ipucu: "Büyük kubbede yıldızlar daha keskin düşer; küçük kubbe komodine daha rahat sığar.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Kubbe, kaide ve yazı ayrı renkte basılır. Alttaki düğmeyle ışığı yakıp odada nasıl görüneceğine bakın.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir lamba seçin", ipucu: "Beğendiğinizi seçin, sonra değiştirin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Gökyüzü", baslik: "Hangi gece, nerede?", ipucu: "O gecenin gökyüzü kubbeye işlenir.", yer: "sol", sec: ["#grup-gok .param-row"], odak: [0.5, 0.3, 0.7] },
+      { ad: "Yıldızlar", baslik: "Yıldızlar", ipucu: "Yıldız sayısı ve takımyıldız çizgileri.", yer: "sag", sec: ["#grup-yildiz .param-row"], odak: [0.25, 0.35, 0.55] },
+      { ad: "Yazı", baslik: "Kaide yazısı", ipucu: "İsimler ve tarih kaideye yazılır.", yer: "sag", sec: ["#grup-yazi .param-row"], odak: [0.5, 0.02, 0.12], yazilar: ["yh-satir1", "yh-satir2"] },
+      { ad: "Boy", baslik: "Lambanın boyu", ipucu: "Kubbenin çapı.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.88, 0.45, 0.5] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Kubbe, kaide ve yazı ayrı renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.15, 0.2, 0.1] },
     ],
 
-    gizle: [".yb-atolye"],
+    // Aracın kendi hazır lambaları: köprü küçük resimleri bu sırayla bağlar
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Enlem ve boylam yalnız "Başka bir yer" seçilince gerekir
+    gizle: [".yb-atolye", 'body:not(:has(#yh-yer option[value="ozel"]:checked)) #yh-konum-satir'],
     kutularHep: true,
     etiketler: {
       "yh-satir1": "Kaide yazısı (1. satır)",

@@ -7,14 +7,19 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Ağacın biçimi", ipucu: "Hazır bir ağaçla başlayın ya da kat kat, konik ve kavisli biçimlerden birini seçin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-bicim .param-row"] },
-      { ad: "Ölçü", baslik: "Ölçüsünü verin", ipucu: "Masaüstü için 12–18 cm, konsol ve şömine üstü için daha uzun.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Kollar", baslik: "Kollar ve burgu", ipucu: "Kol sayısı ve derinliği ağacın dokusunu, burgu kolların ne kadar döneceğini belirler.", yer: "sag", sec: ["#grup-kol .param-row"] },
-      { ad: "Işık", baslik: "Işık ve yıldız", ipucu: "LED yuvalı ağaç içi boş basılır; alttan konan mum LED gövdeyi aydınlatır.", yer: "sag", sec: ["#grup-isik .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Ağaç ve yıldız ayrı renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir ağaçla başlayın", ipucu: "Tek tıkla bitmiş ağaç.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Biçim", baslik: "Biçim", ipucu: "Kat kat, konik ya da kavisli.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.72, 0.5, 0.45] },
+      { ad: "Ölçü", baslik: "Ölçü", ipucu: "Masaya 12–18 cm iyi durur.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.95, 0.5, 0.05] },
+      { ad: "Kollar", baslik: "Kollar ve burgu", ipucu: "Kollar tepeye doğru döner.", yer: "sag", sec: ["#grup-kol .param-row"], odak: [0.82, 0.5, 0.25] },
+      { ad: "Işık", baslik: "Işık ve yıldız", ipucu: "LED'li ağaç içten parlar.", yer: "sag", sec: ["#grup-isik .param-row"], odak: [0.49, 0.51, 0.92] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Ağaç, yıldız ve toplar ayrı renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.3, 0.5, 0.3] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Duvar ve halka aralığı atölyede (.yb-atolye) sabit
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#ag-derinlik)", "#ag-yildiz-cap-satir", ".param-row:has(#ag-doku)"],
     devreDisiAtla: true,
     kutularHep: true,
 

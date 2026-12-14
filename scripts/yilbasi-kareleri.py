@@ -73,7 +73,7 @@ ARACLAR = {
         ("isikli-yilbasi-feneri.jpg", "orman", {}, 1, ["#yf-isik"]),
         ("isikli-yilbasi-feneri-2.jpg", "kar", {}, 1, ["#yf-isik"]),
         ("isikli-yilbasi-feneri-3.jpg", "gece", {}, 1, ["#yf-isik"]),
-        ("isikli-yilbasi-feneri-4.jpg", "isim", {}, 1, ["#yf-isik"]),
+        ("isikli-yilbasi-feneri-4.jpg", "geyik", {}, 1, ["#yf-isik"]),
     ]),
     "neon-sahil-tabela": ("__ADJY_NS", [
         ("neon-sahil-tabela.jpg", "gunbatimi", {}, 2),

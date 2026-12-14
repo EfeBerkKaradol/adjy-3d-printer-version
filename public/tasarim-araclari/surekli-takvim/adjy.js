@@ -8,14 +8,21 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Takviminizi seçin", ipucu: "Hazır bir takvimle başlayın. Eğik takvim iki ayağı ve arkadaki standla masaya yaslanır; dik disk kaidesinin üstünde durur.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-bicim .param-row"] },
-      { ad: "Halkalar", baslik: "Halkalar", ipucu: "Halkalar yerinde döner, çıkmaz. Gün, ay ve isterseniz haftanın günü tepedeki işaretin altında okunur.", yer: "sol", sec: ["#grup-halka .param-row"] },
-      { ad: "Yazı", baslik: "Ortadaki yazı", ipucu: "Firma adı, isim ya da yalnız yıl. Türkçe harfler olduğu gibi basılır; yazı ortaya kendiliğinden sığar.", yer: "sag", sec: ["#grup-yazi .param-row"] },
-      { ad: "Ayrıntı", baslik: "Dokunuş", ipucu: "Kabarık rakamlar parmakla hissedilir; yüzle bir yazı pürüzsüzdür. Tık, her günde halkanın yerine oturmasıdır.", yer: "sag", sec: ["#grup-ayrinti .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Takvim ve rakamlar ayrı renkte basılır. Alttaki tarihle halkaların nasıl okunacağına bakın.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir takvim seçin", ipucu: "Beğendiğinizi seçin, sonra değiştirin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Biçim", baslik: "Biçim ve boy", ipucu: "Eğik ayaklı ya da dik disk.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.64, 0.05, 0.03] },
+      { ad: "Halkalar", baslik: "Halkalar", ipucu: "Gün, ay ve haftanın günü döner.", yer: "sol", sec: ["#grup-halka .param-row"], odak: [0.5, 0.2, 0.93] },
+      { ad: "Yazı", baslik: "Ortadaki yazı", ipucu: "Firma adı, isim ya da yıl.", yer: "sag", sec: ["#grup-yazi .param-row"], odak: [[0.5, 0.2, 0.55], [0.5, 0.2, 0.12]], yazilar: ["tk-satir1", "tk-satir2", "tk-alt"] },
+      { ad: "Rakamlar", baslik: "Rakamlar", ipucu: "Kabarık ya da yüzle bir.", yer: "sag", sec: ["#grup-ayrinti .param-row"], odak: [0.08, 0.2, 0.55] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Takvim ve rakam ayrı renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.85, 0.2, 0.25] },
     ],
 
-    gizle: [".yb-atolye"],
+    // Aracın kendi hazır takvimleri: köprü küçük resimleri bu sırayla bağlar
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Tırtık ve tık halkanın çalışması için; müşteri kapatmasın
+    gizle: [".yb-atolye", ".param-row:has(#tk-tirtik)", ".param-row:has(#tk-tik)"],
+    // Dil çoğu kişi için Türkçe kalır
+    gelismis: [".param-row:has(#tk-dil)"],
     kutularHep: true,
     etiketler: {
       "tk-satir1": "Ortadaki yazı, 1. satır",

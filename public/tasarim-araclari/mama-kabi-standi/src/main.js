@@ -8,7 +8,7 @@
    baskıya ve ölçü çizgilerine girmez.
    ========================================================================== */
 import {
-  THREE, el, sayi, VITRIN, sahneKur, malzeme, ag, stl, indir, csv,
+  THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv,
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske, konturlar, yaziSigdir, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
@@ -48,6 +48,7 @@ function oku() {
     simge: el("mk-simge").value,
     renkGovde: RENK[el("mk-renk-govde").value] !== undefined ? el("mk-renk-govde").value : "krem",
     renkYazi: RENK[el("mk-renk-yazi").value] !== undefined ? el("mk-renk-yazi").value : "kiremit",
+    yer: { x: sayi("mk-isim-x", 0), y: sayi("mk-isim-y", 0), s: sayi("mk-isim-s", 100) / 100 },
   };
 }
 
@@ -94,8 +95,44 @@ function yaziKonturu(P, L) {
   const m = maske(lv.wp, lv.hp, 8, (c) => {
     harf = yaziSigdir(c, P.isim, [cx, cy, w, h], YAZI_TIPI[P.tip], 0.45);
   });
-  const donguler = konturlar(m, 0.03);
-  return { poligon: donguler.map((d) => d.map((p) => [p.x, p.y])), harf };
+  const donguler = konturlar(m, 0.03).map((d) => d.map((p) => [p.x, p.y]));
+  if (!donguler.length) return { poligon: null, harf };
+  // 2B yerleşim: mürekkep kutusu levhanın güvenli alanında kalacak şekilde ölçek ve kaydırma
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const d of donguler) for (const [x, y] of d) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const g = guvenliAlan(lv);
+  const bw = x1 - x0, bh = y1 - y0, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const s = clamp(P.yer.s, 0.3, Math.min(2.5, g.w / bw, g.h / bh));
+  const kw = bw * s, kh = bh * s;
+  const kx = clamp(mx * s + P.yer.x, -(g.w - kw) / 2, (g.w - kw) / 2);
+  const ky = clamp(my * s + P.yer.y, -(g.h - kh) / 2, (g.h - kh) / 2);
+  const dx = kx - mx * s, dy = ky - my * s;
+  const poligon = donguler.map((d) => d.map(([x, y]) => [x * s + dx, y * s + dy]));
+  return { poligon, harf: harf * s, yer: { kutu: { cx: kx, cy: ky, w: kw, h: kh }, etkin: { x: dx, y: dy, s } } };
+}
+
+/** Levhada yazının taşmayacağı alan: kenardan 2,5 mm içeri (pahın içi) */
+function guvenliAlan(lv) {
+  return { w: lv.wp - 5, h: lv.hp - 5 };
+}
+
+/** Düzenleyicinin alanları etkin (sığdırılmış) değerle eşitlenir; olay tetiklenmez */
+function yerEsitle(yer) {
+  if (!yer) return;
+  const e = yer.etkin;
+  for (const [id, v] of [["mk-isim-x", +e.x.toFixed(1)], ["mk-isim-y", +e.y.toFixed(1)], ["mk-isim-s", Math.round(e.s * 100)]]) {
+    if (Math.abs(sayi(id, 0) - v) > 0.051) el(id).value = String(v);
+  }
+}
+
+/** 2B düzenleyici için levhanın yüzü (mm, levha ortası orijin, +Y yukarı) */
+function yerlesimVer(L, yer) {
+  const lv = L.levha;
+  if (!lv) return null;
+  const g = guvenliAlan(lv);
+  return { w: lv.wp, h: lv.hp, guvenli: g, ogeler: yer ? { isim: { kutu: yer.kutu } } : {} };
 }
 
 // ---------------------------------------------------------------- SAHNE
@@ -156,7 +193,9 @@ function kur() {
     yukseklik: P.yukseklik, yaziTuru: P.yaziTuru, simge: P.simge, isimVar: P.isimVar,
   };
   const L0 = olculer(duzenle(ayar));
-  const { poligon, harf } = yaziKonturu(P, L0);
+  const { poligon, harf, yer } = yaziKonturu(P, L0);
+  yerEsitle(yer);
+  const yerlesim = yerlesimVer(L0, yer);
   const yeni = modelKur(ayar, poligon);
   birak(MODEL);
   MODEL = yeni;
@@ -171,7 +210,7 @@ function kur() {
   SON = { P, M: MODEL, olcum, harf };
   bilgiYaz();
   if (!S_.elleOynandi) S_.ortala();
-  window.__ADJY_MK = { hazir: true, olcum, olcu: MODEL.olcu };
+  window.__ADJY_MK = { hazir: true, olcum, olcu: MODEL.olcu, yerlesim: () => yerlesim };
 }
 
 function bilgiYaz() {

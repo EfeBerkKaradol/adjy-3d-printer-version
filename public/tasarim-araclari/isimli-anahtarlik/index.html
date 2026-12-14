@@ -109,6 +109,17 @@
             <button type="button" data-v="1"><b>Belirgin</b><small>1 mm</small></button>
           </div>
         </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="an-yer-satir">
+          <label class="yb-etiket">İsim yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="an-isim-x" min="-100" max="100" step="0.1" value="0" aria-label="İsim yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="an-isim-y" min="-100" max="100" step="0.1" value="0" aria-label="İsim dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="an-isim-s" min="30" max="250" step="1" value="100" aria-label="İsim boyutu" /><span class="unit">%</span></span>
+          <label class="yb-etiket">Alt satır yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="an-alt-x" min="-100" max="100" step="0.1" value="0" aria-label="Alt satır yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="an-alt-y" min="-100" max="100" step="0.1" value="0" aria-label="Alt satır dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="an-alt-s" min="30" max="250" step="1" value="100" aria-label="Alt satır boyutu" /><span class="unit">%</span></span>
+        </div>
       </section>
 
       <section class="yb-grup" id="grup-olcu">

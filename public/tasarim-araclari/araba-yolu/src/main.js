@@ -24,7 +24,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const LZ = 14; // bağlantı ucu uzunluğu
 const PLA = 1.24; // g/cm³
 const AKIS = 9; // mm³/sn — 0.4 meme, 0.2 katman, ortalama
-const TABLA = 250; // tek parça basılabilecek en uzun kenar
+const TABLA = 240; // tek parçanın en uzun kenarı (Kobra S1 tablası 250 mm)
 const RENK = {
   turuncu: 0xff6a13,
   mavi: 0x1f6fd1,
@@ -95,22 +95,57 @@ function turet(h, O) {
   };
   const tip = h["hw-tip"];
   const viraj = tip === "viraj";
-  const L = clamp(n("hw-uzunluk", 200), 60, 250);
+  const L = clamp(n("hw-uzunluk", 200), 60, TABLA);
   let rise = viraj || tip === "rampa" ? clamp(n("hw-yukselme", 0), 0, 80) : 0;
   if (tip === "rampa") rise = Math.min(rise, Math.max(0, Math.floor((0.45 * (L - 2 * LZ)) / 2) * 2));
+  const aci = clamp(n("hw-aci", 90), 15, 180);
+  const egim = viraj ? clamp(n("hw-egim", 0), 0, 30) : 0;
+  const korkuluk = viraj ? clamp(n("hw-korkuluk", 0), 0, 16) : 0;
+  let R = clamp(n("hw-yaricap", 120), 60, 200);
+  if (viraj) R = Math.min(R, virajRMaks(aci, egim, korkuluk, O));
   return {
     ...O,
     tip,
     L,
-    R: clamp(n("hw-yaricap", 120), 60, 200),
-    aci: clamp(n("hw-aci", 90), 15, 180),
+    R,
+    aci,
     cap: clamp(n("hw-cap", 200), 120, 240),
     rise: h["hw-inis"] === "in" ? -rise : rise,
-    egim: viraj ? clamp(n("hw-egim", 0), 0, 30) : 0,
-    korkuluk: viraj ? clamp(n("hw-korkuluk", 0), 0, 16) : 0,
+    egim,
+    korkuluk,
     yon: (viraj || tip === "looping") && h["hw-yon"] === "sag" ? -1 : 1,
     ayak: h["hw-ayak"] !== false && h["hw-ayak"] !== "false",
   };
+}
+
+/**
+ * Virajın tablaya sığan en büyük yarıçapı (5 mm adımla): giriş ucu, yay
+ * ve çıkış ucu, yolun yarım genişliğiyle (yatış ve korkuluk dahil)
+ * düzlemde TABLA × TABLA içinde kalır.
+ */
+function virajRMaks(aci, egim, korkuluk, O) {
+  const b = THREE.MathUtils.degToRad(egim);
+  const hw = (O.W / 2) * Math.cos(b) + (O.t + O.duvar + korkuluk) * Math.sin(b) + 0.5;
+  const th = THREE.MathUtils.degToRad(aci);
+  const olc = (R) => {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const ekle = (x, y, h) => {
+      for (const s of [-1, 1]) {
+        const px = x - s * hw * Math.sin(h), py = y + s * hw * Math.cos(h);
+        x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+      }
+    };
+    ekle(0, 0, 0);
+    for (let i = 0; i <= 48; i++) {
+      const a = (i / 48) * th;
+      ekle(LZ + R * Math.sin(a), R * (1 - Math.cos(a)), a);
+    }
+    ekle(LZ + R * Math.sin(th) + LZ * Math.cos(th), R * (1 - Math.cos(th)) + LZ * Math.sin(th), th);
+    return Math.max(x1 - x0, y1 - y0);
+  };
+  let R = 200;
+  while (R > 60 && olc(R) > TABLA) R -= 5;
+  return R;
 }
 
 /** Müşterinin okuyacağı kısa ve uzun parça adı */
@@ -1130,6 +1165,14 @@ function gorunurlugGuncelle(P, z0 = 0) {
     yk.value = String(enCok);
     if (ykSayi) ykSayi.value = String(enCok);
   }
+
+  // Viraj tablaya sığsın: yarıçapın üst sınırı açıya, yatışa ve korkuluğa bağlı
+  const rMax = String(P.tip === "viraj" ? virajRMaks(P.aci, P.egim, P.korkuluk, P) : 200);
+  for (const s of [el("hw-yaricap"), document.querySelector('[data-bagli="hw-yaricap"]')]) {
+    if (!s) continue;
+    s.max = rMax;
+    if (parseFloat(s.value) > parseFloat(rMax)) s.value = rMax;
+  }
 }
 
 function secimleriBoya() {
@@ -1152,6 +1195,7 @@ function yaz(id, v) {
 function parcaYaz(h) {
   // Önceki rampanın yükselme sınırı yeni parçanın değerini kırpmasın
   for (const s of [el("hw-yukselme"), document.querySelector('[data-bagli="hw-yukselme"]')]) if (s) s.max = "80";
+  for (const s of [el("hw-yaricap"), document.querySelector('[data-bagli="hw-yaricap"]')]) if (s) s.max = "200";
   for (const id of PARCA_ALAN) {
     const e = el(id);
     const v = h[id] ?? VARSAYILAN[id];
@@ -1265,36 +1309,40 @@ const HAZIR = {
   klasik: { "hw-tip": "viraj", "hw-yaricap": 120, "hw-aci": 90, "hw-egim": 0, "hw-korkuluk": 0, "hw-yukselme": 0, "hw-duvar": 7 },
   korkuluklu: { "hw-tip": "viraj", "hw-yaricap": 130, "hw-aci": 90, "hw-egim": 0, "hw-korkuluk": 10, "hw-yukselme": 0, "hw-duvar": 7 },
   egimli: { "hw-tip": "viraj", "hw-yaricap": 120, "hw-aci": 90, "hw-egim": 20, "hw-korkuluk": 0, "hw-yukselme": 0, "hw-duvar": 11 },
-  u: { "hw-tip": "viraj", "hw-yaricap": 100, "hw-aci": 180, "hw-egim": 15, "hw-korkuluk": 0, "hw-yukselme": 0, "hw-duvar": 11 },
+  u: { "hw-tip": "viraj", "hw-yaricap": 95, "hw-aci": 180, "hw-egim": 15, "hw-korkuluk": 0, "hw-yukselme": 0, "hw-duvar": 11 },
   duz: { "hw-tip": "duz", "hw-uzunluk": 200, "hw-duvar": 7 },
   rampa: { "hw-tip": "rampa", "hw-uzunluk": 220, "hw-yukselme": 40, "hw-inis": "cik", "hw-duvar": 7 },
-  sarmal: { "hw-tip": "viraj", "hw-yaricap": 110, "hw-aci": 180, "hw-egim": 10, "hw-korkuluk": 0, "hw-yukselme": 40, "hw-inis": "cik", "hw-duvar": 11 },
+  sarmal: { "hw-tip": "viraj", "hw-yaricap": 95, "hw-aci": 180, "hw-egim": 10, "hw-korkuluk": 0, "hw-yukselme": 40, "hw-inis": "cik", "hw-duvar": 11 },
   looping: { "hw-tip": "looping", "hw-cap": 200, "hw-duvar": 11 },
 };
 
 // Hazır yol: bütün yolu değiştirir. Kapalı pistler kendi üstüne kapanır.
 const YOLLAR = {
   bos: { duvar: 7, parcalar: [p({ tip: "duz", uzunluk: 150 })] },
-  tek: { duvar: 7, parcalar: [p({ tip: "viraj", yaricap: 120, aci: 90 })] },
+  tek: { duvar: 7, renk: "turuncu", parcalar: [p({ tip: "viraj", yaricap: 120, aci: 90 })] },
   s: {
     duvar: 7,
+    renk: "mavi",
     parcalar: [p({ tip: "viraj", yaricap: 120, aci: 90 }), p({ tip: "viraj", yaricap: 120, aci: 90, yon: "sag" })],
   },
   oval: {
     duvar: 11,
+    renk: "kirmizi",
     parcalar: [
       p({ tip: "duz", uzunluk: 200 }),
-      p({ tip: "viraj", yaricap: 100, aci: 180, egim: 15 }),
+      p({ tip: "viraj", yaricap: 95, aci: 180, egim: 15 }),
       p({ tip: "duz", uzunluk: 200 }),
-      p({ tip: "viraj", yaricap: 100, aci: 180, egim: 15 }),
+      p({ tip: "viraj", yaricap: 95, aci: 180, egim: 15 }),
     ],
   },
   kare: {
     duvar: 7,
+    renk: "sari",
     parcalar: [0, 1, 2, 3].flatMap(() => [p({ tip: "duz", uzunluk: 150 }), p({ tip: "viraj", yaricap: 100, aci: 90, korkuluk: 8 })]),
   },
   tepe: {
     duvar: 7,
+    renk: "siyah",
     parcalar: [
       p({ tip: "rampa", uzunluk: 220, yukselme: 40 }),
       p({ tip: "duz", uzunluk: 150 }),
@@ -1303,6 +1351,7 @@ const YOLLAR = {
   },
   looping: {
     duvar: 11,
+    renk: "turuncu",
     parcalar: [
       p({ tip: "rampa", uzunluk: 240, yukselme: 60, inis: "in" }),
       p({ tip: "duz", uzunluk: 150 }),
@@ -1325,6 +1374,7 @@ function hazirYol(ad) {
   secili = 0;
   parcaYaz(YOLUM[0]);
   yaz("hw-duvar", y.duvar);
+  if (y.renk) yaz("hw-renk", y.renk);
   ortalaGerek = true;
   elleOynandi = false;
   hazirYolIsaretle(ad);

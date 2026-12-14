@@ -11,7 +11,9 @@ import {
   buildStandFootManifoldGeometry,
   computeMeshMetrology,
   verifyWatertightManifold,
-  buildBinaryStlBuffer
+  buildBinaryStlBuffer,
+  designLayoutPreview,
+  duzenBayraklari
 } from './cad-geometry.js';
 import {
   computePlateNesting,
@@ -25,78 +27,99 @@ import {
 // ============================================================================
 // 1. CURATED CUSTOMIZABLE DESIGN PRESETS & STATE
 // ============================================================================
+// Mühendislik değerleri her hazır pakette aynı; paket yalnızca görünen seçimleri değiştirir
+const PAKET_TABAN = {
+  Kose_Radyus_mm: 7,
+  Cerceve_Stili: 'Kabartma_Cerceve',
+  Yazi_Hizalama: 'Orta',
+  QR_Kaydir_X_mm: 0,
+  QR_Kaydir_Y_mm: 0,
+  Yazi_Kaydir_X_mm: 0,
+  Yazi_Kaydir_Y_mm: 0,
+  Logo_Olcek_Yuzde: 100,
+  Logo_Kaydir_X_mm: 0,
+  Logo_Kaydir_Y_mm: 0,
+  Taban_Kalinligi_mm: 3.2,
+  QR_Kabartma_mm: 1.0,
+  Katman_Yuksekligi_mm: 0.20,
+  NFC_Yuva_Capi_mm: 26,
+  Siparis_Adedi: 100,
+  Tabla_Boyutu_mm: 220
+};
+
 const PRESETS = {
-  cafe_arch: {
+  kafe_menu: {
+    ...PAKET_TABAN,
     Urun_Tipi: 'Angled_Stand',
     Govde_Sekli: 'Kemer_Stand',
     En_Boy_Orani: '3:4',
-    Kose_Radyus_mm: 7,
-    Cerceve_Stili: 'Kabartma_Cerceve',
     Halka_Konumu: 'Yok',
+    Duzen_Modu: 'QR_Yazi',
     Yerlesim_Duzeni: 'Cift_Satir_Simetrik',
     QR_Baglanti_URL: 'https://menu.ornekfirma.com.tr/masa-12',
     Ust_Baslik_Metni: 'MENÜ & NFC',
     Alt_Metin: 'TELEFONU YAKLAŞTIR',
     Yazi_Fontu: 'Kalin_Tabela',
-    Yazi_Hizalama: 'Orta',
     Sembol_Ikon: 'Kahve_Fincan',
     Ikon_Konumu: 'Baslik_Solu',
     QR_Olcek_Yuzde: 84,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
     Yazi_Boyut_Yuzde: 108,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
     Taban_En_Boy_mm: 85,
-    Taban_Kalinligi_mm: 3.2,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 100,
-    Tabla_Boyutu_mm: 220,
     baseHex: '#17181C',
     embossHex: '#F4F1EA'
   },
-  hotel_medallion: {
-    Urun_Tipi: 'Angled_Stand',
-    Govde_Sekli: 'Daire_Madalyon',
+  otel_anahtarlik: {
+    ...PAKET_TABAN,
+    Urun_Tipi: 'Keychain',
+    Govde_Sekli: 'Otel_Fob',
     En_Boy_Orani: '1:1',
-    Kose_Radyus_mm: 10,
-    Cerceve_Stili: 'Kabartma_Cerceve',
-    Halka_Konumu: 'Yok',
-    Yerlesim_Duzeni: 'Cift_Satir_Simetrik',
-    QR_Baglanti_URL: 'WIFI:T:WPA;S:GrandHotel_VIP;P:Konuk2026!;;',
-    Ust_Baslik_Metni: 'OTEL Wİ-Fİ',
-    Alt_Metin: 'ODA & RESEPSİYON',
+    Halka_Konumu: 'Ust_Orta',
+    Duzen_Modu: 'Logo_Yazi',
+    Yerlesim_Duzeni: 'Ust_Baslik_Alt_QR',
+    QR_Baglanti_URL: 'https://otel.ornekfirma.com.tr/oda-204',
+    Ust_Baslik_Metni: 'BAHÇE OTEL',
+    Alt_Metin: 'ODA 204',
     Yazi_Fontu: 'Klasik_Serif',
-    Yazi_Hizalama: 'Orta',
-    Sembol_Ikon: 'WiFi_Sinyal',
+    Sembol_Ikon: 'Yok',
     Ikon_Konumu: 'Baslik_Solu',
-    QR_Olcek_Yuzde: 80,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
-    Yazi_Boyut_Yuzde: 106,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
-    Taban_En_Boy_mm: 98,
-    Taban_Kalinligi_mm: 3.2,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 200,
-    Tabla_Boyutu_mm: 220,
+    QR_Olcek_Yuzde: 84,
+    Yazi_Boyut_Yuzde: 104,
+    Taban_En_Boy_mm: 84,
     baseHex: '#142238',
     embossHex: '#E8C266'
   },
-  landscape_split: {
+  logolu_stand: {
+    ...PAKET_TABAN,
+    Urun_Tipi: 'Angled_Stand',
+    Govde_Sekli: 'Yuvarlatilmis_Kare',
+    En_Boy_Orani: '3:4',
+    Kose_Radyus_mm: 9,
+    Halka_Konumu: 'Yok',
+    Duzen_Modu: 'QR_Logo',
+    Yerlesim_Duzeni: 'Ust_Baslik_Alt_QR',
+    QR_Baglanti_URL: 'https://ornekfirma.com.tr/yorum',
+    Ust_Baslik_Metni: 'KAHVE EVİ',
+    Alt_Metin: '',
+    Yazi_Fontu: 'Kalin_Tabela',
+    Sembol_Ikon: 'Yok',
+    Ikon_Konumu: 'Baslik_Solu',
+    QR_Olcek_Yuzde: 84,
+    Yazi_Boyut_Yuzde: 100,
+    Taban_En_Boy_mm: 85,
+    baseHex: '#F2EFE9',
+    embossHex: '#141518'
+  },
+  kartvizit: {
+    ...PAKET_TABAN,
     Urun_Tipi: 'Angled_Stand',
     Govde_Sekli: 'Yuvarlatilmis_Kare',
     En_Boy_Orani: '4:3',
     Kose_Radyus_mm: 8,
     Cerceve_Stili: 'Cift_Cizgi_Cerceve',
     Halka_Konumu: 'Yok',
+    Duzen_Modu: 'QR_Yazi',
     Yerlesim_Duzeni: 'Sol_QR_Sag_Metin',
-    QR_Baglanti_URL: 'https://kart.teknolojias.com.tr/iletisim',
+    QR_Baglanti_URL: 'https://kart.ornekfirma.com.tr/iletisim',
     Ust_Baslik_Metni: 'DİJİTAL KART',
     Alt_Metin: 'DOKUN VEYA OKUT',
     Yazi_Fontu: 'Kalin_Tabela',
@@ -104,118 +127,60 @@ const PRESETS = {
     Sembol_Ikon: 'NFC_Dalga',
     Ikon_Konumu: 'Ust_Merkez',
     QR_Olcek_Yuzde: 88,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
     Yazi_Boyut_Yuzde: 108,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
     Taban_En_Boy_mm: 86,
-    Taban_Kalinligi_mm: 3.2,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 150,
-    Tabla_Boyutu_mm: 220,
     baseHex: '#18191D',
     embossHex: '#E04F33'
   },
-  corner_keychain: {
+  sade_nfc: {
+    ...PAKET_TABAN,
     Urun_Tipi: 'Keychain',
-    Govde_Sekli: 'Yuvarlatilmis_Kare',
+    Govde_Sekli: 'Altigen_Anahtarlik',
     En_Boy_Orani: '1:1',
-    Kose_Radyus_mm: 11,
-    Cerceve_Stili: 'Duz_Cercevesiz',
-    Halka_Konumu: 'Sol_Ust',
-    Yerlesim_Duzeni: 'Ust_QR_Alt_Baslik',
-    QR_Baglanti_URL: 'https://katalog.anadolusanayi.com.tr',
-    Ust_Baslik_Metni: 'VIP KATALOG',
+    Halka_Konumu: 'Ust_Orta',
+    Duzen_Modu: 'Logo',
+    Yerlesim_Duzeni: 'Ust_Baslik_Alt_QR',
+    QR_Baglanti_URL: 'https://ornekfirma.com.tr/profil',
+    Ust_Baslik_Metni: 'ATÖLYE',
     Alt_Metin: '',
     Yazi_Fontu: 'Kalin_Tabela',
-    Yazi_Hizalama: 'Orta',
-    Sembol_Ikon: 'Yildiz_VIP',
+    Sembol_Ikon: 'Yok',
     Ikon_Konumu: 'Baslik_Solu',
-    QR_Olcek_Yuzde: 82,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
-    Yazi_Boyut_Yuzde: 108,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
-    Taban_En_Boy_mm: 66,
-    Taban_Kalinligi_mm: 3.2,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 500,
-    Tabla_Boyutu_mm: 220,
+    QR_Olcek_Yuzde: 84,
+    Yazi_Boyut_Yuzde: 100,
+    Logo_Olcek_Yuzde: 92,
+    Taban_En_Boy_mm: 62,
     baseHex: '#162B24',
     embossHex: '#F3EFE6'
   },
-  octagon_ind: {
+  kalkan_anahtarlik: {
+    ...PAKET_TABAN,
     Urun_Tipi: 'Keychain',
-    Govde_Sekli: 'Sekizgen_Plaka',
-    En_Boy_Orani: '1:1',
-    Kose_Radyus_mm: 6,
-    Cerceve_Stili: 'Kabartma_Cerceve',
-    Halka_Konumu: 'Ust_Orta',
-    Yerlesim_Duzeni: 'Cift_Satir_Simetrik',
-    QR_Baglanti_URL: 'https://servis.fabrika.com.tr/makine-04',
-    Ust_Baslik_Metni: 'ENVANTER #04',
-    Alt_Metin: 'BAKIM KAYDI',
-    Yazi_Fontu: 'Teknik_Mono',
-    Yazi_Hizalama: 'Orta',
-    Sembol_Ikon: 'NFC_Dalga',
-    Ikon_Konumu: 'Baslik_Solu',
-    QR_Olcek_Yuzde: 80,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
-    Yazi_Boyut_Yuzde: 108,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
-    Taban_En_Boy_mm: 76,
-    Taban_Kalinligi_mm: 3.4,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 250,
-    Tabla_Boyutu_mm: 220,
-    baseHex: '#181A1F',
-    embossHex: '#F4F1EA'
-  },
-  crest_social: {
-    Urun_Tipi: 'Angled_Stand',
-    Govde_Sekli: 'Kalkan_Rozet',
+    Govde_Sekli: 'Kalkan_Anahtarlik',
     En_Boy_Orani: '3:4',
-    Kose_Radyus_mm: 6,
-    Cerceve_Stili: 'Kabartma_Cerceve',
-    Halka_Konumu: 'Yok',
+    Halka_Konumu: 'Ust_Orta',
+    Duzen_Modu: 'Logo_Yazi',
     Yerlesim_Duzeni: 'Ust_Baslik_Alt_QR',
-    QR_Baglanti_URL: 'https://instagram.com/ornekmarka',
-    Ust_Baslik_Metni: 'BİZİ TAKİP ET',
-    Alt_Metin: '@ORNEKMARKA',
-    Yazi_Fontu: 'Yuvarlak_Soft',
-    Yazi_Hizalama: 'Orta',
-    Sembol_Ikon: 'Instagram_Kamera',
-    Ikon_Konumu: 'Ust_Merkez',
-    QR_Olcek_Yuzde: 82,
-    QR_Kaydir_X_mm: 0,
-    QR_Kaydir_Y_mm: 0,
-    Yazi_Boyut_Yuzde: 106,
-    Yazi_Kaydir_X_mm: 0,
-    Yazi_Kaydir_Y_mm: 0,
-    Taban_En_Boy_mm: 86,
-    Taban_Kalinligi_mm: 3.2,
-    QR_Kabartma_mm: 1.0,
-    Katman_Yuksekligi_mm: 0.20,
-    NFC_Yuva_Capi_mm: 26,
-    Siparis_Adedi: 100,
-    Tabla_Boyutu_mm: 220,
-    baseHex: '#17181C',
-    embossHex: '#F4F1EA'
+    QR_Baglanti_URL: 'https://ornekfirma.com.tr/kulup',
+    Ust_Baslik_Metni: 'SPOR KULÜBÜ',
+    Alt_Metin: 'ÜYE KARTI',
+    Yazi_Fontu: 'Kalin_Tabela',
+    Sembol_Ikon: 'Yok',
+    Ikon_Konumu: 'Baslik_Solu',
+    QR_Olcek_Yuzde: 88,
+    Yazi_Boyut_Yuzde: 100,
+    Taban_En_Boy_mm: 72,
+    baseHex: '#18191D',
+    embossHex: '#E8C266'
   }
 };
 
 const state = {
-  ...PRESETS.cafe_arch,
+  ...PRESETS.kafe_menu,
+  Logo_Esik: 50,
+  Logo_Ters: false,
+  Logo_Oran: 1,
+  QR_Modul_Sayisi: 25,
   Malzeme_Tipi: 'PLA',
   layoutMode: 'split',
   displayMode: 'shaded',
@@ -229,6 +194,221 @@ const state = {
 };
 
 let latestBuild = null;
+let parcaPlakaMesh = null;
+
+// ============================================================================
+// 1b. LOGO: görsel → eşik → maske (alfa) → yazılarla aynı konturlama hattı
+// ============================================================================
+let logoGorsel = null; // yüklenen görsel (Image); yoksa baş harf monogramı
+let logoAdi = '';
+let logoMaskeOnbellek = { anahtar: '', maske: null };
+
+/** Görseli eşikler: zemin rengi kenarlardan okunur, ona zıt pikseller kabartma olur */
+function gorseldenMaske(img, esikYuzde, ters) {
+  const MAX = 640;
+  const w0 = img.naturalWidth || img.width || 512;
+  const h0 = img.naturalHeight || img.height || 512;
+  const k = Math.min(1, MAX / Math.max(w0, h0));
+  const w = Math.max(8, Math.round(w0 * k));
+  const h = Math.max(8, Math.round(h0 * k));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const cx = c.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(img, 0, 0, w, h);
+  const d = cx.getImageData(0, 0, w, h).data;
+  const lum = (i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+
+  // Kenar pikselleri: saydam mı, açık mı koyu mu
+  let saydam = 0;
+  let opak = 0;
+  let lumTop = 0;
+  const kenar = (x, y) => {
+    const i = (y * w + x) * 4;
+    if (d[i + 3] < 128) saydam++;
+    else {
+      opak++;
+      lumTop += lum(i);
+    }
+  };
+  for (let x = 0; x < w; x++) { kenar(x, 0); kenar(x, h - 1); }
+  for (let y = 1; y < h - 1; y++) { kenar(0, y); kenar(w - 1, y); }
+  const saydamZemin = saydam > opak;
+  const zeminAcik = opak ? lumTop / opak >= 128 : true;
+  const kesim = (Math.max(5, Math.min(95, Number(esikYuzde) || 50)) / 100) * 255;
+
+  const on = new Uint8Array(w * h);
+  let x0 = w, y0 = h, x1 = -1, y1 = -1, n = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      let v;
+      if (d[i + 3] < 128) v = false;
+      else if (saydamZemin) v = true;
+      else v = zeminAcik ? lum(i) < kesim : lum(i) > kesim;
+      if (ters) v = !v;
+      if (v) {
+        on[y * w + x] = 1;
+        n++;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (n < 24 || x1 - x0 < 3 || y1 - y0 < 3) return null;
+
+  const pad = 2;
+  const mw = x1 - x0 + 1 + pad * 2;
+  const mh = y1 - y0 + 1 + pad * 2;
+  const m = document.createElement('canvas');
+  m.width = mw;
+  m.height = mh;
+  const mx = m.getContext('2d');
+  const out = mx.createImageData(mw, mh);
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      if (!on[y * w + x]) continue;
+      const j = ((y - y0 + pad) * mw + (x - x0 + pad)) * 4;
+      out.data[j] = 255;
+      out.data[j + 1] = 255;
+      out.data[j + 2] = 255;
+      out.data[j + 3] = 255;
+    }
+  }
+  mx.putImageData(out, 0, 0);
+  return { canvas: m, oran: mw / mh };
+}
+
+/** Logo yüklenmediyse: başlığın baş harfleri halka içinde */
+function basHarfler(metin) {
+  const kelimeler = String(metin || '')
+    .toLocaleUpperCase('tr')
+    .split(/[\s&\-_.@#/]+/)
+    .filter((k) => /[\p{L}\p{N}]/u.test(k));
+  const harf = kelimeler.slice(0, 2).map((k) => (k.match(/[\p{L}\p{N}]/u) || [''])[0]).join('');
+  return harf || 'N';
+}
+
+function monogramMaskesi(harf) {
+  const N = 480;
+  const c = document.createElement('canvas');
+  c.width = N;
+  c.height = N;
+  const x = c.getContext('2d');
+  x.strokeStyle = '#fff';
+  x.fillStyle = '#fff';
+  x.lineWidth = 30;
+  x.beginPath();
+  x.arc(N / 2, N / 2, N / 2 - 20, 0, Math.PI * 2);
+  x.stroke();
+  const px = harf.length > 1 ? 178 : 230;
+  x.font = `700 ${px}px "Segoe UI", Arial, sans-serif`;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText(harf, N / 2, N / 2 + px * 0.04, N * 0.66);
+  return { canvas: c, oran: 1 };
+}
+
+function etkinLogoMaskesi() {
+  const anahtar = logoGorsel
+    ? `g|${logoAdi}|${state.Logo_Esik}|${state.Logo_Ters ? 1 : 0}`
+    : `m|${basHarfler(state.Ust_Baslik_Metni)}`;
+  if (logoMaskeOnbellek.anahtar === anahtar) return logoMaskeOnbellek.maske;
+  let maske = null;
+  if (logoGorsel) {
+    maske = gorseldenMaske(logoGorsel, state.Logo_Esik, state.Logo_Ters);
+    logoDurumYaz(maske ? `${logoAdi}` : 'Logoda kabartılacak şekil bulunamadı; eşiği ya da ters çevirmeyi deneyin.', !maske);
+  }
+  if (!maske) maske = monogramMaskesi(basHarfler(state.Ust_Baslik_Metni));
+  logoMaskeOnbellek = { anahtar, maske };
+  logoOnizlemeCiz(maske);
+  return maske;
+}
+
+function logoDurumYaz(metin, uyari) {
+  const el = document.getElementById('logo-durum');
+  if (!el) return;
+  el.textContent = metin;
+  el.classList.toggle('uyari', !!uyari);
+}
+
+function logoOnizlemeCiz(maske) {
+  const c = document.getElementById('logo-onizleme');
+  if (!c || !maske) return;
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = state.baseHex;
+  x.fillRect(0, 0, c.width, c.height);
+  const pad = 6;
+  const k = Math.min((c.width - pad * 2) / maske.canvas.width, (c.height - pad * 2) / maske.canvas.height);
+  const w = maske.canvas.width * k;
+  const h = maske.canvas.height * k;
+  // Maskeyi kabartma rengine boya
+  const t = document.createElement('canvas');
+  t.width = maske.canvas.width;
+  t.height = maske.canvas.height;
+  const tx = t.getContext('2d');
+  tx.drawImage(maske.canvas, 0, 0);
+  tx.globalCompositeOperation = 'source-in';
+  tx.fillStyle = state.embossHex;
+  tx.fillRect(0, 0, t.width, t.height);
+  x.drawImage(t, (c.width - w) / 2, (c.height - h) / 2, w, h);
+}
+
+function gorselYukle(dosya) {
+  return new Promise((coz, reddet) => {
+    const url = URL.createObjectURL(dosya);
+    const img = new Image();
+    img.onload = () => {
+      // Boyutsuz SVG: 512 px kare varsay
+      if (!img.naturalWidth || !img.naturalHeight) {
+        img.width = 512;
+        img.height = 512;
+      }
+      coz(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reddet(new Error('Görsel okunamadı'));
+    };
+    img.src = url;
+  });
+}
+
+// ============================================================================
+// 1c. RENK KARŞITLIĞI (WCAG oranı): QR ve yazının okunabilirliği için
+// ============================================================================
+function goreliParlaklik(hex) {
+  const h = String(hex || '#000').replace('#', '');
+  const t = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.padEnd(6, '0').slice(0, 6);
+  const n = parseInt(t, 16);
+  const kanal = (v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * kanal((n >> 16) & 255) + 0.7152 * kanal((n >> 8) & 255) + 0.0722 * kanal(n & 255);
+}
+
+function karsitlikOrani(a, b) {
+  const la = goreliParlaklik(a);
+  const lb = goreliParlaklik(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function renkUyarisiniGuncelle() {
+  const el = document.getElementById('renk-uyari');
+  if (!el) return;
+  const oran = karsitlikOrani(state.baseHex, state.embossHex);
+  const zayif = oran < 3;
+  el.classList.toggle('nfc-gizli', !zayif);
+  if (zayif) {
+    el.textContent = duzenBayraklari(state).qr
+      ? 'Renkler birbirine çok yakın: QR kod okunmayabilir. Daha zıt bir renk seçin.'
+      : 'Renkler birbirine çok yakın: logo ve yazı seçilmez. Daha zıt bir renk seçin.';
+  }
+}
 
 // ============================================================================
 // 2. SHARED SINGLE-RENDERER DUAL-SCISSOR THREE.JS CAD STUDIO
@@ -399,6 +579,8 @@ function updateMaterialDisplayModes() {
 
   matBase.needsUpdate = true;
   matEmboss.needsUpdate = true;
+  renkUyarisiniGuncelle();
+  if (logoMaskeOnbellek.maske) logoOnizlemeCiz(logoMaskeOnbellek.maske);
 }
 
 function createVirtualNfcTagVisual(nfcDiaMm) {
@@ -514,9 +696,14 @@ function rebuildAll() {
 
   const qrData = generateQrMatrix(state.QR_Baglanti_URL);
   render2DQrPreview(qrData);
+  state.QR_Modul_Sayisi = qrData.size;
+
+  const duzen = duzenBayraklari(state);
+  const logoMaske = duzen.logo ? etkinLogoMaskesi() : null;
+  if (logoMaske) state.Logo_Oran = +logoMaske.oran.toFixed(4);
 
   const slicerPlan = computeSlicerPlan(state);
-  const { geometry: plaqueGeom, meta: plaqueMeta } = buildPlaqueManifoldGeometry(state, qrData, slicerPlan);
+  const { geometry: plaqueGeom, meta: plaqueMeta } = buildPlaqueManifoldGeometry(state, qrData, slicerPlan, { logoMaske });
   const plaqueMetrology = computeMeshMetrology(plaqueGeom);
   const manifoldCheck = verifyWatertightManifold(plaqueGeom);
 
@@ -597,6 +784,7 @@ function populateScenePart() {
   const plaqueAssembly = new THREE.Group();
   const plaqueMesh = new THREE.Mesh(plaqueGeom, [matBase, matEmboss]);
   plaqueMesh.userData.sharedGeom = true;
+  parcaPlakaMesh = plaqueMesh;
   plaqueMesh.geometry.userData.sharedGeom = true;
   plaqueAssembly.add(plaqueMesh);
 
@@ -781,12 +969,15 @@ function updateHudAndDom() {
   document.getElementById('hud-b2b-price').textContent =
     `${q.unitSaleNetTry.toFixed(2)} TL · Top: ${Math.round(q.totalNetTry).toLocaleString('tr-TR')} TL`;
 
-  document.getElementById('qr-meta-tag').textContent =
-    `V${qrData.version}-${qrData.ecLevel} · ${qrData.size}×${qrData.size} (${plaqueMeta.modulePitchMm.toFixed(2)}mm)`;
+  const qrVar = plaqueMeta.qrSizeMm > 0;
+  document.getElementById('qr-meta-tag').textContent = qrVar
+    ? `V${qrData.version}-${qrData.ecLevel} · ${qrData.size}×${qrData.size} (${plaqueMeta.modulePitchMm.toFixed(2)}mm)`
+    : 'QR yok · yalnız NFC';
 
   const typeText = state.Urun_Tipi === 'Angled_Stand' ? '68° Stand' : 'Anahtarlık';
   document.getElementById('vp-part-subtitle').textContent =
-    `${typeText} · ${plaqueMeta.shapeType.replace('_', ' ')} (${state.En_Boy_Orani}) · QR Adım: ${plaqueMeta.modulePitchMm.toFixed(2)}mm`;
+    `${typeText} · ${plaqueMeta.shapeType.replace('_', ' ')} (${state.En_Boy_Orani}) · ` +
+    (qrVar ? `QR Adım: ${plaqueMeta.modulePitchMm.toFixed(2)}mm` : 'QR yok');
   document.getElementById('vp-part-dims').textContent =
     `${plaqueMeta.plaqueWidthMm.toFixed(1)} × ${plaqueMeta.plaqueLengthMm.toFixed(1)} × ${slicerPlan.totalHeightMm.toFixed(2)} mm`;
   document.getElementById('vp-part-vol').textContent =
@@ -1164,7 +1355,11 @@ function syncDomInputsFromState() {
     ['rng-qr-off-y', 'num-qr-off-y', state.QR_Kaydir_Y_mm],
     ['rng-txt-scale', 'num-txt-scale', state.Yazi_Boyut_Yuzde],
     ['rng-txt-off-x', 'num-txt-off-x', state.Yazi_Kaydir_X_mm],
-    ['rng-txt-off-y', 'num-txt-off-y', state.Yazi_Kaydir_Y_mm]
+    ['rng-txt-off-y', 'num-txt-off-y', state.Yazi_Kaydir_Y_mm],
+    ['rng-logo-scale', 'num-logo-scale', state.Logo_Olcek_Yuzde],
+    ['rng-logo-off-x', 'num-logo-off-x', state.Logo_Kaydir_X_mm],
+    ['rng-logo-off-y', 'num-logo-off-y', state.Logo_Kaydir_Y_mm],
+    ['rng-logo-esik', 'num-logo-esik', state.Logo_Esik]
   ];
   for (const [rId, nId, val] of pairs) {
     const rEl = document.getElementById(rId);
@@ -1178,6 +1373,54 @@ function syncDomInputsFromState() {
   document.querySelectorAll('.quick-beds .mini-chip').forEach((c) => {
     c.classList.toggle('active', Number(c.dataset.bed) === Number(state.Tabla_Boyutu_mm));
   });
+
+  document.querySelectorAll('#seg-duzen [data-duzen]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.duzen === state.Duzen_Modu);
+  });
+  const ters = document.getElementById('chk-logo-ters');
+  if (ters) ters.checked = !!state.Logo_Ters;
+  duzenGorunumu();
+}
+
+/** Düzende olmayan öğenin ayarları gizlenir (QR'sız düzende QR ayarları vb.) */
+const DUZEN_GRUPLARI = {
+  qr: [
+    '.param-group:has(#sel-layout)',
+    '.param-group:has(#rng-qr-scale)',
+    '.param-group:has(#rng-qr-off-x)',
+    '.param-group:has(#rng-qr-off-y)',
+    '.nudge-target[data-ntarget="qr"]'
+  ],
+  // Başlık, logo yüklenmediyse monogramın harflerini de verir
+  baslik: ['.param-group:has(#inp-ust-baslik)'],
+  yazi: [
+    '.param-group:has(#inp-alt-metin)',
+    '.two-col-row:has(#sel-font)',
+    '.param-group:has(#rng-txt-scale)',
+    '.param-group:has(#rng-txt-off-x)',
+    '.param-group:has(#rng-txt-off-y)',
+    '.nudge-target[data-ntarget="txt"]'
+  ],
+  logo: [
+    '#grp-logo',
+    '.param-group:has(#rng-logo-esik)',
+    '.param-group:has(#rng-logo-scale)',
+    '.param-group:has(#rng-logo-off-x)',
+    '.param-group:has(#rng-logo-off-y)'
+  ],
+  simge: ['.two-col-row:has(#sel-icon)']
+};
+
+function duzenGorunumu() {
+  const f = duzenBayraklari(state);
+  const acik = { qr: f.qr, yazi: f.yazi, baslik: f.yazi || (f.logo && !logoGorsel), logo: f.logo, simge: !f.logo };
+  for (const [ad, seciciler] of Object.entries(DUZEN_GRUPLARI)) {
+    for (const s of seciciler) {
+      document.querySelectorAll(s).forEach((el) => el.classList.toggle('nfc-gizli', !acik[ad]));
+    }
+  }
+  document.documentElement.dataset.duzen = f.mod;
+  renkUyarisiniGuncelle();
 }
 
 function initUiListeners() {
@@ -1206,6 +1449,43 @@ function initUiListeners() {
   bindSyncedSliderNumber('rng-txt-scale', 'num-txt-scale', 'Yazi_Boyut_Yuzde', false);
   bindSyncedSliderNumber('rng-txt-off-x', 'num-txt-off-x', 'Yazi_Kaydir_X_mm', true);
   bindSyncedSliderNumber('rng-txt-off-y', 'num-txt-off-y', 'Yazi_Kaydir_Y_mm', true);
+  bindSyncedSliderNumber('rng-logo-scale', 'num-logo-scale', 'Logo_Olcek_Yuzde', false);
+  bindSyncedSliderNumber('rng-logo-off-x', 'num-logo-off-x', 'Logo_Kaydir_X_mm', true);
+  bindSyncedSliderNumber('rng-logo-off-y', 'num-logo-off-y', 'Logo_Kaydir_Y_mm', true);
+  bindSyncedSliderNumber('rng-logo-esik', 'num-logo-esik', 'Logo_Esik', false);
+
+  // Düzen: QR + yazı / QR + logo / yalnız logo / logo + yazı
+  document.querySelectorAll('#seg-duzen [data-duzen]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.Duzen_Modu = btn.dataset.duzen;
+      syncDomInputsFromState();
+      rebuildAll();
+    });
+  });
+
+  // Logo yükleme (PNG / JPG / SVG)
+  document.getElementById('btn-logo-yukle').addEventListener('click', () => document.getElementById('inp-logo').click());
+  document.getElementById('inp-logo').addEventListener('change', async (e) => {
+    const el = e.target;
+    const dosya = el.files && el.files[0];
+    if (!dosya) return;
+    try {
+      logoGorsel = await gorselYukle(dosya);
+      logoAdi = dosya.name;
+    } catch (err) {
+      logoDurumYaz('Bu dosya açılamadı. PNG, JPG ya da SVG deneyin.', true);
+      return;
+    }
+    logoMaskeOnbellek = { anahtar: '', maske: null };
+    // Müşteri logo yükledi ama düzende logo yok: logoyu hemen görsün (kayıttan geri yüklemede değil)
+    if (!el.__adjyYukleniyor && !duzenBayraklari(state).logo) state.Duzen_Modu = 'QR_Logo';
+    syncDomInputsFromState();
+    rebuildAll();
+  });
+  document.getElementById('chk-logo-ters').addEventListener('change', (e) => {
+    state.Logo_Ters = e.target.checked;
+    rebuildAll();
+  });
 
   // Urun_Tipi Toggle
   document.querySelectorAll('#seg-urun-tipi .seg-btn').forEach((btn) => {
@@ -1289,6 +1569,9 @@ function initUiListeners() {
     state.Yazi_Boyut_Yuzde = 100;
     state.Yazi_Kaydir_X_mm = 0;
     state.Yazi_Kaydir_Y_mm = 0;
+    state.Logo_Olcek_Yuzde = 100;
+    state.Logo_Kaydir_X_mm = 0;
+    state.Logo_Kaydir_Y_mm = 0;
     syncDomInputsFromState();
     rebuildAll();
   });
@@ -1561,3 +1844,19 @@ syncDomInputsFromState();
 initUiListeners();
 rebuildAll();
 animate();
+
+// ADJY: 2B yerleşim düzenleyicisi (adjy.js → yerlesim2b) plakanın yüzünü buradan okur
+window.__ADJY_NFC = {
+  yerlesim: () => designLayoutPreview(state),
+  durum: state,
+  /** Yüzdeki (x, y) mm noktasının dünyadaki yeri [x, y, z] (adım iğneleri için) */
+  dunyaNoktasi: (x, y) => {
+    if (!parcaPlakaMesh || !latestBuild) return null;
+    parcaPlakaMesh.updateWorldMatrix(true, false);
+    const p = new THREE.Vector3(x, y, latestBuild.slicerPlan.totalHeightMm).applyMatrix4(parcaPlakaMesh.matrixWorld);
+    return [p.x, p.y, p.z];
+  },
+  /** Denetim için plaka ağı ve ölçüleri */
+  geometri: () => (latestBuild ? latestBuild.plaqueGeom : null),
+  meta: () => (latestBuild ? latestBuild.plaqueMeta : null)
+};

@@ -46,3 +46,26 @@ html[data-adjy-mod="musteri"] .adjy-adim-ic .ctrl-title-row {
 html[data-adjy-mod="musteri"] .adjy-adim-ic > .upload-card > .ctrl-title-row {
   display: none !important;
 }
+
+/* Hazır binalar sahneden "Hazır" adımına taşınır: sahnede tek satır
+   kalır, şerit adımın içinde iki sütunlu ızgaraya döner. */
+html[data-adjy-mod="musteri"] .panel-viewport:not(:has(.examples-showcase)) {
+  grid-template-rows: minmax(0, 1fr);
+}
+html[data-adjy-mod="musteri"] .adjy-adim-ic .examples-showcase {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+html[data-adjy-mod="musteri"] .adjy-adim-ic .examples-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+html[data-adjy-mod="musteri"] .adjy-adim-ic .example-card {
+  padding: 7px 8px;
+}
+html[data-adjy-mod="musteri"] .adjy-adim-ic .ex-meta strong {
+  font-size: 12px;
+}

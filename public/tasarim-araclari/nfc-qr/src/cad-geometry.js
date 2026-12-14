@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { G } from '../../_adjy/geo.js';
 
 /**
  * Watertight 2-Manifold Parametric CAD Geometry Engine (1 unit = 1.00 mm, Z-up)
@@ -338,7 +339,10 @@ function extractVectorGraphicsContourTree({
   iconType,
   iconPlacement,
   borderStyle,
-  layoutBlocks
+  layoutBlocks,
+  logoMask = null, // tuval: alfa 255 = kabartılacak; logoBox'a gerilir
+  footerIcon = null, // alt yazının solundaki simge (ör. NFC_Dalga)
+  inceCerceve = null // { yol: [Vector2], ic, kalin }: kenarı izleyen ince çizgi (mm)
 }) {
   const spanX = xGfxMax - xGfxMin;
   const spanY = yGfxMax - yGfxMin;
@@ -372,12 +376,39 @@ function extractVectorGraphicsContourTree({
     ctx.stroke();
   }
 
+  // 1b. İnce kenar çizgisi: gövdenin dış hattını içeriden izler (kemer, daire, altıgen…)
+  // Hat iki kez içeri aşındırılır (ic ve ic+kalin); aradaki şerit çizgi olur.
+  if (inceCerceve && inceCerceve.yol && inceCerceve.yol.length > 2) {
+    const asinmis = (icMm) => {
+      const c = document.createElement('canvas');
+      c.width = cw;
+      c.height = ch;
+      const x = c.getContext('2d');
+      x.beginPath();
+      inceCerceve.yol.forEach((p, i) => (i ? x.lineTo(mmToPxX(p.x), mmToPxY(p.y)) : x.moveTo(mmToPxX(p.x), mmToPxY(p.y))));
+      x.closePath();
+      x.fillStyle = '#ffffff';
+      x.fill();
+      x.globalCompositeOperation = 'destination-out';
+      x.lineJoin = 'round';
+      x.lineWidth = 2 * mmLenPx(icMm);
+      x.stroke();
+      return c;
+    };
+    const dis = asinmis(inceCerceve.ic);
+    const dx = dis.getContext('2d');
+    dx.globalCompositeOperation = 'destination-out';
+    dx.drawImage(asinmis(inceCerceve.ic + inceCerceve.kalin), 0, 0);
+    ctx.drawImage(dis, 0, 0);
+  }
+
   const fontCfg = FONT_CONFIGS[fontKey] || FONT_CONFIGS.Modern_Sans;
   const userScale = Math.max(0.60, Math.min(1.50, (Number(textScalePct) || 100) / 100));
 
-  const drawTextBlock = (rawStr, box, withInlineIcon) => {
+  const drawTextBlock = (rawStr, box, inlineIcon) => {
     const clean = (rawStr || '').trim();
-    const hasIconHere = withInlineIcon && iconType && iconType !== 'Yok';
+    const iconType = inlineIcon;
+    const hasIconHere = !!iconType && iconType !== 'Yok';
     if (!clean && !hasIconHere) return;
 
     const padPx = 4;
@@ -434,10 +465,34 @@ function extractVectorGraphicsContourTree({
   };
 
   if (layoutBlocks.hdrBox) {
-    drawTextBlock(headerText, layoutBlocks.hdrBox, iconPlacement === 'Baslik_Solu');
+    drawTextBlock(headerText, layoutBlocks.hdrBox, iconPlacement === 'Baslik_Solu' ? iconType : null);
   }
   if (layoutBlocks.ftrBox) {
-    drawTextBlock(footerText, layoutBlocks.ftrBox, false);
+    drawTextBlock(footerText, layoutBlocks.ftrBox, footerIcon);
+  }
+  // Beş yıldız sırası
+  if (layoutBlocks.starBox) {
+    const sb = layoutBlocks.starBox;
+    const x0 = mmToPxX(sb.xMin);
+    const x1 = mmToPxX(sb.xMax);
+    const y0 = mmToPxY(sb.yMax);
+    const y1 = mmToPxY(sb.yMin);
+    const s = Math.min((y1 - y0) * 0.95, (x1 - x0) / (5 + 4 * 0.45));
+    const ara = s * 0.45;
+    let cx = 0.5 * (x0 + x1) - 2 * (s + ara);
+    const cy = 0.5 * (y0 + y1) + s * 0.04;
+    ctx.fillStyle = '#ffffff';
+    for (let k = 0; k < 5; k++, cx += s + ara) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI * 0.5 + (i * Math.PI) / 5;
+        const r = i % 2 === 0 ? s * 0.5 : s * 0.24;
+        if (i === 0) ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+        else ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
   }
   if (layoutBlocks.iconBox && iconType && iconType !== 'Yok' && iconPlacement !== 'Baslik_Solu') {
     const ix0 = mmToPxX(layoutBlocks.iconBox.xMin);
@@ -450,6 +505,20 @@ function extractVectorGraphicsContourTree({
       0.5 * (ix0 + ix1),
       0.5 * (iy0 + iy1),
       Math.min(ix1 - ix0, iy1 - iy0) * 0.86
+    );
+  }
+
+  // Logo: eşiklenmiş maske yazılarla aynı alanda çizilir, aynı konturlama ile tek gövdeye girer
+  if (logoMask && layoutBlocks.logoBox) {
+    const lb = layoutBlocks.logoBox;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(
+      logoMask,
+      mmToPxX(lb.xMin),
+      mmToPxY(lb.yMax),
+      mmLenPx(lb.xMax - lb.xMin),
+      mmLenPx(lb.yMax - lb.yMin)
     );
   }
 
@@ -805,6 +874,54 @@ export function buildBaseShapeSilhouette(W, L, shapeType, cornerRadiusMm) {
       new THREE.Vector2(-hw, 0)
     ];
     return subdividePolygonEdges(raw, 4.0);
+  } else if (shapeType === 'Otel_Fob') {
+    // Uzun otel anahtarlığı: geniş yuvarlak alt, daralan yuvarlak üst
+    const rB = hw * 0.4;
+    const rT = hw * 0.8;
+    addArc(-hw + rB, -hl + rB, rB, rB, Math.PI, Math.PI * 1.5, 10, false);
+    addArc(hw - rB, -hl + rB, rB, rB, -Math.PI * 0.5, 0, 10, false);
+    addArc(0, hl - rT, rT, rT, 0, Math.PI, 28, false);
+    return subdividePolygonEdges(convexHull2D(pts), 4.5);
+  } else if (shapeType === 'Hap_Anahtarlik') {
+    // Hap (künye) — kaynak kc_tag: iki ucu tam yarım daire
+    const r = Math.min(hw, hl);
+    addArc(0, hl - r, r, r, 0, Math.PI, 28, false);
+    addArc(0, -hl + r, r, r, Math.PI, Math.PI * 2, 28, false);
+    return subdividePolygonEdges(dedupContour(pts), 4.0);
+  } else if (shapeType === 'Elmas_Fob') {
+    // Otel (motel) anahtarlığı — kaynak kc_hotel: sivri alt, en geniş yeri 0,54·boy, dar düz üst
+    const h = 2 * hl;
+    const raw = [
+      [0, 0], [hw * 0.88, h * 0.24], [hw, h * 0.54], [hw * 0.78, h * 0.82], [hw * 0.34, h],
+      [-hw * 0.34, h], [-hw * 0.78, h * 0.82], [-hw, h * 0.54], [-hw * 0.88, h * 0.24]
+    ].map(([x, y]) => new THREE.Vector2(x, y - hl));
+    return subdividePolygonEdges(roundPolygonCorners(raw, Math.min(hw, hl) * 0.34, 8), 4.0);
+  } else if (shapeType === 'Kalkan_Anahtarlik') {
+    // Sivri uçlu kalkan: düz üst, yuvarlak köşe, aşağıda tek uç
+    const r = Math.min(hw, hl) * 0.16;
+    addArc(hw - r, hl - r, r, r, 0, Math.PI * 0.5, 6, false);
+    addArc(-hw + r, hl - r, r, r, Math.PI * 0.5, Math.PI, 6, false);
+    for (const s of [-1, 1]) {
+      for (let i = 0; i <= 14; i++) {
+        const t = i / 14;
+        const u = 1 - t;
+        // (s·hw, 0) → kontrol (s·hw, -0.62·hl) → (0, -hl)
+        pts.push(new THREE.Vector2(s * hw * (u * u + 2 * u * t), -hl * (2 * u * t * 0.62 + t * t)));
+      }
+    }
+    return subdividePolygonEdges(convexHull2D(pts), 4.0);
+  } else if (shapeType === 'Altigen_Anahtarlik') {
+    // Dik altıgen: sivri üst ve alt, köşeler yuvarlatılmış
+    const ax = hw * 0.92;
+    const raw = [
+      new THREE.Vector2(0, -hl),
+      new THREE.Vector2(ax, -hl * 0.5),
+      new THREE.Vector2(ax, hl * 0.5),
+      new THREE.Vector2(0, hl),
+      new THREE.Vector2(-ax, hl * 0.5),
+      new THREE.Vector2(-ax, -hl * 0.5)
+    ];
+    return subdividePolygonEdges(roundPolygonCorners(raw, Math.min(hw, hl) * 0.14), 4.0);
   } else if (shapeType === 'Kemer_Stand') {
     const rBot = Math.min(5.0, hw * 0.16);
     const ySpring = hl * 0.18;
@@ -837,6 +954,243 @@ export function buildBaseShapeSilhouette(W, L, shapeType, cornerRadiusMm) {
   }
 
   return dedupContour(pts);
+}
+
+/** Dışbükey zarf (Andrew), CCW */
+function convexHull2D(input) {
+  const p = input.map((v) => new THREE.Vector2(v.x, v.y)).sort((a, b) => a.x - b.x || a.y - b.y);
+  if (p.length < 3) return p;
+  const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const lower = [];
+  for (const q of p) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 1e-9) lower.pop();
+    lower.push(q);
+  }
+  const upper = [];
+  for (let i = p.length - 1; i >= 0; i--) {
+    const q = p[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 1e-9) upper.pop();
+    upper.push(q);
+  }
+  lower.pop();
+  upper.pop();
+  return lower.concat(upper);
+}
+
+/** CCW çokgenin köşelerini r kadar ikinci derece eğriyle yuvarlar */
+function roundPolygonCorners(raw, r, steps = 6) {
+  const out = [];
+  const n = raw.length;
+  for (let i = 0; i < n; i++) {
+    const P = raw[(i - 1 + n) % n];
+    const V = raw[i];
+    const N = raw[(i + 1) % n];
+    const dP = P.clone().sub(V);
+    const dN = N.clone().sub(V);
+    const rr = Math.min(r, dP.length() * 0.45, dN.length() * 0.45);
+    const A = V.clone().add(dP.normalize().multiplyScalar(rr));
+    const B = V.clone().add(dN.normalize().multiplyScalar(rr));
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const u = 1 - t;
+      out.push(new THREE.Vector2(
+        u * u * A.x + 2 * u * t * V.x + t * t * B.x,
+        u * u * A.y + 2 * u * t * V.y + t * t * B.y
+      ));
+    }
+  }
+  return dedupContour(out);
+}
+
+/** Düzen modu: hangi öğeler var */
+export function duzenBayraklari(params) {
+  const m = params.Duzen_Modu || 'QR_Yazi';
+  return {
+    mod: m,
+    qr: m === 'QR_Yazi' || m === 'QR_Logo',
+    logo: m === 'QR_Logo' || m === 'Logo' || m === 'Logo_Yazi',
+    yazi: m === 'QR_Yazi' || m === 'Logo_Yazi'
+  };
+}
+
+/** Plakanın anma ölçüsü (mm). Otel anahtarlığı en-boy seçiminden bağımsız uzun durur. */
+export function plakaOlculeri(params) {
+  const baseDim = Math.max(60, Math.min(120, Number(params.Taban_En_Boy_mm) || 85));
+  if ((params.Govde_Sekli || '') === 'Hap_Anahtarlik') {
+    // kc_tag: 40 × 74
+    const d = Math.max(70, baseDim);
+    return { W: +(d * 0.54).toFixed(1), L: +d.toFixed(1) };
+  }
+  if ((params.Govde_Sekli || '') === 'Elmas_Fob') {
+    // kc_hotel: 48 × 88
+    const d = Math.max(80, baseDim);
+    return { W: +(d * 0.545).toFixed(1), L: +d.toFixed(1) };
+  }
+  if ((params.Govde_Sekli || '') === 'Otel_Fob') {
+    // 80 mm altında QR'a (0,8 mm modül) yer kalmıyor
+    const d = Math.max(80, baseDim);
+    return { W: +(d * 0.58).toFixed(1), L: +(d * 1.04).toFixed(1) };
+  }
+  const aspectMode = params.En_Boy_Orani || '1:1';
+  let W = baseDim;
+  let L = baseDim;
+  if (aspectMode === '3:4') L = Math.min(136, +(baseDim * 1.24).toFixed(1));
+  else if (aspectMode === '4:3') W = Math.min(136, +(baseDim * 1.24).toFixed(1));
+  return { W, L };
+}
+
+/**
+ * Taban bloklu stand (kaynak: yeni/js/configurator3d.js buildSlottedBaseGeometry +
+ * buildPrintableSlabsGeometry). Plakanın altında bir dil (zıvana) var; dil bloğun
+ * eğik yarığına girer, plaka omzuyla bloğun üstüne oturur. Ölçüler oradan:
+ * dil eni min(0,52·W, 52), dil boyu 8, yarık derinliği 9, yanlarda 0,25 boşluk,
+ * blok eni W+8 (daire 0,8·W + yaka), derinliği 56, yüksekliği 14, eğim 70°.
+ */
+export const BLOK = { dilBoy: 8, yarikDerin: 9, bosluk: 0.25, derin: 56, H: 14, yakaH: 5, egimDer: 70 };
+export function standBlokMu(params) {
+  return params.Urun_Tipi === 'Angled_Stand' && params.Stand_Tipi === 'Taban_Blok';
+}
+function dilEni(W) {
+  return +Math.min(W * 0.52, 52).toFixed(2);
+}
+
+/** Gövdenin x'teki alt kenarı (dışbükey hat): en alttaki kesişim */
+function altKenarY(poly, fx) {
+  let yb = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % poly.length];
+    if ((a.x <= fx && b.x >= fx) || (b.x <= fx && a.x >= fx)) {
+      const dx = b.x - a.x;
+      const t = Math.abs(dx) > 1e-9 ? (fx - a.x) / dx : 0.5;
+      yb = Math.min(yb, a.y + t * (b.y - a.y));
+    }
+  }
+  return yb;
+}
+
+/** Dilin omuz çizgisi: dil kenarlarında gövdenin alt kenarı (düz altta en alt nokta) */
+function dilOmzu(silhouette, W) {
+  const yari = dilEni(W) * 0.5;
+  return Math.max(altKenarY(silhouette, -yari), altKenarY(silhouette, yari));
+}
+
+/** Çokgen ∪ dikdörtgen (manifold-3d CrossSection); dış hat CCW döner */
+function dilEkle(poly, W) {
+  const yari = dilEni(W) * 0.5;
+  const yOmuz = dilOmzu(poly, W);
+  const dil = [[-yari, yOmuz - BLOK.dilBoy], [yari, yOmuz - BLOK.dilBoy], [yari, yOmuz + 3], [-yari, yOmuz + 3]];
+  const cs = G.kesit([poly.map((p) => [p.x, p.y])]).add(G.kesit([dil]));
+  const parcalar = cs.toPolygons();
+  cs.delete && cs.delete();
+  let enIyi = null;
+  for (const pl of parcalar) {
+    const pts = pl.map(([x, y]) => new THREE.Vector2(+x.toFixed(4), +y.toFixed(4)));
+    const alan = signedArea2D(pts);
+    if (!enIyi || Math.abs(alan) > Math.abs(enIyi.alan)) enIyi = { pts, alan };
+  }
+  const pts = enIyi.alan < 0 ? enIyi.pts.reverse() : enIyi.pts;
+  return { pts: subdividePolygonEdges(dedupContour(pts), 5.0), yOmuz };
+}
+
+// Anahtarlıkta deliğin gövdenin içinde durduğu biçimler (kaynak: kc_tag, kc_hotel): kulakçık yok
+const IC_DELIK = { Hap_Anahtarlik: { ust: 6.8, r: 2.75 }, Elmas_Fob: { ust: 8.2, r: 2.75 } };
+
+/** Dış kontur + anahtarlık kulakçığı (birleşik) ve delik */
+function outerLoopWithLug(params, baseSilhouetteCCW, L) {
+  const isKeychainProduct = params.Urun_Tipi === 'Keychain';
+  const lugMode = params.Halka_Konumu || (isKeychainProduct ? 'Ust_Orta' : 'Yok');
+  const wantKeyhole = isKeychainProduct ? (lugMode !== 'Yok') : (lugMode !== 'Yok' && lugMode !== 'Otomatik');
+
+  let outerLoopCCW = baseSilhouetteCCW;
+  const keyholeLoopCCW = [];
+  let keyholeCenter = null;
+  const holeR = 2.6;
+
+  const ic = isKeychainProduct && wantKeyhole ? IC_DELIK[params.Govde_Sekli] : null;
+  if (ic) {
+    let maxY = -Infinity;
+    for (const p of baseSilhouetteCCW) maxY = Math.max(maxY, p.y);
+    keyholeCenter = new THREE.Vector2(0, +(maxY - ic.ust).toFixed(3));
+    for (let s = 0; s < 32; s++) {
+      const ang = (s / 32) * Math.PI * 2;
+      keyholeLoopCCW.push(new THREE.Vector2(keyholeCenter.x + Math.cos(ang) * ic.r, keyholeCenter.y + Math.sin(ang) * ic.r));
+    }
+  } else if (wantKeyhole) {
+    let rayAng = Math.PI * 0.5;
+    if (lugMode === 'Sol_Ust') rayAng = Math.PI * 0.75;
+    else if (lugMode === 'Sag_Ust') rayAng = Math.PI * 0.25;
+
+    const rDirX = Math.cos(rayAng);
+    const rDirY = Math.sin(rayAng);
+    let bestProj = -Infinity;
+    for (const p of baseSilhouetteCCW) bestProj = Math.max(bestProj, p.x * rDirX + p.y * rDirY);
+    // Düz kenarda (kare üstü) eşit uzaklıktaki noktaların ortası: kulakçık ortada durur
+    let sx = 0;
+    let sy = 0;
+    let sn = 0;
+    for (const p of baseSilhouetteCCW) {
+      if (p.x * rDirX + p.y * rDirY >= bestProj - 0.05) {
+        sx += p.x;
+        sy += p.y;
+        sn++;
+      }
+    }
+    const anchorPt = sn ? new THREE.Vector2(sx / sn, sy / sn) : new THREE.Vector2(0, L * 0.5);
+    keyholeCenter = new THREE.Vector2(
+      +(anchorPt.x + rDirX * 3.0).toFixed(3),
+      +(anchorPt.y + rDirY * 3.0).toFixed(3)
+    );
+    outerLoopCCW = unionPolygonWithCircularLug(baseSilhouetteCCW, keyholeCenter, 7.2);
+
+    const holeSegs = 24;
+    for (let s = 0; s < holeSegs; s++) {
+      const ang = (s / holeSegs) * Math.PI * 2;
+      keyholeLoopCCW.push(
+        new THREE.Vector2(keyholeCenter.x + Math.cos(ang) * holeR, keyholeCenter.y + Math.sin(ang) * holeR)
+      );
+    }
+  }
+  // Aynı doğru üstündeki ara noktalar atılır: earcut kapakta onları ya atlıyor ya sıfır alanlı
+  // üçgene koyuyor, yan duvar ise her parçayı kullanıyordu → açık kenar (altıgen, kalkan).
+  // Bloklu stand: alttaki dil gövdeyle birleşir
+  let yOmuz = null;
+  if (standBlokMu(params)) {
+    let minX = Infinity, maxX = -Infinity;
+    for (const p of baseSilhouetteCCW) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); }
+    const d = dilEkle(outerLoopCCW, maxX - minX);
+    outerLoopCCW = d.pts;
+    yOmuz = d.yOmuz;
+  }
+  // İç deliğin altı: yazı/QR alanı bunun altında kalır
+  const yuzUstSiniri = ic ? keyholeCenter.y - ic.r - 1.4 : Infinity;
+  return { outerLoopCCW: dropCollinearPoints(outerLoopCCW), keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, yuzUstSiniri };
+}
+
+function dropCollinearPoints(pts) {
+  let out = pts.slice();
+  for (let gecis = 0; gecis < 2; gecis++) {
+    const yeni = [];
+    const n = out.length;
+    for (let i = 0; i < n; i++) {
+      const a = out[(i - 1 + n) % n];
+      const b = out[i];
+      const c = out[(i + 1) % n];
+      const abx = b.x - a.x;
+      const aby = b.y - a.y;
+      const bcx = c.x - b.x;
+      const bcy = c.y - b.y;
+      const la = Math.hypot(abx, aby);
+      const lb = Math.hypot(bcx, bcy);
+      const cross = abx * bcy - aby * bcx;
+      const dot = abx * bcx + aby * bcy;
+      if (la > 1e-9 && lb > 1e-9 && Math.abs(cross) < 1e-6 * la * lb && dot > 0) continue;
+      yeni.push(b);
+    }
+    if (yeni.length === out.length || yeni.length < 3) break;
+    out = yeni;
+  }
+  return out;
 }
 
 function dedupContour(pts) {
@@ -934,7 +1288,40 @@ function minClearanceInsidePolygon(px, py, poly) {
   return minDist;
 }
 
-function fitInscribedCanvasHalfDims(basePoly, initWx, initLy, minWallMm) {
+// Daralan / sivri biçimler: en ve boy ayrı ayrı küçülür (tek oranla küçülünce QR'a yer kalmıyor).
+// Biçimler dışbükey; köşeler içerideyse dikdörtgenin tamamı içeride.
+const SERBEST_YUZ = new Set(['Otel_Fob', 'Kalkan_Anahtarlik', 'Altigen_Anahtarlik', 'Hap_Anahtarlik', 'Elmas_Fob']);
+
+function fitInscribedCanvasHalfDims(basePoly, initWx, initLy, minWallMm, serbest = false, lyUst = Infinity) {
+  initLy = Math.min(initLy, lyUst);
+  if (serbest) {
+    const gecer = (wx, ly) => {
+      for (const [px, py] of [[-wx, -ly], [wx, -ly], [wx, ly], [-wx, ly], [0, ly], [0, -ly], [wx, 0], [-wx, 0]]) {
+        if (minClearanceInsidePolygon(px, py, basePoly) < minWallMm) return false;
+      }
+      return true;
+    };
+    const oran0 = initLy / initWx;
+    let enIyi = null;
+    for (let kx = 1; kx >= 0.3; kx -= 0.02) {
+      const wx = initWx * kx;
+      // Bu genişlikte sığan en uzun boy (ikiye bölme), en-boy anma oranının ±%35'i içinde
+      let lo = Math.max(7, wx * oran0 * 0.65);
+      let hi = Math.min(initLy, wx * oran0 * 1.35);
+      if (lo > hi || !gecer(wx, lo)) continue;
+      for (let it = 0; it < 18; it++) {
+        const mid = 0.5 * (lo + hi);
+        if (gecer(wx, mid)) lo = mid;
+        else hi = mid;
+      }
+      // QR ve logo için kısa kenar önemli: alan × kısa kenar
+      const puan = wx * lo * Math.min(wx, lo);
+      if (!enIyi || puan > enIyi.puan) enIyi = { wx, ly: lo, puan };
+    }
+    if (enIyi) {
+      return { Wx: +enIyi.wx.toFixed(3), Ly: +enIyi.ly.toFixed(3) };
+    }
+  }
   let wx = initWx;
   let ly = initLy;
   for (let iter = 0; iter < 40; iter++) {
@@ -1026,11 +1413,17 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
   const availW = cXMax - cXMin;
   const availH = cYMax - cYMin;
 
-  const hasHdr = (params.Ust_Baslik_Metni || '').trim().length > 0;
-  const hasFtr = (params.Alt_Metin || '').trim().length > 0;
-  const hasIcon = params.Sembol_Ikon && params.Sembol_Ikon !== 'Yok';
+  const duzen = duzenBayraklari(params);
+  const hasHdr = duzen.yazi && (params.Ust_Baslik_Metni || '').trim().length > 0;
+  const hasFtr = duzen.yazi && (params.Alt_Metin || '').trim().length > 0;
+  // Logo olan düzenlerde simgenin yerini logo alır
+  const hasIcon = !duzen.logo && params.Sembol_Ikon && params.Sembol_Ikon !== 'Yok';
   const iconPlace = params.Ikon_Konumu || 'Baslik_Solu';
   const layout = params.Yerlesim_Duzeni || 'Ust_Baslik_Alt_QR';
+
+  // Telefonun okuyabilmesi için QR modülü en az 0,8 mm
+  const qrMinMm = Math.max(18.5, (Number(params.QR_Modul_Sayisi) || 25) * 0.8);
+  const qrUstMm = Math.min(availW, availH) - 2 * (1.5 + 0.8);
 
   const qrScale = Math.max(0.50, Math.min(1.02, (Number(params.QR_Olcek_Yuzde) || 85) / 100));
   const txtScaleBand = Math.max(0.82, Math.min(1.26, (Number(params.Yazi_Boyut_Yuzde) || 100) / 100));
@@ -1045,11 +1438,58 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
   let hdrBox = null;
   let ftrBox = null;
   let iconBox = null;
+  let logoRegion = null;
+  let starBox = null;
+  const isSplit = layout === 'Sol_QR_Sag_Metin' || layout === 'Sag_QR_Sol_Metin';
+  const qrBoyu = (base) => Math.min(qrUstMm, Math.max(qrMinMm, Math.min(availW * 0.90, availH * 0.90, base * qrScale)));
 
-  if (layout === 'Sol_QR_Sag_Metin' || layout === 'Sag_QR_Sol_Metin') {
+  if (!duzen.qr) {
+    // Yalnız logo / logo + yazı: yazı altta, logo kalan üst alanda
+    if (duzen.yazi) {
+      const hdrH = hasHdr ? Math.min(15.0, Math.max(8.0, availH * 0.20 * txtScaleBand)) : 0;
+      const ftrH = hasFtr ? Math.min(12.0, Math.max(7.0, availH * 0.15 * txtScaleBand)) : 0;
+      let y = cYMin;
+      if (ftrH > 0) {
+        ftrBox = { xMin: cXMin, xMax: cXMax, yMin: y, yMax: y + ftrH };
+        y += ftrH + 1.6;
+      }
+      if (hdrH > 0) {
+        hdrBox = { xMin: cXMin, xMax: cXMax, yMin: y, yMax: y + hdrH };
+        y += hdrH + 2.0;
+      }
+      logoRegion = { xMin: cXMin, xMax: cXMax, yMin: y, yMax: cYMax };
+    } else {
+      logoRegion = { xMin: cXMin, xMax: cXMax, yMin: cYMin, yMax: cYMax };
+    }
+  } else if (duzen.logo) {
+    // QR + logo: yan yana düzende logo yazının yerinde; dikeyde logo QR'ın üstünde (ya da altında)
+    // Yüz yatıksa (geniş, alçak) logo QR'ın yanına geçer; üstte sığmazdı
+    if (isSplit || availW >= availH * 1.25) {
+      const isLeft = layout !== 'Sag_QR_Sol_Metin';
+      baseQrSize = Math.min(availH * 0.86, availW * 0.50);
+      const qrSize = qrBoyu(baseQrSize);
+      qrCx = isLeft ? (cXMin + qrSize * 0.54) : (cXMax - qrSize * 0.54);
+      qrCy = 0;
+      logoRegion = isLeft
+        ? { xMin: qrCx + qrSize * 0.5 + 2.8, xMax: cXMax, yMin: cYMin, yMax: cYMax }
+        : { xMin: cXMin, xMax: qrCx - qrSize * 0.5 - 2.8, yMin: cYMin, yMax: cYMax };
+    } else {
+      const logoH = Math.min(40.0, Math.max(10.0, availH * 0.36));
+      // %85 ölçekte QR logonun altında kalan alanı doldurur
+      baseQrSize = Math.min(availW * 0.92, availH - logoH - 2.4) / 0.85;
+      const qrS = qrBoyu(baseQrSize);
+      if (layout === 'Ust_QR_Alt_Baslik') {
+        qrCy = cYMax - qrS * 0.5 - 1.0;
+        logoRegion = { xMin: cXMin, xMax: cXMax, yMin: cYMin, yMax: qrCy - qrS * 0.5 - 2.4 };
+      } else {
+        qrCy = cYMin + qrS * 0.5 + 1.0;
+        logoRegion = { xMin: cXMin, xMax: cXMax, yMin: qrCy + qrS * 0.5 + 2.4, yMax: cYMax };
+      }
+    }
+  } else if (isSplit) {
     const isLeft = layout === 'Sol_QR_Sag_Metin';
     baseQrSize = Math.min(availH * 0.86, availW * 0.50);
-    const qrSize = Math.max(19, Math.min(availW * 0.68, availH * 0.90, baseQrSize * qrScale));
+    const qrSize = Math.min(qrUstMm, Math.max(19, qrMinMm, Math.min(availW * 0.68, availH * 0.90, baseQrSize * qrScale)));
     qrCx = isLeft ? (cXMin + qrSize * 0.54) : (cXMax - qrSize * 0.54);
     qrCy = 0;
 
@@ -1079,12 +1519,16 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
     const topIconH = (hasIcon && iconPlace === 'Ust_Merkez')
       ? Math.min(11.0, availH * 0.17)
       : 0;
-    const gaps = (hdrH > 0 ? 2.0 : 0) + (ftrH > 0 ? 2.0 : 0) + (topIconH > 0 ? 1.6 : 0);
+    // Beş yıldız sırası: başlığın altında (yorum standı)
+    const starH = (params.Yildiz_Sirasi === 'Var' && layout !== 'Ust_QR_Alt_Baslik')
+      ? Math.min(6.5, Math.max(4.2, availH * 0.07))
+      : 0;
+    const gaps = (hdrH > 0 ? 2.0 : 0) + (ftrH > 0 ? 2.0 : 0) + (topIconH > 0 ? 1.6 : 0) + (starH > 0 ? 1.4 : 0);
 
-    baseQrSize = Math.min(availW * 0.92, availH - hdrH - ftrH - topIconH - gaps);
+    baseQrSize = Math.min(availW * 0.92, availH - hdrH - ftrH - topIconH - starH - gaps);
 
     if (layout === 'Ust_QR_Alt_Baslik') {
-      const qrS = Math.max(19, Math.min(availW * 0.92, availH * 0.88, baseQrSize * qrScale));
+      const qrS = Math.min(qrUstMm, Math.max(19, qrMinMm, Math.min(availW * 0.92, availH * 0.88, baseQrSize * qrScale)));
       qrCy = cYMax - topIconH - (topIconH > 0 ? 1.6 : 0) - qrS * 0.5 - 1.0;
       if (topIconH > 0) {
         iconBox = { xMin: cXMin, xMax: cXMax, yMin: cYMax - topIconH, yMax: cYMax };
@@ -1106,6 +1550,10 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
         hdrBox = { xMin: cXMin, xMax: cXMax, yMin: cursorTop - hdrH, yMax: cursorTop };
         cursorTop -= hdrH + 2.0;
       }
+      if (starH > 0) {
+        starBox = { xMin: cXMin, xMax: cXMax, yMin: cursorTop - starH, yMax: cursorTop };
+        cursorTop -= starH + 1.4;
+      }
       const cursorBot = ftrH > 0 ? (cYMin + ftrH + 2.0) : cYMin;
       qrCy = 0.5 * (cursorTop + cursorBot);
       if (ftrH > 0) {
@@ -1114,7 +1562,7 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
     }
   }
 
-  const qrSizeMm = +Math.max(18.5, Math.min(availW * 0.90, availH * 0.90, baseQrSize * qrScale)).toFixed(3);
+  const qrSizeMm = duzen.qr ? +qrBoyu(baseQrSize).toFixed(3) : 0;
   const halfQr = qrSizeMm * 0.5;
   // Leave at least 1.5mm margin inside [cXMin, cXMax] x [cYMin, cYMax] so qrCollarCCW fits strictly inside Root
   const qrClampPad = 1.5;
@@ -1135,7 +1583,33 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
     iconBox = { xMin: cXMax - s, xMax: cXMax, yMin: cYMin, yMax: cYMin + s };
   }
 
+  // Logo: bölgeye en-boy oranıyla sığar, ölçek ve kaydırma uygulanır, yüzün güvenli alanında kalır
+  let logoBox = null;
+  if (duzen.logo && logoRegion) {
+    const asp = Math.max(0.2, Math.min(5, Number(params.Logo_Oran) || 1));
+    const lScale = Math.max(0.3, Math.min(1.8, (Number(params.Logo_Olcek_Yuzde) || 100) / 100));
+    const rw = Math.max(4, logoRegion.xMax - logoRegion.xMin);
+    const rh = Math.max(4, logoRegion.yMax - logoRegion.yMin);
+    let lw = Math.min(rw, rh * asp) * 0.9 * lScale;
+    let lh = lw / asp;
+    const k = Math.min(1, (availW - 1) / lw, (availH - 1) / lh);
+    lw *= k;
+    lh *= k;
+    let lcx = 0.5 * (logoRegion.xMin + logoRegion.xMax) + (Number(params.Logo_Kaydir_X_mm) || 0);
+    let lcy = 0.5 * (logoRegion.yMin + logoRegion.yMax) + (Number(params.Logo_Kaydir_Y_mm) || 0);
+    lcx = Math.max(cXMin + lw / 2, Math.min(cXMax - lw / 2, lcx));
+    lcy = Math.max(cYMin + lh / 2, Math.min(cYMax - lh / 2, lcy));
+    logoBox = {
+      xMin: +(lcx - lw / 2).toFixed(3),
+      xMax: +(lcx + lw / 2).toFixed(3),
+      yMin: +(lcy - lh / 2).toFixed(3),
+      yMax: +(lcy + lh / 2).toFixed(3)
+    };
+  }
+
   return {
+    qrYok: !duzen.qr,
+    logoBox,
     cXMin: +cXMin.toFixed(3),
     cXMax: +cXMax.toFixed(3),
     cYMin: +cYMin.toFixed(3),
@@ -1147,28 +1621,56 @@ function computeDesignLayoutBoxes(params, Wx, Ly) {
     yQrMax: +(qrCy + halfQr).toFixed(3),
     hdrBox: shiftBox(hdrBox),
     ftrBox: shiftBox(ftrBox),
-    iconBox: shiftBox(iconBox)
+    iconBox: shiftBox(iconBox),
+    starBox: shiftBox(starBox)
+  };
+}
+
+/**
+ * ADJY: 2B yerleşim düzenleyicisi için plakanın yüzü ve öğe kutuları (mm,
+ * merkez 0, y yukarı). buildPlaqueManifoldGeometry ile aynı hesap; geometri kurmaz.
+ */
+export function designLayoutPreview(params) {
+  const { W, L } = plakaOlculeri(params);
+  const shapeType = params.Govde_Sekli || 'Yuvarlatilmis_Kare';
+  const cornerR = Math.max(1.5, Math.min(26, Number(params.Kose_Radyus_mm) || 6.5));
+  const silhouette = buildBaseShapeSilhouette(W, L, shapeType, cornerR);
+  const { outerLoopCCW, yuzUstSiniri } = outerLoopWithLug(params, silhouette, L);
+  const targetBezel = Math.max(2.6, Math.min(W, L) * 0.042);
+  const { Wx, Ly } = fitInscribedCanvasHalfDims(silhouette, W * 0.5 - targetBezel, L * 0.5 - targetBezel, 2.2, SERBEST_YUZ.has(shapeType), yuzUstSiniri);
+  const boxes = computeDesignLayoutBoxes(params, Wx, Ly);
+  // Yüz merkezde (0,0); kulakçık taşarsa yüz kutusu her iki yana simetrik büyür
+  let ax = W * 0.5;
+  let ay = L * 0.5;
+  for (const p of outerLoopCCW) {
+    ax = Math.max(ax, Math.abs(p.x));
+    ay = Math.max(ay, Math.abs(p.y));
+  }
+  return {
+    w: +(2 * ax).toFixed(2),
+    h: +(2 * ay).toFixed(2),
+    kontur: outerLoopCCW.map((p) => [+p.x.toFixed(2), +p.y.toFixed(2)]),
+    guvenli: { w: 2 * Wx, h: 2 * Ly },
+    kutular: boxes,
+    duzen: duzenBayraklari(params).mod,
   };
 }
 
 /**
  * Builds the NFC-Embedded & Smooth-Vector 3D-Embossed QR Plaque Geometry (100% Watertight 2-Manifold).
  */
-export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
-  const baseDim = Math.max(60, Math.min(120, Number(params.Taban_En_Boy_mm) || 85));
-  const aspectMode = params.En_Boy_Orani || '1:1';
-  let W = baseDim;
-  let L = baseDim;
-  if (aspectMode === '3:4') {
-    L = Math.min(136, +(baseDim * 1.24).toFixed(1));
-  } else if (aspectMode === '4:3') {
-    W = Math.min(136, +(baseDim * 1.24).toFixed(1));
-  }
+export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan, ekler = {}) {
+  const { W, L } = plakaOlculeri(params);
+  const duzen = duzenBayraklari(params);
+  // ekler.logoMaske: { canvas, oran } (alfa = kabartma)
+  const logoMaske = duzen.logo && ekler.logoMaske ? ekler.logoMaske.canvas || null : null;
 
   const shapeType = params.Govde_Sekli || 'Yuvarlatilmis_Kare';
   const cornerR = Math.max(1.5, Math.min(26, Number(params.Kose_Radyus_mm) || 6.5));
   const borderStyle = params.Cerceve_Stili || 'Kabartma_Cerceve';
   const isRaisedBezel = borderStyle === 'Kabartma_Cerceve';
+  // İnce kenar çizgisi: zemin yüzün tamamını kaplar (iç dikdörtgen + kenar şeridi ayrımı yok)
+  const tamYuz = borderStyle === 'Ince_Cerceve';
 
   const zBase = slicerPlan.actualBaseMm;
   const zTop = slicerPlan.totalHeightMm;
@@ -1177,46 +1679,8 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
 
   // 1. Base outer silhouette + optional Keychain Lug union
   const baseSilhouetteCCW = buildBaseShapeSilhouette(W, L, shapeType, cornerR);
-
-  const isKeychainProduct = params.Urun_Tipi === 'Keychain';
-  const lugMode = params.Halka_Konumu || (isKeychainProduct ? 'Ust_Orta' : 'Yok');
-  const wantKeyhole = isKeychainProduct ? (lugMode !== 'Yok') : (lugMode !== 'Yok' && lugMode !== 'Otomatik');
-
-  let outerLoopCCW = baseSilhouetteCCW;
-  const keyholeLoopCCW = [];
-  let keyholeCenter = null;
-  const holeR = 2.6;
-
-  if (wantKeyhole) {
-    let rayAng = Math.PI * 0.5;
-    if (lugMode === 'Sol_Ust') rayAng = Math.PI * 0.75;
-    else if (lugMode === 'Sag_Ust') rayAng = Math.PI * 0.25;
-
-    const rDirX = Math.cos(rayAng);
-    const rDirY = Math.sin(rayAng);
-    let bestProj = -Infinity;
-    let anchorPt = new THREE.Vector2(0, L * 0.5);
-    for (const p of baseSilhouetteCCW) {
-      const proj = p.x * rDirX + p.y * rDirY;
-      if (proj > bestProj) {
-        bestProj = proj;
-        anchorPt = p;
-      }
-    }
-    keyholeCenter = new THREE.Vector2(
-      +(anchorPt.x + rDirX * 3.0).toFixed(3),
-      +(anchorPt.y + rDirY * 3.0).toFixed(3)
-    );
-    outerLoopCCW = unionPolygonWithCircularLug(baseSilhouetteCCW, keyholeCenter, 7.2);
-
-    const holeSegs = 24;
-    for (let s = 0; s < holeSegs; s++) {
-      const ang = (s / holeSegs) * Math.PI * 2;
-      keyholeLoopCCW.push(
-        new THREE.Vector2(keyholeCenter.x + Math.cos(ang) * holeR, keyholeCenter.y + Math.sin(ang) * holeR)
-      );
-    }
-  }
+  const { outerLoopCCW, keyholeLoopCCW, keyholeCenter, wantKeyhole, lugMode, yOmuz, yuzUstSiniri } =
+    outerLoopWithLug(params, baseSilhouetteCCW, L);
 
   // 2. Fit safe inscribed interior canvas Root = [-Wx, +Wx] x [-Ly, +Ly] (4 vertices!)
   const targetBezel = Math.max(2.6, Math.min(W, L) * 0.042);
@@ -1224,7 +1688,9 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
     baseSilhouetteCCW,
     W * 0.5 - targetBezel,
     L * 0.5 - targetBezel,
-    2.2
+    2.2,
+    SERBEST_YUZ.has(shapeType),
+    yuzUstSiniri
   );
 
   // 3. Layout boxes + Exact QR Subgrid + Smooth Vector Typography/Icons Contour Tree
@@ -1234,6 +1700,10 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
   // Build QR subgrid padded by a 0.35mm quiet border ring at z = zBase, surrounded by 0.40mm 4-vertex collar
   const qrBorderPad = 0.35;
   const qrCollarPad = 0.40;
+  // Yalnız logo düzenlerinde QR yok: ızgara, yaka ve QR boşluğu kurulmaz
+  let qrCompressed = null;
+  let qrCollarCCW = null;
+  if (duzen.qr) {
   const qGridXMin = +(xQrMin - qrBorderPad).toFixed(4);
   const qGridXMax = +(xQrMax + qrBorderPad).toFixed(4);
   const qGridYMin = +(yQrMin - qrBorderPad).toFixed(4);
@@ -1260,49 +1730,75 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
       rawQrRaised[(j + 1) * Mq0 + (i + 1)] = qrSub.raised[j * qrSub.subCols + i];
     }
   }
-  const qrCompressed = compressRectilinearGrid(rawQrXs, rawQrYs, rawQrRaised);
+  qrCompressed = compressRectilinearGrid(rawQrXs, rawQrYs, rawQrRaised);
 
-  const qrCollarBL = new THREE.Vector2(+(qGridXMin - qrCollarPad).toFixed(4), +(qGridYMin - qrCollarPad).toFixed(4));
-  const qrCollarBR = new THREE.Vector2(+(qGridXMax + qrCollarPad).toFixed(4), +(qGridYMin - qrCollarPad).toFixed(4));
-  const qrCollarTR = new THREE.Vector2(+(qGridXMax + qrCollarPad).toFixed(4), +(qGridYMax + qrCollarPad).toFixed(4));
-  const qrCollarTL = new THREE.Vector2(+(qGridXMin - qrCollarPad).toFixed(4), +(qGridYMax + qrCollarPad).toFixed(4));
-  const qrCollarCCW = [qrCollarBL, qrCollarBR, qrCollarTR, qrCollarTL];
+  qrCollarCCW = [
+    new THREE.Vector2(+(qGridXMin - qrCollarPad).toFixed(4), +(qGridYMin - qrCollarPad).toFixed(4)),
+    new THREE.Vector2(+(qGridXMax + qrCollarPad).toFixed(4), +(qGridYMin - qrCollarPad).toFixed(4)),
+    new THREE.Vector2(+(qGridXMax + qrCollarPad).toFixed(4), +(qGridYMax + qrCollarPad).toFixed(4)),
+    new THREE.Vector2(+(qGridXMin - qrCollarPad).toFixed(4), +(qGridYMax + qrCollarPad).toFixed(4))
+  ];
+  }
+  const [qrCollarBL, qrCollarBR, qrCollarTR, qrCollarTL] = qrCollarCCW || [];
 
-  // Extract Smooth Vector Contours for Typography, Icons & Optional Pinstripe Frame
+  // Extract Smooth Vector Contours for Typography, Icons, Logo & Optional Pinstripe Frame
   const qzProtect = Math.max(1.3, (qrSizeMm / qrData.size) * 1.4, qrBorderPad + qrCollarPad + 0.45);
+  const headerText = duzen.yazi ? params.Ust_Baslik_Metni : '';
+  const footerText = duzen.yazi ? params.Alt_Metin : '';
+  const iconType = duzen.logo ? 'Yok' : (params.Sembol_Ikon || 'Yok');
   const hasAnyGraphics =
-    ((params.Ust_Baslik_Metni || '').trim().length > 0) ||
-    ((params.Alt_Metin || '').trim().length > 0) ||
-    (params.Sembol_Ikon && params.Sembol_Ikon !== 'Yok') ||
-    (borderStyle === 'Cift_Cizgi_Cerceve');
+    ((headerText || '').trim().length > 0) ||
+    ((footerText || '').trim().length > 0) ||
+    (iconType !== 'Yok') ||
+    (logoMaske && layoutBoxes.logoBox) ||
+    (borderStyle === 'Cift_Cizgi_Cerceve') ||
+    tamYuz ||
+    !!layoutBoxes.starBox;
 
+  // Tam yüzde çizim alanı dış hattın kutusu (kenar çizgisi iç dikdörtgenin dışına taşar)
+  let gx0 = -Wx, gx1 = Wx, gy0 = -Ly, gy1 = Ly;
+  if (tamYuz) {
+    gx0 = Infinity; gx1 = -Infinity; gy0 = Infinity; gy1 = -Infinity;
+    for (const p of outerLoopCCW) {
+      gx0 = Math.min(gx0, p.x); gx1 = Math.max(gx1, p.x);
+      gy0 = Math.min(gy0, p.y); gy1 = Math.max(gy1, p.y);
+    }
+  }
   const vectorContours = hasAnyGraphics
     ? extractVectorGraphicsContourTree({
-        xGfxMin: -Wx,
-        xGfxMax: Wx,
-        yGfxMin: -Ly,
-        yGfxMax: Ly,
-        qrExcludeRect: {
-          xMin: xQrMin - qzProtect,
-          xMax: xQrMax + qzProtect,
-          yMin: yQrMin - qzProtect,
-          yMax: yQrMax + qzProtect
-        },
-        headerText: params.Ust_Baslik_Metni,
-        footerText: params.Alt_Metin,
+        xGfxMin: gx0,
+        xGfxMax: gx1,
+        yGfxMin: gy0,
+        yGfxMax: gy1,
+        footerIcon: duzen.yazi ? (params.Alt_Simge || null) : null,
+        inceCerceve: tamYuz
+          ? { yol: baseSilhouetteCCW, ...inceCerceveOlcusu(W, L) }
+          : null,
+        qrExcludeRect: duzen.qr
+          ? {
+              xMin: xQrMin - qzProtect,
+              xMax: xQrMax + qzProtect,
+              yMin: yQrMin - qzProtect,
+              yMax: yQrMax + qzProtect
+            }
+          : null,
+        headerText,
+        footerText,
         fontKey: params.Yazi_Fontu || 'Modern_Sans',
         textAlign: params.Yazi_Hizalama || 'Orta',
         textScalePct: params.Yazi_Boyut_Yuzde || 100,
-        iconType: params.Sembol_Ikon || 'Yok',
+        iconType,
         iconPlacement: params.Ikon_Konumu || 'Baslik_Solu',
         borderStyle,
-        layoutBlocks: layoutBoxes
+        layoutBlocks: layoutBoxes,
+        logoMask: logoMaske
       })
     : [];
 
   const acc = new ManifoldTriAccumulator();
 
   // 4. Emit QR Grid Quads + Vertical QR Walls + 4-Trapezoid Collar to qrCollarCCW (at z = zBase)
+  if (qrCompressed) {
   const { xs: qXs, ys: qYs, M: qM, K: qK, cellRaised: qRaised } = qrCompressed;
   for (let j = 0; j < qK; j++) {
     const y0 = qYs[j];
@@ -1360,6 +1856,7 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
     acc.pushTri(qrCollarTL.x, qrCollarTL.y, zBase, qXs[0], qYs[j - 1], zBase, qXs[0], qYs[j], zBase, 0);
   }
   acc.pushTri(qrCollarTL.x, qrCollarTL.y, zBase, qrCollarBL.x, qrCollarBL.y, zBase, qXs[0], qYs[0], zBase, 0);
+  }
 
   // 5. Emit Smooth Vector Contours (Even-Odd Tree) + Floor Root [-Wx, +Wx] x [-Ly, +Ly]
   const rootRectCCW = [
@@ -1372,14 +1869,15 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
   // Determine which floor region encloses qrCollarCCW (Root, or an odd-depth inner frame hole)
   let qrFloorOwner = null;
   for (const node of vectorContours) {
-    if (node.depth % 2 === 1 && pointInPolygon2D(qrCollarBL.x, qrCollarBL.y, node.pts)) {
+    if (qrCollarCCW && node.depth % 2 === 1 && pointInPolygon2D(qrCollarBL.x, qrCollarBL.y, node.pts)) {
       qrFloorOwner = node; // smallest enclosing odd-depth hole because sorted descending by area
     }
   }
 
   const rootHoles = vectorContours.filter((n) => n.depth === 0).map((n) => n.pts);
-  if (!qrFloorOwner) rootHoles.push(qrCollarCCW);
-  triangulateCapWithExactWinding(acc, rootRectCCW, rootHoles, zBase, true, 0);
+  if (qrCollarCCW && !qrFloorOwner) rootHoles.push(qrCollarCCW);
+  if (tamYuz && wantKeyhole) rootHoles.push(keyholeLoopCCW);
+  triangulateCapWithExactWinding(acc, tamYuz ? outerLoopCCW : rootRectCCW, rootHoles, zBase, true, 0);
 
   for (const node of vectorContours) {
     const childHoles = node.children.map((ch) => ch.pts);
@@ -1406,6 +1904,34 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
     }
   }
 
+  // 6a. NFC yuvasının yeri ve çapı (alt kapak deliği için önce hesaplanır)
+  // QR yoksa NFC yuvası yüzün ortasında
+  let nfcCx = duzen.qr ? +(0.5 * (xQrMin + xQrMax)).toFixed(3) : 0;
+  let nfcCy = duzen.qr ? +(0.5 * (yQrMin + yQrMax)).toFixed(3) : 0;
+  const clearAtQr = minClearanceInsidePolygon(nfcCx, nfcCy, baseSilhouetteCCW);
+  const reqNfcDia = Math.max(15.0, Number(params.NFC_Yuva_Capi_mm) || 26.0);
+
+  if (clearAtQr < reqNfcDia * 0.5 + 2.8) {
+    nfcCx *= 0.35;
+    nfcCy *= 0.35;
+  }
+  const safeClearance = Math.max(10.0, minClearanceInsidePolygon(nfcCx, nfcCy, baseSilhouetteCCW) - 2.6);
+  const nfcDia = +Math.max(14.0, Math.min(reqNfcDia, safeClearance * 2.0)).toFixed(2);
+  const nfcR = nfcDia * 0.5;
+
+  // Arka cep: etiket arkadan yapıştırılır, baskıda duraklatma yok. Cep tabladan başlar,
+  // tavanı ~0,8 mm'de köprüyle kapanır (destek gerekmez).
+  const arkaCep = params.NFC_Yuva_Tipi === 'Arka_Cep';
+  const cepDerinlik = +(Math.max(2, Math.round(0.8 / slicerPlan.layerH)) * slicerPlan.layerH).toFixed(3);
+  const zNfcBot = arkaCep ? 0 : slicerPlan.zNfcBottom;
+  const zNfcTop = arkaCep ? cepDerinlik : slicerPlan.zNfcTop;
+  const nfcSegs = 64;
+  const nfcPts = [];
+  for (let s = 0; s < nfcSegs; s++) {
+    const ang = (s / nfcSegs) * Math.PI * 2;
+    nfcPts.push(new THREE.Vector2(+(nfcCx + Math.cos(ang) * nfcR).toFixed(4), +(nfcCy + Math.sin(ang) * nfcR).toFixed(4)));
+  }
+
   // 6. Bezel Inner Step Wall (4 clean quads when zBezel > zBase) + Top Bezel Ring + Bottom Cap + Outer Walls
   if (isRaisedBezel) {
     for (let k = 0; k < 4; k++) {
@@ -1415,11 +1941,14 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
     }
   }
 
-  const topBezelHoles = [rootRectCCW];
-  if (wantKeyhole) topBezelHoles.push(keyholeLoopCCW);
-  triangulateCapWithExactWinding(acc, outerLoopCCW, topBezelHoles, zBezel, true, bezelMatIdx);
+  if (!tamYuz) {
+    const topBezelHoles = [rootRectCCW];
+    if (wantKeyhole) topBezelHoles.push(keyholeLoopCCW);
+    triangulateCapWithExactWinding(acc, outerLoopCCW, topBezelHoles, zBezel, true, bezelMatIdx);
+  }
 
   const bottomHoles = wantKeyhole ? [keyholeLoopCCW] : [];
+  if (arkaCep) bottomHoles.push(nfcPts);
   triangulateCapWithExactWinding(acc, outerLoopCCW, bottomHoles, 0, false, 0);
 
   for (let k = 0; k < outerLoopCCW.length; k++) {
@@ -1442,53 +1971,42 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
     }
   }
 
-  // 7. Internal Sealed Cylindrical NFC Pocket
-  let nfcCx = +(0.5 * (xQrMin + xQrMax)).toFixed(3);
-  let nfcCy = +(0.5 * (yQrMin + yQrMax)).toFixed(3);
-  const clearAtQr = minClearanceInsidePolygon(nfcCx, nfcCy, baseSilhouetteCCW);
-  const reqNfcDia = Math.max(15.0, Number(params.NFC_Yuva_Capi_mm) || 26.0);
-
-  if (clearAtQr < reqNfcDia * 0.5 + 2.8) {
-    nfcCx *= 0.35;
-    nfcCy *= 0.35;
-  }
-  const safeClearance = Math.max(10.0, minClearanceInsidePolygon(nfcCx, nfcCy, baseSilhouetteCCW) - 2.6);
-  const nfcDia = +Math.max(14.0, Math.min(reqNfcDia, safeClearance * 2.0)).toFixed(2);
-  const nfcR = nfcDia * 0.5;
-
-  const zNfcBot = slicerPlan.zNfcBottom;
-  const zNfcTop = slicerPlan.zNfcTop;
-  const nfcSegs = 64;
-  const nfcPts = [];
-  for (let s = 0; s < nfcSegs; s++) {
-    const ang = (s / nfcSegs) * Math.PI * 2;
-    nfcPts.push({ x: nfcCx + Math.cos(ang) * nfcR, y: nfcCy + Math.sin(ang) * nfcR });
-  }
+  // 7. NFC yuvası: içte kapalı cep (baskı ortasında etiket bırakılır) ya da arkadan açık cep
   for (let s = 0; s < nfcSegs; s++) {
     const A = nfcPts[s];
     const B = nfcPts[(s + 1) % nfcSegs];
     acc.pushTri(nfcCx, nfcCy, zNfcTop, B.x, B.y, zNfcTop, A.x, A.y, zNfcTop, 0);
-    acc.pushTri(nfcCx, nfcCy, zNfcBot, A.x, A.y, zNfcBot, B.x, B.y, zNfcBot, 0);
+    if (!arkaCep) acc.pushTri(nfcCx, nfcCy, zNfcBot, A.x, A.y, zNfcBot, B.x, B.y, zNfcBot, 0);
     acc.pushQuad(B.x, B.y, zNfcBot, A.x, A.y, zNfcBot, A.x, A.y, zNfcTop, B.x, B.y, zNfcTop, 0);
   }
 
   const geometry = acc.toBufferGeometry();
   const bbox = geometry.boundingBox;
 
-  const footSpreadX = shapeType === 'Daire_Madalyon' || shapeType === 'Kalkan_Rozet'
+  const bottomAt = (fx) => {
+    let yb = -L * 0.5;
+    for (let i = 0; i < outerLoopCCW.length; i++) {
+      const a = outerLoopCCW[i];
+      const b = outerLoopCCW[(i + 1) % outerLoopCCW.length];
+      if ((a.x <= fx && b.x >= fx) || (b.x <= fx && a.x >= fx)) {
+        const dx = b.x - a.x;
+        const t = Math.abs(dx) > 1e-6 ? (fx - a.x) / dx : 0.5;
+        const yCross = a.y + t * (b.y - a.y);
+        if (yCross < 0) yb = yCross;
+      }
+    }
+    return yb;
+  };
+  let footSpreadX = shapeType === 'Daire_Madalyon' || shapeType === 'Kalkan_Rozet'
     ? W * 0.20
     : W * 0.28;
-  let bottomYAtFoot = -L * 0.5;
-  for (let i = 0; i < outerLoopCCW.length; i++) {
-    const a = outerLoopCCW[i];
-    const b = outerLoopCCW[(i + 1) % outerLoopCCW.length];
-    if ((a.x <= footSpreadX && b.x >= footSpreadX) || (b.x <= footSpreadX && a.x >= footSpreadX)) {
-      const dx = b.x - a.x;
-      const t = Math.abs(dx) > 1e-6 ? (footSpreadX - a.x) / dx : 0.5;
-      const yCross = a.y + t * (b.y - a.y);
-      if (yCross < 0) bottomYAtFoot = yCross;
-    }
+  if (shapeType === 'Kalkan_Anahtarlik' || shapeType === 'Altigen_Anahtarlik') {
+    // Sivri altlı biçimler: ayaklar ucun masaya değmeyeceği kadar içeri alınır
+    let minY = Infinity;
+    for (const p of outerLoopCCW) minY = Math.min(minY, p.y);
+    while (footSpreadX > W * 0.06 && bottomAt(footSpreadX) > minY + 3.0) footSpreadX -= 0.5;
   }
+  const bottomYAtFoot = bottomAt(footSpreadX);
 
   return {
     geometry,
@@ -1515,6 +2033,8 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
       nfcCenterY: nfcCy,
       zNfcBot,
       zNfcTop,
+      nfcArkaCep: arkaCep,
+      yOmuz,
       Wx,
       Ly,
       cornerR,
@@ -1524,7 +2044,9 @@ export function buildPlaqueManifoldGeometry(params, qrData, slicerPlan) {
       yQrMax,
       hdrBox: layoutBoxes.hdrBox,
       ftrBox: layoutBoxes.ftrBox,
-      iconBox: layoutBoxes.iconBox
+      iconBox: layoutBoxes.iconBox,
+      logoBox: logoMaske ? layoutBoxes.logoBox : null,
+      duzen: duzen.mod
     }
   };
 }

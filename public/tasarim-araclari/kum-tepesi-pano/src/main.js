@@ -181,10 +181,10 @@ el("kp-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  hilal: { "kp-yon": 35, "kp-siklik": 46, "kp-kivrim": 70, "kp-kayma": 75, "kp-yuk": 12, "kp-desen": 12 },
-  deniz: { "kp-yon": 0, "kp-siklik": 26, "kp-kivrim": 25, "kp-kayma": 55, "kp-yuk": 7, "kp-desen": 31 },
-  kivrik: { "kp-yon": 60, "kp-siklik": 58, "kp-kivrim": 100, "kp-kayma": 40, "kp-yuk": 14, "kp-desen": 57 },
-  yalniz: { "kp-yon": 20, "kp-siklik": 90, "kp-kivrim": 45, "kp-kayma": 85, "kp-yuk": 18, "kp-desen": 4 },
+  hilal: { "kp-yon": 35, "kp-siklik": 46, "kp-kivrim": 70, "kp-kayma": 75, "kp-yuk": 12, "kp-desen": 12, "kp-gen": 160, "kp-der": 100, "kp-dalgacik": true, "kp-cerceve": true, "kp-renk": "kum" },
+  deniz: { "kp-yon": 0, "kp-siklik": 26, "kp-kivrim": 25, "kp-kayma": 55, "kp-yuk": 7, "kp-desen": 31, "kp-gen": 200, "kp-der": 120, "kp-dalgacik": true, "kp-cerceve": true, "kp-renk": "okra" },
+  kivrik: { "kp-yon": 60, "kp-siklik": 58, "kp-kivrim": 100, "kp-kayma": 40, "kp-yuk": 14, "kp-desen": 57, "kp-gen": 150, "kp-der": 150, "kp-dalgacik": true, "kp-cerceve": true, "kp-renk": "pas" },
+  yalniz: { "kp-yon": 20, "kp-siklik": 90, "kp-kivrim": 45, "kp-kayma": 85, "kp-yuk": 18, "kp-desen": 4, "kp-gen": 180, "kp-der": 90, "kp-dalgacik": false, "kp-cerceve": false, "kp-renk": "kemik" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

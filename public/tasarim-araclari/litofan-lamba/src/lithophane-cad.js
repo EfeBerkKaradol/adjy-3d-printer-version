@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { G } from '../../_adjy/geo.js';
 
 /**
  * Industrial DFM Watertight 2-Manifold CAD Engine (1 unit = 1.00 mm)
@@ -19,6 +20,32 @@ import * as THREE from 'three';
 
 const DEG2RAD = Math.PI / 180;
 const COS_30 = Math.cos(Math.PI / 6);
+
+/**
+ * Duy (ışık kaynağı) yuvaları. Müşteri yalnız türü seçer; ölçüler buradan gelir.
+ *  boreR: alttan geçen delik, seatR: üstteki oturma çanağı (somun / modül),
+ *  collarR: merkez göbek dış yarıçapı, ampulR: içeride kalan ampul/modül yarıçapı,
+ *  ustMm: taban altından ampul/modül tepesine yükseklik (gövde bunu örtmeli).
+ */
+export const DUYLAR = {
+  E14: { ad: 'E14 duy', boreR: 14.2, seatR: 18.6, collarR: 21.2, ampulR: 17.5, ustMm: 104 },
+  E27: { ad: 'E27 duy', boreR: 20.2, seatR: 24.8, collarR: 27.6, ampulR: 22.5, ustMm: 106 },
+  USB: { ad: 'USB LED', boreR: 9.0, seatR: 26.4, collarR: 29.0, ampulR: 26.0, ustMm: 30 }
+};
+
+/** Süngü (çeyrek tur) kilidi: sabit ölçüler (mm), müşteriye açılmaz. */
+export const SUNGU = {
+  adet: 3,
+  genislikMm: 7.0, // tırnak yay uzunluğu
+  cikintiMm: 1.2, // gövdeden dışa taşma
+  gommeMm: 0.8, // gövdeye gömülme (gerçek birleşim için örtüşme)
+  yukseklikMm: 3.0, // tırnak yüksekliği (tablaya oturur, desteksiz)
+  toleransMm: 0.3, // her yönde boşluk
+  donusDer: 20 // kilitlemek için çevirme açısı
+};
+
+/** Ay küre: desteksiz baskı için enlem sınırları (≤45°) ve boyun yuvarlatması */
+const AY = { phiMin: -40 * DEG2RAD, phiMax: 45 * DEG2RAD, filetMm: 8 };
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -71,7 +98,11 @@ function sampleLuminanceBilinear(grid, u, v, wrapU = false) {
 export function computeAssemblySpec(params) {
   const formType = params.Form_Tipi || 'Cylinder';
   const spanMm = clamp(Number(params.Capi_veya_En_mm) || 120, 80, 200);
-  const heightMm = clamp(Number(params.Yukseklik_mm) || 150, 100, 220);
+  let heightMm = clamp(Number(params.Yukseklik_mm) || 150, 100, 220);
+  const duyKodu = DUYLAR[params.Duy_Tipi] ? params.Duy_Tipi : 'E14';
+  const duy = DUYLAR[duyKodu];
+  // Kavisli panel dönemez: o biçim eski geçme kanalını kullanır
+  const sungu = formType !== 'Curved_Panel';
   const minWallMm = clamp(Number(params.Min_Cidar_mm) || 0.8, 0.4, 2.5);
   const maxWallMm = Math.max(minWallMm + 0.25, clamp(Number(params.Maks_Cidar_mm) || 3.2, 1.2, 5.2));
   const frameWallMm = clamp(Number(params.Cerceve_Kalinlik_mm) || 3.0, 1.6, 6.0);
@@ -83,10 +114,11 @@ export function computeAssemblySpec(params) {
   const rampHeightMm = Math.max(2.6, Math.abs(maxWallMm - frameWallMm) + 1.8);
 
   // Production E14 & Snap-Fit Base constants
-  const e14BoreDiameterMm = 28.4; // Standard EN 60238 M28x2 E14 lamp holder bore
-  const e14BoreRadiusMm = e14BoreDiameterMm * 0.5; // 14.20 mm
-  const e14NutSeatRadiusMm = 18.6; // Ø37.2mm shade-ring nut counterbore
-  const e14CollarOuterRadiusMm = 21.2;
+  // Duy yuvası (adlar eski E14 alanlarıyla aynı kaldı; değerler seçilen duydan)
+  const e14BoreRadiusMm = duy.boreR;
+  const e14BoreDiameterMm = e14BoreRadiusMm * 2;
+  const e14NutSeatRadiusMm = duy.seatR;
+  const e14CollarOuterRadiusMm = duy.collarR;
   const wiringCavityHeightMm = 7.2; // Recessed "Alt Buat" chamber under E14 socket
   const grooveFloorYMm = 13.6;
   const grooveDepthMm = 8.8; // Deep light-trap labyrinth snap-fit engagement
@@ -98,6 +130,7 @@ export function computeAssemblySpec(params) {
 
   let innerRefMm = 0;
   let outerRimRefMm = 0;
+  let ay = null;
   let panelArcRad = Math.PI * 2;
   let outerBoundingWidthMm = spanMm;
   let outerBoundingDepthMm = spanMm;
@@ -114,6 +147,21 @@ export function computeAssemblySpec(params) {
     const baseOuterApothem = outerRimRefMm + clearanceMm + outerBaseLipMm;
     outerBoundingWidthMm = (baseOuterApothem / COS_30) * 2;
     outerBoundingDepthMm = baseOuterApothem * 2;
+  } else if (formType === 'Moon_Sphere') {
+    // Küre: alt boyun (dikey geçme dili) → yuvarlatma → küre (phiMin..phiMax)
+    const Rc = spanMm * 0.5 - maxWallMm;
+    const b = -AY.phiMin;
+    const rf = AY.filetMm;
+    const rho0 = Rc * Math.cos(b) - rf * (1 - Math.cos(b));
+    const yT = bottomRimHeightMm;
+    const yC = yT + (rf + Rc) * Math.sin(b);
+    const yTop = yC + Rc * Math.sin(AY.phiMax);
+    ay = { Rc, rho0, yT, yC, rf, b, phiMin: AY.phiMin, phiMax: AY.phiMax };
+    heightMm = Math.round((yTop + frameWallMm * Math.sin(AY.phiMax)) * 10) / 10;
+    outerRimRefMm = rho0;
+    innerRefMm = rho0 - frameWallMm;
+    outerBoundingWidthMm = Math.max(spanMm, (outerRimRefMm + clearanceMm + outerBaseLipMm) * 2);
+    outerBoundingDepthMm = outerBoundingWidthMm;
   } else {
     panelArcRad = 130 * DEG2RAD;
     const halfSin = Math.sin(panelArcRad * 0.5);
@@ -128,10 +176,20 @@ export function computeAssemblySpec(params) {
   const grooveOuterRefMm = outerRimRefMm + clearanceMm;
   const grooveTotalWidthMm = frameWallMm + 2 * clearanceMm;
 
+  // Altıgen + süngü: geçme dili daire (dönebilsin), üstte altıgene ≤45° ile açılır
+  const hexGecisMm = formType === 'Hexagon' && sungu
+    ? 1.6 * (1 / COS_30 - 1) * outerRimRefMm + 2.0
+    : 0;
+
   return {
     formType,
     spanMm,
     heightMm,
+    duyKodu,
+    duy,
+    sungu,
+    ay,
+    hexGecisMm,
     minWallMm,
     maxWallMm,
     frameWallMm,
@@ -232,7 +290,8 @@ function evaluateDetailedShadeProfile(spec, grid, u, yMm, theta) {
     }
 
     // c) Rear (-Z, theta = ±PI) Anti-Rotation Alignment Keyway Notch (only on Cylinder/Hexagon, y = 0 .. 6.2mm)
-    if (formType !== 'Curved_Panel' && yMm < 6.4) {
+    // Süngü kilidinde gövde döner: hizalama kanalı yok
+    if (formType !== 'Curved_Panel' && !spec.sungu && yMm < 6.4) {
       const distRearMm = Math.min(Math.abs(theta - Math.PI), Math.abs(theta + Math.PI)) * innerRefMm;
       const keyMask = (1.0 - smoothstep(2.1, 3.2, distRearMm)) * (1.0 - smoothstep(5.0, 6.4, yMm));
       outerOffset -= 0.36 * keyMask;
@@ -316,11 +375,15 @@ function applyDfmVerticalOverhangClamp(outerGrid, colStride, colCount, Nv, dyMm)
  * Builds the High-Density Watertight 2-Manifold Lithophane Shade Geometry (Z=0 seated in local Y=0..H).
  */
 export function buildLithophaneGeometry(spec, luminanceGrid, quality = 'high') {
-  const { formType, heightMm, innerRefMm, panelArcRad } = spec;
+  const { formType, heightMm, innerRefMm, panelArcRad, hexGecisMm, grooveDepthMm } = spec;
 
   const Nu = quality === 'ultra' ? 468 : quality === 'fast' ? 240 : 360;
   const Nv = quality === 'ultra' ? 312 : quality === 'fast' ? 160 : 240;
   const dyMm = heightMm / Nv;
+
+  if (formType === 'Moon_Sphere') {
+    return buildMoonGeometry(spec, luminanceGrid, Nu, Nv);
+  }
 
   if (formType === 'Curved_Panel') {
     const ringStride = Nu + 1;
@@ -445,7 +508,12 @@ export function buildLithophaneGeometry(spec, luminanceGrid, quality = 'high') {
       const theta = -Math.PI + u * Math.PI * 2;
       const sinT = Math.sin(theta);
       const cosT = Math.cos(theta);
-      const secFactor = isHex ? hexSecant(theta) : 1.0;
+      let secFactor = isHex ? hexSecant(theta) : 1.0;
+      if (isHex && hexGecisMm > 0) {
+        // Geçme dili daire, kanalın üstünde altıgene yumuşak geçiş
+        const g = smoothstep(grooveDepthMm, grooveDepthMm + hexGecisMm, y);
+        secFactor = 1.0 + (secFactor - 1.0) * g;
+      }
 
       const oIdx = j * Nu + i;
       const iIdx = wallVertCount + oIdx;
@@ -502,7 +570,214 @@ export function buildLithophaneGeometry(spec, luminanceGrid, quality = 'high') {
   geom.setAttribute('aThickness', new THREE.BufferAttribute(thicknesses, 1));
   geom.setIndex(new THREE.BufferAttribute(indices, 1));
   geom.computeVertexNormals();
+  const ySatir = new Float32Array(Nv + 1);
+  for (let j = 0; j <= Nv; j++) ySatir[j] = positions[j * Nu * 3 + 1];
+  geom.userData = { Nu, ySatir };
   return geom;
+}
+
+/**
+ * Ay küre litofan gövdesi (kapalı, tek kabuk):
+ *  - Alt boyun: dikey geçme dili (tabandaki kanala oturur, süngü tırnakları buraya)
+ *  - 8 mm yuvarlatma ile küreye geçiş, küre -40°..+45° enlem (desteksiz)
+ *  - Kabartma hep yukarı bakan yüzde: alt yarıda içte, üst yarıda dışta
+ *    (aşağı bakan yüz her yerde düz küre kalır, sarkma yok)
+ */
+function buildMoonGeometry(spec, grid, Nu, NvKure) {
+  const { ay, minWallMm, maxWallMm, frameWallMm, rampHeightMm } = spec;
+  const ustKenarMm = 4.0;
+
+  const halkalar = [];
+  const nT = Math.max(10, Math.ceil(ay.yT / 0.6));
+  for (let k = 0; k <= nT; k++) {
+    halkalar.push({ rho: ay.rho0, y: (k / nT) * ay.yT, nr: 1, ny: 0, w: 0, boyun: true });
+  }
+  const nF = 10;
+  for (let k = 1; k <= nF; k++) {
+    const be = (k / nF) * ay.b;
+    halkalar.push({
+      rho: ay.rho0 + ay.rf * (1 - Math.cos(be)),
+      y: ay.yT + ay.rf * Math.sin(be),
+      nr: Math.cos(be),
+      ny: -Math.sin(be),
+      w: 0,
+      boyun: false
+    });
+  }
+  for (let k = 1; k <= NvKure; k++) {
+    const phi = ay.phiMin + (k / NvKure) * (ay.phiMax - ay.phiMin);
+    halkalar.push({
+      rho: ay.Rc * Math.cos(phi),
+      y: ay.yC + ay.Rc * Math.sin(phi),
+      nr: Math.cos(phi),
+      ny: Math.sin(phi),
+      w: smoothstep(-0.3, 0.3, phi),
+      boyun: false
+    });
+  }
+
+  const R = halkalar.length;
+  const s = new Float64Array(R);
+  for (let k = 1; k < R; k++) {
+    s[k] = s[k - 1] + Math.hypot(halkalar[k].rho - halkalar[k - 1].rho, halkalar[k].y - halkalar[k - 1].y);
+  }
+  const sKure = s[nT + nF];
+  const sSon = s[R - 1];
+  const sFotoSon = sSon - ustKenarMm;
+  const enInce = Math.max(0.55, minWallMm * 0.85);
+
+  const kal = new Float32Array(R * Nu);
+  for (let k = 0; k < R; k++) {
+    const v = clamp((s[k] - sKure) / Math.max(10, sFotoSon - sKure), 0, 1);
+    const alt = 1.0 - smoothstep(sKure - 0.4, sKure + rampHeightMm, s[k]);
+    const ust = smoothstep(sFotoSon - rampHeightMm, sFotoSon + 0.4, s[k]);
+    const cerceve = Math.max(alt, ust);
+    for (let i = 0; i < Nu; i++) {
+      const lum = sampleLuminanceBilinear(grid, i / Nu, v, true);
+      const foto = maxWallMm - lum * (maxWallMm - minWallMm);
+      kal[k * Nu + i] = Math.max(enInce, foto + (frameWallMm - foto) * cerceve);
+    }
+  }
+
+  // Kabartma basamakları en çok 52° (silindirle aynı sınır; eğik yüzde daha da az)
+  for (let c = 0; c < Nu; c++) {
+    for (let k = 1; k < R; k++) {
+      const ds = s[k] - s[k - 1];
+      const prev = kal[(k - 1) * Nu + c];
+      const idx = k * Nu + c;
+      if (kal[idx] > prev + ds * 1.28) kal[idx] = prev + ds * 1.28;
+      else if (kal[idx] < prev - ds * 1.48) kal[idx] = prev - ds * 1.48;
+    }
+    for (let k = R - 2; k >= 0; k--) {
+      const ds = s[k + 1] - s[k];
+      const above = kal[(k + 1) * Nu + c];
+      const idx = k * Nu + c;
+      if (kal[idx] > above + ds * 1.48) kal[idx] = above + ds * 1.48;
+      else if (kal[idx] < above - ds * 1.28) kal[idx] = above - ds * 1.28;
+    }
+  }
+
+  const wallVertCount = Nu * R;
+  const positions = new Float32Array(wallVertCount * 2 * 3);
+  const thicknesses = new Float32Array(wallVertCount * 2);
+  for (let k = 0; k < R; k++) {
+    const h = halkalar[k];
+    for (let i = 0; i < Nu; i++) {
+      const theta = -Math.PI + (i / Nu) * Math.PI * 2;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const t = kal[k * Nu + i];
+
+      let rIn = h.rho - (1 - h.w) * t * h.nr;
+      let yIn = h.y - (1 - h.w) * t * h.ny;
+      let rOut = h.rho + h.w * t * h.nr;
+      const yOut = h.y + h.w * t * h.ny;
+      if (h.boyun && h.y < 0.8) {
+        // Tabla ezilmesine karşı 45° pah
+        const ch = 0.8 - h.y;
+        rOut -= ch * 0.85;
+        rIn += ch * 0.65;
+        yIn = h.y;
+      }
+
+      const o = k * Nu + i;
+      const n = wallVertCount + o;
+      positions[o * 3] = rOut * sinT;
+      positions[o * 3 + 1] = yOut;
+      positions[o * 3 + 2] = rOut * cosT;
+      positions[n * 3] = rIn * sinT;
+      positions[n * 3 + 1] = yIn;
+      positions[n * 3 + 2] = rIn * cosT;
+      thicknesses[o] = t;
+      thicknesses[n] = t;
+    }
+  }
+
+  const Nv = R - 1;
+  const indices = new Uint32Array((2 * Nu * Nv + 2 * Nu) * 6);
+  let ptr = 0;
+  const pushQuad = (a, b, c, d) => {
+    indices[ptr++] = a; indices[ptr++] = b; indices[ptr++] = c;
+    indices[ptr++] = a; indices[ptr++] = c; indices[ptr++] = d;
+  };
+  for (let j = 0; j < Nv; j++) {
+    for (let i = 0; i < Nu; i++) {
+      const iNext = (i + 1) % Nu;
+      const o00 = j * Nu + i;
+      const o10 = j * Nu + iNext;
+      const o01 = (j + 1) * Nu + i;
+      const o11 = (j + 1) * Nu + iNext;
+      pushQuad(o00, o10, o11, o01);
+      pushQuad(wallVertCount + o00, wallVertCount + o01, wallVertCount + o11, wallVertCount + o10);
+    }
+  }
+  for (let i = 0; i < Nu; i++) {
+    const iNext = (i + 1) % Nu;
+    const ot0 = Nv * Nu + i, ot1 = Nv * Nu + iNext;
+    pushQuad(ot0, ot1, wallVertCount + ot1, wallVertCount + ot0);
+    pushQuad(wallVertCount + i, wallVertCount + iNext, iNext, i);
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geom.setAttribute('aThickness', new THREE.BufferAttribute(thicknesses, 1));
+  geom.setIndex(new THREE.BufferAttribute(indices, 1));
+  geom.computeVertexNormals();
+  geom.userData = { Nu, ySatir: Float32Array.from(halkalar, (h) => h.y) };
+  return geom;
+}
+
+/**
+ * Taban halkasının θ açısındaki kanal ve iç dudak yarıçapları (taban kurucusu ve
+ * en küçük çap denetimi aynı hesabı kullanır).
+ */
+function tabanHalkasi(spec, theta) {
+  const { formType, grooveInnerRefMm, grooveOuterRefMm, outerBaseLipMm, clearanceMm, panelArcRad } = spec;
+  const isHex = formType === 'Hexagon';
+  const isPanel = formType === 'Curved_Panel';
+  let shapeScale = 1.0;
+  if (isHex) {
+    shapeScale = hexSecant(theta);
+  } else if (isPanel) {
+    const grooveHalfArcRad = panelArcRad * 0.5 + clearanceMm / Math.max(25, grooveInnerRefMm);
+    const rearBlend = smoothstep(grooveHalfArcRad + 0.06, grooveHalfArcRad + 0.72, Math.abs(theta));
+    const rearTargetScale = Math.max(35.0, grooveInnerRefMm * 0.68) / (grooveOuterRefMm + outerBaseLipMm);
+    shapeScale = 1.0 - rearBlend * (1.0 - rearTargetScale);
+  }
+  // Altıgende süngü: kanal daire kalır ki gövde dönebilsin; dış kaide altıgen
+  const kanalOlcek = isHex && spec.sungu ? 1.0 : shapeScale;
+  const rGrooveIn = isPanel
+    ? grooveInnerRefMm * shapeScale + (1 - shapeScale) * 2.2
+    : grooveInnerRefMm * kanalOlcek;
+  const rGrooveOut = isPanel
+    ? grooveOuterRefMm * shapeScale + (1 - shapeScale) * 2.2
+    : grooveOuterRefMm * kanalOlcek;
+  const rInnerLipStart = Math.max(23.2, rGrooveIn - 2.9 * kanalOlcek);
+  // 23.2 alt sınırı devreye girerse kanal iç duvarı ile dudak çakışır (profil katlanır)
+  const kirpildi = rGrooveIn - 2.9 * kanalOlcek < 23.2;
+  return { shapeScale, rGrooveIn, rGrooveOut, rInnerLipStart, kirpildi };
+}
+
+/**
+ * Seçilen biçim + duy için tabanın ve gövdenin taşıyabildiği en küçük çap (mm).
+ * Duy çanağı daire kalmalı, ampul/modül gövdenin içinden geçmeli.
+ */
+export function enKucukCap(params) {
+  for (let cap = 80; cap <= 200; cap += 1) {
+    const spec = computeAssemblySpec({ ...params, Capi_veya_En_mm: cap });
+    const duy = spec.duy;
+    let uygun = true;
+    for (let k = 0; k < 72 && uygun; k++) {
+      const { rInnerLipStart, kirpildi } = tabanHalkasi(spec, -Math.PI + (k / 72) * Math.PI * 2);
+      if (rInnerLipStart - 4.0 < duy.seatR - 1e-6) uygun = false;
+      if (kirpildi) uygun = false;
+    }
+    if (uygun && spec.formType !== 'Curved_Panel' && spec.innerRefMm < duy.ampulR + 2.0) uygun = false;
+    // Ampul gövdenin üstünden taşmasın (küre kısa kalır)
+    if (uygun && spec.grooveFloorYMm + spec.heightMm < duy.ustMm + 4) uygun = false;
+    if (uygun) return cap;
+  }
+  return 200;
 }
 
 /**
@@ -548,28 +823,13 @@ export function buildSnapFitBaseGeometry(spec) {
 
     const distFromRearRad = Math.min(Math.abs(theta - Math.PI), Math.abs(theta + Math.PI));
 
-    let shapeScale = 1.0;
-    if (isHex) {
-      shapeScale = hexSecant(theta);
-    } else if (isPanel) {
-      const rearBlend = smoothstep(grooveHalfArcRad + 0.06, grooveHalfArcRad + 0.72, Math.abs(theta));
-      const rearTargetScale = Math.max(35.0, grooveInnerRefMm * 0.68) / (grooveOuterRefMm + outerBaseLipMm);
-      shapeScale = 1.0 - rearBlend * (1.0 - rearTargetScale);
-    }
-
-    const rBore = e14BoreRadiusMm; // Always exact circular Ø28.4mm
-    const rGrooveIn = isPanel
-      ? grooveInnerRefMm * shapeScale + (1 - shapeScale) * 2.2
-      : grooveInnerRefMm * shapeScale;
-    const rGrooveOut = isPanel
-      ? grooveOuterRefMm * shapeScale + (1 - shapeScale) * 2.2
-      : grooveOuterRefMm * shapeScale;
+    const { shapeScale, rGrooveIn, rGrooveOut, rInnerLipStart } = tabanHalkasi(spec, theta);
+    const rBore = e14BoreRadiusMm; // Duy deliği hep tam daire
 
     // Stepped architectural plinth outer radius (wider lower foot for anti-tip stability!)
     const rUpperCupOut = (grooveOuterRefMm + outerBaseLipMm - 1.3) * shapeScale;
     const rPlinthFootOut = (grooveOuterRefMm + outerBaseLipMm) * shapeScale;
 
-    const rInnerLipStart = Math.max(23.2, rGrooveIn - 2.9 * shapeScale);
     const rCollarOut = Math.min(e14CollarOuterRadiusMm, rInnerLipStart - 2.2);
     const rNutSeat = Math.min(e14NutSeatRadiusMm, rCollarOut - 1.8);
     const rSpanMid = 0.5 * (rCollarOut + rInnerLipStart);
@@ -602,7 +862,7 @@ export function buildSnapFitBaseGeometry(spec) {
 
     // Rear (-Z) Anti-Rotation Key Boss inside groove (mates with lithophane rear keyway notch!)
     const rearLinearMm = distFromRearRad * rGrooveOut;
-    const rearKeyBoss = (!isPanel ? 1.0 - smoothstep(1.6, 2.5, rearLinearMm) : 0.0) * rawGrooveArc;
+    const rearKeyBoss = (!isPanel && !spec.sungu ? 1.0 - smoothstep(1.6, 2.5, rearLinearMm) : 0.0) * rawGrooveArc;
 
     const yTopRim = isPanel ? 14.8 + rawGrooveArc * (baseTotalHeightMm - 14.8) : baseTotalHeightMm;
     const yInnerLipTop = yTopRim - 0.9 * inGrooveArc - 1.35 * flexScallop;
@@ -872,13 +1132,309 @@ export function sampleCenterlineSectionProfile(spec, luminanceGrid, samples = 14
   return pts;
 }
 
+// ---------------------------------------------------------------------------
+// SÜNGÜ BAĞLANTISI: manifold-3d (../_adjy/geo.js) ile gerçek birleşim / oyma
+// ---------------------------------------------------------------------------
+let MeshSinifi = null;
+function meshSinifi() {
+  if (!MeshSinifi) {
+    const k = G.M.cube([1, 1, 1]);
+    MeshSinifi = k.getMesh().constructor;
+    k.delete();
+  }
+  return MeshSinifi;
+}
+
+/** İndeksli, kapalı three ağı → Manifold. kalinlik: aThickness 4. özellik olarak taşınır */
+function geomdenManifold(geom, kalinlik = false) {
+  const p = geom.attributes.position.array;
+  const t = kalinlik && geom.attributes.aThickness ? geom.attributes.aThickness.array : null;
+  const n = p.length / 3;
+  const np = t ? 4 : 3;
+  const vp = new Float32Array(n * np);
+  for (let i = 0; i < n; i++) {
+    vp[i * np] = p[i * 3];
+    vp[i * np + 1] = p[i * 3 + 1];
+    vp[i * np + 2] = p[i * 3 + 2];
+    if (t) vp[i * np + 3] = t[i];
+  }
+  const Mesh = meshSinifi();
+  const mesh = new Mesh({ numProp: np, vertProperties: vp, triVerts: new Uint32Array(geom.index.array) });
+  mesh.merge();
+  return new G.M(mesh);
+}
+
+/** Manifold → three ağı; varsayilanKalinlik verilirse aThickness yazılır */
+function manifolddanGeom(man, varsayilanKalinlik) {
+  const mesh = man.getMesh();
+  const np = mesh.numProp;
+  const vp = mesh.vertProperties;
+  const nv = vp.length / np;
+  const pos = new Float32Array(nv * 3);
+  const kal = varsayilanKalinlik !== undefined ? new Float32Array(nv) : null;
+  for (let i = 0; i < nv; i++) {
+    pos[i * 3] = vp[i * np];
+    pos[i * 3 + 1] = vp[i * np + 1];
+    pos[i * 3 + 2] = vp[i * np + 2];
+    if (kal) kal[i] = np >= 4 && vp[i * np + 3] > 0.05 ? vp[i * np + 3] : varsayilanKalinlik;
+  }
+  // Özellik dikişlerinde ikizlenen köşeleri birleştir (kenar denetimi indeksle yapılır)
+  const tri = new Uint32Array(mesh.triVerts);
+  if (mesh.mergeFromVert && mesh.mergeFromVert.length) {
+    const esle = new Uint32Array(nv);
+    for (let i = 0; i < nv; i++) esle[i] = i;
+    for (let k = 0; k < mesh.mergeFromVert.length; k++) esle[mesh.mergeFromVert[k]] = mesh.mergeToVert[k];
+    for (let k = 0; k < tri.length; k++) tri[k] = esle[tri[k]];
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  if (kal) geom.setAttribute('aThickness', new THREE.BufferAttribute(kal, 1));
+  geom.setIndex(new THREE.BufferAttribute(tri, 1));
+  geom.computeVertexNormals();
+  return geom;
+}
+
+/** (r, y) kesitini Y ekseni çevresinde θ0..θ0+dθ (derece) arasında döndürür. θ=0 önde (+Z). */
+function sektor(noktalar, th0Der, dthDer) {
+  const cs = G.kesit(noktalar);
+  const m = cs.revolve(360, dthDer);
+  cs.delete();
+  const a = m.rotate([-90, 0, 0]);
+  m.delete();
+  const b = a.rotate([0, th0Der - 90, 0]);
+  a.delete();
+  return b;
+}
+
+function birlestir(liste) {
+  let toplam = liste[0];
+  for (let i = 1; i < liste.length; i++) {
+    const yeni = toplam.add(liste[i]);
+    toplam.delete();
+    liste[i].delete();
+    toplam = yeni;
+  }
+  return toplam;
+}
+
+/** Gövdenin alt diline dışa taşan süngü tırnakları (tablaya oturur, desteksiz) */
+function sunguTirnaklari(spec) {
+  const S = SUNGU;
+  const r0 = spec.outerRimRefMm;
+  const dth = (S.genislikMm / r0) / DEG2RAD;
+  const liste = [];
+  for (let k = 0; k < S.adet; k++) {
+    const merkez = (k * 360) / S.adet;
+    liste.push(sektor([
+      [r0 - S.gommeMm, 0],
+      [r0 + S.cikintiMm, 0],
+      [r0 + S.cikintiMm, S.yukseklikMm],
+      [r0 - S.gommeMm, S.yukseklikMm]
+    ], merkez - dth / 2, dth));
+  }
+  return birlestir(liste);
+}
+
+/** Tabandaki L yuvalar: dikey giriş + çeyrek tur kanalı (tavan 45° pahlı) */
+function sunguYuvalari(spec) {
+  const S = SUNGU;
+  const r0 = spec.outerRimRefMm;
+  const rA = spec.grooveOuterRefMm - 0.4;
+  const rB = r0 + S.cikintiMm + S.toleransMm;
+  const y0 = spec.grooveFloorYMm - 0.3;
+  const y1 = spec.grooveFloorYMm + S.yukseklikMm + S.toleransMm;
+  const yUst = spec.baseTotalHeightMm + 1.0;
+  const dth = ((S.genislikMm + 2 * S.toleransMm) / r0) / DEG2RAD;
+  const liste = [];
+  for (let k = 0; k < S.adet; k++) {
+    const merkez = (k * 360) / S.adet;
+    liste.push(sektor([[rA, y0], [rB, y0], [rB, yUst], [rA, yUst]], merkez - dth / 2, dth));
+    liste.push(sektor([[rA, y0], [rB, y0], [rB, y1], [rA, y1 + (rB - rA)]], merkez - dth / 2, dth + S.donusDer));
+  }
+  return birlestir(liste);
+}
+
+/**
+ * Süngü kilidini uygular: tırnaklar gövdeyle birleşir, yuvalar tabandan oyulur.
+ * Her iki parça manifold denetiminden geçer (kapalı, tek kabuk).
+ */
+/**
+ * Tırnakları gövdeye birleştirir. Tırnaklar yalnız alt dile (ilk birkaç satır)
+ * değer: manifold birleşimi o alt bantta yapılır, üstteki dokunulmamış gövde
+ * aynı köşelerden dikilir. Sonuç tam birleşimle aynı katıdır, ama 170 bin
+ * köşelik gövdeyi her ayarda manifold'a çevirmek gerekmez.
+ */
+function govdeyeTirnakEkle(spec, geom) {
+  const { Nu, ySatir } = geom.userData;
+  const R = ySatir.length;
+  let k = 1;
+  while (k < R - 2 && ySatir[k] < SUNGU.yukseklikMm + 1.0) k++;
+  const yk = ySatir[k];
+  const W = Nu * R; // dış katman köşe sayısı (iç katman W + ...)
+  const pos = geom.attributes.position.array;
+  const kal = geom.attributes.aThickness.array;
+  const idx = geom.index.array;
+  const satir = (v) => Math.floor((v % W) / Nu);
+
+  // 1) Alt bant katısı: satır 0..k + k satırında kapak
+  const bantKose = (k + 1) * Nu;
+  const bantNo = (v) => (v < W ? v : bantKose + (v - W)); // dış: v, iç: bantKose + ...
+  const bPos = new Float32Array(bantKose * 2 * 3);
+  const bKal = new Float32Array(bantKose * 2);
+  for (let v = 0; v < bantKose; v++) {
+    for (const kaynak of [v, W + v]) {
+      const h = bantNo(kaynak);
+      bPos[h * 3] = pos[kaynak * 3];
+      bPos[h * 3 + 1] = pos[kaynak * 3 + 1];
+      bPos[h * 3 + 2] = pos[kaynak * 3 + 2];
+      bKal[h] = kal[kaynak];
+    }
+  }
+  const bTri = [];
+  const uTri = new Uint32Array(idx.length);
+  let uSay = 0;
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+    if (Math.max(satir(a), satir(b), satir(c)) <= k) {
+      bTri.push(bantNo(a), bantNo(b), bantNo(c));
+    } else {
+      uTri[uSay++] = a; uTri[uSay++] = b; uTri[uSay++] = c;
+    }
+  }
+  for (let i = 0; i < Nu; i++) {
+    const i2 = (i + 1) % Nu;
+    const o0 = k * Nu + i, o1 = k * Nu + i2;
+    const n0 = bantKose + o0, n1 = bantKose + o1;
+    bTri.push(o0, o1, n1, o0, n1, n0);
+  }
+  const bant = new THREE.BufferGeometry();
+  bant.setAttribute('position', new THREE.BufferAttribute(bPos, 3));
+  bant.setAttribute('aThickness', new THREE.BufferAttribute(bKal, 1));
+  bant.setIndex(new THREE.BufferAttribute(new Uint32Array(bTri), 1));
+
+  // 2) Gerçek birleşim (manifold-3d)
+  const bantMan = geomdenManifold(bant, true);
+  bant.dispose();
+  const tirnak = sunguTirnaklari(spec);
+  const birlesik = bantMan.add(tirnak);
+  bantMan.delete();
+  tirnak.delete();
+  const bantDenetim = G.denetle(birlesik);
+  const bg = manifolddanGeom(birlesik, spec.frameWallMm);
+  birlesik.delete();
+
+  // 3) Kapağı at, üst gövdeyle k satırındaki köşelerden dik
+  const halka = new Map();
+  const anahtar = (x, z) => Math.round(x * 1e4) + ',' + Math.round(z * 1e4);
+  for (let i = 0; i < Nu; i++) {
+    for (const v of [k * Nu + i, W + k * Nu + i]) halka.set(anahtar(pos[v * 3], pos[v * 3 + 2]), v);
+  }
+  const gPos = bg.attributes.position.array;
+  const gKal = bg.attributes.aThickness.array;
+  const gIdx = bg.index.array;
+  const nG = gPos.length / 3;
+  const kapakta = (v) => Math.abs(gPos[v * 3 + 1] - yk) < 1e-4;
+  const esle = new Int32Array(nG).fill(-1);
+  const ekPos = [];
+  const ekKal = [];
+  const toplamEski = pos.length / 3;
+  for (let v = 0; v < nG; v++) {
+    if (kapakta(v)) {
+      const u = halka.get(anahtar(gPos[v * 3], gPos[v * 3 + 2]));
+      if (u !== undefined) { esle[v] = u; continue; }
+    }
+    esle[v] = toplamEski + ekKal.length;
+    ekPos.push(gPos[v * 3], gPos[v * 3 + 1], gPos[v * 3 + 2]);
+    ekKal.push(gKal[v]);
+  }
+  const sonTri = new Uint32Array(uSay + gIdx.length);
+  sonTri.set(uTri.subarray(0, uSay));
+  let sSay = uSay;
+  for (let t = 0; t < gIdx.length; t += 3) {
+    const a = gIdx[t], b = gIdx[t + 1], c = gIdx[t + 2];
+    if (kapakta(a) && kapakta(b) && kapakta(c)) continue; // k satırı kapağı
+    sonTri[sSay++] = esle[a]; sonTri[sSay++] = esle[b]; sonTri[sSay++] = esle[c];
+  }
+  bg.dispose();
+
+  // Kullanılmayan (bant içi eski) köşeleri at, indeksleri sıkıştır
+  const toplam = toplamEski + ekKal.length;
+  const yeniNo = new Int32Array(toplam).fill(-1);
+  let say = 0;
+  for (let t = 0; t < sSay; t++) {
+    const v = sonTri[t];
+    if (yeniNo[v] < 0) yeniNo[v] = say++;
+    sonTri[t] = yeniNo[v];
+  }
+  const yeniPos = new Float32Array(say * 3);
+  const yeniKal = new Float32Array(say);
+  for (let v = 0; v < toplam; v++) {
+    const h = yeniNo[v];
+    if (h < 0) continue;
+    if (v < toplamEski) {
+      yeniPos[h * 3] = pos[v * 3]; yeniPos[h * 3 + 1] = pos[v * 3 + 1]; yeniPos[h * 3 + 2] = pos[v * 3 + 2];
+      yeniKal[h] = kal[v];
+    } else {
+      const e = v - toplamEski;
+      yeniPos[h * 3] = ekPos[e * 3]; yeniPos[h * 3 + 1] = ekPos[e * 3 + 1]; yeniPos[h * 3 + 2] = ekPos[e * 3 + 2];
+      yeniKal[h] = ekKal[e];
+    }
+  }
+  const sonuc = new THREE.BufferGeometry();
+  sonuc.setAttribute('position', new THREE.BufferAttribute(yeniPos, 3));
+  sonuc.setAttribute('aThickness', new THREE.BufferAttribute(yeniKal, 1));
+  sonuc.setIndex(new THREE.BufferAttribute(sonTri.slice(0, sSay), 1));
+  sonuc.computeVertexNormals();
+  return { geom: sonuc, bantDenetim };
+}
+
+/**
+ * Süngü kilidini uygular: tırnaklar gövdeyle birleşir, yuvalar tabandan oyulur.
+ * Taban her zaman manifold denetiminden geçer; gövdenin tam denetimi tamDenetim() ile.
+ */
+function sunguUygula(spec, lithophaneGeom, baseGeom) {
+  const denetim = {};
+  let govdeGeom = lithophaneGeom;
+  if (spec.sungu) {
+    const r = govdeyeTirnakEkle(spec, lithophaneGeom);
+    govdeGeom = r.geom;
+    denetim.govdeBant = r.bantDenetim;
+  }
+  const tabanHam = geomdenManifold(baseGeom, false);
+  let taban = tabanHam;
+  if (spec.sungu) {
+    const yuva = sunguYuvalari(spec);
+    taban = tabanHam.subtract(yuva);
+    yuva.delete();
+    tabanHam.delete();
+  }
+  denetim.taban = G.denetle(taban);
+  const tabanGeom = spec.sungu ? manifolddanGeom(taban) : baseGeom;
+  taban.delete();
+  return { denetim, lithophaneGeom: govdeGeom, baseGeom: tabanGeom };
+}
+
+/** Bir parçanın tam manifold denetimi (yavaş: test ve dışa aktarım için) */
+export function tamDenetim(geom) {
+  const m = geomdenManifold(geom, false);
+  const d = G.denetle(m);
+  m.delete();
+  return d;
+}
+
 /**
  * Master CAD Assembly Builder.
  */
 export function buildLithophaneLampAssembly(params, luminanceGrid, quality = 'high') {
   const spec = computeAssemblySpec(params);
-  const lithophaneGeom = buildLithophaneGeometry(spec, luminanceGrid, quality);
-  const baseGeom = buildSnapFitBaseGeometry(spec);
+  const t0 = performance.now();
+  const hamGovde = buildLithophaneGeometry(spec, luminanceGrid, quality);
+  const hamTaban = buildSnapFitBaseGeometry(spec);
+  const t1 = performance.now();
+  const { denetim, lithophaneGeom, baseGeom } = sunguUygula(spec, hamGovde, hamTaban);
+  denetim.sureMs = { ag: Math.round(t1 - t0), birlesim: Math.round(performance.now() - t1) };
+  if (lithophaneGeom !== hamGovde) hamGovde.dispose();
+  if (baseGeom !== hamTaban) hamTaban.dispose();
 
   const lithoMetrology = computeMeshMetrology(lithophaneGeom);
   const baseMetrology = computeMeshMetrology(baseGeom);
@@ -896,6 +1452,7 @@ export function buildLithophaneLampAssembly(params, luminanceGrid, quality = 'hi
     baseMetrology,
     lithoManifold,
     baseManifold,
-    sectionProfile
+    sectionProfile,
+    denetim
   };
 }

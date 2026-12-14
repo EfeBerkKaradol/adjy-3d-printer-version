@@ -75,15 +75,15 @@ export async function generateMetadata({
 const ADIMLAR = [
   {
     b: "Kurun",
-    g: "Ölçüyü, biçimi ve ayrıntıları seçin. Değiştirdiğiniz her şey modelde ve fiyatta anında görünür.",
+    g: "Hazır seçin ya da kendiniz ayarlayın.",
   },
   {
     b: "Sipariş verin",
-    g: "Kurduğunuz model sepete seçimlerinizle birlikte girer. Ödemeyi tamamladığınızda atölyemize ulaşır.",
+    g: "Model seçimlerinizle sepete girer.",
   },
   {
     b: "Üretiyoruz",
-    g: "Parça, sizin kurduğunuz dosyadan basılır. Ekranda gördüğünüz ile elinize gelen aynı modeldir.",
+    g: "Ekranda gördüğünüz model basılır.",
   },
 ];
 
@@ -164,9 +164,23 @@ export default async function TasarimUrunPage({
             <p className="mt-4 text-lg font-medium leading-snug tracking-tight lg:text-xl">
               {arac.ozet}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              {arac.aciklama}
-            </p>
+            {/* Görsel ağırlık: ilk cümle görünür, kalanı isteyene (tam metin SEO'da) */}
+            {(() => {
+              const [ilk, ...kalan] = arac.aciklama.split(/(?<=[.!?])\s+/);
+              return (
+                <>
+                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">{ilk}</p>
+                  {kalan.length > 0 && (
+                    <details className="mt-2 text-sm text-muted-foreground">
+                      <summary className="cursor-pointer select-none text-xs font-medium uppercase tracking-wider hover:text-foreground">
+                        Ayrıntılar
+                      </summary>
+                      <p className="mt-2 leading-relaxed">{kalan.join(" ")}</p>
+                    </details>
+                  )}
+                </>
+              );
+            })()}
 
             {/* Fiyat gerçek bir kurulumun fiyatı: araçta kurulabilecek
                 en ucuz hâlin (catalog.ts enUcuz). */}
@@ -176,9 +190,7 @@ export default async function TasarimUrunPage({
                 {formatTRY(fiyat)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                En küçük ve en sade kurulumun fiyatı. Fiyat, kurduğunuz parçanın
-                malzemesinden ve baskı süresinden hesaplanır; ölçüyü
-                değiştirdikçe güncellenir.
+                En sade kurulumun fiyatı; ölçüyle değişir.
                 {arac.ekMaliyetAciklamasi
                   ? ` ${arac.ekMaliyetAciklamasi} fiyata dâhildir.`
                   : ""}
@@ -200,7 +212,7 @@ export default async function TasarimUrunPage({
                 </div>
                 <div>
                   <dt className="adjy-eyebrow">Üretim</dt>
-                  <dd className="mt-1.5">Siparişe özel, atölyemizde 3D baskı</dd>
+                  <dd className="mt-1.5">Siparişe özel 3D baskı</dd>
                 </div>
                 <div className="col-span-2">
                   <dt className="adjy-eyebrow">Teslim</dt>
@@ -228,9 +240,6 @@ export default async function TasarimUrunPage({
                     className="aspect-square w-full object-cover"
                     aria-label={`${arac.ad}: ayarlar değiştikçe ürünün aldığı biçimler`}
                   />
-                  <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-                    Aynı ürün, farklı ayarlarla: biçim, ölçü ve renk değiştikçe ürün böyle görünür.
-                  </figcaption>
                 </figure>
               )}
               <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">

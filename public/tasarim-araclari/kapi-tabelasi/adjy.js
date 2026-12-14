@@ -8,21 +8,56 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Biçim", baslik: "Tabelanın biçimi", ipucu: "Hazır bir tabelayla başlayın ya da biçimi seçin. Yalnız numarada tabela numaranın kendi hattında kesilir.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-bicim .param-row"] },
-      { ad: "Yazı", baslik: "Numara ve isim", ipucu: "Türkçe harfler olduğu gibi basılır. Yazı tabelaya sığacak şekilde kendiliğinden büyür ya da küçülür.", yer: "sol", sec: ["#grup-yazi .param-row"] },
-      { ad: "Simge", baslik: "Bir simge ekleyin", ipucu: "Simge numaranın soluna, yazıyla aynı renkte kabarır.", yer: "sag", sec: ["#grup-simge .param-row"] },
-      { ad: "Ölçü", baslik: "Ölçü ve çerçeve", ipucu: "Numara ne kadar büyükse o kadar uzaktan okunur: 5 cm'lik numara yaklaşık 20 metreden seçilir.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Takma", baslik: "Nasıl takılacak?", ipucu: "Vidayla en sağlamı; bant delik açmadan; gizli askıda önden hiçbir şey görünmez.", yer: "sag", sec: ["#grup-montaj .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Plaka ve yazı ayrı renkte basılır. Koyu zeminde açık yazı uzaktan en iyi okunur. Alttaki düğmeyle kapınızda nasıl duracağına bakın.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir tabela seçin", ipucu: "Seçin, sonra adı değiştirin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Biçim", baslik: "Tabelanın biçimi", ipucu: "Dikdörtgen, oval, kemer, ev ya da yalnız numara.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.5, 0.97, 0.6] },
+      { ad: "Yazı", baslik: "Numara ve isim", ipucu: "Yazın, sonra yerini sürükleyin.", yer: "sol", sec: ["#grup-yazi .param-row"], odak: [[0.5, 0.62, 1], [0.5, 0.3, 1]], yazilar: ["kt-numara", "kt-satir1", "kt-satir2"] },
+      { ad: "Simge", baslik: "Bir simge ekleyin", ipucu: "Simge numaranın yanında kabarır.", yer: "sag", sec: ["#grup-simge .param-row"], odak: [0.32, 0.62, 1] },
+      { ad: "Ölçü", baslik: "Ölçü ve çerçeve", ipucu: "Büyük numara uzaktan okunur.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.99, 0.5, 0.5] },
+      { ad: "Takma", baslik: "Nasıl takılacak?", ipucu: "Vida, bant ya da gizli askı.", yer: "sag", sec: ["#grup-montaj .param-row"], odak: [0.08, 0.5, 1] },
+      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Koyu zeminde açık yazı iyi okunur.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.15, 0.15, 0.8] },
     ],
 
-    gizle: [".yb-atolye"],
+    // Kendi hazır düğmeleri: küçük resimler bu sırayla eşleşir
+    hazirSecici: "[data-hazir]",
+
+    // Mühendislik değerleri sabit; yerleşim alanlarını 2B düzenleyici yazar
+    gizle: [".yb-atolye", "#kt-yer-satir", ".param-row:has(#kt-kalin)", ".param-row:has(#kt-kabartma)"],
+
+    // 2B yerleşim: numarayı ve yazıyı tabelanın yüzünde sürükleyerek yerleştirme
+    yerlesim2b: {
+      adim: "Yazı",
+      baslik: "Yerleşim: sürükleyin, köşeden büyütün",
+      yuz: function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, kontur: y.kontur, guvenli: y.guvenli } : null;
+      },
+      ogeler: (function () {
+        function kutu(ad) {
+          return function () {
+            var y = d() && d().yerlesim && d().yerlesim();
+            return y && y.ogeler[ad] ? y.ogeler[ad].kutu : null;
+          };
+        }
+        function deger(id) { var e = document.getElementById(id); return e ? e.value : ""; }
+        return [
+          { id: "numara", ad: "Numara ve simge", x: "kt-num-x", y: "kt-num-y", s: "kt-num-s", yazi: "kt-numara", kutu: kutu("numara"), metin: function () { return deger("kt-numara") || "Simge"; } },
+          { id: "yazi", ad: "Yazı satırları", x: "kt-yazi-x", y: "kt-yazi-y", s: "kt-yazi-s", yazi: "kt-satir1", kutu: kutu("yazi"), metin: function () { return deger("kt-satir1") || deger("kt-satir2"); } },
+        ];
+      })(),
+    },
+
     kutularHep: true,
     etiketler: {
       "kt-numara": "Kapı numarası",
       "kt-satir1": "Birinci satır",
       "kt-satir2": "İkinci satır",
       "kt-kapi": "Önizleme arka planı",
+      "kt-num-x": "Numara yatay konum (mm)",
+      "kt-num-y": "Numara dikey konum (mm)",
+      "kt-num-s": "Numara boyutu (%)",
+      "kt-yazi-x": "Yazı yatay konum (mm)",
+      "kt-yazi-y": "Yazı dikey konum (mm)",
+      "kt-yazi-s": "Yazı boyutu (%)",
     },
 
     ozetEk: function () {

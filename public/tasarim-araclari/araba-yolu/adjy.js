@@ -18,17 +18,22 @@
     // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
     // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
     adimlar: [
-      { ad: "Başla", baslik: "Kendi yolunuzu kurun ya da hazır bir pistle başlayın", ipucu: "＋ Kendi yolun tek bir düzle başlar; parçaları siz eklersiniz. Hazır pistlerin de her parçası değiştirilebilir.", yer: "sol", sec: ["#grup-yollar .hw-yollar"] },
-      { ad: "Yol", baslik: "Parçaları uç uca ekleyin", ipucu: "Her yeni parça seçili parçanın ucuna takılır. × ile çıkarın, ← → ile sırasını değiştirin, Geri al ile vazgeçin. Değiştirmek istediğiniz parçaya dokunun; sonraki adımlar o parçayı değiştirir.", yer: "alt", sec: ["#grup-yolum .hw-zincir-kap"] },
-      { ad: "Parça", baslik: "Seçili parçanın tipi", ipucu: "Viraj döner, düz yol uzar, rampa yükselir ya da iner, looping tam tur atar.", yer: "sol", sec: ["#grup-tip .param-row", "#grup-hazir .hw-hazir-kap"] },
-      { ad: "Ölçü", baslik: "Ölçüyü verin", ipucu: "Uzunluğu, viraj yarıçapını, looping çapını ve ne kadar yükselip ineceğini ayarlayın.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Yön", baslik: "Yön ve viraj", ipucu: "Dönüş yönünü seçin. Virajda yan yatış ve dış kenar korkuluğu arabayı yolda tutar.", yer: "sag", sec: ["#grup-viraj .param-row"] },
-      { ad: "Kenar", baslik: "Kenar ve bağlantı", ipucu: "Bütün yol için geçerlidir. Kenar yükseldikçe araba yoldan çıkmaz. Orijinal uyumlu uçlarda parçaları birleştiren bağlantı parçaları da basılır.", yer: "sag", sec: ["#grup-kenar .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Yol bu renkte basılır. ▶ ile arabayı yolun başından sonuna sürün.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir pistle başlayın", ipucu: "Tek tıkla pist; ＋ ile kendi yolunuz.", yer: "sol", sec: ["#grup-yollar .hw-yollar"] },
+      { ad: "Yol", baslik: "Parça ekleyin", ipucu: "Değiştirmek istediğiniz parçaya dokunun.", yer: "alt", sec: ["#grup-yolum .hw-zincir-kap"], odak: [0.55, 0.36, 1] },
+      { ad: "Parça", baslik: "Parçanın tipi", ipucu: "Viraj, düz, rampa ya da looping.", yer: "sol", sec: ["#grup-tip .param-row", "#grup-hazir .hw-hazir-kap"], odak: [0.9, 0.9, 1] },
+      { ad: "Ölçü", baslik: "Ölçü", ipucu: "Uzunluk, yarıçap ve yükseklik.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.86, 0.63, 0.6] },
+      { ad: "Yön", baslik: "Yön ve yatış", ipucu: "Sola mı, sağa mı döner?", yer: "sag", sec: ["#grup-viraj .param-row"], odak: [0.58, 0.21, 0.8] },
+      { ad: "Kenar", baslik: "Kenar ve bağlantı", ipucu: "Yüksek kenar arabayı yolda tutar.", yer: "sag", sec: ["#grup-kenar .param-row"], odak: [0.74, 0.39, 1] },
+      { ad: "Renk", baslik: "Renk", ipucu: "▶ ile arabayı sürün.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.33, 0.2, 0.5] },
     ],
 
-    // Atölye bölümü: üretim tablosu, toleranslar ve STL
-    gizle: [".hw-atolye"],
+    // Kendi hazır pistleri (＋ Kendi yolun boş başlangıçtır, paket sayılmaz)
+    hazirSecici: ".hw-yollar [data-yol]:not(.hw-kendi)",
+
+    // Atölye bölümü: üretim tablosu, toleranslar ve STL.
+    // Destek ayakları baskı içindir: hep açık (yükselen parçanın altını masaya bağlar).
+    gizle: [".hw-atolye", "[data-ayak-satiri]"],
+    gelismis: ["[data-baglayici-satiri]", ".param-row:has(#hw-korkuluk)"],
 
     // Parça tipine ait olmayan (gizli, devre dışı) ayarlar sipariş özetine yazılmaz
     devreDisiAtla: true,

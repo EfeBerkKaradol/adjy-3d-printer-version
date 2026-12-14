@@ -528,8 +528,8 @@
     }
 
     const PARAM_BINDINGS = [
-      { key: 'Avize_Capi_mm', min: 140, max: 250, step: 1 },
-      { key: 'Avize_Yuksekligi_mm', min: 150, max: 250, step: 1 },
+      { key: 'Avize_Capi_mm', min: 140, max: 240, step: 1 },
+      { key: 'Avize_Yuksekligi_mm', min: 150, max: 240, step: 1 },
       { key: 'Dalga_Frekansi', min: 0.5, max: 5.0, step: 0.1 },
       { key: 'Burulma_Derecesi', min: 0, max: 300, step: 5 },
       { key: 'Kanat_Sayisi', min: 18, max: 60, step: 1 },

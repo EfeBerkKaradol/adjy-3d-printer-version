@@ -8,14 +8,18 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Başla", baslik: "Hazır bir kutuyla başlayın", ipucu: "Kapak, gövdedeki gizli labirentte yürüyen bir pimle açılır. İçine koyacağınız şeye göre bir kutu seçin; sonra her şeyi değiştirebilirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "Labirent", baslik: "Ne kadar zor olsun?", ipucu: "Labirent kapağın altında saklı kalır, el yordamıyla çözülür. Yeni labirent düğmesi her basışta başka bir yol çizer; kutunuz bu numarayla basılır.", yer: "sol", sec: ["#grup-labirent .param-row"] },
-      { ad: "Ölçü", baslik: "İçine ne koyacaksınız?", ipucu: "Hazır ölçülerden birini seçin ya da hediyenizin çapını ve boyunu girin. Kutu bu boşluğun etrafına kurulur.", yer: "sol", sec: ["#grup-olcu .yb-hazirlar", "#grup-olcu .param-row"] },
-      { ad: "Yazı", baslik: "Kapağa ne yazalım?", ipucu: "Bir isim ve isterseniz kısa bir not. Yazı kapağın üstüne kabarık basılır.", yer: "sag", sec: ["#grup-yazi .param-row"] },
-      { ad: "Renk", baslik: "Doku ve renkler", ipucu: "Kapağın yüzünü ve üç rengi seçin. Alttaki düğmeyle kutuyu kapalı da görebilirsiniz.", yer: "alt", sec: ["#grup-doku .param-row", "#grup-renk .param-row"] },
+      { ad: "Başla", baslik: "Bir kutu seçin", ipucu: "Kapak gizli labirentle açılır.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"], odak: [0.25, 0.08, 0.06] },
+      { ad: "Labirent", baslik: "Ne kadar zor?", ipucu: "Labirent kapağın altında saklı kalır.", yer: "sol", sec: ["#grup-labirent .param-row"], odak: [0.22, 0.02, 0.5] },
+      { ad: "Ölçü", baslik: "İçine ne girecek?", ipucu: "Kutu hediyenin etrafına kurulur.", yer: "sol", sec: ["#grup-olcu .yb-hazirlar", "#grup-olcu .param-row"], odak: [0.25, 0.5, 0.86] },
+      { ad: "Yazı", baslik: "Kapak yazısı", ipucu: "Kapağın üstüne kabarık basılır.", yer: "sag", sec: ["#grup-yazi .param-row"], odak: [0.75, 0.45, 1], yazilar: ["lk-isim", "lk-not"] },
+      { ad: "Renk", baslik: "Doku ve renkler", ipucu: "Kapak dokusu ve üç renk.", yer: "alt", sec: ["#grup-doku .param-row", "#grup-renk .param-row"], odak: [0.78, 0.04, 0.45] },
     ],
 
+    // Aracın kendi hazır kutuları (ölçü düğmeleri data-hazir taşımaz)
+    hazirSecici: "[data-hazir]",
     gizle: [".yb-atolye"],
+    // Labirent numarası ince ayar ("Yeni labirent" düğmesi açık kalır)
+    gelismis: ['label[for="lk-tohum"]', "#lk-tohum", ".adjy-adim .yb-not:not([id])"],
     kutularHep: true,
     etiketler: {
       "lk-zorluk": "Zorluk",

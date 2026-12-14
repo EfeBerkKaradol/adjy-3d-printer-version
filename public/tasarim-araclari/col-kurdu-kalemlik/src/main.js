@@ -193,10 +193,10 @@ el("ck-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  klasik: { "ck-yuk": 110, "ck-cap": 72, "ck-egri": 12, "ck-bogum": 8, "ck-bogum-derin": 12, "ck-dis": 18, "ck-dis-boy": 12, "ck-dis-egim": 22, "ck-pul": true },
-  yasli: { "ck-yuk": 130, "ck-cap": 78, "ck-egri": 18, "ck-bogum": 7, "ck-bogum-derin": 16, "ck-dis": 24, "ck-dis-boy": 16, "ck-dis-egim": 30, "ck-pul": true },
-  yavru: { "ck-yuk": 80, "ck-cap": 60, "ck-egri": 6, "ck-bogum": 5, "ck-bogum-derin": 12, "ck-dis": 12, "ck-dis-boy": 7, "ck-dis-egim": 18, "ck-pul": false },
-  saksi: { "ck-yuk": 100, "ck-cap": 110, "ck-egri": 0, "ck-bogum": 6, "ck-bogum-derin": 10, "ck-dis": 22, "ck-dis-boy": 8, "ck-dis-egim": 10, "ck-pul": true },
+  klasik: { "ck-yuk": 110, "ck-cap": 72, "ck-egri": 12, "ck-bogum": 8, "ck-bogum-derin": 7, "ck-dis": 18, "ck-dis-boy": 12, "ck-dis-egim": 22, "ck-pul": true, "ck-renk": "okra" },
+  yasli: { "ck-yuk": 130, "ck-cap": 78, "ck-egri": 18, "ck-bogum": 7, "ck-bogum-derin": 7, "ck-dis": 24, "ck-dis-boy": 16, "ck-dis-egim": 30, "ck-pul": true, "ck-renk": "pas" },
+  yavru: { "ck-yuk": 80, "ck-cap": 60, "ck-egri": 6, "ck-bogum": 5, "ck-bogum-derin": 12, "ck-dis": 12, "ck-dis-boy": 7, "ck-dis-egim": 18, "ck-pul": false, "ck-renk": "kum" },
+  saksi: { "ck-yuk": 100, "ck-cap": 110, "ck-egri": 0, "ck-bogum": 6, "ck-bogum-derin": 8, "ck-dis": 22, "ck-dis-boy": 8, "ck-dis-egim": 10, "ck-pul": true, "ck-renk": "antrasit" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

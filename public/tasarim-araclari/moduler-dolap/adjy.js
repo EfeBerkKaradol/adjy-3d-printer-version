@@ -20,12 +20,32 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Oda","baslik":"Odayı seçin","ipucu":"Mutfak, salon, yatak odası… ya da hazır bir örnekle başlayın.","yer":"sol","sec":["#roomTabsGrid",".field-label:has(+ #readyExamplesGrid)","#readyExamplesGrid"]},
-    {"ad":"Ölçek","baslik":"Ölçek ve oda boyu","ipucu":"Maketin ölçeğini seçin, odayı büyütüp küçültün.","yer":"sol","sec":[".field-label:has(+ #maketOlcegiGroup)","#maketOlcegiGroup",".scale-readout-box",".field-label:has(+ #odaKabukGroup)","#odaKabukGroup",".field-label:has(+ #roomQuickScaleBar)","#roomQuickScaleBar","#roomSizePresets"]},
-    {"ad":"Modüller","baslik":"Modül ekleyin","ipucu":"Dolap, tezgâh ya da sehpa ekleyin; listeden birine tıklayıp düzenleyin.","yer":"alt","sec":["#quickAddModuleBar","#moduleListContainer"]},
-    {"ad":"Seçili modül","baslik":"Seçili modülü düzenleyin","ipucu":"Ölçüsünü, kapağını ve rengini ayarlayın; odadaki yerini kaydırın.","yer":"sag","sec":["#moduleEditorPanel"]},
-    {"ad":"Oda ayrıntısı","baslik":"Oda ayrıntıları","ipucu":"Odanın ölçüleri, pencere ve aydınlatma.","yer":"alt","sec":["#Adim_02B_Oda_Olculeri_ve_DFM"]},
-    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz varsa","ipucu":"Elinizdeki 3B modeli odaya ekleyin.","yer":"alt","sec":["#Kendi_Modellerinle_Ozellestir"]},
+    {"ad":"Oda","baslik":"Hazır bir oda seçin","ipucu":"Odayı seçin, sonra modülleri değiştirin.","yer":"sol","sec":["#roomTabsGrid",".field-label:has(+ #readyExamplesGrid)","#readyExamplesGrid"]},
+    {"ad":"Ölçek","baslik":"Ölçek ve oda boyu","ipucu":"Maketin ölçeğini seçin.","yer":"sol","sec":[".field-label:has(+ #maketOlcegiGroup)","#maketOlcegiGroup",".scale-readout-box",".field-label:has(+ #odaKabukGroup)","#odaKabukGroup",".field-label:has(+ #roomQuickScaleBar)","#roomQuickScaleBar","#roomSizePresets"],"odak":[0.03,0.02,0.97]},
+    {"ad":"Modüller","baslik":"Modül ekleyin","ipucu":"Dolap, tezgâh ya da sehpa ekleyin.","yer":"alt","sec":["#quickAddModuleBar","#moduleListContainer"],"odak":[0.55,0.3,0.45]},
+    {"ad":"Seçili modül","baslik":"Seçili modül","ipucu":"Ölçü, kapak ve renk.","yer":"sag","sec":["#moduleEditorPanel"],"odak":[0.4,0.5,0.3]},
+    {"ad":"Oda ayrıntısı","baslik":"Oda ayrıntıları","ipucu":"Oda ölçüleri, pencere ve ışık.","yer":"sag","sec":["#Adim_02B_Oda_Olculeri_ve_DFM"],"odak":[0.98,0.75,0.1]},
+    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz","ipucu":"3B modelinizi odaya ekleyin.","yer":"sag","sec":["#Kendi_Modellerinle_Ozellestir"],"odak":[0.5,0.2,0.6]},
+  ],
+
+  // Aracın kendi oda düğmeleri tam birer oda kurulumu: köprü küçük
+  // resimleri bu sırayla bağlar. Duvarsız tekil atölye ayrıntıdadır.
+  hazirSecici: "#roomTabsGrid .room-btn:not(.span-full)",
+
+  // Oda düğmeleri: kısa ad, kısa açıklama
+  metinler: [
+    { sec: '[data-room="ODA_01_Mutfak"] .r-title', metin: "Mutfak" },
+    { sec: '[data-room="ODA_01_Mutfak"] .r-sub', metin: "Dolap, evye, ocak" },
+    { sec: '[data-room="ODA_02_Salon_Sehpa"] .r-title', metin: "Salon" },
+    { sec: '[data-room="ODA_02_Salon_Sehpa"] .r-sub', metin: "Sehpa, TV dolabı" },
+    { sec: '[data-room="ODA_03_Yatak_Gardirop"] .r-title', metin: "Yatak odası" },
+    { sec: '[data-room="ODA_03_Yatak_Gardirop"] .r-sub', metin: "Gardırop, komodin" },
+    { sec: '[data-room="ODA_04_Giyinme_Dolap"] .r-title', metin: "Giyinme odası" },
+    { sec: '[data-room="ODA_04_Giyinme_Dolap"] .r-sub', metin: "Açık raf, ada" },
+    { sec: '[data-room="ODA_05_Calisma_Kitaplik"] .r-title', metin: "Çalışma odası" },
+    { sec: '[data-room="ODA_05_Calisma_Kitaplik"] .r-sub', metin: "Kitaplık, dosya dolabı" },
+    { sec: '[data-room="ODA_06_Banyo_Camasir"] .r-title', metin: "Banyo" },
+    { sec: '[data-room="ODA_06_Banyo_Camasir"] .r-sub', metin: "Lavabo dolabı, havluluk" },
   ],
 
   // Araçtaki başlıklar değişken adı; okunur adla gösterilir
@@ -90,12 +110,17 @@ window.ADJY_ARAC = {
     ".viewport-hud-top .hud-group:nth-child(2)",
     ".module-tag",
     ".field-label .unit",
+    "#roomTabsGrid .r-code",
   ],
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"
   // derse açılır; atölye kipinde hep açıktır ve sipariş metnine her
   // durumda girer.
   gelismis: [
+    // Oda düğmeleri hazır paket; ek örnekler ve duvarsız tekil atölye ayrıntı
+    "#roomTabsGrid .room-btn.span-full",
+    ".field-label:has(+ #readyExamplesGrid)",
+    "#readyExamplesGrid",
     ".field-label:has(+ #odaKabukGroup)",
     "#odaKabukGroup",
     ".field-label:has(+ #roomQuickScaleBar)",

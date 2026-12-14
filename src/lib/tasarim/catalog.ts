@@ -109,6 +109,7 @@ export const ETIKET_ADLARI: Record<string, string> = {
   "koleksiyon-kum-tepesi": "Kum Tepesi Koleksiyonu",
   "koleksiyon-oyun-odasi": "Oyun Odası Koleksiyonu",
   "koleksiyon-ani": "Anı Koleksiyonu",
+  "koleksiyon-kisiye-ozel": "Kişiye Özel",
 };
 
 /** Araçların ortak mağaza kategorisi — eşleşen kategori yoksa buraya düşer */
@@ -283,16 +284,15 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     id: "litofan-lamba",
     ad: "Fotoğraflı Litofan Lamba",
     ozet: "Kapalıyken düz beyaz; ışığı yakınca fotoğrafınız gövdenin içinden belirir.",
-    aciklama:
-      "Işık kapalıyken düz beyaz bir gövde; yanınca fotoğrafınız kabartmanın içinden belirir. Fotoğrafınızı yükleyin, silindir, kavisli panel ya da altıgen formdan birini seçin ve sonucu ışığı açıp kapatarak modelde görün. E14 duylu tabanıyla birlikte gelir.",
-    ayarlar: ["Fotoğrafınız", "Form: silindir, panel, altıgen", "Çap ve yükseklik", "Kontrast ve yerleşim"],
+    aciklama: "Işık kapalıyken düz beyaz bir gövde; yanınca fotoğrafınız kabartmanın içinden belirir. Silindir, kavisli panel, altıgen ya da ay küre formunu seçin, altına isim ve tarih ekleyin, sonucu ışığı açıp kapatarak modelde görün. E14, E27 ya da USB LED duylu, çevirip kilitlenen tabanıyla gelir.",
+    ayarlar: ["Fotoğrafınız", "Form: silindir, panel, altıgen, ay küre", "Alt yazı ve tarih", "Duy: E14, E27, USB LED", "Çap ve yükseklik"],
     kategoriler: ["aydinlatma-litofan", "aydinlatma"],
     malzeme: "PLA",
     varsayilan: { kutleG: 250, sureSaat: 9 },
     enUcuz: { kutleG: 94, sureSaat: 3.73 },
     sinir: { kutleG: [80, 900], sureSaat: [3, 40] },
     ekMaliyet: 145,
-    ekMaliyetAciklamasi: "E14 duy, kablo ve ampul",
+    ekMaliyetAciklamasi: "Duy (E14, E27 ya da USB LED), kablo ve ampul",
     piyasaFiyati: 1099,
     dosyaGerekli: {
       giris: "Fotograf_Yukle",
@@ -302,7 +302,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     vurgular: [
       { baslik: "Fotoğrafınız ışıkta belirir", metin: "Lamba kapalıyken düz beyaz bir gövdedir; yandığında fotoğrafınız kabartmanın içinden ortaya çıkar." },
       { baslik: "Sonucu önceden görürsünüz", metin: "Fotoğrafı yükleyip ışığı açar kapatırsınız; lamba nasıl görünecekse modelde öyle görünür." },
-      { baslik: "Üç form, kendi ölçünüz", metin: "Silindir, kavisli panel ya da altıgen; çap ve yükseklik sizden. Duylu tabanıyla birlikte gelir." },
+      { baslik: "Dört form, kendi ölçünüz", metin: "Silindir, panel, altıgen ya da ay küre; çevirip kilitlenen tabanla." },
     ],
     gorseller: ["Silindir, ışık açık","Altıgen form","Kavisli panel","Portre fotoğrafıyla"],
     ciktilar: [
@@ -321,11 +321,11 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ozet: "Telefonu yaklaştırınca ya da kodu okutunca menünüz, Wi-Fi'niz ya da Instagram'ınız açılır.",
     aciklama:
       "Telefonu yaklaştırınca ya da kodu okutunca bağlantınızı açan masa standı ve anahtarlık. Bağlantıyı ve yazıyı girin, gövde şeklini ve renk çiftini seçin; QR kod kabartma olarak, iki renkle basılır ve içine NFC etiketi gömülür. Kafe menüsü, otel Wi-Fi'si, sosyal medya için.",
-    ayarlar: ["Bağlantı ve yazılar", "Stand ya da anahtarlık", "Gövde şekli ve ölçü", "Renk çifti ve simge"],
+    ayarlar: ["Bağlantı ve yazılar", "Logo (PNG, JPG, SVG)", "Stand ya da anahtarlık", "Gövde şekli ve ölçü", "Renk çifti"],
     kategoriler: [],
     malzeme: "PLA",
     varsayilan: { kutleG: 36, sureSaat: 0.85 },
-    enUcuz: { kutleG: 14, sureSaat: 0.39 },
+    enUcuz: { kutleG: 10, sureSaat: 0.24 },
     sinir: { kutleG: [8, 250], sureSaat: [0.2, 6] },
     ekMaliyet: 17,
     ekMaliyetAciklamasi: "NFC etiketi",
@@ -333,10 +333,10 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     teslim: "Sipariş sonrası üretilir, 2–4 iş günü içinde kargoya verilir.",
     vurgular: [
       { baslik: "Yaklaştır ya da okut", metin: "İçine gömülü NFC etiketi telefon yaklaşınca, kabartma QR kod kamera tutulunca bağlantınızı açar." },
-      { baslik: "Yazı ve simge sizden", metin: "Bağlantıyı, başlığı ve alt yazıyı girersiniz; gövde şeklini ve renk çiftini seçersiniz." },
-      { baslik: "Stand ya da anahtarlık", metin: "Masada duran eğik stand olarak da, halkalı anahtarlık olarak da üretilir." },
+      { baslik: "Logonuz kabartma", metin: "Logonuzu yükleyin; QR ile, yazıyla ya da tek başına basılır." },
+      { baslik: "Stand ya da anahtarlık", metin: "Masa standı; otel, kalkan ya da altıgen anahtarlık." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Sosyal medya rozeti, siyah ve kırmızı", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı"],
+    gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Sosyal medya rozeti, siyah ve kırmızı", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı", "Klinik resepsiyonu: beyaz plaka, ahşap taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık", "İçinde: NFC etiket yuvası", "Renk seçenekleri, taban bloklu"],
     ciktilar: [
       { ad: "Tekil üretim STL", sec: "#btn-dl-stl-unit", tur: "stl" },
       RENKLI_PAKET,
@@ -345,7 +345,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Maliyet tablosu (CSV)", sec: "#btn-dl-b2b-csv", tur: "belge" },
       ...CAD_EKLERI("#btn-dl-"),
     ],
-    anahtarKelimeler: ["nfc stand", "qr menü standı", "qr kodlu anahtarlık", "kafe menü qr"],
+    anahtarKelimeler: ["nfc stand", "qr menü standı", "qr kodlu anahtarlık", "kafe menü qr", "logolu nfc anahtarlık", "otel anahtarlığı", "nfc kartvizit"],
   },
   {
     id: "lazer-uv-fikstur",
@@ -356,7 +356,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ayarlar: ["Ürün şekli ve ölçüsü", "Satır ve sütun", "Masa delik aralığı", "Kendi modeliniz", "Malzeme"],
     kategoriler: [],
     malzeme: "PETG-CF",
-    varsayilan: { kutleG: 222, sureSaat: 6.8 },
+    varsayilan: { kutleG: 97.3, sureSaat: 2.97 },
     enUcuz: { kutleG: 24.1, sureSaat: 0.75 },
     sinir: { kutleG: [24, 2500], sureSaat: [0.7, 60] },
     piyasaFiyati: 999,
@@ -513,11 +513,11 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ozet: "Adı yazılı, iki renkli ağaç süsü; şekli ve renkleri sizden.",
     aciklama:
       "Ağaca, kapıya ya da hediye paketinin üstüne kişiye özel yılbaşı süsü. Top, yıldız, çam ağacı, çan ya da kalp şeklini seçin; ismi ve alt satıra yılı ya da kısa bir sözü yazın. Yazı süsün içine kendiliğinden sığar, Türkçe harfler olduğu gibi basılır; yuvarlak, el yazısı ve modern yazı tipleri arasından seçebilirsiniz. Gövde ve kabartma yazı ayrı renkte basılır; isterseniz kenarı da yazı renginde bir çerçeveyle çevrilir. Asmak için halka ya da delik, ya da hiçbiri.",
-    ayarlar: ["Top, yıldız, çam ağacı, çan ya da kalp", "İsim ve alt satır (yıl, tarih, kısa söz)", "Yuvarlak, el yazısı ya da modern yazı tipi", "Genişlik ve kalınlık", "Kenar çerçevesi ve askı", "Gövde ve yazı rengi"],
+    ayarlar: ["Top, yıldız, çam ağacı, çan ya da kalp", "Motif: yıldız, geyik, çam, kar tanesi, hediye", "Kendi logonuz ya da çiziminiz", "İsim ve alt satır", "Yazı tipi, genişlik ve askı", "Gövde ve yazı rengi"],
     kategoriler: ["yilbasi-susler", "yilbasi", "hediye-yilbasi", "hediye"],
     malzeme: "PLA",
     malzemeSabit: true,
-    varsayilan: { kutleG: 26, sureSaat: 0.95 },
+    varsayilan: { kutleG: 28.8, sureSaat: 1.03 },
     enUcuz: { kutleG: 3.4, sureSaat: 0.32 },
     // En küçük: 50 mm yıldız, 2,4 mm; en büyük: 120 mm top, 6 mm
     sinir: { kutleG: [3, 120], sureSaat: [0.3, 4.5] },
@@ -528,7 +528,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İki renk, kabartma yazı", metin: "Gövde ve yazı ayrı renkte basılır; yazı ve çerçeve gövdenin üstünde kabarık durur, dokununca hissedilir." },
       { baslik: "Hediyenin üstüne de olur", metin: "Halkasıyla ağaca, deliğiyle kurdeleye; askısız seçerseniz hediye paketinin üstüne ya da masaya." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Yıldız: ilk yılbaşı, pembe yazı", "Çam ağacı: Mutlu Yıllar", "Kalp: iki isim, el yazısı", "Top süs: el yazısıyla aile adı, altın yazı"],
+    gorseller: ["Evde: masanın üstünde", "Yıldız: ilk yılbaşı, pembe yazı", "Çam ağacı: Mutlu Yıllar", "Kalp: iki isim, el yazısı", "Top süs: el yazısıyla aile adı, altın yazı", "Ağaçta: kar taneli isim süsü"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#yb-stl-govde", tur: "stl", nesne: "Süs" },
@@ -759,33 +759,32 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
   {
     id: "isikli-yilbasi-feneri",
     ad: "Işıklı Yılbaşı Feneri",
-    ozet: "Deseni ve yazısı duvarına işlenmiş, içine mum LED konan yılbaşı feneri.",
-    aciklama:
-      "İçine pilli mum LED konunca deseni ışıkla beliren fener. Çam ormanı, kar yağışı ya da yıldızlı gece desenlerinden birini seçin; desen numarası ve yoğunlukla kendinize özgü bir gece kurun, isterseniz ön yüzüne bir isim ya da \"Mutlu Yıllar\" yazın. Desen duvarın kalınlığına işlenir: ışık ince yerlerden parlar, kalın yerlerde gölge olur; isterseniz tersine motifler parlar. Silindir, fıçı ya da konik biçim; fener mum LED'in üstüne kapatılır.",
-    ayarlar: ["Hazır fener ve desen (orman, kar, yıldızlı gece)", "Desen numarası ve yoğunluk", "Motifler parlasın", "Yazı ve yazı tipi", "Çap, yükseklik ve biçim", "Renk"],
+    ozet: "Pencereleri desenli, çatılı ve isim plakalı, içine çay mumu LED konan İskandinav fener.",
+    aciklama: "Taban, dört dikme, çatı ve dört desenli panodan kurulan İskandinav yılbaşı feneri. Kar tanesi, yıldız, geyik, çam ormanı ya da yıldızlı gece motifini ve kemer, kare ya da sivri pencereyi seçin; ışık kesiklerden süzülür, isterseniz buzlu iç perde ışığı yumuşatır. Ön panodaki plakaya isim ve alt satır yazılır, Türkçe harfler olduğu gibi basılır. Pilli çay mumu LED tabandaki yuvaya oturur; çatıdaki halkayla asılabilir.",
+    ayarlar: ["Hazır fener", "Motif: kar, yıldız, geyik, orman, gece", "Pencere biçimi ve buzlu perde", "İsim plakası ve yazı tipi", "Genişlik ve yükseklik", "Renk"],
     kategoriler: ["aydinlatma-masa-gece", "aydinlatma", "yilbasi"],
     malzeme: "PLA",
     malzemeSabit: true,
-    varsayilan: { kutleG: 61, sureSaat: 3.3 },
-    enUcuz: { kutleG: 16.5, sureSaat: 1.13 },
-    sinir: { kutleG: [16, 200], sureSaat: [1.1, 11] },
+    varsayilan: { kutleG: 151, sureSaat: 5.11 },
+    enUcuz: { kutleG: 89, sureSaat: 3.25 },
+    sinir: { kutleG: [85, 175], sureSaat: [3.1, 5.8] },
     ekMaliyet: 60,
     ekMaliyetAciklamasi: "Pilli mum LED",
-    piyasaFiyati: 649,
+    piyasaFiyati: 779,
     teslim: "Sipariş sonrası üretilir, 2–4 iş günü içinde kargoya verilir.",
     vurgular: [
-      { baslik: "Işıkla beliren desen", metin: "Gündüz yalnızca hafif bir kabartma; mum LED yanınca çam ormanı, kar taneleri ya da yıldızlı gece ortaya çıkar." },
-      { baslik: "Sizin geceniz", metin: "Desen numarası ve yoğunlukla her fener ayrı; ön yüzüne aile adı ya da kısa bir söz." },
-      { baslik: "Mum LED'iyle birlikte", metin: "Fener pilli mum LED'in üstüne kapatılır; LED kutudan çıkar." },
+      { baslik: "Gerçek bir fener", metin: "Taban, dikmeler, pencereli panolar ve çatı; pimle geçer." },
+      { baslik: "Işık pencereden süzülür", metin: "Kar tanesi, geyik ya da çam kesiklerinden ışık geçer." },
+      { baslik: "İsim plakası", metin: "Ön panoda kabartma isim; Türkçe harfler olduğu gibi." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Kar yağışı: parlayan kar taneleri", "Yıldızlı gece, hilal ay", "İsimli: Mutlu Yıllar", "Çam ormanı, ışık yanınca"],
+    gorseller: ["Masada: geyikli fener, ışık yanınca", "Kar tanesi penceresi", "Yıldızlı gece, hilal ay", "Geyik, kırmızı fener", "Çam ormanı, yeşil fener"],
     animasyon: true,
     ciktilar: [
-      { ad: "Fener STL", sec: "#yf-stl", tur: "stl" },
+      { ad: "Fener parçaları STL (tek tabla)", sec: "#yf-stl", tur: "stl" },
       RENKLI_PAKET,
       { ad: "Fener bilgisi (CSV)", sec: "#yf-csv", tur: "belge" },
     ],
-    anahtarKelimeler: ["yılbaşı feneri", "litofan fener", "led mumluk", "ışıklı yılbaşı süsü", "isimli fener", "yılbaşı dekorasyon"],
+    anahtarKelimeler: ["iskandinav fener", "çay mumu fener", "geyikli fener", "yılbaşı feneri", "led mumluk", "ışıklı yılbaşı süsü", "isimli fener", "yılbaşı dekorasyon"],
     etiketler: ["koleksiyon-yilbasi"],
   },
   // ---------------- OYUN ODASI, ÇÖL UFKU, ÇELENK (çok renkli, katmanlı) ----------------
@@ -1397,6 +1396,39 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Model bilgisi (CSV)", sec: "#ej-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["eklemli ejderha", "isimli ejderha", "flexi ejderha", "oynar eklemli yılan", "kişiye özel oyuncak", "çocuk hediyesi", "çok renkli 3d baskı"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm — 40 mm daire 12,8 g / 35 dk;
+    // 25 mm oval 5,4 g / 25 dk. Malzemeye göre derinlik/açı sabit (araçta gizli).
+    id: "uretici-damgasi",
+    ad: "Üretici Damgası (Sabun, Seramik, Mum)",
+    ozet: "Markanız ya da logonuzla sabun, kil ve mum için saplı damga.",
+    aciklama:
+      "El yapımı sabun, seramik ya da mum üretenler için kendi damganız. Ne damgalayacağınızı seçin; kabartmanın derinliği ve kenar açısı o malzemeye göre ayarlanır. Daire, kare, dikdörtgen, oval, altıgen ya da sekizgen yüze marka adınızı, bir simgeyi ya da kendi logonuzu koyun; yazıyı logonun altına ya da çevresine dizin, sürükleyerek yerleştirin. Yazı damgada aynalı kabarır, basınca düz okunur. Yazı ve logo başka renkte basılabilir. Sap ayrı basılır, damganın arkasındaki kanala kayarak oturur.",
+    ayarlar: ["Sabun, seramik ya da mum", "Daire, kare, dikdörtgen, oval, altıgen, sekizgen", "Marka adı ve yazı tipi", "Hazır simge ya da logonuz", "Sürükleyerek yerleşim", "Baş, yazı ve sap rengi"],
+    kategoriler: ["koleksiyon-kisiye-ozel", "hediye", "ofis-aksesuarlari"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 12.8, sureSaat: 0.6 },
+    enUcuz: { kutleG: 5.4, sureSaat: 0.42 },
+    sinir: { kutleG: [5, 25], sureSaat: [0.4, 0.9] },
+    piyasaFiyati: 299,
+    teslim: "Sipariş sonrası üretilir, 1–3 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Malzemenize göre", metin: "Sabun, kil ve mum için ayrı derinlik ve kenar açısı." },
+      { baslik: "Basınca düz okunur", metin: "Yazı ve logo aynalı kabarır; izi önizlemede görürsünüz." },
+      { baslik: "Geçmeli sap", metin: "Sap arkadaki kanala kayarak oturur; vida, yapıştırıcı yok." },
+    ],
+    gorseller: ["Atölyede: sabun damgası", "Seramik: kil tablette imza", "Mum ve sabun: sekizgen damga", "Geçmeli sap ve farklı başlar"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Damga başı STL", sec: "#ud-stl-bas", tur: "stl" },
+      { ad: "Sap STL", sec: "#ud-stl-sap", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Tek dosya STL (iki parça)", sec: "#ud-stl-tum", tur: "cad" },
+      { ad: "Damga bilgisi (CSV)", sec: "#ud-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["sabun damgası", "sabun mührü", "kişiye özel sabun damgası", "seramik imza damgası", "mum damgası", "logolu damga", "el yapımı sabun logosu"],
   },
 ];
 

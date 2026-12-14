@@ -49,7 +49,32 @@ export function ayarDuzelt(a) {
   if (A.bicim === "yazi") A.nfc = 0; // harf hattında Ø25 yuva yer bulamaz
   A.Tistenen = A.T;
   if (A.nfc) A.T = Math.max(A.T, NFC_MIN_T);
+  const yer = (y = {}) => ({ x: clamp(+y.x || 0, -100, 100), y: clamp(+y.y || 0, -100, 100), s: clamp(+y.s || 1, 0.3, 2.5) });
+  A.yer = { isim: yer(a.yer && a.yer.isim), alt: yer(a.yer && a.yer.alt) };
   return A;
+}
+
+/**
+ * 2B düzenleyici: otomatik yerleşmiş satırı (p) müşterinin kaydırma (mm) ve
+ * ölçeğiyle taşır; güvenli alandan çıkmaz. Önce ölçek, sonra kaydırma en
+ * büyük sığan değere indirilir (ikili arama; otomatik yer hep sığar).
+ */
+function yerUygula(k, p, yer, guvenli) {
+  const cx = (p.x0 + p.x1) / 2, cy = (p.y0 + p.y1) / 2;
+  const kur = (s, x, y) => k(k(k(p.cs.translate([-cx, -cy])).scale(s)).translate([cx + x, cy + y]));
+  const sigar = (s, x, y) => icinde(k, kur(s, x, y), guvenli);
+  const ara = (f) => {
+    if (f(1)) return 1;
+    let a = 0, b = 1;
+    for (let i = 0; i < 10; i++) { const m = (a + b) / 2; if (f(m)) a = m; else b = m; }
+    return a;
+  };
+  let s = yer.s;
+  if (!sigar(s, 0, 0)) s = s > 1 ? 1 + (s - 1) * ara((t) => sigar(1 + (s - 1) * t, 0, 0)) : Math.min(1, s);
+  const t = ara((u) => sigar(s, yer.x * u, yer.y * u));
+  const x = yer.x * t, y = yer.y * t;
+  const w = (p.x1 - p.x0) * s, h = (p.y1 - p.y0) * s;
+  return { cs: kur(s, x, y), etkin: { x, y, s }, kutu: { cx: cx + x, cy: cy + y, w, h } };
 }
 
 // ---------------------------------------------------------------- 2B YARDIMCILAR
@@ -250,6 +275,8 @@ export function modelKur(a, yazi = []) {
   const tekSatir = s1 || s2;
 
   let dis, delik, metin = null, harf = [0, 0], nfc = null, Lgercek = A.L, kenarlar;
+  const yer = {}; // 2B düzenleyici: satır kutuları ve etkin kaydırma/ölçek
+  let guvenliCS = null;
 
   if (A.bicim === "yazi") {
     // ---- Yalnız yazı: harflerin birleşik dış hattı + taban bağı + halka
@@ -330,7 +357,9 @@ export function modelKur(a, yazi = []) {
     delik = b.delik;
     const R = A.d / 2 + ET;
     const guvenli = k(k(dis.offset(-KENAR, "Round", 2, 48)).subtract(daireCS(k, R + 0.6, delik.x, delik.y)));
+    guvenliCS = guvenli;
     const satirlar = iki ? [s1, s2] : [tekSatir, null];
+    const adlar = iki ? ["isim", "alt"] : [s1 ? "isim" : "alt", null];
     if (satirlar[0]) {
       // Yazı güvenli alana sığana dek küçülür (kırpılmaz)
       let carpan = 1, p = [];
@@ -340,8 +369,17 @@ export function modelKur(a, yazi = []) {
         if (icinde(k, birlesik, guvenli)) break;
         carpan *= 0.94;
       }
+      // Müşterinin yerleşimi: her satır kendi kaydırma ve ölçeğiyle
+      const ucs = [];
+      p.forEach((q, j) => {
+        if (!q) return;
+        const r = yerUygula(k, q, A.yer[adlar[j]], guvenli);
+        ucs.push(r.cs);
+        yer[adlar[j]] = { etkin: r.etkin, kutu: r.kutu };
+        q.yuk *= r.etkin.s;
+      });
       harf = [p[0].yuk, p[1] ? p[1].yuk : 0];
-      let yaziCS = p[1] ? k(p[0].cs.add(p[1].cs)) : p[0].cs;
+      let yaziCS = ucs[1] ? k(ucs[0].add(ucs[1])) : ucs[0];
       const ince = incelikDuzelt(k, yaziCS);
       kenarlar = ince;
       metin = k(ince.cs.intersect(guvenli));
@@ -385,6 +423,23 @@ export function modelKur(a, yazi = []) {
 
   const bb = tekParca.boundingBox();
   const olcu = { x: bb.max[0] - bb.min[0], y: bb.max[1] - bb.min[1], z: bb.max[2] - bb.min[2] };
+  // 2B düzenleyici bilgisi: model kutusunun ortası 0 (sahnedeki gibi)
+  const dx = -(bb.min[0] + bb.max[0]) / 2, dy = -(bb.min[1] + bb.max[1]) / 2;
+  let kontur = [];
+  const alan = (q) => { let t = 0; for (let i = 0, j = q.length - 1; i < q.length; j = i++) t += (q[j][0] - q[i][0]) * (q[j][1] + q[i][1]); return Math.abs(t / 2); };
+  for (const q of dis.toPolygons()) if (alan(q) > alan(kontur)) kontur = q;
+  let gv = null;
+  if (guvenliCS) {
+    const g = guvenliCS.bounds();
+    gv = { w: 2 * Math.min(-(g.min[0] + dx), g.max[0] + dx), h: 2 * Math.min(-(g.min[1] + dy), g.max[1] + dy) };
+  }
+  const yerlesim = {
+    w: olcu.x,
+    h: olcu.y,
+    kontur: kontur.map(([x, y]) => [x + dx, y + dy]),
+    guvenli: gv,
+    ogeler: Object.fromEntries(Object.entries(yer).map(([ad, v]) => [ad, { etkin: v.etkin, kutu: { ...v.kutu, cx: v.kutu.cx + dx, cy: v.kutu.cy + dy } }])),
+  };
   const sakla = new Set([govde, tekParca, ...(yaziM ? [yaziM] : [])]);
   k.temizle(sakla);
 
@@ -393,6 +448,7 @@ export function modelKur(a, yazi = []) {
     parcalar,
     tekParca,
     olcu,
+    yerlesim,
     bilgi: {
       L: olcu.x,
       Lkurulan: Lgercek,

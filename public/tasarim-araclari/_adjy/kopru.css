@@ -553,3 +553,283 @@ button[data-adjy-olcu-dugme]:hover {
 button[data-adjy-olcu-dugme][aria-pressed="false"] {
   border-color: #e8643a;
 }
+
+/* --------------------------------------------------------------------------
+   HAZIR PAKETLER (kopru.js → AYAR.hazirlar)
+   -------------------------------------------------------------------------- */
+.adjy-hazirlar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.adjy-hazir {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--a-cizgi);
+  border-radius: 8px;
+  background: var(--a-yuzey);
+  color: var(--a-yazi);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.adjy-hazir:hover {
+  border-color: var(--a-cizgi-koyu);
+}
+.adjy-hazir b {
+  font: 600 12.5px/1.25 var(--a-sans);
+}
+.adjy-hazir small {
+  font: 400 11px/1.3 var(--a-sans);
+  color: var(--a-soluk);
+}
+.adjy-hazir[aria-pressed="true"] {
+  border-color: var(--a-vurgu);
+  background: var(--a-vurgu-soluk);
+  box-shadow: inset 0 0 0 1px var(--a-vurgu);
+}
+
+/* --------------------------------------------------------------------------
+   MODELDE SEÇME (secim.js): iğneler, gezinme etiketi, yerinde yazı kutusu
+   -------------------------------------------------------------------------- */
+.adjy-igne-katman {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+.adjy-igne-katman[hidden] {
+  display: none;
+}
+.adjy-igne-cizgiler {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+}
+.adjy-igne-cizgiler line {
+  stroke: var(--a-vurgu);
+  stroke-width: 1.5;
+  opacity: 0.55;
+  transition: opacity 0.15s, stroke-width 0.15s;
+}
+.adjy-igne-cizgiler circle {
+  fill: var(--a-vurgu);
+  stroke: var(--a-vurgu-ustu);
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+.adjy-igne-cizgiler [data-yakin],
+.adjy-igne-cizgiler [data-secili] {
+  opacity: 1;
+  stroke-width: 2.25;
+}
+.adjy-igne {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px 0 3px;
+  border: 1px solid var(--a-cizgi-koyu);
+  border-radius: 13px;
+  background: var(--a-yuzey);
+  color: var(--a-yazi);
+  font: 600 12px/1 var(--a-sans);
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.adjy-igne[hidden] {
+  display: none;
+}
+.adjy-igne-no {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--a-vurgu);
+  color: var(--a-vurgu-ustu);
+  font: 600 11px/1 var(--a-mono);
+}
+.adjy-igne:hover,
+.adjy-igne[data-yakin],
+.adjy-igne[data-secili] {
+  border-color: var(--a-vurgu);
+  box-shadow: 0 0 0 3px var(--a-vurgu-soluk), 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+.adjy-secim-etiket,
+.adjy-secim-ipucu {
+  position: fixed;
+  z-index: 45;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(14, 14, 16, 0.86);
+  color: #fff;
+  font: 500 12px/1.35 var(--a-sans);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.adjy-secim-etiket[hidden] {
+  display: none;
+}
+.adjy-secim-ipucu {
+  max-width: min(420px, 86vw);
+  white-space: normal;
+  text-align: center;
+  animation: adjy-ipucu 0.3s ease-out;
+}
+@keyframes adjy-ipucu {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.adjy-balon {
+  position: fixed;
+  z-index: 50;
+  width: min(280px, 90vw);
+  padding: 12px;
+  border: 1px solid var(--a-cizgi);
+  border-radius: 10px;
+  background: var(--a-yuzey);
+  color: var(--a-yazi);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  font-family: var(--a-sans);
+}
+.adjy-balon-baslik {
+  margin: 0 0 8px;
+  font: 600 13px/1.3 var(--a-sans);
+}
+.adjy-balon-satir {
+  display: block;
+  margin: 0 0 8px;
+}
+.adjy-balon-satir span {
+  display: block;
+  margin: 0 0 3px;
+  font: 400 11.5px/1.3 var(--a-sans);
+  color: var(--a-soluk);
+}
+.adjy-balon-satir input,
+.adjy-y2-yazi {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--a-cizgi-koyu);
+  border-radius: 6px;
+  background: var(--a-girdi);
+  color: var(--a-yazi);
+  font: 500 14px/1.3 var(--a-sans);
+}
+.adjy-balon-satir input:focus,
+.adjy-y2-yazi:focus {
+  outline: 2px solid var(--a-vurgu);
+  outline-offset: 0;
+}
+.adjy-balon-tamam {
+  width: 100%;
+  padding: 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--a-vurgu);
+  color: var(--a-vurgu-ustu);
+  font: 600 12.5px/1 var(--a-sans);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   2B YERLEŞİM (yerlesim2b.js)
+   -------------------------------------------------------------------------- */
+.adjy-y2 {
+  margin: 10px 0 0;
+}
+.adjy-y2-bas {
+  margin: 0 0 6px;
+  font: 600 12px/1.3 var(--a-sans);
+  color: var(--a-yazi);
+}
+.adjy-y2-tuval {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--a-cukur);
+  touch-action: none;
+  outline: none;
+}
+.adjy-y2-tuval:focus-visible {
+  box-shadow: 0 0 0 2px var(--a-vurgu);
+}
+.adjy-y2-cubuk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.adjy-y2-ad {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px/1.3 var(--a-sans);
+  color: var(--a-soluk);
+}
+.adjy-y2-cubuk button {
+  padding: 5px 9px;
+  border: 1px solid var(--a-cizgi-koyu);
+  border-radius: 6px;
+  background: var(--a-yuzey);
+  color: var(--a-yazi);
+  font: 500 12px/1 var(--a-sans);
+  cursor: pointer;
+}
+.adjy-y2-cubuk button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.adjy-y2-yazi {
+  margin: 6px 0 0;
+}
+.adjy-y2-yazi[hidden] {
+  display: none;
+}
+.adjy-y2-not {
+  margin: 6px 0 0 !important;
+  font: 400 11px/1.4 var(--a-sans) !important;
+  color: var(--a-silik) !important;
+}
+
+/* ---------- Görsel ağırlık: hazır paket küçük resimleri, gizli açıklamalar ---------- */
+html[data-adjy-mod="musteri"] .adjy-adim-ipucu { display: none !important; }
+.adjy-hazir-gorsel {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--a-cukur);
+  margin: 0 0 5px;
+  pointer-events: none;
+}
+[data-adjy-gorselli] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  text-align: center !important;
+  padding: 5px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+[data-adjy-gorselli] small { display: none !important; }
+[data-adjy-gorselli-kap] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
+  gap: 6px !important;
+}

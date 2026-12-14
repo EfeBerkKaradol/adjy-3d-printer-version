@@ -60,29 +60,35 @@ const KOLAJ = ["ses-dalgasi-plaketi", "foto-kutu", "neon-sahil-tabela", "foto-ya
 const NASIL = [
   {
     b: "Model sizin kurduğunuz model",
-    g: "Araç parçayı tarayıcınızda, girdiğiniz ölçülerle sıfırdan üretiyor. Hazır bir kalıbı büyütüp küçültmüyoruz.",
+    g: "Parça, seçimlerinizle sıfırdan kurulur.",
   },
   {
     b: "Fiyat malzemeden ve süreden çıkıyor",
-    g: "Parçanın kaç gram filament ve kaç saat baskı istediği hesaplanıyor; fiyat bu ikisinden oluşuyor. Ölçü büyüdükçe neden arttığı belli.",
+    g: "Ölçü büyüdükçe fiyat da büyür.",
   },
   {
     b: "Basılamayacak ölçü seçilemiyor",
-    g: "Kaydırıcıların sınırları yazıcının ve malzemenin sınırları. Seçebildiğiniz her ölçü üretilebilir ölçü.",
+    g: "Seçebildiğiniz her ölçü basılabilir.",
   },
 ];
 
 function AdSeridi({ gizli }: { gizli?: boolean }) {
   return (
     <div className="adjy-serit-seri" aria-hidden={gizli}>
-      {TASARIM_ARACLARI.map((a) => (
-        <span key={a.id} className="adjy-serit-madde">
+      {TASARIM_ARACLARI.map((a) => {
+        const g = resolvePublicImage(aracGorseli(a.id));
+        return (
+        <span key={a.id} className="adjy-serit-madde inline-flex items-center gap-2.5">
+          {g && (
+            <Image src={g} alt="" width={36} height={36} className="h-9 w-9 rounded-sm object-cover" />
+          )}
           {a.ad}
           <span className="adjy-serit-ayrac" aria-hidden>
             ·
           </span>
         </span>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -114,10 +120,7 @@ export default async function TasarlaPage() {
               kendisini <span className="underline decoration-[0.08em] underline-offset-[0.12em]">siz</span> kurun.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">
-              Buradaki ürünlerin hazır bir hâli yok. Saksının kaç dilimli
-              olacağını, kutunun hangi duvarında kesit açılacağını, lambanın
-              üstünde hangi fotoğrafın belireceğini siz belirliyorsunuz.
-              Değiştirdiğiniz her şey modelde ve fiyatta anında görünüyor.
+              Hazır bir tasarım seçin ya da kendiniz kurun; model ve fiyat anında değişir.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <PixelLink href="#urunler" variant="solid">

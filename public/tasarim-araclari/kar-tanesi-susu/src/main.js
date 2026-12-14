@@ -284,10 +284,10 @@ el("kt-csv").addEventListener("click", () => {
 
 // Hazır desenler
 const HAZIR = {
-  klasik: { "kt-dal": 3, "kt-aci": 50, "kt-boy": 40, "kt-uc": "kristal", "kt-merkez": "altigen", "kt-ic-halka": false, "kt-desen": 7, "kt-kol": 2.6 },
-  dantel: { "kt-dal": 4, "kt-aci": 42, "kt-boy": 34, "kt-uc": "yuvarlak", "kt-merkez": "halka", "kt-ic-halka": true, "kt-desen": 23, "kt-kol": 2.2 },
-  kristal: { "kt-dal": 2, "kt-aci": 60, "kt-boy": 52, "kt-uc": "kristal", "kt-merkez": "yildiz", "kt-ic-halka": false, "kt-desen": 41, "kt-kol": 3.2 },
-  yalin: { "kt-dal": 1, "kt-aci": 38, "kt-boy": 58, "kt-uc": "catal", "kt-merkez": "daire", "kt-ic-halka": false, "kt-desen": 3, "kt-kol": 3 },
+  klasik: { "kt-dal": 3, "kt-aci": 50, "kt-boy": 40, "kt-uc": "kristal", "kt-merkez": "altigen", "kt-ic-halka": false, "kt-desen": 7, "kt-kol": 2.6, "kt-cap": 80, "kt-aski": "halka", "kt-renk": "beyaz" },
+  dantel: { "kt-dal": 4, "kt-aci": 42, "kt-boy": 34, "kt-uc": "yuvarlak", "kt-merkez": "halka", "kt-ic-halka": true, "kt-desen": 23, "kt-kol": 2.4, "kt-cap": 90, "kt-aski": "halka", "kt-renk": "mavi" },
+  kristal: { "kt-dal": 2, "kt-aci": 60, "kt-boy": 52, "kt-uc": "kristal", "kt-merkez": "yildiz", "kt-ic-halka": false, "kt-desen": 41, "kt-kol": 3.2, "kt-cap": 75, "kt-aski": "halka", "kt-renk": "altin" },
+  yalin: { "kt-dal": 1, "kt-aci": 38, "kt-boy": 58, "kt-uc": "catal", "kt-merkez": "daire", "kt-ic-halka": false, "kt-desen": 3, "kt-kol": 3, "kt-cap": 85, "kt-aski": "halka", "kt-renk": "kirmizi" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

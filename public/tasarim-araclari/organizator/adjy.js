@@ -91,11 +91,20 @@
     // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
     // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
     adimlar: [
-      {"ad":"Ölçü","baslik":"Ölçüyü girin","ipucu":"Çekmecenizin (ya da duvardaki alanın) iç ölçüsünü milimetre olarak yazın.","yer":"sol","sec":[".sec:has(#r_W)",".sec:has(#r_WW)"]},
-      {"ad":"Kutular","baslik":"Kutu ölçüsü","ipucu":"Çekmecede kutu yüksekliği, duvarda kutu derinliği.","yer":"sol","sec":[".sec:has(#r_H)",".sec:has(#r_BD)"]},
-      {"ad":"Izgara","baslik":"Izgara","ipucu":"Hücre küçüldükçe kutular küçülür ve sayısı artar.","yer":"sag","sec":[".sec:has([data-k=\"U\"])"]},
-      {"ad":"Görünüm","baslik":"Parçalara bakın","ipucu":"Yalnızca önizleme: tabla, kilit ve kutuları ayrı ayrı görün.","yer":"sag","sec":[".sec:has(#r_explode)",".sec:has(#r_wexplode)"]},
-      {"ad":"Yerleşim","baslik":"Kutuları düzenleyin","yer":"alt","sec":[".sec:has(#calc)"]},
+      {"ad":"Ölçü","baslik":"Ölçüyü girin","ipucu":"Çekmecenin iç ölçüsü, milimetre.","yer":"sol","sec":[".sec:has(#r_W)",".sec:has(#r_WW)"],"odak":[[1,0.6,0.5],[0.5,0.6,1]]},
+      {"ad":"Kutular","baslik":"Kutu ölçüsü","ipucu":"Kutuların yüksekliği ya da derinliği.","yer":"sol","sec":[".sec:has(#r_H)",".sec:has(#r_BD)"],"odak":[0.2,1,0.25]},
+      {"ad":"Izgara","baslik":"Izgara","ipucu":"Küçük hücre, çok kutu.","yer":"sag","sec":[".sec:has([data-k=\"U\"])"],"odak":[0.75,1,0.7]},
+      {"ad":"Görünüm","baslik":"Parçalara bakın","ipucu":"Yalnız önizleme.","yer":"sag","sec":[".sec:has(#r_explode)",".sec:has(#r_wexplode)"],"odak":[0.5,0.2,0.5]},
+      {"ad":"Yerleşim","baslik":"Kutuları düzenleyin","ipucu":"Kutu ekleyin, bölün ya da silin.","yer":"alt","sec":[".sec:has(#calc)"],"odak":[0.5,1,0.5]},
+    ],
+
+    // Tek tıkla tam ürün: hangi ürün ve ölçüsü. Kutular otomatik dolar.
+    hazirlar: [
+      { ad: "Çatal bıçak", alt: "Mutfak çekmecesi", tikla: ['#sysw [data-sys="1"]'], alanlar: { r_W: 400, r_D: 450, r_H: 50 } },
+      { ad: "Banyo", alt: "Derin kutular", tikla: ['#sysw [data-sys="1"]'], alanlar: { r_W: 350, r_D: 400, r_H: 63 } },
+      { ad: "Masa çekmecesi", alt: "Kalem, ataç", tikla: ['#sysw [data-sys="1"]'], alanlar: { r_W: 450, r_D: 300, r_H: 35 } },
+      { ad: "Takı kutusu", alt: "Sığ, küçük", tikla: ['#sysw [data-sys="1"]'], alanlar: { r_W: 300, r_D: 250, r_H: 28 } },
+      { ad: "Duvar ızgarası", alt: "Askılı kutular", tikla: ['#sysw [data-sys="2"]'], alanlar: { r_WW: 400, r_WH: 300, r_BD: 70 } },
     ],
 
     // Bütün durum durumOku/durumYaz ile taşınır
@@ -165,7 +174,7 @@
       {
         sec: ".sec:has(#calc) .note",
         metin:
-          "Kutular otomatik yerleşir. Değiştirmek için modelin altındaki araçları kullanın: Kutu Ekle ile boş hücreye kutu koyun, Böl ile kutuya iç bölme ekleyin, Sil ile kaldırın.",
+          "Kutular kendiliğinden yerleşir. Modelin altındaki araçlarla kutu ekleyin, bölün ya da silin.",
       },
       { sec: '#camChips [data-cam="top"]', metin: "Üstten" },
       { sec: '#toolChips [data-tool="inspect"]', metin: "◎ Gezin" },

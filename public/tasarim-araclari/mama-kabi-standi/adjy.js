@@ -7,13 +7,45 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Kaplar", baslik: "Kabınızı ölçün", ipucu: "Tek ya da iki kap seçin. Kabın gövdesini, kenarını ve derinliğini cetvelle ölçüp girin; delik kaba göre açılır, kap kenarıyla standın üstüne oturur.", yer: "sol", sec: ["#grup-kap .param-row"] },
-      { ad: "Yükseklik", baslik: "Yüksekliği seçin", ipucu: "Hayvanınızın boyuna uygun hazır yüksekliklerden birini seçin ya da kendiniz ayarlayın. Kabın ağzı göğüs hizasına gelmeli.", yer: "sag", sec: ["#grup-yukseklik .yb-hazirlar", "#grup-yukseklik .param-row"] },
-      { ad: "İsim", baslik: "İsmini yazın", ipucu: "İsim standın önündeki levhaya yazılır. Yazı tipini, kabartma ya da oyma olmasını ve iki yanındaki simgeyi seçin.", yer: "sag", sec: ["#grup-isim .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Stand bir renkte, isim ve simgeler ikinci renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Kaplar", baslik: "Kabınızı ölçün", ipucu: "Kap sayısı ve kabın ölçüleri.", yer: "sol", sec: ["#grup-kap .param-row"], odak: [0.5, 0.5, 1] },
+      { ad: "Yükseklik", baslik: "Yükseklik", ipucu: "Kabın ağzı göğüs hizasında olsun.", yer: "sag", sec: ["#grup-yukseklik .yb-hazirlar", "#grup-yukseklik .param-row"], odak: [0, 0, 0.5] },
+      { ad: "İsim", baslik: "İsim", ipucu: "Ön levhaya yazılır.", yer: "sag", sec: ["#grup-isim .param-row"], odak: [0.5, 0, 0.55], yazilar: ["mk-isim"] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Stand ve yazı ayrı renk.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0, 0.55, 0.35] },
     ],
 
-    gizle: [".yb-atolye"],
+    // Tek tıkla tam ürün: kap, boy, isim ve renk birlikte
+    hazirlar: [
+      { ad: "Kedi kabı", alt: "Tek kap, pembe", alanlar: { "mk-kap-sayi": "1", "mk-govde": 120, "mk-dudak": 140, "mk-derinlik": 45, "mk-yukseklik": 70, "mk-isim": "Minnoş", "mk-yazi-tipi": "elyazisi", "mk-yazi-turu": "kabartma", "mk-simge": "balik", "mk-renk-govde": "pembe", "mk-renk-yazi": "beyaz", "mk-isim-x": 0, "mk-isim-y": 0, "mk-isim-s": 100 } },
+      { ad: "Köpek kabı", alt: "Orta boy, krem", alanlar: { "mk-kap-sayi": "1", "mk-govde": 145, "mk-dudak": 165, "mk-derinlik": 55, "mk-yukseklik": 120, "mk-isim": "Pamuk", "mk-yazi-tipi": "yuvarlak", "mk-yazi-turu": "kabartma", "mk-simge": "pati", "mk-renk-govde": "krem", "mk-renk-yazi": "kiremit", "mk-isim-x": 0, "mk-isim-y": 0, "mk-isim-s": 100 } },
+      { ad: "Büyük köpek", alt: "Yüksek, antrasit", alanlar: { "mk-kap-sayi": "1", "mk-govde": 170, "mk-dudak": 195, "mk-derinlik": 75, "mk-yukseklik": 170, "mk-isim": "Zeytin", "mk-yazi-tipi": "modern", "mk-yazi-turu": "kabartma", "mk-simge": "kemik", "mk-renk-govde": "antrasit", "mk-renk-yazi": "hardal", "mk-isim-x": 0, "mk-isim-y": 0, "mk-isim-s": 100 } },
+      { ad: "İkili kedi", alt: "Mama ve su", alanlar: { "mk-kap-sayi": "2", "mk-govde": 95, "mk-dudak": 108, "mk-derinlik": 40, "mk-yukseklik": 70, "mk-isim": "Tarçın", "mk-yazi-tipi": "elyazisi", "mk-yazi-turu": "kabartma", "mk-simge": "balik", "mk-renk-govde": "mavi", "mk-renk-yazi": "beyaz", "mk-isim-x": 0, "mk-isim-y": 0, "mk-isim-s": 100 } },
+      { ad: "İkili köpek", alt: "Adaçayı yeşili", alanlar: { "mk-kap-sayi": "2", "mk-govde": 100, "mk-dudak": 109, "mk-derinlik": 50, "mk-yukseklik": 120, "mk-isim": "Karamel", "mk-yazi-tipi": "yuvarlak", "mk-yazi-turu": "kabartma", "mk-simge": "pati", "mk-renk-govde": "adacayi", "mk-renk-yazi": "beyaz", "mk-isim-x": 0, "mk-isim-y": 0, "mk-isim-s": 100 } },
+    ],
+
+    // Kabartma ya da oyma: çoğu kişi değiştirmez
+    gelismis: [".param-row:has(#mk-yazi-turu)"],
+
+    gizle: [".yb-atolye", "#mk-yer-satir"],
+
+    // 2B yerleşim: ismi levhanın yüzünde sürükleyerek yerleştirme
+    yerlesim2b: {
+      adim: "İsim",
+      baslik: "Yerleşim: sürükleyin, köşeden büyütün",
+      yuz: function () {
+        var y = d() && d().yerlesim && d().yerlesim();
+        return y ? { w: y.w, h: y.h, guvenli: y.guvenli } : null;
+      },
+      ogeler: [
+        {
+          id: "isim", ad: "İsim", x: "mk-isim-x", y: "mk-isim-y", s: "mk-isim-s", yazi: "mk-isim",
+          kutu: function () {
+            var y = d() && d().yerlesim && d().yerlesim();
+            return y && y.ogeler.isim ? y.ogeler.isim.kutu : null;
+          },
+          metin: function () { var e = document.getElementById("mk-isim"); return e ? e.value : ""; },
+        },
+      ],
+    },
     devreDisiAtla: true,
     kutularHep: true,
     etiketler: {
@@ -28,6 +60,9 @@
       "mk-simge": "Simge",
       "mk-renk-govde": "Stand rengi",
       "mk-renk-yazi": "Yazı rengi",
+      "mk-isim-x": "İsim yatay konum (mm)",
+      "mk-isim-y": "İsim dikey konum (mm)",
+      "mk-isim-s": "İsim boyutu (%)",
     },
 
     ozetEk: function () {

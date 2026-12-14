@@ -8,11 +8,21 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Ölçü","baslik":"Ölçüyü ayarlayın","ipucu":"Çapı ve yüksekliği odanıza göre seçin.","yer":"sol","sec":[".param-row:has(#rng-Avize_Capi_mm)",".param-row:has(#rng-Avize_Yuksekligi_mm)"]},
-    {"ad":"Duy","baslik":"Duy ve malzeme","ipucu":"Ampulünüze uyan duyu ve gövdenin malzemesini seçin.","yer":"sol","sec":[".left-rail > .panel-section:nth-child(2) > .param-row",".left-rail > .adjy-malzeme"]},
-    {"ad":"Biçim","baslik":"Biçimi kurun","ipucu":"Dalga, burgu ve dilim sayısı gölgenin karakterini belirler.","yer":"sag","sec":[".param-row:has(#rng-Dalga_Frekansi)",".param-row:has(#rng-Burulma_Derecesi)",".param-row:has(#rng-Kanat_Sayisi)"]},
-    {"ad":"Işık","baslik":"Işığı deneyin","ipucu":"Yalnızca önizleme: avize yandığında nasıl görüneceğine bakın.","yer":"alt","sec":[".left-rail .dual-toggles",".param-row:has(#rng-light-power)"]},
+    {"ad":"Ölçü","baslik":"Ölçü","ipucu":"Çapı ve boyu odanıza göre seçin.","yer":"sol","sec":[".param-row:has(#rng-Avize_Capi_mm)",".param-row:has(#rng-Avize_Yuksekligi_mm)"],"odak":[1,0.45,0.5]},
+    {"ad":"Duy","baslik":"Duy ve malzeme","ipucu":"Ampulünüze uyan duyu seçin.","yer":"sol","sec":[".left-rail > .panel-section:nth-child(2) > .param-row",".left-rail > .adjy-malzeme"],"odak":[0.5,1,0.5]},
+    {"ad":"Biçim","baslik":"Biçim","ipucu":"Dalga, burgu ve dilim sayısı.","yer":"sag","sec":[".param-row:has(#rng-Dalga_Frekansi)",".param-row:has(#rng-Burulma_Derecesi)",".param-row:has(#rng-Kanat_Sayisi)"],"odak":[0.5,0.4,1]},
+    {"ad":"Işık","baslik":"Işığı deneyin","ipucu":"Yalnız önizleme: yanınca nasıl görünür?","yer":"alt","sec":[".left-rail .dual-toggles",".param-row:has(#rng-light-power)"],"odak":[0.5,0.5,0.5]},
   ],
+
+  // Tek tıkla bitmiş avize: ölçü, biçim, duy ve malzeme birlikte
+  hazirlar: [
+    { ad: "Klasik", alt: "Dalgalı, E27", tikla: ['[data-duy="E27_40mm"]'], alanlar: { "rng-Avize_Capi_mm": 195, "rng-Avize_Yuksekligi_mm": 205, "rng-Dalga_Frekansi": 2.0, "rng-Burulma_Derecesi": 110, "rng-Kanat_Sayisi": 36, "material-selector": "PLA_WARM" } },
+    { ad: "Başucu", alt: "Küçük, E14", tikla: ['[data-duy="E14_28mm"]'], alanlar: { "rng-Avize_Capi_mm": 148, "rng-Avize_Yuksekligi_mm": 165, "rng-Dalga_Frekansi": 1.5, "rng-Burulma_Derecesi": 75, "rng-Kanat_Sayisi": 24, "material-selector": "PLA_WARM" } },
+    { ad: "Plise", alt: "Büyük, sık dilim", tikla: ['[data-duy="E27_40mm"]'], alanlar: { "rng-Avize_Capi_mm": 236, "rng-Avize_Yuksekligi_mm": 235, "rng-Dalga_Frekansi": 2.5, "rng-Burulma_Derecesi": 145, "rng-Kanat_Sayisi": 54, "material-selector": "PLA_SILK_PEARL" } },
+    { ad: "Fener", alt: "Sade silindir", tikla: ['[data-duy="E27_40mm"]'], alanlar: { "rng-Avize_Capi_mm": 170, "rng-Avize_Yuksekligi_mm": 220, "rng-Dalga_Frekansi": 1.0, "rng-Burulma_Derecesi": 45, "rng-Kanat_Sayisi": 20, "material-selector": "PETG_TRANSLUCENT" } },
+    { ad: "Burgu", alt: "Sert dönüş", tikla: ['[data-duy="E27_40mm"]'], alanlar: { "rng-Avize_Capi_mm": 210, "rng-Avize_Yuksekligi_mm": 200, "rng-Dalga_Frekansi": 3.0, "rng-Burulma_Derecesi": 220, "rng-Kanat_Sayisi": 30, "material-selector": "PLA_WARM" } },
+  ],
+  hazirIpucu: "Tek tıkla hazır avize.",
 
   // Düğmelerdeki değişken adları — iki kipte de okunur adla gösterilir
   ceviri: {
@@ -27,6 +37,9 @@ window.ADJY_ARAC = {
   musteriAlanlari: ["material-selector"],
 
   gizle: [
+    // Eski şablon seçimi yerine hazirlar. .topbar gizlenmez: .workbench-shell
+    // ızgarasının ilk satırı (52px) ona ayrılı, gizlenince sahne o satıra çöker.
+    ".preset-wrap",
     ".status-cluster",
     '[data-view="bed"]',
     ".param-row:has(#num-Cidar_Kalinligi_mm)",

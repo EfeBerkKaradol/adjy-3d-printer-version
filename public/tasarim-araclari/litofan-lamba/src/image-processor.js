@@ -25,10 +25,192 @@ export const PRESET_SPECIMENS = [
     id: 'marble_botanical',
     label: '04 · Osmanlı Mermer Rumi & Lotus Rölyefi (Makro)',
     url: './assets/photos/marble_botanical.jpg'
+  },
+  {
+    id: 'ay_yuzeyi',
+    label: '05 · Ay yüzeyi',
+    uret: () => ayYuzeyiCanvas()
   }
 ];
 
 const imageCache = new Map();
+
+/**
+ * Ay yüzeyi dokusu (tekrarlanabilir rastgele): koyu denizler + çok ölçekli kraterler.
+ * Yatayda dikişsiz (360° sarım için), litofanda koyu = kalın.
+ * Tuval ızgara oranında (3:2) üretilir ve tam sarılır; küre yüzeyi fiziksel olarak
+ * ~4.2:1 olduğundan şekiller yatayda sx kadar sıkıştırılarak çizilir (yuvarlak görünsün).
+ */
+export function ayYuzeyiCanvas(w = 1440, h = 960, sx = 0.354) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  let seed = 20261214;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  // Yatay dikişsiz çizim: kenara taşan şekil öbür kenara da çizilir.
+  // ciz(): yerel koordinatta (0,0) merkezli çizer; yatay sıkıştırma burada uygulanır.
+  const sarili = (x, y, r, ciz) => {
+    const kopya = [x];
+    if (x - r * sx < 0) kopya.push(x + w);
+    if (x + r * sx > w) kopya.push(x - w);
+    for (const cx of kopya) {
+      ctx.save();
+      ctx.translate(cx, y);
+      ctx.scale(sx, 1);
+      ciz();
+      ctx.restore();
+    }
+  };
+
+  ctx.fillStyle = 'rgb(158,158,158)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Denizler (maria): her biri birkaç yumuşak koyu lekenin kümesi (düzensiz kenar)
+  let mx = 0, my = 0, R0 = 0;
+  for (let i = 0; i < 44; i++) {
+    const kume = Math.floor(i / 4);
+    if (i % 4 === 0) {
+      mx = rnd() * w;
+      my = h * (0.25 + rnd() * 0.5);
+      R0 = h * (0.1 + rnd() * 0.14);
+    }
+    const x = (mx + (rnd() - 0.5) * R0 * 1.6 * sx + w) % w;
+    const y = my + (rnd() - 0.5) * R0 * 1.2;
+    const r = R0 * (0.45 + rnd() * 0.45);
+    const koyu = (0.3 + rnd() * 0.25) * (kume % 3 === 0 ? 1.2 : 1);
+    const en = 1.1 + rnd() * 0.5;
+    const aci = rnd() * Math.PI;
+    sarili(x, y, r * en, () => {
+      const g = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+      g.addColorStop(0, `rgba(48,48,48,${koyu})`);
+      g.addColorStop(0.7, `rgba(48,48,48,${koyu * 0.6})`);
+      g.addColorStop(1, 'rgba(48,48,48,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * en, r, aci, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  // İnce yüzey dokusu (regolit)
+  for (let i = 0; i < 26000; i++) {
+    const v = rnd() < 0.5 ? 0 : 255;
+    ctx.fillStyle = `rgba(${v},${v},${v},${0.04 + rnd() * 0.05})`;
+    ctx.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+
+  // Kraterler: sol üstten ışık alır gibi — iç duvarın bir yanı gölgeli, öbür yanı parlak;
+  // dışta hafif açık fırlatma halesi. Çoğu küçük, birkaçı büyük.
+  const krater = (r, k) => {
+    const hale = ctx.createRadialGradient(0, 0, r * 0.9, 0, 0, r * 1.6);
+    hale.addColorStop(0, `rgba(255,255,255,${0.24 * k})`);
+    hale.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hale;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.clip();
+    const ic = ctx.createLinearGradient(-r * 0.75, -r * 0.75, r * 0.75, r * 0.75);
+    ic.addColorStop(0, `rgba(18,18,18,${0.75 * k})`);
+    ic.addColorStop(0.45, `rgba(40,40,40,${0.32 * k})`);
+    ic.addColorStop(0.8, `rgba(255,255,255,${0.12 * k})`);
+    ic.addColorStop(1, `rgba(255,255,255,${0.55 * k})`);
+    ctx.fillStyle = ic;
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+  };
+  for (let i = 0; i < 1100; i++) {
+    const buyuk = i < 70;
+    const r = buyuk ? 10 + Math.pow(rnd(), 1.6) * h * 0.06 : 2 + Math.pow(rnd(), 2.5) * 12;
+    const x = rnd() * w;
+    const y = h * 0.04 + rnd() * h * 0.92;
+    const k = buyuk ? 0.7 + rnd() * 0.3 : 0.35 + rnd() * 0.45;
+    sarili(x, y, r * 1.6, () => krater(r, k));
+  }
+  return canvas;
+}
+
+/** Türkçe büyük harf ve boşluk temizliği */
+function buyukHarf(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr');
+}
+
+/**
+ * Alt yazı + tarih bandı: ışıkta parlayan ince bant, üstünde koyu (kalın) harfler.
+ * Fiziksel ölçüde (mm) çizilir, sonra ızgara çözünürlüğüne indirilir.
+ * Dönen: { satirSayisi, lum: Float32Array(cols × satirSayisi), üstten alta }
+ */
+function yaziBandiCiz(b, cols) {
+  const s1 = buyukHarf(b.satir1);
+  const s2 = buyukHarf(b.satir2);
+  if (!s1 && !s2) return null;
+  const iki = !!(s1 && s2);
+  const ust = iki ? s1 : (s1 || s2);
+  const harf1 = iki ? 7.0 : 8.0;
+  const harf2 = 4.6;
+  const cizgiMm = 0.9;
+  const bosMm = 1.6;
+  const altPayMm = 3.0; // alt çerçeve geçişinde kalır
+  const bandMm = cizgiMm + bosMm + harf1 + (iki ? 1.8 + harf2 : 0) + bosMm + altPayMm;
+
+  const pxMm = 10;
+  const genMm = cols * b.mmSutun;
+  const W = Math.max(16, Math.round(genMm * pxMm));
+  const H = Math.max(8, Math.round(bandMm * pxMm));
+  const tuval = document.createElement('canvas');
+  tuval.width = W;
+  tuval.height = H;
+  const ctx = tuval.getContext('2d', { willReadFrequently: true });
+
+  const acik = 'rgb(230,230,230)';
+  ctx.fillStyle = acik;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, Math.round(cizgiMm * pxMm));
+  ctx.fillRect(0, H - Math.round(altPayMm * pxMm), W, Math.round(altPayMm * pxMm));
+
+  const aile = '"Space Grotesk", "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.font = `700 100px ${aile}`;
+  const capOran = Math.max(0.55, Math.min(0.85, (ctx.measureText('H').actualBoundingBoxAscent || 70) / 100));
+  const enFazla = Math.min(genMm * 0.92, b.enFazlaGenMm || genMm) * pxMm;
+  const merkezX = Math.round((b.merkezU ?? 0.5) * W);
+
+  const yaz = (metin, harfMm, tabanY) => {
+    let px = (harfMm * pxMm) / capOran;
+    ctx.font = `700 ${px}px ${aile}`;
+    const gen = ctx.measureText(metin).width;
+    if (gen > enFazla) {
+      px *= enFazla / gen;
+      ctx.font = `700 ${px}px ${aile}`;
+    }
+    ctx.fillText(metin, merkezX, tabanY);
+  };
+  ctx.fillStyle = '#000';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  const taban1 = (cizgiMm + bosMm + harf1) * pxMm;
+  yaz(ust, harf1, taban1);
+  if (iki) yaz(s2, harf2, taban1 + (1.8 + harf2) * pxMm);
+
+  const satirSayisi = Math.max(4, Math.round(bandMm / b.mmSatir));
+  const kucuk = document.createElement('canvas');
+  kucuk.width = cols;
+  kucuk.height = satirSayisi;
+  const kctx = kucuk.getContext('2d', { willReadFrequently: true });
+  kctx.imageSmoothingEnabled = true;
+  kctx.imageSmoothingQuality = 'high';
+  kctx.drawImage(tuval, 0, 0, cols, satirSayisi);
+  const veri = kctx.getImageData(0, 0, cols, satirSayisi).data;
+  const lum = new Float32Array(cols * satirSayisi);
+  for (let i = 0; i < lum.length; i++) lum[i] = veri[i * 4] / 255;
+  return { satirSayisi, lum };
+}
 
 /**
  * Fallback procedural canvas only if local asset fetch fails (e.g., opened via raw file://).
@@ -56,6 +238,13 @@ export async function loadPresetPhotoCanvas(presetId = 'galata_bosphorus', maxDi
   }
 
   const entry = PRESET_SPECIMENS.find((p) => p.id === presetId) || PRESET_SPECIMENS[0];
+
+  if (entry.uret) {
+    const canvas = entry.uret();
+    const result = { canvas, width: canvas.width, height: canvas.height, name: entry.label };
+    imageCache.set(presetId, result);
+    return result;
+  }
 
   try {
     const img = await new Promise((resolve, reject) => {
@@ -169,8 +358,14 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     wrapHorizontal = false,
     wrapMode = 'full_360',
     targetAspect = cols / rows,
-    previewCanvas = null
+    previewCanvas = null,
+    yaziBandi = null
   } = options;
+
+  // Alt yazı bandı ızgaranın en alt satırlarını alır; fotoğraf üstte kalan alana sığar
+  const bant = yaziBandi ? yaziBandiCiz(yaziBandi, cols) : null;
+  const bantSatir = bant ? Math.min(Math.floor(rows * 0.4), bant.satirSayisi) : 0;
+  const pRows = rows - bantSatir;
 
   const sampleCanvas = document.createElement('canvas');
   sampleCanvas.width = cols;
@@ -199,25 +394,30 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     sctx.drawImage(sourceCanvas, sx, sy, sw, sh, dx, dy, dw, dh);
   };
 
+  if (bantSatir > 0) {
+    sctx.fillStyle = '#808080';
+    sctx.fillRect(0, pRows, cols, bantSatir);
+  }
+
   if (!wrapHorizontal || wrapMode === 'full_360') {
-    drawCoverRect(0, 0, cols, rows);
+    drawCoverRect(0, 0, cols, pRows);
   } else if (wrapMode === 'dual_gallery') {
     // Two symmetric 180° panels (centered at Front col=cols/2 and Rear col=0/cols) separated by crisp dark architectural mullions
     sctx.fillStyle = '#18181b';
-    sctx.fillRect(0, 0, cols, rows);
+    sctx.fillRect(0, 0, cols, pRows);
     const mullionPx = Math.max(4, Math.round(cols * 0.022));
     const panelW = Math.floor((cols - mullionPx * 2) * 0.5);
 
     // Front panel centered at cols * 0.5
     const frontX = Math.round(cols * 0.5 - panelW * 0.5);
-    drawCoverRect(frontX, 0, panelW, rows);
+    drawCoverRect(frontX, 0, panelW, pRows);
 
     // Rear panel split seamlessly across seam col=0 / col=cols
     const offPanel = document.createElement('canvas');
     offPanel.width = panelW;
-    offPanel.height = rows;
+    offPanel.height = pRows;
     const octx = offPanel.getContext('2d');
-    const boxAspect = panelW / rows;
+    const boxAspect = panelW / pRows;
     let sx = 0, sy = 0, sw = srcW, sh = srcH;
     if (srcAspect > boxAspect) {
       sw = srcH * boxAspect;
@@ -226,19 +426,20 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
       sh = srcW / boxAspect;
       sy = (srcH - sh) * 0.5;
     }
-    octx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, panelW, rows);
+    octx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, panelW, pRows);
 
     const halfP = Math.floor(panelW * 0.5);
     // Right half of rear panel -> left edge of canvas (cols 0 .. halfP)
-    sctx.drawImage(offPanel, halfP, 0, panelW - halfP, rows, 0, 0, panelW - halfP, rows);
+    sctx.drawImage(offPanel, halfP, 0, panelW - halfP, pRows, 0, 0, panelW - halfP, pRows);
     // Left half of rear panel -> right edge of canvas (cols - halfP .. cols)
-    sctx.drawImage(offPanel, 0, 0, halfP, rows, cols - halfP, 0, halfP, rows);
+    sctx.drawImage(offPanel, 0, 0, halfP, pRows, cols - halfP, 0, halfP, pRows);
   } else {
     // 'framed_window': True-aspect front panoramic window (~66% of circumference) + architectural fluted rear column
     sctx.fillStyle = '#1f2024';
-    sctx.fillRect(0, 0, cols, rows);
+    sctx.fillRect(0, 0, cols, pRows);
 
-    const winW = Math.min(Math.round(cols * 0.72), Math.max(Math.round(cols * 0.48), Math.round(rows * srcAspect * (cols / (targetAspect * rows)))));
+    // Bant fotoğrafın fiziksel yüksekliğini kısaltır: pencere genişliği de aynı oranda daralır
+    const winW = Math.min(Math.round(cols * 0.72), Math.max(Math.round(cols * 0.48), Math.round(srcAspect * (cols / targetAspect) * (pRows / rows))));
     const winX = Math.round((cols - winW) * 0.5);
 
     // Subtle vertical architectural flutes on rear dark column (gives gorgeous structural ribs & warm pinstriped glow!)
@@ -247,12 +448,12 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
       const flute = 0.22 + 0.14 * Math.cos((x / cols) * Math.PI * 2 * 36);
       const g = Math.round(flute * 255);
       sctx.fillStyle = `rgb(${g},${g},${g})`;
-      sctx.fillRect(x, 0, 1, rows);
+      sctx.fillRect(x, 0, 1, pRows);
     }
     // Crisp dark frame pilaster on either side of photo window
     sctx.fillStyle = '#121316';
-    sctx.fillRect(winX - 5, 0, winW + 10, rows);
-    drawCoverRect(winX, 0, winW, rows);
+    sctx.fillRect(winX - 5, 0, winW + 10, pRows);
+    drawCoverRect(winX, 0, winW, pRows);
   }
 
   const imgData = sctx.getImageData(0, 0, cols, rows).data;
@@ -320,6 +521,17 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     }
   }
 
+  // 5) Alt yazı bandı: ızgaranın alt satırlarına doğrudan yazılır (negatif/kontrast etkilemez)
+  if (bantSatir > 0) {
+    const kayma = bant.satirSayisi - bantSatir;
+    for (let r = 0; r < bantSatir; r++) {
+      const y = kayma + (bantSatir - 1 - r);
+      for (let c = 0; c < cols; c++) {
+        lum[r * cols + c] = bant.lum[y * cols + c];
+      }
+    }
+  }
+
   let minLum = 1, maxLum = 0, sumLum = 0;
   for (let i = 0; i < lum.length; i++) {
     const v = lum[i];
@@ -358,6 +570,7 @@ export function buildLuminanceGrid(sourceCanvas, options = {}) {
     rows,
     minLum,
     maxLum,
-    meanLum: sumLum / lum.length
+    meanLum: sumLum / lum.length,
+    bantSatir
   };
 }

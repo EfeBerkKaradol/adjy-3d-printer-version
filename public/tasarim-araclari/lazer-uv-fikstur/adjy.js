@@ -10,12 +10,23 @@ window.ADJY_ARAC = {
   // Ayarlar numaralı adımlara ayrılır. yer: adımın modelin neresinde duracağı
   // (sol | sag | alt). sec: o adıma taşınan öğeler. ad: rehber çubuğundaki kısa ad.
   adimlar: [
-    {"ad":"Şekil","baslik":"Ürününüzün şekli","ipucu":"Fikstüre dizeceğiniz ürün: kart, kalem ya da yuvarlak.","yer":"sol","sec":[".ctrl-group:has(.shape-segmented)"]},
-    {"ad":"Ölçü","baslik":"Ürününüzün ölçüsü","ipucu":"Tek bir ürünün eni, boyu ve kalınlığı.","yer":"sol","sec":[".ctrl-group:has(#rng_Urun_En_mm)"]},
-    {"ad":"Yuva","baslik":"Kaç yuva olsun","ipucu":"Satır ve sütun sayısı; tablaya sığan en fazla adet kendiliğinden sınırlanır.","yer":"sag","sec":[".ctrl-group:has(#rng_Satir_Adedi)"]},
-    {"ad":"Masa","baslik":"Masa ve tutuş","ipucu":"Makine masanızın vida aralığı ve parçayı almak için parmak oyuğu.","yer":"sag","sec":[".ctrl-group:has(#chk_Parmak_Alma_Oyugu)"]},
-    {"ad":"Malzeme","baslik":"Malzemeyi seçin","ipucu":"Fikstürün basılacağı malzeme.","yer":"alt","sec":[".ctrl-group:has(#sel_Malzeme)"]},
-    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz varsa","ipucu":"Ürününüzün 3B ya da 2B dosyasını yükleyin; yuva ona göre açılır.","yer":"alt","sec":[".ctrl-group.upload-group"]},
+    {"ad":"Şekil","baslik":"Ürününüzün şekli","ipucu":"Kart, kalem ya da yuvarlak.","yer":"sol","sec":[".ctrl-group:has(.shape-segmented)"],"odak":[0.36,1,0.36]},
+    {"ad":"Ölçü","baslik":"Ürününüzün ölçüsü","ipucu":"Tek ürünün eni, boyu, kalınlığı.","yer":"sol","sec":[".ctrl-group:has(#rng_Urun_En_mm)"],"odak":[0.5,1,0.5]},
+    {"ad":"Yuva","baslik":"Kaç yuva olsun","ipucu":"Satır ve sütun sayısı.","yer":"sag","sec":[".ctrl-group:has(#rng_Satir_Adedi)"],"odak":[0.75,1,0.7]},
+    {"ad":"Masa","baslik":"Masa ve tutuş","ipucu":"Masa vida aralığı ve parmak oyuğu.","yer":"sag","sec":[".ctrl-group:has(#chk_Parmak_Alma_Oyugu)"],"odak":[0.97,0.5,0.5]},
+    {"ad":"Malzeme","baslik":"Malzeme","ipucu":"Fikstürün basılacağı malzeme.","yer":"alt","sec":[".ctrl-group:has(#sel_Malzeme)"],"odak":[0.05,0.5,0.95]},
+    {"ad":"Kendi modeliniz","baslik":"Kendi modeliniz","ipucu":"Ürün dosyanızı yükleyin, yuva ona göre açılır.","yer":"sag","sec":[".ctrl-group.upload-group"],"odak":[0.5,1,0.5]},
+  ],
+
+  // Aracın şablonları bir açılır kutuda; tek tıkla tam fikstür olarak sunulur.
+  // Satır ve sütun her pakette açıkça yazılır. Şablonun CNC malzemesi
+  // (alüminyum, POM) mağazada yok: yerine basılabilir bir malzeme yazılır.
+  hazirlar: [
+    { ad: "Kartvizit", alt: "2 kart", alanlar: { presetSelect: "metal_card", num_Satir_Adedi: 1, num_Sutun_Adedi: 2, sel_Malzeme: "PETG_CF" } },
+    { ad: "Kalem", alt: "6 kalem", alanlar: { presetSelect: "laser_pen", num_Satir_Adedi: 1, num_Sutun_Adedi: 6, sel_Malzeme: "PETG_CF" } },
+    { ad: "Madalyon", alt: "9 jeton", alanlar: { presetSelect: "round_token", num_Satir_Adedi: 3, num_Sutun_Adedi: 3, sel_Malzeme: "PETG_CF" } },
+    { ad: "Etiket", alt: "6 etiket", alanlar: { presetSelect: "industrial_tag", num_Satir_Adedi: 3, num_Sutun_Adedi: 2, sel_Malzeme: "PLA_MAT" } },
+    { ad: "Termos", alt: "2 şişe", alanlar: { presetSelect: "uv_flask", num_Satir_Adedi: 1, num_Sutun_Adedi: 2, sel_Malzeme: "ABS_ASA" } },
   ],
 
   // Düğmelerdeki değişken adları — iki kipte de okunur adla gösterilir
@@ -68,6 +79,10 @@ window.ADJY_ARAC = {
     ".vp-toolbar",
     ".vp-bottom-hud",
     ".ctrl-hint",
+    // Şablon listesi yerine hazır paketler
+    ".preset-bar",
+    // Başlıktaki kapasite ve plaka ölçüsü ölçü çizgileriyle zaten görünüyor
+    ".topbar",
   ],
 
   // Sade görünümde kapalı duran ayrıntı ayarları. Müşteri "Tüm ayarlar"

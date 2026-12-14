@@ -10,12 +10,23 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Fotoğraf", baslik: "Fotoğrafınızı yükleyin", ipucu: "Kendi fotoğrafınızı seçin; yakınlaştırıp kaydırarak panoya girecek kısmı ayarlayın.", yer: "sol", sec: ["#grup-foto .param-row"] },
-      { ad: "Ölçü", baslik: "Ölçü ve panel sayısı", ipucu: "Geniş pano 2 ya da 3 panele bölünür; fotoğraf panellerin üstünden kesintisiz geçer.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar", "#grup-olcu .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Fotoğraf seçtiğiniz kadar filament rengine ayrılır. Öneriyi beğenmezseniz renkleri tek tek değiştirin.", yer: "sag", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Hazır bir panoyla başlayın", ipucu: "Biçimi seçin, fotoğrafı sonra yükleyin.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Fotoğraf", baslik: "Fotoğrafınız", ipucu: "Yükleyin, yakınlaştırıp kaydırın.", yer: "sol", sec: ["#grup-foto .param-row"], odak: [0.5, 0.5, 1] },
+      { ad: "Ölçü", baslik: "Ölçü ve duruş", ipucu: "Geniş pano 2–3 panele bölünür.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [0.99, 0.5, 0.5] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Fotoğraf seçtiğiniz renklere ayrılır.", yer: "sag", sec: ["#grup-renk .param-row"], odak: [0.25, 0.3, 1] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Pano kalınlığı, renk katı ve kontur hassasiyeti atölyede (.yb-atolye) sabit
     gizle: [".yb-atolye"],
+    gelismis: [
+      ".param-row:has(#fp-kose)",
+      ".param-row:has(#fp-renk-kenarlik)",
+      ".param-row:has(#fp-parlak)",
+      ".param-row:has(#fp-kontrast)",
+      ".param-row:has(#fp-govde)",
+    ],
     kutularHep: true,
     etiketler: { "fp-foto": "Fotoğraf" },
 

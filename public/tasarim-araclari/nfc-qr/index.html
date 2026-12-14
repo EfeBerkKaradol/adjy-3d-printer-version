@@ -87,12 +87,12 @@
               <span class="index-tag">[ 01 / HAZIR ÖZEL TASARIM ŞABLONLARI ]</span>
             </div>
             <div class="preset-grid">
-              <button class="preset-btn active" data-preset="cafe_arch">Kemerli Kafe Stand (Kahve)</button>
-              <button class="preset-btn" data-preset="hotel_medallion">Daire Otel Wi-Fi Madalyon</button>
-              <button class="preset-btn" data-preset="landscape_split">Yatay Kart (Sol QR + Sağ Yazı)</button>
-              <button class="preset-btn" data-preset="corner_keychain">Köşe Halkalı VIP Anahtarlık</button>
-              <button class="preset-btn" data-preset="octagon_ind">Sekizgen Sanayi NFC Plaka</button>
-              <button class="preset-btn" data-preset="crest_social">Arma Rozet Instagram Stand</button>
+              <button class="preset-btn active" data-preset="kafe_menu">Kafe menü</button>
+              <button class="preset-btn" data-preset="otel_anahtarlik">Otel anahtarlığı</button>
+              <button class="preset-btn" data-preset="logolu_stand">Logolu stand</button>
+              <button class="preset-btn" data-preset="kartvizit">Dijital kartvizit</button>
+              <button class="preset-btn" data-preset="sade_nfc">Sade NFC</button>
+              <button class="preset-btn" data-preset="kalkan_anahtarlik">Kalkan anahtarlık</button>
             </div>
           </div>
 
@@ -260,6 +260,18 @@
                 <svg viewBox="0 0 36 36"><polygon points="7,6 29,6 30,20 23,30 13,30 6,20" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
                 <span>Kurumsal Arma</span>
               </button>
+              <button type="button" class="shape-card" data-shape="Otel_Fob">
+                <svg viewBox="0 0 36 36"><path d="M12,4 A6,6 0 0,1 24,4 L28,26 A5,5 0 0,1 23,32 L13,32 A5,5 0 0,1 8,26 Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="7" r="1.8" fill="currentColor"/></svg>
+                <span>Otel Anahtarlığı</span>
+              </button>
+              <button type="button" class="shape-card" data-shape="Kalkan_Anahtarlik">
+                <svg viewBox="0 0 36 36"><path d="M8,5 L28,5 L29,17 Q28,26 18,32 Q8,26 7,17 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+                <span>Sivri Kalkan</span>
+              </button>
+              <button type="button" class="shape-card" data-shape="Altigen_Anahtarlik">
+                <svg viewBox="0 0 36 36"><polygon points="18,4 30,11 30,25 18,32 6,25 6,11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+                <span>Dik Altıgen</span>
+              </button>
             </div>
 
             <!-- En / Boy Oranı -->
@@ -360,6 +372,7 @@
                 <input type="color" id="clr-custom-emboss" value="#F4F1EA" />
               </label>
             </div>
+            <p id="renk-uyari" class="renk-uyari nfc-gizli" role="status"></p>
           </div>
         </div>
 
@@ -367,6 +380,54 @@
         <!-- TAB 3: TYPOGRAPHY, ICONS, LAYOUT & FREE X/Y POSITION CONTROLS    -->
         <!-- ================================================================ -->
         <div id="tab-yazi" class="tab-pane">
+          <!-- DÜZEN & LOGO -->
+          <div class="panel-section" id="sec-duzen">
+            <div class="section-hdr">
+              <span class="index-tag">[ DÜZEN &amp; LOGO ]</span>
+            </div>
+            <div class="duzen-grid" id="seg-duzen">
+              <button type="button" class="duzen-btn active" data-duzen="QR_Yazi" title="QR + yazı">
+                <svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="8" width="16" height="3" fill="currentColor"/><rect x="11" y="14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="15" y="18" width="6" height="6" fill="currentColor"/></svg>
+                <span>QR + yazı</span>
+              </button>
+              <button type="button" class="duzen-btn" data-duzen="QR_Logo" title="QR + logo">
+                <svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="10" r="3.6" fill="currentColor"/><rect x="11" y="16" width="14" height="13" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="15" y="20" width="6" height="5" fill="currentColor"/></svg>
+                <span>QR + logo</span>
+              </button>
+              <button type="button" class="duzen-btn" data-duzen="Logo" title="Yalnız logo">
+                <svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="7.5" fill="currentColor"/></svg>
+                <span>Yalnız logo</span>
+              </button>
+              <button type="button" class="duzen-btn" data-duzen="Logo_Yazi" title="Logo + yazı">
+                <svg viewBox="0 0 36 36"><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="14" r="6" fill="currentColor"/><rect x="10" y="23" width="16" height="3" fill="currentColor"/><rect x="13" y="28" width="10" height="1.8" fill="currentColor"/></svg>
+                <span>Logo + yazı</span>
+              </button>
+            </div>
+
+            <div class="param-group" id="grp-logo">
+              <div class="logo-yukle-satir">
+                <canvas id="logo-onizleme" width="72" height="72" title="Kabartılacak logo"></canvas>
+                <div class="logo-yukle-sag">
+                  <button type="button" class="logo-yukle-btn" id="btn-logo-yukle">Logo yükle</button>
+                  <input type="file" id="inp-logo" accept="image/png,image/jpeg,image/svg+xml" hidden />
+                  <small id="logo-durum">PNG, JPG ya da SVG. Yüklemezseniz başlığın baş harfleri.</small>
+                  <label class="logo-ters"><input type="checkbox" id="chk-logo-ters" /> Ters çevir</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="param-group">
+              <div class="param-label-row">
+                <label for="num-logo-esik">Logo eşiği (%)</label>
+                <span class="param-unit">Açık / koyu sınırı</span>
+              </div>
+              <div class="slider-num-row">
+                <input type="range" id="rng-logo-esik" min="10" max="90" step="1" value="50" />
+                <input type="number" id="num-logo-esik" min="10" max="90" step="1" value="50" />
+              </div>
+            </div>
+          </div>
+
           <div class="panel-section">
             <div class="section-hdr">
               <span class="index-tag">[ YERLEŞİM DÜZENİ &amp; METİN İÇERİĞİ ]</span>
@@ -522,6 +583,39 @@
               <div class="slider-num-row">
                 <input type="range" id="rng-txt-off-y" min="-25" max="25" step="0.5" value="0" />
                 <input type="number" id="num-txt-off-y" min="-25" max="25" step="0.5" value="0" />
+              </div>
+            </div>
+
+            <div class="param-group">
+              <div class="param-label-row">
+                <label for="num-logo-scale">Logo boyutu (%)</label>
+                <span class="param-unit">40% – 160%</span>
+              </div>
+              <div class="slider-num-row">
+                <input type="range" id="rng-logo-scale" min="40" max="160" step="1" value="100" />
+                <input type="number" id="num-logo-scale" min="40" max="160" step="1" value="100" />
+              </div>
+            </div>
+
+            <div class="param-group">
+              <div class="param-label-row">
+                <label for="num-logo-off-x">Logo konumu X (mm)</label>
+                <span class="param-unit">Sol / Sağ</span>
+              </div>
+              <div class="slider-num-row">
+                <input type="range" id="rng-logo-off-x" min="-40" max="40" step="0.5" value="0" />
+                <input type="number" id="num-logo-off-x" min="-40" max="40" step="0.5" value="0" />
+              </div>
+            </div>
+
+            <div class="param-group">
+              <div class="param-label-row">
+                <label for="num-logo-off-y">Logo konumu Y (mm)</label>
+                <span class="param-unit">Aşağı / Yukarı</span>
+              </div>
+              <div class="slider-num-row">
+                <input type="range" id="rng-logo-off-y" min="-40" max="40" step="0.5" value="0" />
+                <input type="number" id="num-logo-off-y" min="-40" max="40" step="0.5" value="0" />
               </div>
             </div>
           </div>

@@ -22,16 +22,13 @@ import { getProductType } from "@/lib/productType";
 import { formatCmValue } from "@/lib/units";
 import {
   ArrowRight,
-  Clock,
   Hammer,
   Layers,
   RotateCcw,
   Ruler,
   Star,
   Truck,
-  Weight,
 } from "lucide-react";
-import { formatPrintTime } from "@/lib/slicer";
 
 const GUVENCELER = [
   { ikon: Hammer, baslik: "Siparişe özel üretim", alt: "2–5 iş gününde kargoda", href: "/faq" },
@@ -241,21 +238,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       ? `${olcuEksenleri.map((v) => formatCmValue(v)).join(" × ")} cm`
       : null;
 
-  // Künye: yalnız kayıtlı alanlar yazılır. Baskı süresi saat ve
-  // dakika olarak (1644 dakika değil, 27 sa 24 dk).
+  // Künye: yalnız müşterinin işine yarayanlar (ağırlık ve baskı süresi atölyenin bilgisi)
   const kunye = [
     olcuMetni && { ikon: Ruler, etiket: "Ölçü", deger: olcuMetni },
     product.materialType && { ikon: Layers, etiket: "Malzeme", deger: product.materialType },
-    product.materialWeight && {
-      ikon: Weight,
-      etiket: "Ağırlık",
-      deger: `${product.materialWeight.toLocaleString("tr-TR")} g`,
-    },
-    product.printTimeEst && {
-      ikon: Clock,
-      etiket: "Baskı süresi",
-      deger: formatPrintTime(product.printTimeEst),
-    },
   ].filter((k): k is { ikon: typeof Ruler; etiket: string; deger: string } => Boolean(k));
 
   return (
@@ -419,14 +405,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     Nasıl üretiliyor?
                   </AccordionTrigger>
                   <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">
-                    Sipariş alındıktan sonra {product.materialType ?? "PLA"} ile katman
-                    katman basılır
-                    {product.printTimeEst
-                      ? ` (baskı yaklaşık ${formatPrintTime(product.printTimeEst)} sürer)`
-                      : ""}
-                    . Baskı bitince destek yapıları temizlenir, yüzey elden geçirilir,
-                    kontrol edilip paketlenir. Ortalama sipariş 2–5 iş gününde kargoya
-                    verilir.
+                    Siparişinizle basılır, elden geçirilip paketlenir. 2–5 iş gününde
+                    kargoda.
                   </AccordionContent>
                 </AccordionItem>
 

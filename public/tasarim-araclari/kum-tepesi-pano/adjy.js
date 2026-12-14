@@ -7,14 +7,23 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Manzara", baslik: "Bir çölle başlayın", ipucu: "Hazır manzaralardan birini seçin ya da ✦ Yeni çöl ile her biri ayrı tepeler üretin.", yer: "sol", sec: ["#grup-manzara .yb-hazirlar","#grup-manzara .param-row"] },
-      { ad: "Rüzgâr", baslik: "Rüzgârı ayarlayın", ipucu: "Tepeler rüzgârın geldiği yöne yayılır, öbür yüzleri dik iner. Sıklık sırtlar arasındaki uzaklıktır.", yer: "sag", sec: ["#grup-ruzgar .param-row"] },
-      { ad: "Ölçü", baslik: "Panonun ölçüsü", ipucu: "Tepe yüksekliği kabartmanın derinliğidir; taban kalınlığı buna eklenir.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Doku", baslik: "Kum dokusu ve çerçeve", ipucu: "Dalgacıklar rüzgârın kumda bıraktığı ince çizgilerdir; ışıkta belirginleşir.", yer: "sag", sec: ["#grup-doku .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Pano tek parça, bu renkte basılır. Kum ve okra tonları gölgeleri en iyi gösterir.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Manzara", baslik: "Bir çöl seçin", ipucu: "Hazır manzara seçin ya da yenisini üretin.", yer: "sol", sec: ["#grup-manzara .yb-hazirlar","#grup-manzara .param-row"], odak: [0.5, 0.55, 0.85] },
+      { ad: "Rüzgâr", baslik: "Rüzgâr", ipucu: "Tepeler rüzgârın yönüne yayılır.", yer: "sag", sec: ["#grup-ruzgar .param-row"], odak: [0.28, 0.72, 0.75] },
+      { ad: "Ölçü", baslik: "Ölçü", ipucu: "Genişlik, derinlik ve tepe yüksekliği.", yer: "sag", sec: ["#grup-olcu .param-row"], odak: [1, 0.02, 0.4] },
+      { ad: "Doku", baslik: "Doku ve çerçeve", ipucu: "Dalgacıklar ışıkta belirginleşir.", yer: "sag", sec: ["#grup-doku .param-row"], odak: [0.01, 0.5, 0.6] },
+      { ad: "Renk", baslik: "Renk", ipucu: "Tek parça, bu renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.72, 0.3, 0.7] },
     ],
 
+    // Aracın kendi hazır manzaraları (ölçü ve renk dâhil)
+    hazirSecici: "[data-hazir]",
     gizle: [".yb-atolye"],
+    // Desen numarası, sırt kıvrımı ve kayma yüzü ince ayar ("Yeni çöl" düğmesi açık kalır)
+    gelismis: [
+      ".param-row:has(#kp-desen)",
+      ".param-row:has(#kp-kivrim)",
+      ".param-row:has(#kp-kayma)",
+      ".adjy-adim .yb-not:not([id])",
+    ],
     devreDisiAtla: true,
     kutularHep: true,
 

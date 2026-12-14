@@ -25,7 +25,9 @@ ARACLAR = [
     "neon-sahil-tabela", "col-ufku-pano", "kahraman-amblemi",
     "lav-catlagi-zar-tepsisi", "isimli-yilbasi-celengi",
     "foto-yapboz", "foto-duvar-panosu", "foto-kutu", "ses-dalgasi-plaketi",
-    "dalgali-vazo",
+    "dalgali-vazo", "uretici-damgasi",
+    "isimli-anahtarlik", "mama-kabi-standi", "kapi-tabelasi", "harita-kabartma",
+    "labirent-kutu", "surekli-takvim", "yildiz-haritasi-lamba", "eklemli-ejderha",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar
 HAZIRLIK = {
@@ -36,7 +38,7 @@ HAZIRLIK = {
     "col-kurdu-kalemlik": ['[data-hazir="yasli"]'],
     "kum-dalgasi-kase": ['[data-hazir="vazo"]'],
     "isimli-sofra-karti": ['[data-hazir="klasik"]'],
-    "isikli-yilbasi-feneri": ['[data-hazir="isim"]'],
+    "isikli-yilbasi-feneri": ['[data-hazir="geyik"]'],
     "neon-sahil-tabela": ['[data-hazir="gece"]'],
     "col-ufku-pano": ['[data-hazir="gece"]'],
     "kahraman-amblemi": ['[data-hazir="harf"]'],

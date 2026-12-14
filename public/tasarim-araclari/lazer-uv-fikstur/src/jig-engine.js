@@ -94,8 +94,8 @@ export const JIG_PRESETS = {
     Yuva_Derinligi_mm: 3.5,
     Yuva_Bosluk_Payi_mm: 0.25,
     Bosluk_Modu: 'toplam',
-    Satir_Adedi: 2,
-    Sutun_Adedi: 3,
+    Satir_Adedi: 1, // 240 mm plakaya 2 kart sığar
+    Sutun_Adedi: 2,
     Lazer_Masa_Vida_Araligi_mm: 25,
     Parmak_Alma_Oyugu: true,
     Taban_Kalinligi_mm: 3.5,
@@ -129,7 +129,7 @@ export const JIG_PRESETS = {
     Yuva_Bosluk_Payi_mm: 0.25,
     Bosluk_Modu: 'toplam',
     Satir_Adedi: 3,
-    Sutun_Adedi: 4,
+    Sutun_Adedi: 3,
     Lazer_Masa_Vida_Araligi_mm: 25,
     Parmak_Alma_Oyugu: true,
     Taban_Kalinligi_mm: 3.5,
@@ -145,7 +145,7 @@ export const JIG_PRESETS = {
     Yuva_Derinligi_mm: 2.5,
     Yuva_Bosluk_Payi_mm: 0.25,
     Bosluk_Modu: 'toplam',
-    Satir_Adedi: 4,
+    Satir_Adedi: 3,
     Sutun_Adedi: 2,
     Lazer_Masa_Vida_Araligi_mm: 50,
     Parmak_Alma_Oyugu: true,
@@ -163,11 +163,11 @@ export const JIG_PRESETS = {
     Yuva_Bosluk_Payi_mm: 0.30,
     Bosluk_Modu: 'toplam',
     Satir_Adedi: 1,
-    Sutun_Adedi: 3,
+    Sutun_Adedi: 2,
     Lazer_Masa_Vida_Araligi_mm: 50,
     Parmak_Alma_Oyugu: true,
     Taban_Kalinligi_mm: 5.0,
-    Ara_Duvar_mm: 12.0,
+    Ara_Duvar_mm: 9.0, // 12 mm'de iki şişe 240 mm plakaya sığmıyordu
     Urun_Kalinligi_mm: 68.0,
     Malzeme_Kodu: 'ABS_ASA'
   }
@@ -213,8 +213,8 @@ export function computeJigSpec(rawParams) {
   const boslukModu = rawParams.Bosluk_Modu === 'cevre' ? 'cevre' : 'toplam';
   const netBoslukDelta = boslukModu === 'cevre' ? yuvaBoslukPayi * 2.0 : yuvaBoslukPayi;
 
-  const satirAdedi = Math.round(clamp(Number(rawParams.Satir_Adedi) || 2, 1, 6));
-  const sutunAdedi = Math.round(clamp(Number(rawParams.Sutun_Adedi) || 3, 1, 6));
+  let satirAdedi = Math.round(clamp(Number(rawParams.Satir_Adedi) || 2, 1, 6));
+  let sutunAdedi = Math.round(clamp(Number(rawParams.Sutun_Adedi) || 3, 1, 6));
   const vidaAraligi = Number(rawParams.Lazer_Masa_Vida_Araligi_mm) === 50 ? 50 : 25;
   const parmakOyugu = Boolean(rawParams.Parmak_Alma_Oyugu);
 
@@ -329,6 +329,15 @@ export function computeJigSpec(rawParams) {
   // Merkezden merkeze (Pitch) hatve — temiz 0.5mm katlarına yuvarlanır
   const pitchX = roundTo(Math.ceil((cellFootprintW + araDuvarMin) * 2) / 2, 0.5);
   const pitchY = roundTo(Math.ceil((cellFootprintL + araDuvarMin) * 2) / 2, 0.5);
+
+  // Plaka en çok 240 × 240 mm (Kobra S1 tablası 250 mm): sığmayan satır /
+  // sütun azaltılır. Plaka kenarı = vida açıklığı (aralığın tam katı) + 2 × 12,5;
+  // açıklık en az dizi + 2 × 23 − 2 × 12,5.
+  const PLAKA_AZAMI = 240;
+  const plakaKenari = (adet, pitch, hucre) =>
+    Math.max(2, Math.ceil(((adet - 1) * pitch + hucre + 2 * 23.0 - 2 * 12.5) / vidaAraligi)) * vidaAraligi + 2 * 12.5;
+  while (sutunAdedi > 1 && plakaKenari(sutunAdedi, pitchX, cellFootprintW) > PLAKA_AZAMI) sutunAdedi--;
+  while (satirAdedi > 1 && plakaKenari(satirAdedi, pitchY, cellFootprintL) > PLAKA_AZAMI) satirAdedi--;
 
   // Yuva dizisinin kapladığı toplam iç alan (asimetrik -Y parmak oyuğu dahil)
   const arraySpanX = (sutunAdedi - 1) * pitchX + cellFootprintW;

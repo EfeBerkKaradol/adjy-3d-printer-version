@@ -24,6 +24,8 @@
 
   var AYAR = window.ADJY_ARAC || {};
   var html = document.documentElement;
+  // Yan modüller (secim.js, yerlesim2b.js) bu dosyanın klasöründen yüklenir
+  var KOK = ((document.currentScript && document.currentScript.src) || "").replace(/kopru\.js[^/]*$/, "");
   var URETIM = location.pathname.indexOf("/admin/") === 0;
   var sorgu = new URLSearchParams(location.search);
 
@@ -45,7 +47,9 @@
     gelismisStil.textContent =
       AYAR.gelismis
         .map(function (sec) {
-          return 'html[data-adjy-ayar="sade"] ' + sec;
+          // :not(#…) bir ID özgüllüğü ekler: yerleşimin display:grid!important
+          // kuralları (alt bölge) gelişmiş gizlemeyi ezmesin
+          return 'html[data-adjy-ayar="sade"]:not(#adjy-yok) ' + sec;
         })
         .join(",") + "{display:none!important}";
     document.head.appendChild(gelismisStil);
@@ -864,7 +868,7 @@
     return true;
   }
 
-  function vurgula(kayit, kalici) {
+  function vurgula(kayit, kalici, kaydirma) {
     clearTimeout(vurguSayaci);
     adimKayit.forEach(function (k) {
       k.kutu.removeAttribute("data-adjy-vurgu");
@@ -873,9 +877,11 @@
     if (!kayit) return;
     kayit.kutu.setAttribute("data-adjy-vurgu", "");
     if (kayit.dugme) kayit.dugme.setAttribute("aria-current", "true");
-    try {
-      kayit.kutu.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    } catch (e) { /* eski tarayıcı */ }
+    if (kaydirma !== false) {
+      try {
+        kayit.kutu.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } catch (e) { /* eski tarayıcı */ }
+    }
     if (!kalici) {
       vurguSayaci = setTimeout(function () {
         if (!tur) vurgula(null);
@@ -1012,6 +1018,100 @@
     if (tur && e.key === "Escape") turBitir();
   });
 
+  // ---------- HAZIR PAKETLER ----------
+  // İnsanların çoğu ayar yapmak istemez: beğendiği bir hâli seçer, yalnızca
+  // adını değiştirir. Araç AYAR.hazirlar ile tam kurulumlar bildirir:
+  //   { ad, alt, alanlar: { alanKimligi: deger }, tikla: [secici] }
+  // "tikla" önce basılır (biçim düğmesi gibi alanları sıfırlayan seçimler),
+  // alanlar sonra iki geçişte yazılır (bir alan diğerinin sınırını değiştirebilir).
+  var hazirSecili = null;
+  var hazirYaziliyor = false;
+
+  function hazirKutusu() {
+    var liste = AYAR.hazirlar;
+    if (!Array.isArray(liste) || !liste.length) return null;
+    var kap = yeni("div", "adjy-hazirlar");
+    liste.forEach(function (h) {
+      var b = dugme("adjy-hazir", null, function () { hazirUygula(h, b); });
+      b.setAttribute("aria-pressed", "false");
+      b.appendChild(yeni("b", null, h.ad));
+      if (h.alt) b.appendChild(yeni("small", null, h.alt));
+      kap.appendChild(b);
+    });
+    return kap;
+  }
+
+  function hazirIsaretle(b) {
+    hazirSecili = b;
+    Array.prototype.forEach.call(document.querySelectorAll(".adjy-hazir"), function (x) {
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+  }
+
+  function hazirUygula(h, b) {
+    hazirYaziliyor = true;
+    hazirIsaretle(b);
+    (h.tikla || []).forEach(function (s) {
+      var e = document.querySelector(s);
+      if (e) e.click();
+    });
+    setTimeout(function () {
+      alanlariYaz(h.alanlar || {});
+      setTimeout(function () {
+        alanlariYaz(h.alanlar || {});
+        hazirYaziliyor = false;
+        planla();
+      }, 350);
+    }, (h.tikla || []).length ? 250 : 0);
+  }
+
+  // Müşteri hazır paketten sonra bir şeyi kendisi değiştirirse işaret kalkar
+  ["input", "change"].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (hazirYaziliyor || !hazirSecili || !e.isTrusted) return;
+      if (e.target && e.target.closest && e.target.closest(".adjy-hazirlar")) return;
+      hazirIsaretle(null);
+    }, true);
+  });
+
+  // Hazır paket düğmelerine modelin küçük resmi: _gorsel/hazir/<id>-<sıra>.webp.
+  // liste.json hangi araçta kaç kare olduğunu söyler (olmayan resme istek atılmaz).
+  // Köprünün düğmeleri (.adjy-hazir) ya da aracın kendi düğmeleri (AYAR.hazirSecici).
+  function hazirGorselleri() {
+    if (!KOK || !AYAR.id) return;
+    var secici = AYAR.hazirSecici || ".adjy-hazir";
+    fetch(KOK + "../_gorsel/hazir/liste.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (liste) {
+        var adet = Number(liste && liste[AYAR.id]) || 0;
+        if (!adet) return;
+        var dugmeler = document.querySelectorAll(secici);
+        Array.prototype.forEach.call(dugmeler, function (b, i) {
+          if (i >= adet || b.querySelector(".adjy-hazir-gorsel")) return;
+          var img = document.createElement("img");
+          img.className = "adjy-hazir-gorsel";
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.src = KOK + "../_gorsel/hazir/" + AYAR.id + "-" + (i + 1) + ".webp";
+          b.insertBefore(img, b.firstChild);
+          b.setAttribute("data-adjy-gorselli", "");
+          var kap = b.parentElement;
+          if (kap) kap.setAttribute("data-adjy-gorselli-kap", "");
+        });
+      })
+      .catch(function () { /* resimsiz kalır */ });
+  }
+
+  /** Yan modülü bu dosyanın klasöründen bir kez yükler */
+  function ekBetik(ad) {
+    if (!KOK || document.querySelector('script[data-adjy-ek="' + ad + '"]')) return;
+    var s = document.createElement("script");
+    s.src = KOK + ad;
+    s.setAttribute("data-adjy-ek", ad);
+    document.head.appendChild(s);
+  }
+
   // ---------- ADIMLAR ----------
   function rehberKur() {
     var cubuk = yeni("nav", "adjy-rehber");
@@ -1075,7 +1175,10 @@
       var bas = yeni("header", "adjy-adim-bas");
       var noEl = yeni("span", "adjy-adim-no", String(adimKayit.length + 1));
       var yazi = yeni("div", "adjy-adim-yazi");
-      yazi.appendChild(yeni("h3", "adjy-adim-baslik", tanim.baslik));
+      var baslikEl = yeni("h3", "adjy-adim-baslik", tanim.baslik);
+      // Müşteri ekranında açıklama gizli (görsel ağırlık); üzerine gelince okunur
+      if (tanim.ipucu) baslikEl.title = tanim.ipucu;
+      yazi.appendChild(baslikEl);
       if (tanim.ipucu) yazi.appendChild(yeni("p", "adjy-adim-ipucu", tanim.ipucu));
       bas.appendChild(noEl);
       bas.appendChild(yazi);
@@ -1099,6 +1202,20 @@
         }, true);
       });
       adimKayit.push(kayit);
+    }
+
+    var hk = hazirKutusu();
+    if (hk) {
+      adimEkle(
+        {
+          ad: "Hazır",
+          baslik: AYAR.hazirBaslik || "Hazır bir tasarımla başlayın",
+          ipucu: AYAR.hazirIpucu || "Tek tıkla her şey ayarlanır; istediğiniz yeri sonra değiştirin.",
+          yer: AYAR.hazirYer || "sol",
+          hazir: true,
+        },
+        [hk]
+      );
     }
 
     AYAR.adimlar.forEach(function (a, i) { adimEkle(a, cozum[i]); });
@@ -1143,7 +1260,11 @@
     ayar: ayarKipi,
     gelismisVar: !!(AYAR.gelismis && AYAR.gelismis.length),
     dosyalariYukle: dosyalariYukle,
-    dosyaVar: function (id) { return !!(dosyalar[id] && dosyalar[id].length); },
+    // AYAR.dosyaGereksiz(): araç dosyasız da üretilebilir bir hâldeyse (ör. ay yüzeyi) true
+    dosyaVar: function (id) {
+      if (dosyalar[id] && dosyalar[id].length) return true;
+      try { return typeof AYAR.dosyaGereksiz === "function" && !!AYAR.dosyaGereksiz(id); } catch (e) { return false; }
+    },
     dosyaSayisi: dosyaSayisi,
     dosyalariBirak: dosyalariBirak,
     // Panelini baştan çizen araçlar (organizatör) çizimden hemen sonra çağırır;
@@ -1152,6 +1273,16 @@
     // Panelini baştan çizen araçlar adım kutularını da siler; yeniden kurulur
     duzeniYenile: function () { if (YER && yuklendi) { adimlariKur(); sigdirPlanla(); } },
     rehber: function () { if (YER) turBaslat(); },
+    // Yan modüller için (secim.js, yerlesim2b.js)
+    ayarlar: AYAR,
+    adimlar: function () { return adimKayit; },
+    vurgula: function (kayit, kalici, kaydirma) { vurgula(kayit, kalici, kaydirma); },
+    alanlariYaz: alanlariYaz,
+    hazirUygula: function (i) {
+      var h = (AYAR.hazirlar || [])[i];
+      var b = document.querySelectorAll(".adjy-hazir")[i] || null;
+      if (h) hazirUygula(h, b);
+    },
     hazirMi: function () {
       if (typeof AYAR.hazirMi !== "function") return yuklendi;
       try { return !!AYAR.hazirMi(); } catch (e) { return false; }
@@ -1238,6 +1369,10 @@
     }
     // Aracın kendi hazırlığı bazı öğeleri taşıyor (malzeme seçimi); adımlar ondan sonra kurulur
     adimlariKur();
+    // Modelde parça seçme ve yazıyı yerinde düzenleme; logo/yazı yerleşimi
+    if (!URETIM && !sorgu.has("vitrin")) ekBetik("secim.js");
+    if (AYAR.yerlesim2b) ekBetik("yerlesim2b.js");
+    if (!URETIM) hazirGorselleri();
     // Model CDN'den gelen modüller yüklenince kuruluyor; ölçüm o zamana
     // kadar boş ya da sayfadaki örnek değerdir.
     var deneme = 0;

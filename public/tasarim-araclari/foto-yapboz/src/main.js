@@ -45,6 +45,8 @@ function oku() {
     tohum: Math.round(clamp(sayi("fy-tohum", 7), 1, 99)),
     cerceve,
     yazi: cerceve === "yok" ? "" : el("fy-yazi").value.trim(),
+    yaziX: sayi("fy-yazi-x", 0),
+    yaziS: clamp(sayi("fy-yazi-s", 100), 50, 115) / 100,
     ayak: cerceve !== "yok" && el("fy-ayak").checked,
     govde: Math.round(clamp(sayi("fy-govde", 1), 1, 4)) - 1,
     renkCerceve: Math.round(clamp(sayi("fy-renk-cerceve", 1), 1, 4)) - 1,
@@ -70,12 +72,45 @@ function yildizCiz(c, x, y, s) {
   c.closePath();
 }
 
-/** Çerçeve: taban + kenar (tek renk) ve bant kabartması (ikinci renk) */
-function cerceveKur(P) {
+/** Çerçevenin ölçüleri (mm); yb: bant ortası, çerçeve merkezine göre */
+function cerceveOlcu(P) {
   const C = CERCEVE;
   const bant = P.yazi || P.cerceve === "kalp" || P.cerceve === "yildiz" ? C.bant : C.kenar;
   const gen = P.W + 2 * C.pay + 2 * C.kenar, yuk = P.H + 2 * C.pay + C.kenar + bant;
-  const kayY = (bant - C.kenar) / 2; // yuvanın çerçeve merkezine göre yukarı kayması
+  return { bant, gen, yuk, kayY: (bant - C.kenar) / 2, yb: -yuk / 2 + bant / 2 };
+}
+
+/**
+ * Bant yazısının etkin yeri: kaydırma ve boyut, bantta kalacak kadar sınırlanır
+ * (kalp/yıldız varsa onlara değmez). Varsayılan (0 mm, %100) eski yerleşimin aynısı.
+ */
+const olcer = document.createElement("canvas").getContext("2d");
+function yaziYeri(P, O) {
+  if (!P.yazi) return null;
+  const tip = YAZI_TIPI.yazi;
+  const kalpli = P.cerceve === "kalp" || P.cerceve === "yildiz";
+  const sinir = kalpli ? O.gen * 0.355 - O.bant * 0.24 * 1.5 - 1 : O.gen / 2 - 5;
+  const kw = P.yaziS <= 1 ? O.gen * 0.6 * P.yaziS : Math.max(O.gen * 0.6, Math.min(O.gen * 0.6 * P.yaziS, 2 * sinir));
+  const kh = O.bant * 0.5 * P.yaziS;
+  // yaziSigdir'in sığdırma hesabı: 100 px'te ölçülür, orantılanır
+  olcer.font = `${tip.agirlik} 100px ${tip.aile}`;
+  const m = olcer.measureText(P.yazi);
+  const boy = kh * 1.25;
+  const w0 = (m.width * boy) / 100;
+  const h0 = (((m.actualBoundingBoxAscent || 72) + (m.actualBoundingBoxDescent || 0)) * boy) / 100;
+  const f = Math.min(1, kw / Math.max(1e-6, w0), kh / Math.max(1e-6, h0));
+  const tw = w0 * f, th = h0 * f;
+  const lim = Math.max(0, sinir - tw / 2);
+  const x = clamp(P.yaziX, -lim, lim);
+  return { x, s: P.yaziS, kw, kh, kutu: { cx: x, cy: O.yb - O.kayY, w: tw, h: th } };
+}
+
+/** Çerçeve: taban + kenar (tek renk) ve bant kabartması (ikinci renk) */
+function cerceveKur(P) {
+  const C = CERCEVE;
+  const O = cerceveOlcu(P);
+  const { bant, gen, yuk, kayY } = O;
+  const Y = yaziYeri(P, O);
   const px = 5;
   const dis = (c) => { c.beginPath(); yuvarlakKutu(c, -gen / 2, -yuk / 2, gen, yuk, 6); c.fill(); };
   const yuva = (c) => { c.beginPath(); yuvarlakKutu(c, -P.W / 2 - C.pay, kayY - P.H / 2 - C.pay, P.W + 2 * C.pay, P.H + 2 * C.pay, 2.4); c.fill(); };
@@ -89,7 +124,7 @@ function cerceveKur(P) {
 
   const yb = -yuk / 2 + bant / 2;
   const sus = maske(gen + 2, yuk + 2, px, (c) => {
-    if (P.yazi) yaziSigdir(c, P.yazi, [0, yb, gen * 0.6, bant * 0.5], YAZI_TIPI.yazi, 0.4);
+    if (Y) yaziSigdir(c, P.yazi, [Y.x, yb, Y.kw, Y.kh], YAZI_TIPI.yazi, 0.4);
     const ciz = P.cerceve === "kalp" ? kalpCiz : P.cerceve === "yildiz" ? yildizCiz : null;
     if (!ciz) return;
     const s = bant * 0.24;
@@ -141,6 +176,67 @@ let SON = null;
 const yenile = gecikmeli(() => S_.yenile?.(), 120);
 const FOTO = fotoModeli("fy", yenile, ORNEK);
 
+// ---------------------------------------------------------------- 2B YERLEŞİM
+// Fotoğrafın yüzdeki kutusu (mm, yapboz merkezi 0, y yukarı). Asıl durum
+// zoom / kx / ky; düzenleyici gizli fy-foto-x/y alanlarına mm yazar, burada
+// kx / ky'ye çevrilir (o alanlar kayda girmez, hep buradan türetilir).
+function fotoKutusu(P) {
+  const r = FOTO.resim;
+  if (!r) return null;
+  const s = Math.max(P.W / r.width, P.H / r.height) * clamp(sayi("fy-zoom", 1), 1, 3);
+  const w = r.width * s, h = r.height * s;
+  const px = Math.max(0, (w - P.W) / 2), py = Math.max(0, (h - P.H) / 2);
+  return { w, h, px, py, cx: -clamp(sayi("fy-kx", 0), -1, 1) * px, cy: -clamp(sayi("fy-ky", 0), -1, 1) * py };
+}
+function kirpmaEsitle() {
+  const k = fotoKutusu(oku());
+  if (!k) return;
+  for (const [id, p, c] of [["fy-foto-x", k.px, k.cx], ["fy-foto-y", k.py, k.cy]]) {
+    const e = el(id), m = Math.floor(p * 10) / 10;
+    e.min = String(-m);
+    e.max = String(m);
+    e.value = String(Math.round(c * 10) / 10);
+  }
+}
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id !== "fy-foto-x" && t.id !== "fy-foto-y") return kirpmaEsitle();
+  const k = fotoKutusu(oku());
+  if (!k) return;
+  const yatay = t.id === "fy-foto-x", p = yatay ? k.px : k.py;
+  const hedef = el(yatay ? "fy-kx" : "fy-ky");
+  hedef.value = String(p > 0.05 ? Math.round(clamp(-sayi(t.id, 0) / p, -1, 1) * 1000) / 1000 : 0);
+  const bagli = document.querySelector(`[data-bagli="${hedef.id}"]`);
+  if (bagli) bagli.value = hedef.value;
+});
+function yerlesim() {
+  const P = oku();
+  const f = fotoKutusu(P);
+  if (!f) return null;
+  const C = P.cerceve !== "yok" ? cerceveOlcu(P) : null;
+  const Y = C ? yaziYeri(P, C) : null;
+  // Yüz: çerçeve (yoksa yapboz); fotoğraf yüzden büyükse tuval onu da kapsar
+  const yx = C ? C.gen / 2 : P.W / 2, yy = C ? C.yuk / 2 + C.kayY : P.H / 2;
+  const kontur = C ? yuvarlakKontur(C.gen, C.yuk, 6, -C.kayY) : yuvarlakKontur(P.W, P.H, 1.6, 0);
+  return {
+    w: 2 * Math.max(yx, Math.abs(f.cx) + f.w / 2),
+    h: 2 * Math.max(yy, Math.abs(f.cy) + f.h / 2),
+    kontur,
+    guvenli: { w: P.W, h: P.H },
+    ogeler: { foto: { kutu: { cx: f.cx, cy: f.cy, w: f.w, h: f.h } }, yazi: Y ? { kutu: Y.kutu } : null },
+  };
+}
+/** Köşeleri r yuvarlak dikdörtgenin konturu (mm, merkez (0, dy)) */
+function yuvarlakKontur(W, H, r, dy) {
+  const p = [];
+  const k = [[W / 2 - r, H / 2 - r, 0], [-W / 2 + r, H / 2 - r, 90], [-W / 2 + r, -H / 2 + r, 180], [W / 2 - r, -H / 2 + r, 270]];
+  for (const [x, y, a0] of k) for (let i = 0; i <= 6; i++) {
+    const a = ((a0 + (90 * i) / 6) * Math.PI) / 180;
+    p.push([x + r * Math.cos(a), y + dy + r * Math.sin(a)]);
+  }
+  return p;
+}
+
 function kur() {
   if (!FOTO.hazir) return;
   const P = oku();
@@ -162,6 +258,10 @@ function kur() {
   renkGeo[P.govde].computeVertexNormals();
 
   const C = P.cerceve !== "yok" ? cerceveKur(P) : null;
+  // Yazı yeri sınırlandıysa alan etkin değeri gösterir (olay tetiklenmez)
+  const Y = C ? yaziYeri(P, cerceveOlcu(P)) : null;
+  if (Y && Math.abs(sayi("fy-yazi-x", 0) - Y.x) > 0.051) el("fy-yazi-x").value = String(+Y.x.toFixed(1));
+  kirpmaEsitle();
   const A = P.ayak && C ? ikiAyak(C.gen, C.kalin, C.yuk) : null;
 
   // Sahne: yapboz çerçevenin yuvasında
@@ -203,6 +303,7 @@ function kur() {
     olcum: o,
     olcu: `${P.W} × ${P.H} mm · ${P.sutun * P.satir} parça`,
     renkler: R.slot.map((k) => FILAMENT_AD[k]).join(", "),
+    yerlesim,
   };
 }
 
@@ -272,12 +373,13 @@ el("fy-csv").addEventListener("click", () => {
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
-// Hazır yapbozlar fotoğrafa dokunmaz: yalnız biçim, parça ve çerçeve
+// Hazır yapbozlar fotoğrafı değiştirmez: biçim, parça ve çerçeve; kırpma ve yazı yeri sıfırlanır
+const SIFIR = { "fy-zoom": 1, "fy-kx": 0, "fy-ky": 0, "fy-yazi-x": 0, "fy-yazi-s": 100 };
 const HAZIR = {
-  aile: { "fy-mod": "renkli", "fy-renk-sayi": 4, "fy-oran": "yatay", "fy-boy": 180, "fy-sutun": 8, "fy-cerceve": "kalp", "fy-ayak": true },
-  manzara: { "fy-mod": "renkli", "fy-renk-sayi": 4, "fy-oran": "yatay", "fy-boy": 200, "fy-sutun": 8, "fy-cerceve": "duz", "fy-ayak": true },
-  yuz: { "fy-mod": "sb", "fy-renk-sayi": 4, "fy-oran": "kare", "fy-boy": 200, "fy-sutun": 10, "fy-cerceve": "duz", "fy-ayak": false },
-  mini: { "fy-mod": "renkli", "fy-renk-sayi": 3, "fy-oran": "kare", "fy-boy": 120, "fy-sutun": 4, "fy-cerceve": "yok" },
+  aile: { "fy-mod": "renkli", "fy-renk-sayi": 4, "fy-oran": "yatay", "fy-boy": 180, "fy-sutun": 8, "fy-cerceve": "kalp", "fy-ayak": true, ...SIFIR },
+  manzara: { "fy-mod": "renkli", "fy-renk-sayi": 4, "fy-oran": "yatay", "fy-boy": 200, "fy-sutun": 8, "fy-cerceve": "duz", "fy-ayak": true, ...SIFIR },
+  yuz: { "fy-mod": "sb", "fy-renk-sayi": 4, "fy-oran": "kare", "fy-boy": 200, "fy-sutun": 10, "fy-cerceve": "duz", "fy-ayak": false, ...SIFIR },
+  mini: { "fy-mod": "renkli", "fy-renk-sayi": 3, "fy-oran": "kare", "fy-boy": 120, "fy-sutun": 4, "fy-cerceve": "yok", ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", (e) => {

@@ -8,14 +8,17 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Tarz", baslik: "Bir çelenkle başlayın", ipucu: "Hazır çelenklerden birini seçin; ismi, yaprakları ve renkleri sonra değiştirirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "İsim", baslik: "Şeride ismi yazın", ipucu: "Aile adı, bir isim ya da kısa bir dilek. Türkçe harfler olduğu gibi basılır.", yer: "sol", sec: ["#grup-yazi .param-row"] },
-      { ad: "Çelenk", baslik: "Çap, yaprak ve kokina", ipucu: "Yaprak sıklığı çelengi doldurur; kokina salkımları yaprakların üstünde kabarır.", yer: "sag", sec: ["#grup-celenk .param-row"] },
-      { ad: "Fiyonk", baslik: "Fiyonk ve askı", ipucu: "Fiyonk altta ya da üstte durur. Askı halkasından kurdele geçer.", yer: "sag", sec: ["#grup-sus .param-row"] },
-      { ad: "Renk", baslik: "Renkleri seçin", ipucu: "Dört renk, tek seferde dört filamentle basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Tarz", baslik: "Bir çelenk seçin", ipucu: "Sonra her şeyi değiştirebilirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"], odak: [0.88, 0.68, 0.6] },
+      { ad: "İsim", baslik: "Şeritteki isim", ipucu: "Aile adı, isim ya da kısa dilek.", yer: "sol", sec: ["#grup-yazi .param-row"], odak: [0.5, 0.54, 1], yazilar: ["yc-isim"] },
+      { ad: "Çelenk", baslik: "Çap ve kokina", ipucu: "Kokinalar yaprakların üstünde kabarır.", yer: "sag", sec: ["#grup-celenk .param-row"], odak: [0.07, 0.42, 0.6] },
+      { ad: "Fiyonk", baslik: "Fiyonk ve askı", ipucu: "Askı halkasından kurdele geçer.", yer: "sag", sec: ["#grup-sus .param-row"], odak: [[0.5, 0.13, 1], [0.5, 0.97, 0.5]] },
+      { ad: "Renk", baslik: "Renkler", ipucu: "Dört renk tek seferde basılır.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.7, 0.86, 0.8] },
     ],
 
+    // Aracın kendi hazır çelenkleri (çap ve renkler dâhil)
+    hazirSecici: "[data-hazir]",
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#yc-yaprak)", ".adjy-adim .yb-not:not([id])"],
     kutularHep: true,
     etiketler: { "yc-isim": "İsim" },
 

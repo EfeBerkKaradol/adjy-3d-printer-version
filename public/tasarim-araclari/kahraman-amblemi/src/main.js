@@ -14,7 +14,7 @@
 import {
   el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, maske, maskeBirlestir, maskeDoluMu, asindir,
   maskedenKati, hacim, olcum, stl, indir, dosyaAdi, csv, formBagla, alanlariYaz, tabloYaz, sureYaz,
-  pahliKati, maskeCiz, maskeKopya, genislet, yaziSigdir, cokgen, yaziTipleriniBekle,
+  pahliKati, maskeCiz, maskeKopya, genislet, yaziSigdir, cokgen, yaziTipleriniBekle, konturlar,
 } from "../../_adjy/arac-ortak.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
@@ -68,7 +68,59 @@ function oku() {
     T: clamp(sayi("ka-kalin", 2.4), 1.6, 4),
     kab: clamp(sayi("ka-kabartma", 1.6), 0.8, 3),
     px: clamp(sayi("ka-px", 8), 5, 10),
+    yer: { x: clamp(sayi("ka-simge-x", 0), -100, 100), y: clamp(sayi("ka-simge-y", 0), -100, 100), s: clamp(sayi("ka-simge-s", 100), 30, 250) / 100 },
   };
+}
+
+// ---------------------------------------------------------------- 2B YERLEŞİM YARDIMCILARI
+/** Maskenin dolu piksellerinin sınırı (mm, y yukarı) */
+function maskeSinir(m) {
+  const d = m.ctx.getImageData(0, 0, m.w, m.h).data;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let j = 0; j < m.h; j++) {
+    for (let i = 0; i < m.w; i++) {
+      if (d[(j * m.w + i) * 4 + 3] > 127) {
+        if (i < x0) x0 = i;
+        if (i > x1) x1 = i;
+        if (j < y0) y0 = j;
+        if (j > y1) y1 = j;
+      }
+    }
+  }
+  if (x1 < x0) return null;
+  const mx = (i) => (i - m.w / 2) / m.pxMm, my = (j) => -(j - m.h / 2) / m.pxMm;
+  return { x0: mx(x0), x1: mx(x1 + 1), y0: my(y1 + 1), y1: my(y0) };
+}
+/** Maskenin en büyük dış hattı: [[x, y], ...] mm */
+function enBuyukHat(m) {
+  let en = null, enA = 0;
+  for (const d of konturlar(m, 0.05)) {
+    let a = 0;
+    for (let i = 0, j = d.length - 1; i < d.length; j = i++) a += (d[j].x - d[i].x) * (d[j].y + d[i].y);
+    if (Math.abs(a) > enA) { enA = Math.abs(a); en = d; }
+  }
+  return en ? en.map((q) => [q.x, q.y]) : [];
+}
+function icinde(poly, x, y) {
+  let ic = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ic = !ic;
+  }
+  return ic;
+}
+/** Kutu (merkez cx, cy; yarı boy a, b) dışbükey alanın içinde mi: köşeler ve kenar ortaları */
+function kutuIcinde(poly, cx, cy, a, b) {
+  for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) {
+    if (!icinde(poly, cx + u * a, cy + v * b)) return false;
+  }
+  return true;
+}
+// Düzenleyici alanları etkin (sığdırılmış) değerle eşitlenir, olay tetiklenmez
+function yerEsitle(etkin) {
+  for (const [id, d] of [["ka-simge-x", +etkin.x.toFixed(1)], ["ka-simge-y", +etkin.y.toFixed(1)], ["ka-simge-s", Math.round(etkin.s * 100)]]) {
+    if (Math.abs(sayi(id, 0) - d) > 0.051) el(id).value = String(d);
+  }
 }
 
 function sekilCiz(c, P, S) {
@@ -107,15 +159,53 @@ function kur() {
   });
   if (P.aski) maskeCiz(zemin, (c) => { c.beginPath(); c.arc(0, halka.y, halka.ic, 0, Math.PI * 2); c.fill(); }, "destination-out");
 
-  // Simge
+  // Simge: önce kendi yerinde çizilip ölçülür, sonra müşterinin 2B
+  // yerleşimiyle (kaydırma + ölçek) simge alanının içinde kalacak şekilde yeniden çizilir
   let harfBoyu = 0;
   const kutuBoy = S.ic * D * 1.25;
-  const simge = maske(gen, yuk, px, (c) => {
+  const simgeCiz = (c) => {
     if (P.simge === "harf") harfBoyu = yaziSigdir(c, P.harf, [0, cy, kutuBoy * 1.05, kutuBoy], YAZI_TIPI[P.tip], 0.7);
     else if (P.simge === "yildirim") cokgenCiz(c, YILDIRIM, kutuBoy * 1.15, 0, cy);
     else cokgenCiz(c, TAC, kutuBoy * 0.95, 0, cy);
-  });
-  maskeBirlestir(simge, asindir(sekil(), P.bordur + 1.2), "destination-in");
+  };
+  const simgeAlani = asindir(sekil(), P.bordur + 1.2);
+  const alanHat = enBuyukHat(simgeAlani);
+  let simge = maske(gen, yuk, px, simgeCiz);
+  const s0 = maskeSinir(simge);
+  let simgeKutu = null, etkin = { x: P.yer.x, y: P.yer.y, s: P.yer.s };
+  if (s0 && alanHat.length > 2) {
+    const c0x = (s0.x0 + s0.x1) / 2, c0y = (s0.y0 + s0.y1) / 2;
+    const w0 = s0.x1 - s0.x0, h0 = s0.y1 - s0.y0;
+    const sigar = (sc, x, y) => kutuIcinde(alanHat, x, y, (w0 * sc) / 2, (h0 * sc) / 2);
+    // Ölçek: kendi yerinde sığmıyorsa küçült
+    let sc = P.yer.s;
+    if (!sigar(sc, c0x, c0y)) {
+      let a = 0.05, b = sc;
+      for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (sigar(m, c0x, c0y)) a = m; else b = m; }
+      sc = a;
+    }
+    // Merkez: istenen yer taşıyorsa kendi yerinden o yöne gidilebilen en uzak nokta
+    let nx = c0x + P.yer.x, ny = c0y + P.yer.y;
+    if (!sigar(sc, nx, ny)) {
+      let a = 0, b = 1;
+      for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (sigar(sc, c0x + P.yer.x * m, c0y + P.yer.y * m)) a = m; else b = m; }
+      nx = c0x + P.yer.x * a;
+      ny = c0y + P.yer.y * a;
+    }
+    etkin = { x: nx - c0x, y: ny - c0y, s: sc };
+    if (Math.abs(etkin.x) > 1e-6 || Math.abs(etkin.y) > 1e-6 || Math.abs(sc - 1) > 1e-6) {
+      simge = maske(gen, yuk, px, (c) => {
+        c.translate(nx, ny);
+        c.scale(sc, sc);
+        c.translate(-c0x, -c0y);
+        simgeCiz(c);
+      });
+      harfBoyu *= sc;
+    }
+    simgeKutu = { cx: nx, cy: ny, w: w0 * sc, h: h0 * sc };
+  }
+  yerEsitle(etkin);
+  maskeBirlestir(simge, simgeAlani, "destination-in");
   const simgeCevresi = genislet(maskeKopya(simge), 1.0);
 
   // Patlama yıldızı: dişleri düzensiz (elle çizilmiş gibi)
@@ -189,8 +279,24 @@ function kur() {
 
   bilgiYaz();
   if (!S_.elleOynandi) S_.ortala();
+  // 2B düzenleyici: yüz = zemin dış hattı (askı dahil), güvenli alan = simge alanına sığan kare
+  const yuzHat = enBuyukHat(zemin);
+  let yx = 0, yy = 0;
+  for (const [x, y] of yuzHat) { yx = Math.max(yx, Math.abs(x)); yy = Math.max(yy, Math.abs(y)); }
+  let t = 0;
+  if (alanHat.length > 2) {
+    let a = 0, b = D;
+    for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (kutuIcinde(alanHat, 0, cy, m, m)) a = m; else b = m; }
+    t = a;
+  }
+  const yerlesim = {
+    w: 2 * yx, h: 2 * yy, kontur: yuzHat,
+    guvenli: { w: 2 * t, h: 2 * Math.max(0, t - Math.abs(cy)) },
+    ogeler: simgeKutu ? { simge: { etkin, kutu: simgeKutu } } : {},
+  };
   window.__ADJY_KA = {
     hazir: true,
+    yerlesim: () => yerlesim,
     olcum: o,
     olcu: `${D} × ${Hmm.toFixed(0)} × ${(P.T + Math.max(P.kab, 1.2)).toFixed(1)} mm`,
   };
@@ -247,11 +353,12 @@ el("ka-csv").addEventListener("click", () => {
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
+const SIFIR = { "ka-simge-x": 0, "ka-simge-y": 0, "ka-simge-s": 100 };
 const HAZIR = {
-  simsek: { "ka-sekil": "daire", "ka-simge": "yildirim", "ka-patlama": true, "ka-dis": 14, "ka-nokta": true, "ka-bordur": 4, "ka-renk-zemin": "kirmizi", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz" },
-  harf: { "ka-sekil": "kalkan", "ka-simge": "harf", "ka-tip": "cizgi", "ka-patlama": true, "ka-dis": 12, "ka-nokta": true, "ka-bordur": 4.5, "ka-renk-zemin": "lacivert", "ka-renk-ikinci": "gumus", "ka-renk-simge": "kirmizi" },
-  kral: { "ka-sekil": "altigen", "ka-simge": "tac", "ka-patlama": true, "ka-dis": 18, "ka-nokta": false, "ka-bordur": 5, "ka-renk-zemin": "mor", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz" },
-  gece: { "ka-sekil": "elmas", "ka-simge": "harf", "ka-tip": "blok", "ka-patlama": false, "ka-nokta": true, "ka-bordur": 3.5, "ka-renk-zemin": "siyah", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz" },
+  simsek: { "ka-sekil": "daire", "ka-simge": "yildirim", "ka-patlama": true, "ka-dis": 14, "ka-nokta": true, "ka-bordur": 4, "ka-renk-zemin": "kirmizi", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
+  harf: { "ka-sekil": "kalkan", "ka-simge": "harf", "ka-tip": "cizgi", "ka-patlama": true, "ka-dis": 12, "ka-nokta": true, "ka-bordur": 4.5, "ka-renk-zemin": "lacivert", "ka-renk-ikinci": "gumus", "ka-renk-simge": "kirmizi", ...SIFIR },
+  kral: { "ka-sekil": "altigen", "ka-simge": "tac", "ka-patlama": true, "ka-dis": 18, "ka-nokta": false, "ka-bordur": 5, "ka-renk-zemin": "mor", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
+  gece: { "ka-sekil": "elmas", "ka-simge": "harf", "ka-tip": "blok", "ka-patlama": false, "ka-nokta": true, "ka-bordur": 3.5, "ka-renk-zemin": "siyah", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

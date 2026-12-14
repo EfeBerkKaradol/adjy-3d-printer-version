@@ -64,7 +64,7 @@ export function computeCanliMetrajTablosu(assembly, params, materialKey = 'PLA_W
     },
     {
       kod: 'LP-02',
-      parcaAdi: 'Snap-Fit E14 / LED Geçme Taban',
+      parcaAdi: spec.sungu ? `Süngü Kilitli Taban (${spec.duy ? spec.duy.ad : 'E14'})` : 'Snap-Fit E14 / LED Geçme Taban',
       malzeme: `${mat.label} (4 Duvar + %28 Gyroid)`,
       olcuMm: `${fmt(spec.outerBoundingWidthMm, 1)} × ${fmt(spec.baseTotalHeightMm, 1)} mm (Kanal ${fmt(spec.grooveTotalWidthMm, 2)} mm)`,
       hacimCm3: baseMetrology.volCm3,
@@ -76,8 +76,10 @@ export function computeCanliMetrajTablosu(assembly, params, materialKey = 'PLA_W
     },
     {
       kod: 'EL-03',
-      parcaAdi: 'E14 Duy (Ø28.4) + 4W 2700K LED + Kablo',
-      malzeme: 'Termoplastik E14 + H03VVH2-F Anahtarlı',
+      parcaAdi: spec.duyKodu === 'USB'
+        ? '5V USB LED Modül + Kablo'
+        : `${spec.duyKodu || 'E14'} Duy (Ø${fmt(spec.e14BoreDiameterMm, 1)}) + LED Ampul + Kablo`,
+      malzeme: spec.duyKodu === 'USB' ? '5V USB LED' : `Termoplastik ${spec.duyKodu || 'E14'} + H03VVH2-F Anahtarlı`,
       olcuMm: `Ø${fmt(spec.e14BoreDiameterMm, 1)} Duy / ${fmt(spec.cordSlotWidthMm, 1)}×${fmt(spec.cordSlotHeightMm, 1)} Kablo Kanalı`,
       hacimCm3: 0,
       alanCm2: 0,

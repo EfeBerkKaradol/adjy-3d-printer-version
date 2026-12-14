@@ -71,11 +71,13 @@
         </div>
         <div class="param-row" id="fk-kx-satir">
           <label class="yb-etiket" for="fk-kx">Yatay kaydır</label>
-          <div class="yb-kaydir"><input type="range" id="fk-kx" min="-1" max="1" step="0.05" value="0" /><span class="num-wrap"><input type="number" data-bagli="fk-kx" min="-1" max="1" step="0.05" value="0" aria-label="Yatay kaydır" /><span class="unit"></span></span></div>
+          <div class="yb-kaydir"><input type="range" id="fk-kx" min="-1" max="1" step="0.001" value="0" /><span class="num-wrap"><input type="number" data-bagli="fk-kx" min="-1" max="1" step="0.001" value="0" aria-label="Yatay kaydır" /><span class="unit"></span></span></div>
         </div>
         <div class="param-row" id="fk-ky-satir">
           <label class="yb-etiket" for="fk-ky">Dikey kaydır</label>
-          <div class="yb-kaydir"><input type="range" id="fk-ky" min="-1" max="1" step="0.05" value="0" /><span class="num-wrap"><input type="number" data-bagli="fk-ky" min="-1" max="1" step="0.05" value="0" aria-label="Dikey kaydır" /><span class="unit"></span></span></div>
+          <div class="yb-kaydir"><input type="range" id="fk-ky" min="-1" max="1" step="0.001" value="0" /><span class="num-wrap"><input type="number" data-bagli="fk-ky" min="-1" max="1" step="0.001" value="0" aria-label="Dikey kaydır" /><span class="unit"></span></span></div>
+          <!-- 2B yerleşim düzenleyicisi fotoğrafı mm ile kaydırır; asıl değer yukarıdaki kaydırma (kayda girmez) -->
+          <input type="hidden" id="fk-foto-x" min="0" max="0" step="0.1" value="0" /><input type="hidden" id="fk-foto-y" min="0" max="0" step="0.1" value="0" />
         </div>
       </section>
 

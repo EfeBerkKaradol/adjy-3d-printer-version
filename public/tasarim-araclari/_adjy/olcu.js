@@ -50,6 +50,7 @@
   // katmanı). Ölçülen, içinde model bulunan ilk sahnedir.
   var anaSahne = null;
   var anaKamera = null;
+  var anaTuval = null;
   var hedefSahne = null;
   var hedefKamera = null;
   var T = null;
@@ -370,7 +371,10 @@
         // Model sahnesi bir kez seçilir: köşedeki yön küpü gibi ikinci
         // bir sahne aynı tuvale çizilse de ölçü ona atlamaz.
         if (s && !anaSahne && kutuHesapla(s)) anaSahne = s;
-        if (s && s === anaSahne) anaKamera = k;
+        if (s && s === anaSahne) {
+          anaKamera = k;
+          anaTuval = renderer.domElement;
+        }
         if (anaSahne && anaKamera && renderer.domElement && renderer.domElement.isConnected) {
           bekleyen = [renderer, anaSahne, anaKamera];
           if (!planli) {
@@ -403,7 +407,7 @@
       kok.traverse(function (o) {
         if (sayilir(o)) aglar.push(o);
       });
-      return { sahne: sahne, kamera: anaKamera, T: T, aglar: aglar, birim: birim() };
+      return { sahne: sahne, kamera: anaKamera, tuval: anaTuval, T: T, aglar: aglar, birim: birim() };
     },
     /** Tanı için: son çizilen sahne, kamera ve three */
     durum: function () {

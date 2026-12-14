@@ -8,14 +8,18 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Manzara", baslik: "Bir manzarayla başlayın", ipucu: "Hazır manzaralardan birini seçin; biçimi, kum tepelerini ve ayları sonra değiştirirsiniz.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
-      { ad: "Biçim", baslik: "Panonun biçimi ve ölçüsü", ipucu: "Kemer, dikdörtgen ya da daire. Ölçüyü duvarınıza göre seçin.", yer: "sol", sec: ["#grup-bicim .param-row"] },
-      { ad: "Kum", baslik: "Kum tepeleri", ipucu: "Her kat bir öncekinin önünde, bir kat daha kabarık durur. Desen numarası tepelerin yerini değiştirir.", yer: "sag", sec: ["#grup-kum .param-row"] },
-      { ad: "Gök", baslik: "Aylar ve gezgin", ipucu: "Gökte bir ya da iki ay; tepelerin üstünde pelerinli küçük bir gezgin.", yer: "sag", sec: ["#grup-gok .param-row"] },
-      { ad: "Renk", baslik: "Renk paletini seçin", ipucu: "Dört renk: gök, ay ve iki kum tonu. Tek seferde, dört filamentle basılır.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Hazır", baslik: "Bir manzarayla başlayın", ipucu: "Tek tıkla bitmiş pano.", yer: "sol", sec: ["#grup-hazir .yb-hazirlar"] },
+      { ad: "Biçim", baslik: "Biçim ve ölçü", ipucu: "Kemer, dikdörtgen ya da daire.", yer: "sol", sec: ["#grup-bicim .param-row"], odak: [0.02, 0.5, 1] },
+      { ad: "Kum", baslik: "Kum tepeleri", ipucu: "Kat kat kabarık tepeler.", yer: "sag", sec: ["#grup-kum .param-row"], odak: [0.5, 0.2, 1] },
+      { ad: "Gök", baslik: "Aylar ve gezgin", ipucu: "Bir ya da iki ay.", yer: "sag", sec: ["#grup-gok .param-row"], odak: [0.65, 0.7, 0.4] },
+      { ad: "Renk", baslik: "Renk paleti", ipucu: "Dört renk, tek seferde basılır.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.3, 0.85, 0.3] },
     ],
 
+    hazirSecici: ".yb-hazirlar [data-hazir]",
+
+    // Gök levhası, kat kalınlığı ve kontur hassasiyeti atölyede (.yb-atolye) sabit
     gizle: [".yb-atolye"],
+    gelismis: [".param-row:has(#cu-tohum)", ".param-row:has(#cu-aski)"],
     kutularHep: true,
 
     ozetEk: function () {

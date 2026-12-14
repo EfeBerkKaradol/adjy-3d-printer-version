@@ -47,6 +47,7 @@ function oku() {
     yazi1: el("hk-yazi1").value.trim(),
     yazi2: el("hk-yazi2").value.trim(),
     tip: TIP[el("hk-tip").value] ? el("hk-tip").value : "klasik",
+    yer: { x: sayi("hk-yazi-x", 0), y: sayi("hk-yazi-y", 0), s: sayi("hk-yazi-s", 100) / 100 },
     renkler: { taban: r("hk-renk-taban"), bina: r("hk-renk-bina"), su: r("hk-renk-su"), isaret: r("hk-renk-isaret"), park: r("hk-renk-park") },
     renkAd: {
       taban: el("hk-renk-taban").value, bina: el("hk-renk-bina").value, su: el("hk-renk-su").value,
@@ -89,6 +90,74 @@ function yaziKonturu(a) {
   }
   yaziOnbellek = { anahtar, kontur };
   return kontur;
+}
+
+// ---------------------------------------------------------------- YAZI YERİ (2B düzenleyici)
+// Yazı bloğu (iki satır birlikte) bandın içinde kaydırılır ve ölçeklenir.
+// Varsayılan (0, 0, %100) bugünkü dizilişin aynısı. Sınır: kare bantta
+// kenarlardan 6 mm, dairede kesimin daralan kirişi; harita alanına taşmaz.
+let YER = null;
+function yaziYerlestir(a, kontur) {
+  const Y = yerlesim(a);
+  const y0 = Y.daire ? -Y.R + Y.bant * 0.24 : -Y.R + 2.6;
+  const y1 = Y.altY - 1.8;
+  const rr = Y.R - 2.5;
+  let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+  for (const d of kontur) for (const [x, y] of d) {
+    if (x < bx0) bx0 = x;
+    if (x > bx1) bx1 = x;
+    if (y < by0) by0 = y;
+    if (y > by1) by1 = y;
+  }
+  // İzin verilen alan varsayılan dizilişi her zaman kapsar (varsayılan aynen kalsın)
+  const yAlt = Math.min(y0, by0), yUst = Math.max(y1, by1);
+  const ym = (yAlt + yUst) / 2;
+  const yuz = { w: Y.L, h: 2 * Math.max(ym + Y.R, Y.altY - ym) };
+  if (Y.daire) {
+    // Bandın altındaki daire kesimi: sağdaki kiriş ucundan aşağıdan sola
+    const tR = Math.asin(clamp(Y.altY / Y.R, -1, 1));
+    yuz.kontur = [];
+    for (let i = 0; i <= 48; i++) {
+      const t = tR + ((-Math.PI - 2 * tR) * i) / 48;
+      yuz.kontur.push([Y.R * Math.cos(t), Y.R * Math.sin(t) - ym]);
+    }
+  } else {
+    yuz.kontur = [[-Y.L / 2, -Y.R - ym], [Y.L / 2, -Y.R - ym], [Y.L / 2, Y.altY - ym], [-Y.L / 2, Y.altY - ym]];
+    yuz.guvenli = { w: Y.L - 12, h: yUst - yAlt };
+  }
+  if (!kontur.length || !(bx1 > bx0)) {
+    YER = { ...yuz, ogeler: {} };
+    return { kontur, etkin: null };
+  }
+  const w0 = bx1 - bx0, h0 = by1 - by0, cx0 = (bx0 + bx1) / 2, cy0 = (by0 + by1) / 2;
+  const yari0 = Math.max(Math.abs(bx0), Math.abs(bx1)) + 0.05;
+  const yariGen = (yb) => {
+    if (!Y.daire) return Math.max(Y.L / 2 - 6, yari0);
+    const v = Math.sqrt(Math.max(0, rr * rr - yb * yb)) - 2;
+    return yb >= by0 - 1e-6 ? Math.max(v, yari0) : v;
+  };
+  const yer = a.yer || { x: 0, y: 0, s: 1 };
+  let s = clamp(Number(yer.s) || 1, 0.4, 3);
+  s = Math.min(s, (yUst - yAlt) / h0);
+  let cy, yari;
+  for (let i = 0; i < 80; i++) {
+    cy = clamp(cy0 + (Number(yer.y) || 0), yAlt + (h0 * s) / 2, yUst - (h0 * s) / 2);
+    yari = yariGen(cy - (h0 * s) / 2);
+    if ((w0 * s) / 2 <= yari + 1e-6 || s <= 0.4) break;
+    s = Math.max(0.4, s * 0.97);
+  }
+  const cx = clamp(cx0 + (Number(yer.x) || 0), -yari + (w0 * s) / 2, yari - (w0 * s) / 2);
+  const varsayilan = Math.abs(s - 1) < 1e-9 && Math.abs(cx - cx0) < 1e-9 && Math.abs(cy - cy0) < 1e-9;
+  const yeni = varsayilan ? kontur : kontur.map((d) => d.map(([x, y]) => [(x - cx0) * s + cx, (y - cy0) * s + cy]));
+  YER = { ...yuz, ogeler: { yazi: { kutu: { cx, cy: cy - ym, w: w0 * s, h: h0 * s } } } };
+  return { kontur: yeni, etkin: { x: +(cx - cx0).toFixed(1), y: +(cy - cy0).toFixed(1), s: Math.round(s * 100) } };
+}
+// Alanlar etkin (sınırlanmış) değerle eşitlenir, olay tetiklenmez
+function yerEsitle(e) {
+  if (!e) return;
+  for (const [id, d] of [["hk-yazi-x", e.x], ["hk-yazi-y", e.y], ["hk-yazi-s", e.s]]) {
+    if (Math.abs(sayi(id, 0) - d) > 0.051) el(id).value = String(d);
+  }
 }
 
 // ---------------------------------------------------------------- SAHNE
@@ -176,7 +245,9 @@ function kurIste() {
   // Yeni veri gelene dek eldekiyle kurulur; o arada sipariş verilemez
   a.eksik = a.yaricap > VERI.rKapsam || !ayniYer(VERI, sayi("hk-enlem", NaN), sayi("hk-boylam", NaN));
   a.yaricap = Math.min(a.yaricap, VERI.rKapsam);
-  a.yaziKontur = yaziKonturu(a);
+  const yy = yaziYerlestir(a, yaziKonturu(a));
+  a.yaziKontur = yy.kontur;
+  yerEsitle(yy.etkin);
   gonder(a);
 }
 
@@ -222,6 +293,7 @@ function uygula(m, a, V) {
     olcum: SON.olcum,
     olcu: `${boyut.x.toFixed(0)} × ${boyut.y.toFixed(0)} × ${boyut.z.toFixed(1)} mm`,
     konum: V.kaynak === "osm" ? `${V.lat.toFixed(6)}, ${V.lon.toFixed(6)} · ${a.yaricap} m` : "",
+    yerlesim: () => YER,
   };
   bilgiYaz();
 }
@@ -454,6 +526,7 @@ el("hk-csv").addEventListener("click", () => {
     ["Yaricap_m", a.yaricap], ["Olcek_m_per_mm", (1 / s.olcek).toFixed(2)], ["Bina_abartma", a.abartma],
     ["Bicim", a.bicim], ["Kenar_mm", a.kenar], ["Isaret", a.isaret], ["Park", a.park ? "evet" : "hayir"],
     ["Yazi_1", a.yazi1], ["Yazi_2", a.yazi2], ["Yazi_tipi", a.tip],
+    ["Yazi_yeri_x_y_mm_olcek", `${sayi("hk-yazi-x", 0)}; ${sayi("hk-yazi-y", 0)}; ${sayi("hk-yazi-s", 100)}%`],
     ["Bina_sayisi", s.bina], ["Yol_sayisi", s.yol], ["En_yuksek_bina_mm", s.binaEnYuk.toFixed(1)],
     ...SON.parcalar.map((p) => [`Parca_${p.anahtar}`, `${p.denetim.hacimCm3.toFixed(2)} cm3; ${a.renkAd[p.anahtar] || ""} ${p.renk}; ${p.denetim.kapali ? "kapali" : "ACIK"}`]),
     ["Olcu_mm", `${boyut.x.toFixed(1)} x ${boyut.y.toFixed(1)} x ${boyut.z.toFixed(1)}`],
@@ -465,14 +538,15 @@ el("hk-csv").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- HAZIR RENKLER
 const HAZIR = {
-  antrasit: { "hk-renk-taban": "antrasit", "hk-renk-bina": "krem", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
-  gece: { "hk-renk-taban": "lacivert", "hk-renk-bina": "beyaz", "hk-renk-su": "turkuaz", "hk-renk-isaret": "altin" },
-  kagit: { "hk-renk-taban": "beyaz", "hk-renk-bina": "antrasit", "hk-renk-su": "acikmavi", "hk-renk-isaret": "kirmizi" },
-  ahsap: { "hk-renk-taban": "ahsap", "hk-renk-bina": "krem", "hk-renk-su": "turkuaz", "hk-renk-isaret": "kirmizi" },
+  antrasit: { "hk-bicim": "kare", "hk-kenar": 150, "hk-isaret": "kalp", "hk-renk-taban": "antrasit", "hk-renk-bina": "krem", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
+  gece: { "hk-bicim": "daire", "hk-kenar": 160, "hk-isaret": "yildiz", "hk-renk-taban": "lacivert", "hk-renk-bina": "beyaz", "hk-renk-su": "turkuaz", "hk-renk-isaret": "altin" },
+  kagit: { "hk-bicim": "kare", "hk-kenar": 130, "hk-isaret": "igne", "hk-renk-taban": "beyaz", "hk-renk-bina": "antrasit", "hk-renk-su": "acikmavi", "hk-renk-isaret": "kirmizi" },
+  ahsap: { "hk-bicim": "daire", "hk-kenar": 140, "hk-isaret": "kalp", "hk-renk-taban": "ahsap", "hk-renk-bina": "krem", "hk-renk-su": "turkuaz", "hk-renk-isaret": "kirmizi" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
-    alanlariYaz(HAZIR[b.dataset.hazir] || {});
+    // Hazır tarz yazıyı da bandın ortasına, ilk boyuna döndürür
+    alanlariYaz({ ...(HAZIR[b.dataset.hazir] || {}), "hk-yazi-x": 0, "hk-yazi-y": 0, "hk-yazi-s": 100 });
     document.querySelectorAll("[data-hazir]").forEach((x) => x.classList.toggle("on", x === b));
   });
 });

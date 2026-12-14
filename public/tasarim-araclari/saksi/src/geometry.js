@@ -107,7 +107,7 @@ function ribWaveAndDeriv(u) {
  */
 export function computeDerivedDimensions(raw) {
   const D = clamp(Number(raw.Saksi_Capi_mm) || 140, 80, 220);
-  const H = clamp(Number(raw.Saksi_Yuksekligi_mm) || 150, 80, 240);
+  const H = clamp(Number(raw.Saksi_Yuksekligi_mm) || 150, 80, 232); // tabakla kurulu boy ≤ 240 mm
   const N = Math.round(clamp(Number(raw.Doku_Kanat_Sayisi) || 24, 12, 48));
   const dRib = clamp(Number(raw.Kanat_Derinligi_mm) || 4.5, 2, 10);
   const twistReqDeg = clamp(Number(raw.Burulma_Acisi_Derece) ?? 45, 0, 120);

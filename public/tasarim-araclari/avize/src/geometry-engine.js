@@ -63,7 +63,7 @@
     },
     mimari_plise: {
       name: '03 / Mimari Sık Plise Avize (E27)',
-      Avize_Capi_mm: 242,
+      Avize_Capi_mm: 236,
       Avize_Yuksekligi_mm: 235,
       Dalga_Frekansi: 2.5,
       Burulma_Derecesi: 145,
@@ -107,8 +107,8 @@
 
   function computeCollarDimensions(params) {
     const spec = SOCKET_SPECS[params.Duy_Tipi] || SOCKET_SPECS.E27_40mm;
-    const D = clamp(Number(params.Avize_Capi_mm) || 195, 140, 250);
-    const H = clamp(Number(params.Avize_Yuksekligi_mm) || 205, 150, 250);
+    const D = clamp(Number(params.Avize_Capi_mm) || 195, 140, 240);
+    const H = clamp(Number(params.Avize_Yuksekligi_mm) || 205, 150, 240);
     const tWall = clamp(Number(params.Cidar_Kalinligi_mm) || 1.2, 0.8, 3.0);
     const ventCount = Math.round(clamp(Number(params.Isi_Tahliye_Delik_Sayisi) || 8, 4, 16));
     const spiderCount = 6;

@@ -7,13 +7,24 @@
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [
-      { ad: "Şekil", baslik: "Kurabiyenin şekli", ipucu: "On şekilden birini seçin; kalıp kurabiyeyi tam bu şekilde keser.", yer: "sol", sec: ["#grup-sekil .param-row"] },
-      { ad: "Ölçü", baslik: "Kurabiyenin ölçüsü", ipucu: "Uzun kenar bu ölçüde kesilir. Derinlik hamurun kalınlığından en az 3 mm fazla olmalı.", yer: "sag", sec: ["#grup-olcu .param-row"] },
-      { ad: "Ayrıntı", baslik: "Tutma kenarı", ipucu: "Üstteki kenar bastırırken parmakları korur; delikle kalıplar bir ipe dizilip asılır.", yer: "sag", sec: ["#grup-ayrinti .param-row"] },
-      { ad: "Renk", baslik: "Rengi seçin", ipucu: "Kalıp tek parça basılır. Elde ılık suyla yıkayın; bulaşık makinesine ve sıcak fırına koymayın.", yer: "alt", sec: ["#grup-renk .param-row"] },
+      { ad: "Şekil", baslik: "Şekil", ipucu: "Kalıp kurabiyeyi tam bu şekilde keser.", yer: "sol", sec: ["#grup-sekil .param-row"], odak: [0.5, 0.97, 1] },
+      { ad: "Ölçü", baslik: "Ölçü", ipucu: "Uzun kenar bu ölçüde kesilir.", yer: "sag", sec: ["#grup-olcu .param-row", "#grup-ayrinti .param-row"], odak: [0.98, 0.5, 0.5] },
+      { ad: "Renk", baslik: "Renk", ipucu: "Tek parça, bu renkte basılır.", yer: "alt", sec: ["#grup-renk .param-row"], odak: [0.25, 0.2, 0.15] },
     ],
 
-    gizle: [".yb-atolye"],
+    // Köprünün hazır kalıpları: şekil, ölçü ve renk birlikte
+    hazirlar: [
+      { ad: "Yıldız", alt: "Kırmızı · 7,5 cm", alanlar: { "kk-sekil": "yildiz", "kk-boy": 75, "kk-aski": false, "kk-renk": "kirmizi" } },
+      { ad: "Çam ağacı", alt: "Yeşil · 9 cm", alanlar: { "kk-sekil": "agac", "kk-boy": 90, "kk-aski": false, "kk-renk": "yesil" } },
+      { ad: "Kurabiye adam", alt: "Altın · 10 cm", alanlar: { "kk-sekil": "kurabiye", "kk-boy": 100, "kk-aski": false, "kk-renk": "altin" } },
+      { ad: "Kardan adam", alt: "Beyaz · 9 cm", alanlar: { "kk-sekil": "kardan", "kk-boy": 90, "kk-aski": true, "kk-renk": "beyaz" } },
+      { ad: "Kalp", alt: "Pembe · 7 cm", alanlar: { "kk-sekil": "kalp", "kk-boy": 70, "kk-aski": false, "kk-renk": "pembe" } },
+      { ad: "Kar tanesi", alt: "Buz mavisi · 8 cm", alanlar: { "kk-sekil": "kar", "kk-boy": 80, "kk-aski": true, "kk-renk": "mavi" } },
+    ],
+
+    // Kesme derinliği ve tutma kenarı kalıbın dayanımı için sabit
+    gizle: [".yb-atolye", ".param-row:has(#kk-derin)", ".param-row:has(#kk-kenar)"],
+    gelismis: [".adjy-adim .yb-not:not([id])"],
     devreDisiAtla: true,
     kutularHep: true,
 

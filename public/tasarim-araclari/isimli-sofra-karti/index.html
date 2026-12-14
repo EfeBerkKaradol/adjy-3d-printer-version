@@ -35,6 +35,7 @@
           <button type="button" data-hazir="yildizli"><b>Yıldızlı</b><small>Altın, modern</small></button>
           <button type="button" data-hazir="kar"><b>Kar tanesi</b><small>Beyaz, yuvarlak</small></button>
           <button type="button" data-hazir="can"><b>Kırmızı çan</b><small>El yazısı</small></button>
+          <button type="button" data-hazir="hediye"><b>Pembe hediye</b><small>Büyük kart</small></button>
         </div>
       </section>
 
@@ -61,6 +62,21 @@
             <button type="button" data-v="elyazisi">El yazısı</button>
             <button type="button" data-v="modern">Modern</button>
           </div>
+        </div>
+        <!-- 2B yerleşim düzenleyicisinin yazdığı alanlar (müşteriye gizli; atölyede açık) -->
+        <div class="param-row" id="sk-yer-satir">
+          <label class="yb-etiket">İsim yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="sk-isim-x" min="-80" max="80" step="0.1" value="0" aria-label="İsim yeri yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-isim-y" min="-40" max="40" step="0.1" value="0" aria-label="İsim yeri dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-isim-s" min="30" max="250" step="1" value="100" aria-label="İsim yeri boyutu" /><span class="unit">%</span></span>
+          <label class="yb-etiket">Alt satır yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="sk-alt-x" min="-80" max="80" step="0.1" value="0" aria-label="Alt satır yeri yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-alt-y" min="-40" max="40" step="0.1" value="0" aria-label="Alt satır yeri dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-alt-s" min="30" max="250" step="1" value="100" aria-label="Alt satır yeri boyutu" /><span class="unit">%</span></span>
+          <label class="yb-etiket">Motif yeri (yatay, dikey mm · boyut %)</label>
+          <span class="num-wrap"><input type="number" id="sk-motif-x" min="-80" max="80" step="0.1" value="0" aria-label="Motif yeri yatay kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-motif-y" min="-40" max="40" step="0.1" value="0" aria-label="Motif yeri dikey kaydırma" /><span class="unit">mm</span></span>
+          <span class="num-wrap"><input type="number" id="sk-motif-s" min="30" max="250" step="1" value="100" aria-label="Motif yeri boyutu" /><span class="unit">%</span></span>
         </div>
       </section>
 

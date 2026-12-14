@@ -350,7 +350,10 @@ const SHAPE_TR_NAMES = {
   Kemer_Stand: 'Kemer Üstlü Stand',
   Sekizgen_Plaka: 'Mimari Sekizgen',
   Altigen_Rozet: 'Altıgen Rozet',
-  Kalkan_Rozet: 'Kurumsal Arma'
+  Kalkan_Rozet: 'Kurumsal Arma',
+  Otel_Fob: 'Otel Anahtarlığı',
+  Kalkan_Anahtarlik: 'Sivri Kalkan',
+  Altigen_Anahtarlik: 'Dik Altıgen'
 };
 
 export function generateImalatAntetiSvg(params, qrData, plaqueMeta, slicerPlan, nesting, pricing) {

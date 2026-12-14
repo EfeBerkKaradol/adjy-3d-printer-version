@@ -137,7 +137,75 @@ function oku() {
     T: clamp(sayi("sd-kalin", 2.4), 1.6, 4),
     kab: clamp(sayi("sd-kabartma", 1.4), 0.8, 3),
     px: clamp(sayi("sd-px", 7), 5, 10),
+    yer: {
+      dalga: { x: sayi("sd-dlg-x", 0), y: sayi("sd-dlg-y", 0), s: clamp(sayi("sd-dlg-s", 100), 30, 250) / 100 },
+      yazi: { x: sayi("sd-yz-x", 0), y: sayi("sd-yz-y", 0), s: clamp(sayi("sd-yz-s", 100), 30, 250) / 100 },
+    },
   };
+}
+
+// ---------------------------------------------------------------- 2B YERLEŞİM
+// Dalga ve yazı otomatik yerinden kaydırılır (mm, y yukarı), kendi merkezinde
+// ölçeklenir; güvenli alandan taşmaz. Etkin değerler alanlara olaysız geri yazılır.
+const YER_ALAN = { dalga: ["sd-dlg-x", "sd-dlg-y", "sd-dlg-s"], yazi: ["sd-yz-x", "sd-yz-y", "sd-yz-s"] };
+const KENAR = 4; // güvenli alan payı (mm): asındırılmış iç alan + harf kalınlığı
+
+/** Öğe (taban kutusu w0 × h0, merkezi cx0, cy0) için etkin yer */
+function yerSinirla(yer, cx0, cy0, w0, h0, gw, gh) {
+  const s = Math.max(0.05, Math.min(yer.s, gw / Math.max(1e-6, w0), gh / Math.max(1e-6, h0)));
+  const w = w0 * s, h = h0 * s;
+  const cx = clamp(cx0 + yer.x, -gw / 2 + w / 2, gw / 2 - w / 2);
+  const cy = clamp(cy0 + yer.y, -gh / 2 + h / 2, gh / 2 - h / 2);
+  return { s, cx, cy, x: cx - cx0, y: cy - cy0 };
+}
+
+/** Yazının yaziSigdir ile kutuya oturunca kaplayacağı mürekkep boyu (mm) */
+const olcer = document.createElement("canvas").getContext("2d");
+function yaziOlc(metin, kw, kh, tip) {
+  if (!metin) return null;
+  const K = 20; // küçük punto yuvarlamasından kaçın: büyük ölç, oranla
+  let boy = kh * 1.25 * K;
+  olcer.textAlign = "center";
+  olcer.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
+  let m = olcer.measureText(metin);
+  const yuk = (m.actualBoundingBoxAscent || boy * 0.72) + (m.actualBoundingBoxDescent || 0);
+  boy *= Math.min(1, (kw * K) / Math.max(1e-6, m.width), (kh * K) / Math.max(1e-6, yuk));
+  olcer.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
+  m = olcer.measureText(metin);
+  const sol = m.actualBoundingBoxLeft ?? m.width / 2, sag = m.actualBoundingBoxRight ?? m.width / 2;
+  const asc = m.actualBoundingBoxAscent || boy * 0.72, desc = m.actualBoundingBoxDescent || 0;
+  return { w: (sol + sag) / K + 0.45, h: (asc + desc) / K + 0.45, dx: (sag - sol) / 2 / K };
+}
+
+/** Maskedeki dolu piksellerin sınır kutusu (mm, merkez 0, y yukarı) */
+function maskeKutusu(m) {
+  const v = m.ctx.getImageData(0, 0, m.w, m.h).data;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let y = 0; y < m.h; y++) {
+    const r = y * m.w * 4;
+    for (let x = 0; x < m.w; x++) {
+      if (v[r + x * 4 + 3] > 127) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < x0) return null;
+  const p = m.pxMm;
+  return { cx: ((x0 + x1 + 1) / 2 - m.w / 2) / p, cy: -((y0 + y1 + 1) / 2 - m.h / 2) / p, w: (x1 - x0 + 1) / p, h: (y1 - y0 + 1) / p };
+}
+
+function yerEsitle(etkin) {
+  for (const [ad, [ax, ay, as]] of Object.entries(YER_ALAN)) {
+    const v = etkin[ad];
+    if (!v) continue;
+    for (const [id, d] of [[ax, +v.x.toFixed(1)], [ay, +v.y.toFixed(1)], [as, Math.round(v.s * 100)]]) {
+      const e = el(id);
+      if (e && Math.abs((parseFloat(e.value) || 0) - d) > 0.051) e.value = String(d);
+    }
+  }
 }
 
 function delikler(P) {
@@ -222,17 +290,36 @@ function kur() {
   const zemin = delikKes(maske(gen, yuk, px, govdeYolu), 2.2);
   const icAlan = delikKes(asindir(maske(gen, yuk, px, govdeYolu), 2), 4.2);
 
+  const gw = P.W - 2 * KENAR, gh = P.H - 2 * KENAR;
+  const etkin = {};
+  const kutular = {};
+
   let harfBoyu = 0;
+  const tip = YAZI_TIPI[P.tip] || YAZI_TIPI.elyazisi;
+  const yKutu = [0, -P.H * 0.33, P.W * 0.8, P.H * 0.16];
+  const yo = yaziOlc(P.yazi, yKutu[2], yKutu[3], tip);
+  if (yo) {
+    // Yazının kendi mürekkep kutusu sınırlanır (kutu değil): sığdırma payı boşa gitmez
+    const e = yerSinirla(P.yer.yazi, yKutu[0] + yo.dx, yKutu[1], yo.w, yo.h, gw, gh);
+    etkin.yazi = e;
+    yKutu[0] = e.cx - yo.dx * e.s; yKutu[1] = e.cy; yKutu[2] *= e.s; yKutu[3] *= e.s;
+  }
   const yazi = maske(gen, yuk, px, (c) => {
-    if (P.yazi) harfBoyu = yaziSigdir(c, P.yazi, [0, -P.H * 0.33, P.W * 0.8, P.H * 0.16], YAZI_TIPI[P.tip] || YAZI_TIPI.elyazisi, 0.45);
+    if (P.yazi) harfBoyu = yaziSigdir(c, P.yazi, yKutu, tip, 0.45);
   });
+  if (P.yazi) kutular.yazi = maskeKutusu(yazi);
   maskeBirlestir(yazi, icAlan, "destination-in");
 
-  const cy = P.yazi ? P.H * 0.1 : 0;
-  const Ah = P.H * (P.yazi ? 0.56 : 0.72);
-  const Aw = P.bicim === "halka" ? Ah : P.W - 18;
-  const dalga = maske(gen, yuk, px, (c) => dalgaCiz(c, P, d, cy, Aw, Ah));
+  const cy0 = P.yazi ? P.H * 0.1 : 0;
+  const Ah0 = P.H * (P.yazi ? 0.56 : 0.72);
+  const Aw0 = P.bicim === "halka" ? Ah0 : P.W - 18;
+  const e = yerSinirla(P.yer.dalga, 0, cy0, Aw0 + 1, Ah0 + 1, gw, gh);
+  etkin.dalga = e;
+  const Ah = Ah0 * e.s, Aw = Aw0 * e.s;
+  const dalga = maske(gen, yuk, px, (c) => { c.translate(e.cx, 0); dalgaCiz(c, P, d, e.cy, Aw, Ah); });
+  kutular.dalga = maskeKutusu(dalga);
   maskeBirlestir(dalga, icAlan, "destination-in");
+  yerEsitle(etkin);
   maskeBirlestir(dalga, genislet(maskeKopya(yazi), 0.8), "destination-out");
 
   const gZemin = pahliKati(zemin, P.T, 0, 0.6, 3);
@@ -262,7 +349,24 @@ function kur() {
   bilgiYaz();
   onizle(d);
   if (!S_.elleOynandi) S_.ortala();
-  window.__ADJY_SD = { hazir: true, olcum: o, olcu: `${P.W} × ${P.H} × ${(P.T + P.kab).toFixed(1)} mm` };
+  const yerlesim = {
+    w: P.W, h: P.H,
+    kontur: konturYap(P.W, P.H, 6),
+    guvenli: { w: gw, h: gh },
+    ogeler: Object.fromEntries(Object.entries(kutular).filter(([, k]) => k).map(([ad, k]) => [ad, { kutu: k, etkin: etkin[ad] }])),
+  };
+  window.__ADJY_SD = { hazir: true, olcum: o, olcu: `${P.W} × ${P.H} × ${(P.T + P.kab).toFixed(1)} mm`, yerlesim: () => yerlesim };
+}
+
+/** Köşeleri r yuvarlak dikdörtgenin konturu (mm, merkez 0) */
+function konturYap(W, H, r) {
+  const p = [];
+  const k = [[W / 2 - r, H / 2 - r, 0], [-W / 2 + r, H / 2 - r, 90], [-W / 2 + r, -H / 2 + r, 180], [W / 2 - r, -H / 2 + r, 270]];
+  for (const [x, y, a0] of k) for (let i = 0; i <= 8; i++) {
+    const a = ((a0 + (90 * i) / 8) * Math.PI) / 180;
+    p.push([x + r * Math.cos(a), y + r * Math.sin(a)]);
+  }
+  return p;
 }
 
 /** Paneldeki küçük dalga önizlemesi */
@@ -397,11 +501,12 @@ document.querySelectorAll("[data-ornek-ses]").forEach((b) => {
   });
 });
 
+const SIFIR = { "sd-dlg-x": 0, "sd-dlg-y": 0, "sd-dlg-s": 100, "sd-yz-x": 0, "sd-yz-y": 0, "sd-yz-s": 100 };
 const HAZIR = {
-  sevgi: { "sd-bicim": "cubuk", "sd-cubuk": 60, "sd-tip": "elyazisi", "sd-gen": 160, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "siyah", "sd-renk-dalga": "beyaz", "sd-renk-yazi": "pembe" },
-  bebek: { "sd-bicim": "dalga", "sd-tip": "retro", "sd-gen": 180, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "beyaz", "sd-renk-dalga": "turkuaz", "sd-renk-yazi": "lacivert" },
-  halka: { "sd-bicim": "halka", "sd-cubuk": 72, "sd-tip": "retro", "sd-gen": 120, "sd-yuk": 120, "sd-durus": "delik", "sd-renk-zemin": "lacivert", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" },
-  sarki: { "sd-bicim": "cubuk", "sd-cubuk": 90, "sd-tip": "blok", "sd-gen": 220, "sd-yuk": 60, "sd-durus": "delik", "sd-renk-zemin": "antrasit", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" },
+  sevgi: { "sd-bicim": "cubuk", "sd-cubuk": 60, "sd-tip": "elyazisi", "sd-gen": 160, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "siyah", "sd-renk-dalga": "beyaz", "sd-renk-yazi": "pembe" , ...SIFIR },
+  bebek: { "sd-bicim": "dalga", "sd-tip": "retro", "sd-gen": 180, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "beyaz", "sd-renk-dalga": "turkuaz", "sd-renk-yazi": "lacivert" , ...SIFIR },
+  halka: { "sd-bicim": "halka", "sd-cubuk": 72, "sd-tip": "retro", "sd-gen": 120, "sd-yuk": 120, "sd-durus": "delik", "sd-renk-zemin": "lacivert", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
+  sarki: { "sd-bicim": "cubuk", "sd-cubuk": 90, "sd-tip": "blok", "sd-gen": 220, "sd-yuk": 60, "sd-durus": "delik", "sd-renk-zemin": "antrasit", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -100,31 +100,82 @@ function oku() {
     h: clamp(sayi("sk-yazi-yuksek", 1.0), 0.6, 1.6),
     bosluk: clamp(sayi("sk-bosluk", 0.35), 0.15, 0.6),
     px: clamp(sayi("sk-cozunurluk", 10), 6, 16),
+    yer: Object.fromEntries(OGELER.map((ad) => [ad, {
+      x: clamp(sayi(`sk-${ad}-x`, 0), -80, 80),
+      y: clamp(sayi(`sk-${ad}-y`, 0), -40, 40),
+      s: clamp(sayi(`sk-${ad}-s`, 100), 30, 250) / 100,
+    }])),
   };
 }
 
-/** Metni kutuya sığdırır; harf boyunu döner */
-function yazi(c, P, metin, kx, ky, kw, kh) {
-  if (!metin) return Infinity;
+// 2B düzenleyicinin öğeleri: her birinin kaydırma (mm, y yukarı) ve ölçek (%) alanı var
+const OGELER = ["isim", "alt", "motif"];
+
+/**
+ * Öğeyi kendi merkezinde ölçekler ve kaydırır; güvenli alandan (g: x0, y0,
+ * x1, y1) taşmaz. kutu: otomatik yerdeki mürekkep kutusu (cx, cy, w, h).
+ * Döner: çizim merkezi kayması (dx, dy), etkin ölçek ve son kutu.
+ */
+function yerUygula(kutu, yer, g) {
+  const s = Math.max(0.05, Math.min(yer.s, (g.x1 - g.x0) / kutu.w, (g.y1 - g.y0) / kutu.h));
+  const w = kutu.w * s, h = kutu.h * s;
+  const cx = clamp(kutu.cx + yer.x, g.x0 + w / 2, g.x1 - w / 2);
+  const cy = clamp(kutu.cy + yer.y, g.y0 + h / 2, g.y1 - h / 2);
+  return { s, dx: cx - kutu.cx, dy: cy - kutu.cy, kutu: { cx, cy, w, h } };
+}
+
+/** Alanlara etkin (sığdırılmış) değeri yazar; olay tetiklenmez */
+function yerEsitle(etkin) {
+  for (const [ad, v] of Object.entries(etkin)) {
+    for (const [id, d] of [[`sk-${ad}-x`, +v.dx.toFixed(1)], [`sk-${ad}-y`, +v.dy.toFixed(1)], [`sk-${ad}-s`, Math.round(v.s * 100)]]) {
+      const e = el(id);
+      if (e && Math.abs((parseFloat(e.value) || 0) - d) > 0.051) e.value = String(d);
+    }
+  }
+}
+
+/**
+ * Metni kutuya sığdıracak harf boyunu ölçer. kutu: (kx, ky) merkezli
+ * çizildiğinde mürekkep sınırı (kontur çizgisi dahil).
+ */
+const olcer = document.createElement("canvas").getContext("2d");
+function yaziOlc(P, metin, kx, ky, kw, kh) {
+  if (!metin) return null;
   const tip = YAZI_TIPI[P.tip];
   let boy = kh * 1.3;
-  c.save();
-  c.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
-  let m = c.measureText(metin);
+  olcer.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
+  let m = olcer.measureText(metin);
   const yk = (m.actualBoundingBoxAscent || boy * 0.72) + (m.actualBoundingBoxDescent || 0);
   boy *= Math.min(1, kw / Math.max(1e-6, m.width), kh / Math.max(1e-6, yk));
-  c.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
-  m = c.measureText(metin);
+  olcer.font = `${tip.agirlik} ${boy}px ${tip.aile}`;
+  olcer.textAlign = "center";
+  m = olcer.measureText(metin);
   const asc = m.actualBoundingBoxAscent || boy * 0.72, desc = m.actualBoundingBoxDescent || 0;
-  c.translate(kx, ky);
+  const sol = m.actualBoundingBoxLeft ?? m.width / 2, sag = m.actualBoundingBoxRight ?? m.width / 2;
+  const cz = 0.2; // kontur çizgisinin yarısı
+  return {
+    metin, boy, asc, desc,
+    kutu: { cx: kx + (sag - sol) / 2, cy: ky, w: sol + sag + 2 * cz, h: asc + desc + 2 * cz },
+    kx, ky,
+  };
+}
+/** Ölçülen yazıyı (dx, dy) kaydırıp s ölçekle çizer; harf boyunu döner */
+function yaziCiz(c, P, o, dx, dy, s) {
+  const tip = YAZI_TIPI[P.tip];
+  c.save();
+  // ölçek mürekkep kutusunun merkezinde
+  c.translate(o.kutu.cx + dx, o.kutu.cy + dy);
+  c.scale(s, s);
+  c.translate(o.kx - o.kutu.cx, o.ky - o.kutu.cy);
   c.scale(1, -1);
+  c.font = `${tip.agirlik} ${o.boy}px ${tip.aile}`;
   c.textAlign = "center";
-  c.fillText(metin, 0, (asc - desc) / 2);
+  c.fillText(o.metin, 0, (o.asc - o.desc) / 2);
   c.lineJoin = "round";
-  c.lineWidth = 0.4; // ince el yazısı çizgileri basılabilir kalsın
-  c.strokeText(metin, 0, (asc - desc) / 2);
+  c.lineWidth = 0.4 / s; // ince el yazısı çizgileri basılabilir kalsın
+  c.strokeText(o.metin, 0, (o.asc - o.desc) / 2);
   c.restore();
-  return asc + desc;
+  return (o.asc + o.desc) * s;
 }
 
 const S_ = sahneKur({ tuval: el("sk-tuval"), kutu: document.querySelector(".yb-sahne") });
@@ -158,19 +209,27 @@ function kur() {
   const yx1 = P.W / 2 - pay - 1;
   const yw = yx1 - yx0, ycx = (yx0 + yx1) / 2;
   let harf = Infinity;
+  // Otomatik yerleşim (ölçülen kutular), sonra müşterinin 2B kaydırma/ölçeği
+  const ogeler = {
+    isim: P.alt ? yaziOlc(P, P.isim, ycx, gY + gH * 0.17, yw, gH * 0.52) : yaziOlc(P, P.isim, ycx, gY, yw, gH * 0.7),
+    alt: P.alt ? yaziOlc(P, P.alt, ycx, gY - gH * 0.3, yw * 0.85, gH * 0.24) : null,
+    motif: motifVar ? { kutu: { cx: mx, cy: gY, w: m * 0.96, h: m * 0.96 } } : null,
+  };
+  const guvenli = { x0: -P.W / 2 + pay, x1: P.W / 2 - pay, y0: altSinir, y1: ustSinir };
+  const etkin = {};
+  for (const ad of OGELER) if (ogeler[ad]) etkin[ad] = yerUygula(ogeler[ad].kutu, P.yer[ad], guvenli);
+  yerEsitle(etkin);
   const yaziM = maske(gen, yuk, P.px, (c) => {
     if (motifVar) {
+      const e = etkin.motif;
       c.save();
-      c.translate(mx, gY);
-      c.scale(m, m);
+      c.translate(mx + e.dx, gY + e.dy);
+      c.scale(m * e.s, m * e.s);
       MOTIF[P.motif](c);
       c.restore();
     }
-    if (P.alt) {
-      harf = Math.min(harf, yazi(c, P, P.isim, ycx, gY + gH * 0.17, yw, gH * 0.52));
-      harf = Math.min(harf, yazi(c, P, P.alt, ycx, gY - gH * 0.3, yw * 0.85, gH * 0.24));
-    } else {
-      harf = Math.min(harf, yazi(c, P, P.isim, ycx, gY, yw, gH * 0.7));
+    for (const ad of ["isim", "alt"]) {
+      if (ogeler[ad]) harf = Math.min(harf, yaziCiz(c, P, ogeler[ad], etkin[ad].dx, etkin[ad].dy, etkin[ad].s));
     }
   });
   const ic = asindir(maske(gen, yuk, P.px, plaka), pay);
@@ -230,7 +289,31 @@ function kur() {
     hazir: true,
     olcum: SON.olcum,
     olcu: `Kart ${P.W} × ${P.Hk} mm${P.ayak ? " · ayaklı" : ""}`,
+    // 2B düzenleyici: kartın yazılı yüzü (mm, y yukarı). Ayaklı kartta alt
+    // kısım yuvada kalır; düzenleyicinin merkezi yazı alanının ortası olsun
+    // diye y, güvenli alanın ortasına göre verilir (kaydırmalar farktır, etkilenmez).
+    yerlesim: () => {
+      const oy = (guvenli.y0 + guvenli.y1) / 2;
+      return {
+        w: P.W,
+        h: P.Hk + 2 * Math.abs(oy),
+        kontur: yuvarlakKontur(P.W, P.Hk, Math.min(5, P.Hk * 0.12)).map(([x, y]) => [x, y - oy]),
+        guvenli: { w: guvenli.x1 - guvenli.x0, h: guvenli.y1 - guvenli.y0 },
+        ogeler: Object.fromEntries(Object.entries(etkin).map(([ad, e]) => [ad, { kutu: { ...e.kutu, cy: e.kutu.cy - oy }, etkin: { x: e.dx, y: e.dy, s: e.s } }])),
+      };
+    },
   };
+}
+
+function yuvarlakKontur(w, h, r) {
+  const n = 8, pts = [];
+  for (const [cx, cy, a0] of [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 90], [-w / 2 + r, -h / 2 + r, 180], [w / 2 - r, -h / 2 + r, 270]]) {
+    for (let i = 0; i <= n; i++) {
+      const a = ((a0 + (90 * i) / n) * Math.PI) / 180;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  }
+  return pts;
 }
 
 function bilgiYaz() {
@@ -278,11 +361,15 @@ el("sk-csv").addEventListener("click", () => {
   ]), `${onEk()}_bilgi.csv`, "text/csv;charset=utf-8");
 });
 
+// Yerleşim alanları her hazır kartta otomatik yere döner
+const SIFIR = Object.fromEntries(OGELER.flatMap((ad) => [[`sk-${ad}-x`, 0], [`sk-${ad}-y`, 0], [`sk-${ad}-s`, 100]]));
+const TAM = { "sk-gen": 95, "sk-yuk": 42, "sk-ayak": true, "sk-cerceve": true, ...SIFIR };
 const HAZIR = {
-  klasik: { "sk-motif": "agac", "sk-yazi-tipi": "elyazisi", "sk-renk-kart": "yesil", "sk-renk-yazi": "altin", "sk-renk-ayak": "altin", "sk-alt": "Mutlu Yıllar" },
-  yildizli: { "sk-motif": "yildiz", "sk-yazi-tipi": "modern", "sk-renk-kart": "siyah", "sk-renk-yazi": "altin", "sk-renk-ayak": "siyah", "sk-alt": "2027" },
-  kar: { "sk-motif": "kar", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "beyaz", "sk-renk-yazi": "mavi", "sk-renk-ayak": "beyaz", "sk-alt": "Hoş geldin" },
-  can: { "sk-motif": "can", "sk-yazi-tipi": "elyazisi", "sk-renk-kart": "kirmizi", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "Mutlu Yıllar" },
+  klasik: { ...TAM, "sk-isim": "Ayşe", "sk-motif": "agac", "sk-yazi-tipi": "elyazisi", "sk-renk-kart": "yesil", "sk-renk-yazi": "altin", "sk-renk-ayak": "altin", "sk-alt": "Mutlu Yıllar" },
+  yildizli: { ...TAM, "sk-isim": "Mehmet", "sk-motif": "yildiz", "sk-yazi-tipi": "modern", "sk-renk-kart": "siyah", "sk-renk-yazi": "altin", "sk-renk-ayak": "siyah", "sk-alt": "2027" },
+  kar: { ...TAM, "sk-isim": "Elif", "sk-motif": "kar", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "beyaz", "sk-renk-yazi": "mavi", "sk-renk-ayak": "beyaz", "sk-alt": "Hoş geldin" },
+  can: { ...TAM, "sk-isim": "Can", "sk-motif": "can", "sk-yazi-tipi": "elyazisi", "sk-renk-kart": "kirmizi", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "Mutlu Yıllar" },
+  hediye: { ...TAM, "sk-gen": 110, "sk-yuk": 48, "sk-isim": "Zeynep", "sk-motif": "hediye", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "pembe", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "İyi ki varsın" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

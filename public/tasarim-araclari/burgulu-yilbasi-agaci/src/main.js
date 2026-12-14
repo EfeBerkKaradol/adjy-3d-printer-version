@@ -42,10 +42,16 @@ const TEPE_R = 5.2; // yıldızlı ağacın tepe yarıçapı (mm)
 const YILDIZ_ARA = 0.8; // yıldızın en alt ucu ile tepe arasındaki boşluk (mm)
 // Kollar tepeye yaklaşırken yuvarlağa döner: yuvanın çevresi her yönde dolu
 const TEPE_YUMUSAK = 0.16;
+// Kurulu ağaç (yıldız dahil) en çok 240 mm: Kobra S1 tablası 250 mm.
+// Yıldızın en üst ucu tepeden ≈ 2 + 0,905 × yıldız boyu yukarıda (bkz. yildizKur).
+const AZAMI = 240;
+const hMaks = (yildiz, cap) => (yildiz ? Math.floor((AZAMI - 2 - 0.905 * cap) / 5) * 5 : AZAMI);
 
 function oku() {
+  const yildiz = el("ag-yildiz").checked;
+  const yildizCap = clamp(sayi("ag-yildiz-cap", 42), 25, 70);
   return {
-    H: clamp(sayi("ag-yukseklik", 160), 80, 260),
+    H: clamp(sayi("ag-yukseklik", 160), 80, hMaks(yildiz, yildizCap)),
     D: clamp(sayi("ag-cap", 100), 50, 160),
     K: Math.round(clamp(sayi("ag-kol", 7), 4, 12)),
     d: clamp(sayi("ag-derinlik", 32), 10, 60) / 100,
@@ -53,8 +59,8 @@ function oku() {
     bicim: el("ag-bicim").value,
     kat: Math.round(clamp(sayi("ag-kat", 5), 3, 9)),
     led: el("ag-led").checked,
-    yildiz: el("ag-yildiz").checked,
-    yildizCap: clamp(sayi("ag-yildiz-cap", 42), 25, 70),
+    yildiz,
+    yildizCap,
     renk: el("ag-renk").value,
     renkYildiz: el("ag-renk-yildiz").value,
     toplar: el("ag-toplar").checked,
@@ -408,10 +414,10 @@ el("ag-csv").addEventListener("click", () => {
 
 // Hazır ağaçlar
 const HAZIR = {
-  klasik: { "ag-bicim": "kademeli", "ag-kat": 5, "ag-kol": 7, "ag-derinlik": 30, "ag-burgu": 120, "ag-yukseklik": 160, "ag-cap": 100, "ag-renk": "yesil", "ag-led": false, "ag-yildiz": true },
-  isikli: { "ag-bicim": "konik", "ag-kol": 9, "ag-derinlik": 22, "ag-burgu": 150, "ag-yukseklik": 180, "ag-cap": 110, "ag-renk": "beyaz", "ag-led": true, "ag-yildiz": true },
-  modern: { "ag-bicim": "kavisli", "ag-kol": 5, "ag-derinlik": 45, "ag-burgu": 220, "ag-yukseklik": 150, "ag-cap": 80, "ag-renk": "altin", "ag-led": false, "ag-yildiz": false },
-  mini: { "ag-bicim": "kademeli", "ag-kat": 4, "ag-kol": 6, "ag-derinlik": 35, "ag-burgu": 90, "ag-yukseklik": 90, "ag-cap": 60, "ag-renk": "kirmizi", "ag-led": false, "ag-yildiz": true, "ag-yildiz-cap": 30 },
+  klasik: { "ag-bicim": "kademeli", "ag-kat": 5, "ag-kol": 7, "ag-derinlik": 30, "ag-burgu": 120, "ag-yukseklik": 160, "ag-cap": 100, "ag-renk": "yesil", "ag-led": false, "ag-yildiz": true, "ag-yildiz-cap": 42, "ag-toplar": true, "ag-doku": true, "ag-renk-yildiz": "altin", "ag-renk-top": "kirmizi" },
+  isikli: { "ag-bicim": "konik", "ag-kol": 9, "ag-derinlik": 22, "ag-burgu": 150, "ag-yukseklik": 180, "ag-cap": 110, "ag-renk": "beyaz", "ag-led": true, "ag-yildiz": true, "ag-yildiz-cap": 42, "ag-toplar": true, "ag-doku": true, "ag-renk-yildiz": "altin", "ag-renk-top": "altin" },
+  modern: { "ag-bicim": "kavisli", "ag-kol": 5, "ag-derinlik": 45, "ag-burgu": 220, "ag-yukseklik": 150, "ag-cap": 80, "ag-renk": "altin", "ag-led": false, "ag-yildiz": false, "ag-toplar": false, "ag-doku": false },
+  mini: { "ag-bicim": "kademeli", "ag-kat": 4, "ag-kol": 6, "ag-derinlik": 35, "ag-burgu": 90, "ag-yukseklik": 90, "ag-cap": 60, "ag-renk": "kirmizi", "ag-led": false, "ag-yildiz": true, "ag-yildiz-cap": 30, "ag-toplar": true, "ag-doku": true, "ag-renk-yildiz": "altin", "ag-renk-top": "beyaz" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {
@@ -429,6 +435,13 @@ function gorunurluk() {
   el("ag-yildiz-cap-satir").hidden = !yildiz;
   el("ag-yildiz-cap").disabled = !yildiz;
   el("ag-renk-yildiz-satir").hidden = !yildiz;
+  // Yükseklik kaydırıcısı yıldızla birlikte 240 mm sınırına uyar
+  const hm = String(hMaks(yildiz, clamp(sayi("ag-yildiz-cap", 42), 25, 70)));
+  const hr = el("ag-yukseklik"), hn = document.querySelector("[data-bagli=\"ag-yukseklik\"]");
+  if (hr.max !== hm) {
+    hr.max = hm;
+    if (hn) { hn.max = hm; hn.value = hr.value; }
+  }
   el("ag-renk-top-satir").hidden = !el("ag-toplar").checked;
 }
 
