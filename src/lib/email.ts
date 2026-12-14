@@ -1,18 +1,64 @@
 import nodemailer from "nodemailer";
 
-// SMTP Konfigürasyonu
-// Geliştirme aşamasında Ethereal Email (ücretsiz test SMTP sunucusu) kullanılabilir 
-// veya bir Gmail App Password oluşturularak gerçek gönderim yapılabilir.
+// ==========================================
+// SMTP AYARI
+//
+// Projede iki ayrı ad takımı kullanılmıştı: .env.example ve şifre
+// sıfırlama SMTP_* adlarını, sipariş e-postaları EMAIL_SERVER_*
+// adlarını okuyordu. Vercel'e .env.example'a bakılarak SMTP_*
+// girilince sipariş e-postaları hiç gitmiyor, kod da bunu
+// "başarılı" sayıp sessizce geçiyordu. Artık ikisi de geçerli;
+// tüm e-postalar bu dosyadan gider.
+// ==========================================
+
+const env = (...names: string[]) => {
+  for (const n of names) {
+    const v = process.env[n];
+    if (v && v.trim()) return v.trim();
+  }
+  return undefined;
+};
+
+const SMTP_USER = env("SMTP_USER", "EMAIL_SERVER_USER");
+const SMTP_PASS = env("SMTP_PASS", "EMAIL_SERVER_PASSWORD");
+const SMTP_HOST = env("SMTP_HOST", "EMAIL_SERVER_HOST") || "smtp.gmail.com";
+const SMTP_PORT = Number(env("SMTP_PORT", "EMAIL_SERVER_PORT")) || 587;
+const SMTP_SECURE = env("SMTP_SECURE", "EMAIL_SERVER_SECURE") === "true" || SMTP_PORT === 465;
+
+/** Gönderen: SMTP_FROM tam adres ("ADJY <info@...>") olabilir */
+function fromHeader(): string {
+  const full = env("SMTP_FROM");
+  if (full) return full;
+  const name = env("EMAIL_FROM_NAME") || "ADJY";
+  const address = env("EMAIL_FROM_ADDRESS") || SMTP_USER || "";
+  return `"${name}" <${address}>`;
+}
+
+export function isEmailConfigured(): boolean {
+  return !!(SMTP_USER && SMTP_PASS);
+}
 
 const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_SERVER_HOST || "smtp.gmail.com",
-  port: Number(process.env.EMAIL_SERVER_PORT) || 587,
-  secure: process.env.EMAIL_SERVER_SECURE === "true", // true for 465, false for other ports
-  auth: {
-    user: process.env.EMAIL_SERVER_USER, // E-posta adresiniz (örn: username@gmail.com)
-    pass: process.env.EMAIL_SERVER_PASSWORD, // Şifre veya Gmail App Password
-  },
+  host: SMTP_HOST,
+  port: SMTP_PORT,
+  secure: SMTP_SECURE,
+  auth: { user: SMTP_USER, pass: SMTP_PASS },
 });
+
+/** Sağlık kontrolü için: ayar var mı, SMTP sunucusu girişi kabul ediyor mu */
+export async function emailHealth(): Promise<"ok" | "not_configured" | "error"> {
+  if (!isEmailConfigured()) return "not_configured";
+  try {
+    await transporter.verify();
+    return "ok";
+  } catch (error) {
+    console.error(
+      "SMTP doğrulanamadı:",
+      error instanceof Error ? error.message : "bilinmeyen hata"
+    );
+    return "error";
+  }
+}
 
 type SendEmailOptions = {
   to: string;
@@ -20,28 +66,26 @@ type SendEmailOptions = {
   html: string;
 };
 
-export async function sendEmail({ to, subject, html }: SendEmailOptions) {
-  // Eğer env variables boşsa uyarı ver ve development logu bas
-  if (!process.env.EMAIL_SERVER_USER || !process.env.EMAIL_SERVER_PASSWORD) {
-    console.warn("⚠️ E-posta gönderilemedi! EMAIL_SERVER_USER veya EMAIL_SERVER_PASSWORD .env dosyasında tanımlı değil.");
-    console.log("Gönderilmek istenen e-posta içeriği:\nTo:", to, "\nSubject:", subject);
-    // Development ortamında uygulamanın çökmesini engellemek için başarılı dönüyoruz
-    return { success: true, messageId: "dev-mock-id" };
+export type SendEmailResult =
+  | { success: true; messageId: string }
+  | { success: false; reason: "not_configured" | "send_failed"; error?: string };
+
+export async function sendEmail({ to, subject, html }: SendEmailOptions): Promise<SendEmailResult> {
+  if (!isEmailConfigured()) {
+    console.error(
+      `E-posta gönderilemedi: SMTP ayarlı değil (SMTP_USER/SMTP_PASS). Konu: ${subject}`
+    );
+    return { success: false, reason: "not_configured" };
   }
 
   try {
-    const info = await transporter.sendMail({
-      from: `"${process.env.EMAIL_FROM_NAME || 'ADJY'}" <${process.env.EMAIL_FROM_ADDRESS || process.env.EMAIL_SERVER_USER}>`,
-      to,
-      subject,
-      html,
-    });
-
+    const info = await transporter.sendMail({ from: fromHeader(), to, subject, html });
     console.log("E-posta gönderildi: %s", info.messageId);
     return { success: true, messageId: info.messageId };
   } catch (error) {
-    console.error("E-posta gönderim hatası:", error);
-    return { success: false, error };
+    const message = error instanceof Error ? error.message : "bilinmeyen hata";
+    console.error("E-posta gönderim hatası:", message);
+    return { success: false, reason: "send_failed", error: message };
   }
 }
 
