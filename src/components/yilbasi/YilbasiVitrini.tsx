@@ -4,6 +4,7 @@ import { PixelArrow } from "@/components/home/PixelMoreButton";
 import { YILBASI_KOLEKSIYON_ADRESI } from "@/lib/yilbasi";
 import { GeriSayim } from "./GeriSayim";
 import { Isiltilar } from "./Isiltilar";
+import { YilbasiPaketleri } from "./YilbasiPaketleri";
 
 // ==========================================
 // ANA SAYFA — YILBAŞI VİTRİNİ
@@ -49,6 +50,8 @@ export function YilbasiVitrini({ urunler }: { urunler: RailProduct[] }) {
 
           <GeriSayim />
         </div>
+
+        <YilbasiPaketleri className="mt-12" />
 
         <div className="adjy-yilbasi-raf mt-14">
           <ProductRail products={urunler} moreHref={YILBASI_KOLEKSIYON_ADRESI} />

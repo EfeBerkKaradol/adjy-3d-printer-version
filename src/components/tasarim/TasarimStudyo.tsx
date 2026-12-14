@@ -67,8 +67,10 @@ export function TasarimStudyo({ arac, urunId }: Props) {
   // sayfa canlandıktan sonra eklenir.
   const canli = useHydrated();
   if (canli && ilkTema === null && resolvedTheme) setIlkTema(resolvedTheme);
+  // ?hazir=N mağazadaki paket kartından gelir; araca iletilir, N. paket seçili açılır
+  const hazirNo = canli ? new URLSearchParams(window.location.search).get("hazir") : null;
   const kaynak = ilkTema
-    ? `${aracKaynagi(arac.id)}?tema=${ilkTema === "dark" ? "koyu" : "acik"}`
+    ? `${aracKaynagi(arac.id)}?tema=${ilkTema === "dark" ? "koyu" : "acik"}${hazirNo && /^\d+$/.test(hazirNo) ? `&hazir=${hazirNo}` : ""}`
     : null;
   const [hazir, setHazir] = useState(false);
   const [paket, setPaket] = useState<AracPaketi | null>(null);

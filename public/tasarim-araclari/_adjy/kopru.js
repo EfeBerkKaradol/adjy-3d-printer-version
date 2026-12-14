@@ -1422,6 +1422,12 @@
       if (tamam || deneme > 40) {
         if (!bildirildi) {
           bildirildi = true;
+          // ?hazir=N: mağazadaki paket kartından gelindi, N. hazır paket seçili açılır
+          var hazirNo = parseInt(sorgu.get("hazir") || "", 10);
+          if (hazirNo > 0) {
+            var paketDugmesi = document.querySelectorAll(AYAR.hazirSecici || ".adjy-hazir")[hazirNo - 1];
+            if (paketDugmesi) paketDugmesi.click();
+          }
           temaUygula(html.getAttribute("data-adjy-tema"));
           musteriMetinleri();
           window.dispatchEvent(new Event("resize"));

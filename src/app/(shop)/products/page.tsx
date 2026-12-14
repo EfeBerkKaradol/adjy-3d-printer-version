@@ -25,6 +25,7 @@ import { satirGosterimi } from "@/lib/tasarim/pricing";
 import { MAGAZA_LISTELERI_ETIKETI, MAGAZA_LISTELERI_SURESI } from "./onbellek";
 import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
 import { YilbasiBandi } from "@/components/yilbasi/YilbasiBandi";
+import { YilbasiPaketleri } from "@/components/yilbasi/YilbasiPaketleri";
 
 /**
  * Ayarlanabilir ürün: yalnızca tasarım aracıyla kurulan "Kendin
@@ -356,6 +357,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
       {/* Yılbaşı döneminde sayfanın başında sezon bandı */}
       {yilbasi && params.koleksiyon !== YILBASI.koleksiyon && <YilbasiBandi className="mb-10" />}
+      {/* Yılbaşı koleksiyonunda en üstte hazır paketler */}
+      {params.koleksiyon === YILBASI.koleksiyon && <YilbasiPaketleri className="mb-12" />}
 
       {/* Başlık */}
       <header className="max-w-2xl">
