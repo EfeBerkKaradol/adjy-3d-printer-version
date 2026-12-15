@@ -143,14 +143,18 @@ export function ProductCard({ product, index = 0, priority = false }: ProductCar
             priority={priority}
           />
 
-          {/* Rozetler */}
-          <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-2">
-            {product.isYilbasi && <PixelTag>Yılbaşı</PixelTag>}
-            {product.featured && <PixelTag>Öne çıkan</PixelTag>}
-            {customizable && <PixelTag>Özel ölçü</PixelTag>}
-            {tasarimAraci && <PixelTag>Kendin tasarla</PixelTag>}
-            {priceInfo.hasDiscount && <PixelTag>%{priceInfo.percent}</PixelTag>}
-          </div>
+          {/* Rozet — görselin üstünde yalnızca bir tane: "Kendin
+              tasarla". Önceden Yılbaşı / Öne çıkan / Özel ölçü /
+              Kendin tasarla alt alta diziliyor, mobilde ürünü
+              kapatıyordu. Diğer bilgiler alttaki şeride taşındı:
+              Yılbaşı ve indirim fiyat satırında küçük çip olarak.
+              "Özel ölçü" her zaman "Kendin tasarla" ile birlikte
+              çıktığı için tekrardı; "Öne çıkan" zaten sıralamada. */}
+          {tasarimAraci && (
+            <div className="pointer-events-none absolute left-2 top-2 sm:left-3 sm:top-3">
+              <PixelTag>Kendin tasarla</PixelTag>
+            </div>
+          )}
 
           {/* Hızlı eylem — masaüstünde hover, mobilde gizli (karta dokunmak ürüne gider) */}
           <div className="absolute inset-x-3 bottom-3 z-10 hidden opacity-0 transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100 md:block">
@@ -204,6 +208,16 @@ export function ProductCard({ product, index = 0, priority = false }: ProductCar
             {priceInfo.compareAt !== null && (
               <span className="text-muted-foreground line-through">
                 {formatPrice(priceInfo.compareAt)}
+              </span>
+            )}
+            {priceInfo.hasDiscount && (
+              <span className="self-center bg-foreground px-1 py-px text-[10px] font-semibold text-background">
+                -%{priceInfo.percent}
+              </span>
+            )}
+            {product.isYilbasi && (
+              <span className="self-center border border-dashed border-foreground/60 px-1 text-[9px] uppercase tracking-[0.1em] text-muted-foreground">
+                Yılbaşı
               </span>
             )}
           </p>
