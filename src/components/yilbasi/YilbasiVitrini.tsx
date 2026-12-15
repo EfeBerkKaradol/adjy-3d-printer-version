@@ -46,6 +46,12 @@ export function YilbasiVitrini({ urunler }: { urunler: RailProduct[] }) {
               Yılbaşı koleksiyonu
               <PixelArrow className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
+            <Link
+              href="/yilbasi"
+              className="ml-3 mt-8 inline-flex items-center border border-current px-6 py-3.5 text-sm font-semibold transition-transform duration-150 hover:-translate-y-0.5"
+            >
+              Yılbaşı atölyesi
+            </Link>
           </div>
 
           <GeriSayim />

@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/uret/model-yukle", priority: 0.7, changeFrequency: "weekly" },
     { path: "/3d-baski-fiyati-hesapla", priority: 0.6, changeFrequency: "monthly" },
     { path: "/about", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/yilbasi", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.4, changeFrequency: "monthly" },
     { path: "/login", priority: 0.3, changeFrequency: "monthly" },
