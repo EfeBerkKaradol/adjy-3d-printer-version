@@ -189,9 +189,13 @@ export async function POST(request: NextRequest) {
     }
     for (const [productId, adet] of istenenAdet) {
       const product = productMap.get(productId);
-      // Özel baskı ürünü bilerek pasif (katalogda görünmesin diye);
-      // yalnızca fiyat hesaplayıcıdan sipariş alır.
-      if (!product || (!product.isActive && product.slug !== CUSTOM_PRINT_SLUG)) {
+      // Özel baskı ürünü ve mobilya satırları bilerek pasif
+      // (katalogda görünmesinler diye); özel baskı fiyat
+      // hesaplayıcıdan, mobilya kendi yapılandırıcısından sipariş
+      // alır. Bunlar pasif diye reddedilirse o siparişler kırılır.
+      const bilerekPasif =
+        product?.slug === CUSTOM_PRINT_SLUG || (!!product && mobilyaUrunuMu(product.sku));
+      if (!product || (!product.isActive && !bilerekPasif)) {
         return NextResponse.json(
           { error: `Sepetteki bir ürün artık satışta değil${product ? `: ${product.name}` : ""}` },
           { status: 409 }
