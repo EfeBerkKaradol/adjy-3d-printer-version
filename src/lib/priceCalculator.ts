@@ -42,6 +42,46 @@ function numericVariables(
   return vars;
 }
 
+/**
+ * Sipariş anında tarayıcıdan gelen parametre değerlerini ürünün
+ * tanımlı aralığına oturtur.
+ *
+ * Fiyat formülleri değerle orantılı ("base * (value / 200)") olduğu
+ * için sınırlanmamış bir değer fiyatı istendiği kadar düşürebiliyordu:
+ * height=0 gönderen biri ürünü 0 TL'ye alabiliyordu. Sayısal
+ * parametreler [minValue, maxValue] aralığına çekilir, sayıya
+ * çevrilemeyen değerler varsayılana döner. Diğer alanlara
+ * (eklentiler, renk, metin) dokunulmaz.
+ */
+export interface BoundedParameter {
+  name: string;
+  type?: string;
+  minValue?: number | null;
+  maxValue?: number | null;
+  defaultValue: string;
+}
+
+export function clampParameterValues<T extends Record<string, unknown>>(
+  parameters: BoundedParameter[],
+  values: T
+): T {
+  const out: Record<string, unknown> = { ...values };
+  for (const p of parameters) {
+    if (p.type && p.type !== "SLIDER" && p.type !== "NUMBER") continue;
+    if (!(p.name in out)) continue;
+    let n = Number(out[p.name]);
+    if (!Number.isFinite(n)) {
+      const d = Number(p.defaultValue);
+      if (!Number.isFinite(d)) continue;
+      n = d;
+    }
+    if (p.minValue !== null && p.minValue !== undefined) n = Math.max(p.minValue, n);
+    if (p.maxValue !== null && p.maxValue !== undefined) n = Math.min(p.maxValue, n);
+    out[p.name] = n;
+  }
+  return out as T;
+}
+
 /** Ölçü kaydırıcısı olan parametreler — kalıp kararı bunlara bakar */
 const OLCU_ADLARI = new Set(["width", "height", "depth"]);
 

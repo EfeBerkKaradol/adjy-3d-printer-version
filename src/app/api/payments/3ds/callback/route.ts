@@ -75,6 +75,8 @@ export async function POST(request: NextRequest) {
     const matches =
       result.status === "success" &&
       result.basketId === payment.orderId &&
+      // -1: iyzico'nun fraud kontrolü ödemeyi reddetti
+      Number(result.fraudStatus) !== -1 &&
       (!result.conversationId || result.conversationId === conversationId) &&
       Math.round(Number(result.paidPrice) * 100) >= Math.round(Number(payment.amount) * 100);
 

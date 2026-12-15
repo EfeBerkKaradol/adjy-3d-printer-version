@@ -67,8 +67,37 @@ export async function POST(request: NextRequest) {
     };
 
     // ---- 4. Başarılı ödeme ----
-    if (result.status === "success") {
+    // result.status yalnızca sorgunun çalıştığını söyler; ödemenin
+    // gerçekten geçtiğini paymentStatus gösterir. Reddedilen bir
+    // kartın token'ı da status "success" döner — eskiden bu yüzden
+    // ödenmemiş sipariş "ödendi" sayılabiliyordu.
+    const odemeGecti =
+      result.status === "success" &&
+      result.paymentStatus === "SUCCESS" &&
+      // -1: iyzico'nun fraud kontrolü ödemeyi reddetti
+      Number(result.fraudStatus) !== -1;
+
+    if (odemeGecti) {
       const payment = await findPayment("PENDING");
+
+      // Ödeme kaydı bu siparişe ait olmalı ve alınan tutar
+      // beklenen tutardan az olmamalı
+      const eslesiyor =
+        !!payment &&
+        result.basketId === payment.orderId &&
+        Math.round(Number(result.paidPrice) * 100) >=
+          Math.round(Number(payment.amount) * 100);
+
+      if (payment && !eslesiyor) {
+        console.error(
+          `iyzico CF sonucu eşleşmedi — ödeme ${payment.id}, sepet ${result.basketId ?? "?"}`
+        );
+        await markPaymentFailed(payment, "MISMATCH", "Ödeme doğrulanamadı", result);
+        return NextResponse.redirect(
+          `${baseUrl}/checkout/failure?orderId=${payment.orderId}&error=${encodeURIComponent("Ödeme doğrulanamadı")}`,
+          { status: 303 }
+        );
+      }
 
       if (payment) {
         await markPaymentPaid(payment, result, result);
@@ -99,10 +128,11 @@ export async function POST(request: NextRequest) {
     const payment = await findPayment("PENDING");
 
     if (payment) {
-      await markPaymentFailed(payment, result.errorCode, result.errorMessage, result);
+      const hata = result.errorMessage || (result.paymentStatus ? `Ödeme durumu: ${result.paymentStatus}` : undefined);
+      await markPaymentFailed(payment, result.errorCode, hata, result);
 
       return NextResponse.redirect(
-        `${baseUrl}/checkout/failure?orderId=${payment.orderId}&error=${encodeURIComponent(result.errorMessage || "payment_failed")}`,
+        `${baseUrl}/checkout/failure?orderId=${payment.orderId}&error=${encodeURIComponent(hata || "payment_failed")}`,
         { status: 303 }
       );
     }
@@ -112,7 +142,10 @@ export async function POST(request: NextRequest) {
       { status: 303 }
     );
   } catch (error) {
-    console.error("POST /api/payments/callback error:", error);
+    console.error(
+      "POST /api/payments/callback error:",
+      error instanceof Error ? error.message : "bilinmeyen hata"
+    );
     return NextResponse.redirect(
       `${baseUrl}/checkout/failure?error=server_error`,
       { status: 303 }
