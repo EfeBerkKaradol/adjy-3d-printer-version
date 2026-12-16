@@ -144,7 +144,7 @@ export async function notifyOrderPaid(orderId: string) {
         <p>Müşteri: <b>${escapeHtml(order.user?.fullName || "-")}</b> — ${escapeHtml(order.user?.email || "-")}${order.user?.phone ? ` — ${escapeHtml(order.user.phone)}` : ""}</p>
         ${a ? `<p>Teslimat: ${escapeHtml(a.shippingLine1)}, ${escapeHtml(a.shippingState)}/${escapeHtml(a.shippingCity)}</p>` : ""}
         <table style="font-size:14px;">${rows}</table>
-        <p>Kargo: ${Number(order.shippingCost).toFixed(2)} TL${Number(order.discountAmount) > 0 ? ` · İndirim: −${Number(order.discountAmount).toFixed(2)} TL (${escapeHtml(order.couponCode)})` : ""}</p>
+        <p>Kargo: ${Number(order.shippingCost).toFixed(2)} TL${Number(order.discountAmount) > 0 ? ` · İndirim: −${Number(order.discountAmount).toFixed(2)} TL${order.couponCode ? ` (${escapeHtml(order.couponCode)})` : ""}` : ""}</p>
         <p><b>Toplam: ${Number(order.grandTotal).toFixed(2)} TL</b></p>
         <p><a href="${getAbsoluteUrl()}/admin/orders/${order.id}">Siparişi panelde aç</a></p>
       `,

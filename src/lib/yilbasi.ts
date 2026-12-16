@@ -6,11 +6,11 @@
 // kendiliğinden kapanır, kod silinmeden gelecek yıl tarihleri
 // güncellemek yeter.
 //
-// Son sipariş günü, teslimat politikasındaki en uzun süreden
-// geriye sayıldı: büyük ürünlerde 7 iş günü üretim + 3 iş günü
-// kargo = 10 iş günü. 31 Aralık'a yetişmesi için en geç
-// 17 Aralık Perşembe günü sipariş verilmeli. Küçük ürünler
-// daha geç verilse de yetişir; şeritte en güvenli tarih yazıyor.
+// Geri sayım, yılbaşına 5 gün kalana kadar sürer (27 Aralık
+// 00:00 TSİ); 1 alana 1 bedava kampanyası da aynı anda biter
+// (lib/kampanya.ts). Bu tarih yılbaşından önce teslim sözü
+// değildir: teslimat politikasına göre büyük ürünler 10 iş
+// günü sürebildiği için yazılarda "teslim" denmiyor.
 // ==========================================
 
 export const YILBASI = {
@@ -18,9 +18,9 @@ export const YILBASI = {
   baslangic: new Date("2026-11-15T00:00:00+03:00"),
   /** Temanın kalktığı an — 6 Ocak'tan sonra */
   bitis: new Date("2027-01-07T00:00:00+03:00"),
-  /** Yılbaşından önce teslim için son sipariş anı */
-  sonSiparis: new Date("2026-12-17T23:59:59+03:00"),
-  sonSiparisYazi: "17 Aralık Perşembe",
+  /** Geri sayımın bittiği an: yılbaşına 5 gün kala */
+  sonSiparis: new Date("2026-12-27T00:00:00+03:00"),
+  sonSiparisYazi: "26 Aralık Cumartesi",
   /** Mağazadaki yılbaşı koleksiyonunun etiketi */
   koleksiyon: "koleksiyon-yilbasi",
 } as const;

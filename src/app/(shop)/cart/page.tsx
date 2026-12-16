@@ -6,6 +6,8 @@ import { useCartStore } from "@/store/cartStore";
 import { useHydrated } from "@/hooks/useClientState";
 import { Button } from "@/components/ui/button";
 import { Box, Minus, Plus, ShoppingBag, Trash2, ArrowRight } from "lucide-react";
+import { useKampanya } from "@/hooks/useKampanya";
+import { KampanyaNotu } from "@/components/kampanya/KampanyaNotu";
 
 // ==========================================
 // SEPET SAYFASI
@@ -25,6 +27,7 @@ export default function CartPage() {
   // Sepet localStorage'dan okunur; sunucu render'ıyla
   // uyuşmazlık olmaması için hidrasyona kadar bekle.
   const mounted = useHydrated();
+  const kampanya = useKampanya(items);
 
   if (!mounted) {
     return <div className="adjy-container py-20" aria-busy="true" />;
@@ -54,7 +57,8 @@ export default function CartPage() {
   }
 
   const subtotal = totalPrice();
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const odenecek = Math.max(0, subtotal - kampanya.indirim);
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - odenecek);
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
@@ -163,11 +167,19 @@ export default function CartPage() {
           <div className="lg:sticky lg:top-24">
             <h2 className="adjy-eyebrow mb-5 text-foreground">Sipariş özeti</h2>
 
+            <KampanyaNotu kampanya={kampanya} className="mb-5" />
+
             <dl className="space-y-3 border-t-2 border-dashed border-foreground/25 pt-5 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Ara toplam</dt>
                 <dd className="tabular-nums">{subtotal.toFixed(2)} TL</dd>
               </div>
+              {kampanya.indirim > 0 && (
+                <div className="flex justify-between text-brand-lime">
+                  <dt>1 alana 1 bedava ({kampanya.bedavaAdet} ürün)</dt>
+                  <dd className="tabular-nums">−{kampanya.indirim.toFixed(2)} TL</dd>
+                </div>
+              )}
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Kargo</dt>
                 <dd className={remaining === 0 ? "text-brand-lime" : "text-muted-foreground"}>
@@ -189,7 +201,7 @@ export default function CartPage() {
             <div className="mt-5 flex items-baseline justify-between border-t-2 border-dashed border-foreground/25 pt-5">
               <span className="text-base font-medium">Toplam</span>
               <span className="text-xl font-medium tabular-nums">
-                {subtotal.toFixed(2)} TL
+                {odenecek.toFixed(2)} TL
               </span>
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground">

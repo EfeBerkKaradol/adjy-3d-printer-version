@@ -11,7 +11,8 @@ import { YILBASI } from "@/lib/yilbasi";
 // geçince yeni yıl mesajına döner.
 //
 // Saat yalnızca tarayıcıda okunur; sunucu tarihi düz metin olarak
-// basar, betik çalışmazsa da "son sipariş 17 Aralık" bilgisi kalır.
+// basar, betik çalışmazsa da son gün bilgisi kalır. Sayım yılbaşına
+// 5 gün kalınca (27 Aralık 00:00) biter; tarih lib/yilbasi.ts'de.
 // ==========================================
 
 const ADIM = 30_000;
@@ -43,7 +44,7 @@ export function GeriSayim() {
   if (an === null) {
     return (
       <p className="text-lg font-medium">
-        Yılbaşından önce teslim için son sipariş: {YILBASI.sonSiparisYazi}
+        Yılbaşı siparişleri için son gün: {YILBASI.sonSiparisYazi}
       </p>
     );
   }
@@ -60,11 +61,10 @@ export function GeriSayim() {
     return (
       <div>
         <p className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">
-          Son sipariş günü geçti.
+          Yılbaşı geri sayımı bitti.
         </p>
         <p className="mt-2 max-w-md text-[15px] leading-relaxed">
-          Küçük ürünler 1–2 iş günü içinde kargoya verildiği için bazıları
-          hâlâ yetişebilir; büyük ürünler yılbaşından sonra ulaşır.
+          Siparişler açık; yeni siparişler yılbaşından sonra ulaşabilir.
         </p>
       </div>
     );
@@ -78,14 +78,14 @@ export function GeriSayim() {
   return (
     <div>
       <p className="text-[15px] leading-snug">
-        Yılbaşından önce teslim için son sipariş
+        Yılbaşı siparişleri için son gün
         <span className="mt-1 block text-xl font-semibold tracking-[-0.01em]">
           {YILBASI.sonSiparisYazi}
         </span>
       </p>
       <p
         className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2"
-        aria-label={`Son sipariş gününe ${gun} gün ${saat} saat ${dakika} dakika kaldı`}
+        aria-label={`Yılbaşı siparişleri için son güne ${gun} gün ${saat} saat ${dakika} dakika kaldı`}
       >
         {parca(gun, "gün")}
         {parca(saat, "saat")}

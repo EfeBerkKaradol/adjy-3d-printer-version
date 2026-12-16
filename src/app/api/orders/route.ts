@@ -13,6 +13,7 @@ import {
   tasarimiCoz,
 } from "@/lib/tasarim/order";
 import { applyShippingCoupon, getShippingPrice } from "@/lib/shipping";
+import { BIRE_BIR, kampanyaHesapla } from "@/lib/kampanya";
 import { parseAttachmentIds, getAttachmentPriceMap } from "@/lib/panelAttachmentPricing";
 import { CUSTOM_PRINT_SLUG, isCustomPrintParams } from "@/lib/customPrint";
 import { estimatePrint, calculatePrintPrice, MAX_MODEL_DIMENSION_MM } from "@/lib/slicer";
@@ -357,10 +358,23 @@ export async function POST(request: NextRequest) {
         0
       );
 
+      // ==========================================
+      // YILBAŞI: 1 ALANA 1 BEDAVA (bkz. lib/kampanya.ts)
+      // Sunucunun hesapladığı birim fiyatlarla yapılır; tarayıcıdaki
+      // sepet ne gösterirse göstersin indirim buradan çıkar.
+      // ==========================================
+      const kampanya = kampanyaHesapla(
+        itemsWithPrice.map((i) => ({ birimFiyat: i.unitPrice, adet: i.quantity }))
+      );
+      const kampanyaIndirimi = kampanya.indirim;
+      // Ücretsiz kargo sınırı ve kupon alt limiti ödenecek ürün
+      // tutarına bakar (bedava ürünler sayılmaz).
+      const odenecekUrunTutari = Math.max(0, totalAmount - kampanyaIndirimi);
+
       // Kargo ücreti
       let shippingCost = getShippingPrice(
         validatedData.shippingMethod,
-        totalAmount
+        odenecekUrunTutari
       );
 
       // Kupon indirimi hesapla
@@ -393,9 +407,14 @@ export async function POST(request: NextRequest) {
             });
           }
           const validUses = !coupon.maxUses || coupon.usedCount + ayrilmis < coupon.maxUses;
-          const minOk = !coupon.minOrderAmount || totalAmount >= Number(coupon.minOrderAmount);
+          const minOk =
+            !coupon.minOrderAmount || odenecekUrunTutari >= Number(coupon.minOrderAmount);
+          // Yüzde/tutar kuponu kampanya indirimiyle birleşmez;
+          // kargo kuponu birleşir.
+          const kampanyaylaUyumlu =
+            coupon.type === "FREE_SHIPPING" || kampanyaIndirimi <= 0;
 
-          if (validDate && validUses && minOk) {
+          if (validDate && validUses && minOk && kampanyaylaUyumlu) {
             const val = Number(coupon.value);
             if (coupon.type === "FREE_SHIPPING") {
               // Kargo kuponu ürünlere değil kargoya uygulanır;
@@ -403,8 +422,8 @@ export async function POST(request: NextRequest) {
               shippingCost = applyShippingCoupon(shippingCost, val);
             } else {
               discountAmount = coupon.type === "PERCENTAGE"
-                ? Math.min((totalAmount * val) / 100, totalAmount)
-                : Math.min(val, totalAmount);
+                ? Math.min((odenecekUrunTutari * val) / 100, odenecekUrunTutari)
+                : Math.min(val, odenecekUrunTutari);
               discountAmount = Math.round(discountAmount * 100) / 100;
             }
             couponCode = coupon.code;
@@ -414,6 +433,11 @@ export async function POST(request: NextRequest) {
           }
         }
       }
+
+      // Kampanya indirimi de siparişin indirim tutarına girer; ödeme
+      // tarafı (lib/paymentOrder) toplam indirimi ürün satırlarına
+      // dağıtır, iyzico sepeti kuruşu kuruşuna tutar.
+      discountAmount = Math.round((discountAmount + kampanyaIndirimi) * 100) / 100;
 
       // Grand total
       const grandTotal = totalAmount + shippingCost - discountAmount;
@@ -480,7 +504,10 @@ export async function POST(request: NextRequest) {
             create: {
               status: "PENDING",
               changedBy: "system",
-              notes: "Sipariş oluşturuldu",
+              notes:
+                kampanyaIndirimi > 0
+                  ? `Sipariş oluşturuldu · Yılbaşı ${BIRE_BIR.ad}: ${kampanya.bedavaAdet} adet bedava, −${kampanyaIndirimi.toFixed(2)} TL`
+                  : "Sipariş oluşturuldu",
             },
           },
         },

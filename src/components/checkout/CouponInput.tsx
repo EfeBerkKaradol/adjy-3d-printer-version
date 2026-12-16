@@ -16,6 +16,8 @@ interface CouponResult {
 
 interface CouponInputProps {
   orderTotal: number;
+  /** Sepetteki 1 alana 1 bedava indirimi; yüzde/tutar kuponları bununla birleşmez */
+  kampanyaIndirimi?: number;
   onCouponApplied: (coupon: CouponResult) => void;
   onCouponRemoved: () => void;
   appliedCoupon: CouponResult | null;
@@ -23,6 +25,7 @@ interface CouponInputProps {
 
 export function CouponInput({
   orderTotal,
+  kampanyaIndirimi = 0,
   onCouponApplied,
   onCouponRemoved,
   appliedCoupon,
@@ -41,7 +44,11 @@ export function CouponInput({
       const res = await fetch("/api/coupons/validate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: code.trim().toUpperCase(), orderTotal }),
+        body: JSON.stringify({
+          code: code.trim().toUpperCase(),
+          orderTotal,
+          kampanyaIndirimi,
+        }),
       });
 
       const data = await res.json();

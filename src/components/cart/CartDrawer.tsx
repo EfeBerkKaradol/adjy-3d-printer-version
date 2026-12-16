@@ -12,6 +12,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/cartStore";
 import { Box, Minus, Plus, Trash2, ShoppingBag, ArrowRight } from "lucide-react";
+import { useKampanya } from "@/hooks/useKampanya";
+import { KampanyaNotu } from "@/components/kampanya/KampanyaNotu";
 
 // ==========================================
 // SEPET ÇEKMECESİ
@@ -37,8 +39,9 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
   // uyuşmayabilir; hidrasyon tamamlanana kadar boş göster.
   const mounted = useHydrated();
 
-  const subtotal = mounted ? totalPrice() : 0;
   const list = mounted ? items : [];
+  const kampanya = useKampanya(list);
+  const subtotal = mounted ? Math.max(0, totalPrice() - kampanya.indirim) : 0;
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
   return (
@@ -147,6 +150,13 @@ export function CartDrawer({ open, onOpenChange }: CartDrawerProps) {
             </ul>
 
             <div className="border-t-2 border-dashed border-foreground/25 px-5 py-5">
+              <KampanyaNotu kampanya={kampanya} className="mb-4" />
+              {kampanya.indirim > 0 && (
+                <div className="mb-2 flex items-baseline justify-between text-sm text-brand-lime">
+                  <span>1 alana 1 bedava ({kampanya.bedavaAdet} ürün)</span>
+                  <span className="tabular-nums">−{kampanya.indirim.toFixed(2)} TL</span>
+                </div>
+              )}
               {remaining > 0 ? (
                 <p className="mb-4 text-xs text-muted-foreground">
                   Ücretsiz kargoya{" "}

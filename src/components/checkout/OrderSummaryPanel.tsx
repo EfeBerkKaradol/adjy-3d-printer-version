@@ -1,6 +1,7 @@
 "use client";
 
 import { CartItemState } from "@/store/cartStore";
+import type { KampanyaSonucu } from "@/lib/kampanya";
 
 // ==========================================
 // SİPARİŞ ÖZETİ PANELİ (Sağ kenar)
@@ -14,6 +15,8 @@ interface OrderSummaryPanelProps {
   shippingMethod: string | null;
   discountAmount?: number;
   couponCode?: string | null;
+  /** Yılbaşı 1 alana 1 bedava sonucu */
+  kampanya?: KampanyaSonucu;
 }
 
 export function OrderSummaryPanel({
@@ -23,8 +26,11 @@ export function OrderSummaryPanel({
   shippingMethod,
   discountAmount = 0,
   couponCode,
+  kampanya,
 }: OrderSummaryPanelProps) {
-  const grandTotal = totalPrice + shippingCost - discountAmount;
+  const kampanyaIndirimi = kampanya?.indirim ?? 0;
+  const grandTotal =
+    totalPrice + Math.max(0, shippingCost) - discountAmount - kampanyaIndirimi;
 
   return (
     <div className="p-5 adjy-pixel-frame rounded-xl bg-card sticky top-24">
@@ -52,6 +58,16 @@ export function OrderSummaryPanel({
         <span className="text-muted-foreground">Ara Toplam</span>
         <span>{totalPrice.toFixed(2)} TL</span>
       </div>
+
+      {/* Yılbaşı: 1 alana 1 bedava */}
+      {kampanyaIndirimi > 0 && (
+        <div className="flex justify-between text-sm mb-2">
+          <span className="text-green-600">
+            1 alana 1 bedava ({kampanya?.bedavaAdet} ürün)
+          </span>
+          <span className="text-green-600">-{kampanyaIndirimi.toFixed(2)} TL</span>
+        </div>
+      )}
 
       {/* Indirim */}
       {discountAmount > 0 && (

@@ -20,6 +20,8 @@ export const validateCouponSchema = z.object({
   code: z.string().min(1, "Kupon kodu gerekli"),
   orderTotal: z.number().positive("Siparis tutari gerekli"),
   shippingCost: z.number().min(0).optional(),
+  /** Sepette doğan 1 alana 1 bedava indirimi (bilgi; sipariş sunucuda yeniden hesaplanır) */
+  kampanyaIndirimi: z.number().min(0).optional(),
 });
 
 export type CreateCouponInput = z.infer<typeof createCouponSchema>;
