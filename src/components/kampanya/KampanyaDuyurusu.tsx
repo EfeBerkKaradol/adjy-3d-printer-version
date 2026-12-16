@@ -24,7 +24,7 @@ export function KampanyaDuyurusu({
         className={`inline-flex flex-wrap items-baseline gap-x-2 bg-[var(--yilbasi)] px-3 py-1.5 text-xs text-[var(--yilbasi-on)] ${className}`}
       >
         <span className="font-semibold">Yılbaşı: {BIRE_BIR.ad}</span>
-        <span>Bir ürün daha ekleyin, ucuz olanı bedava.</span>
+        <span>Sepetinize bir ürün daha ekleyin, biri bedava.</span>
       </p>
     );
   }
@@ -37,8 +37,7 @@ export function KampanyaDuyurusu({
         Yılbaşına kadar tüm ürünlerde {BIRE_BIR.ad}
       </p>
       <p className="mt-1 text-sm leading-relaxed">
-        Sepetteki ürünlerin pahalı olan yarısını ödersiniz: 2 ürünün 1&apos;i,
-        4 ürünün 2&apos;si, 6 ürünün 3&apos;ü bedava.
+        2 ürünün 1&apos;i, 4 ürünün 2&apos;si, 6 ürünün 3&apos;ü bedava.
       </p>
     </div>
   );

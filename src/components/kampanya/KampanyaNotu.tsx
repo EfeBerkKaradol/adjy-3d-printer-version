@@ -21,9 +21,9 @@ export function KampanyaNotu({
 
   const mesaj =
     kampanya.bedavaAdet > 0
-      ? `${kampanya.bedavaAdet} ürün bedava! En pahalı ${kampanya.odenenAdet} ürünü ödüyorsunuz.`
+      ? `${kampanya.bedavaAdet} ürün bedava!`
       : kampanya.toplamAdet === 1
-        ? "Sepete 1 ürün daha ekleyin, ucuz olanı bedava."
+        ? "Sepete 1 ürün daha ekleyin, biri bedava."
         : "Sepete 1 ürün daha ekleyin, bir ürün daha bedava.";
 
   return (
