@@ -1,6 +1,7 @@
 "use client";
 
 import { CartItemState } from "@/store/cartStore";
+import type { KampanyaSonucu } from "@/lib/kampanya";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
@@ -14,10 +15,11 @@ import Link from "next/link";
 interface CartSummaryStepProps {
   items: CartItemState[];
   totalPrice: number;
+  kampanya?: KampanyaSonucu;
   onNext: () => void;
 }
 
-export function CartSummaryStep({ items, totalPrice, onNext }: CartSummaryStepProps) {
+export function CartSummaryStep({ items, totalPrice, kampanya, onNext }: CartSummaryStepProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -78,10 +80,17 @@ export function CartSummaryStep({ items, totalPrice, onNext }: CartSummaryStepPr
         ))}
       </div>
 
+      {kampanya && kampanya.indirim > 0 && (
+        <div className="flex justify-between items-center px-4 text-sm text-green-600">
+          <span>Yılbaşı: 1 alana 1 bedava ({kampanya.bedavaAdet} ürün)</span>
+          <span>-{kampanya.indirim.toFixed(2)} TL</span>
+        </div>
+      )}
+
       <div className="flex justify-between items-center p-4 bg-muted/30 rounded-lg">
         <span className="font-medium">Ara Toplam</span>
         <span className="text-lg font-bold text-primary">
-          {totalPrice.toFixed(2)} TL
+          {Math.max(0, totalPrice - (kampanya?.indirim ?? 0)).toFixed(2)} TL
         </span>
       </div>
 

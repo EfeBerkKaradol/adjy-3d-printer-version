@@ -11,6 +11,7 @@ import { calculatePrice } from "@/lib/priceCalculator";
 import { formatCmValue } from "@/lib/units";
 import { formatTRY } from "@/lib/slicer";
 import { WishlistButton } from "./WishlistButton";
+import { KampanyaDuyurusu } from "@/components/kampanya/KampanyaDuyurusu";
 
 // ==========================================
 // ÜRÜN SAYFASI — GÖRSEL VE SEÇENEKLER
@@ -162,6 +163,7 @@ export function ProductExperience({
               {adet > 1 ? `${adet} × ${formatTRY(fiyat)} · ` : ""}KDV dahil
             </p>
           </div>
+          <KampanyaDuyurusu kucuk className="mt-3" />
           {olcuDegisti && (
             <p className="mt-2 text-sm text-muted-foreground">
               standart ölçüde {formatTRY(product.basePrice)}

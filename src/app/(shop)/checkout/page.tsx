@@ -28,6 +28,8 @@ import type {
   BillingAddressInput,
 } from "@/lib/validations/order";
 import { CheckoutSkeleton } from "@/components/ui/page-skeletons";
+import { useKampanya } from "@/hooks/useKampanya";
+import { KampanyaNotu } from "@/components/kampanya/KampanyaNotu";
 
 // ==========================================
 // CHECKOUT SAYFASI
@@ -108,14 +110,32 @@ export default function CheckoutPage() {
 
   // Kargo state
   const total = totalPrice();
-  const defaultShipping = getDefaultShipping(total);
+  // Yılbaşı 1 alana 1 bedava: kargo sınırı ödenecek ürün tutarına bakar
+  const kampanya = useKampanya(items);
+  const odenecekUrunTutari = Math.max(0, total - kampanya.indirim);
+  const defaultShipping = getDefaultShipping(odenecekUrunTutari);
   const [selectedShipping, setSelectedShipping] = useState(defaultShipping.id);
-  const shippingOptions = getShippingOptions(total);
+  const shippingOptions = getShippingOptions(odenecekUrunTutari);
   // Kargo kuponu ürün toplamına değil kargoya uygulanır
   const shippingCost =
     appliedCoupon?.type === "FREE_SHIPPING"
-      ? applyShippingCoupon(getShippingPrice(selectedShipping, total), appliedCoupon.value)
-      : getShippingPrice(selectedShipping, total);
+      ? applyShippingCoupon(
+          getShippingPrice(selectedShipping, odenecekUrunTutari),
+          appliedCoupon.value
+        )
+      : getShippingPrice(selectedShipping, odenecekUrunTutari);
+  // Yüzde/tutar kuponu kampanyayla birleşmez (sunucu da uygulamaz)
+  const kuponIndirimi =
+    appliedCoupon && (appliedCoupon.type === "FREE_SHIPPING" || kampanya.indirim <= 0)
+      ? appliedCoupon.calculatedDiscount
+      : 0;
+
+  // Ücretsiz kargo seçiliyken sepet sınırın altına düştüyse standarda dön
+  useEffect(() => {
+    if (!shippingOptions.some((o) => o.id === selectedShipping)) {
+      setSelectedShipping(defaultShipping.id);
+    }
+  }, [shippingOptions, selectedShipping, defaultShipping.id]);
 
   // Kayıtlı adresleri yükle
   useEffect(() => {
@@ -311,6 +331,7 @@ export default function CheckoutPage() {
             <CartSummaryStep
               items={items}
               totalPrice={total}
+              kampanya={kampanya}
               onNext={() => setStep(2)}
             />
           )}
@@ -387,13 +408,16 @@ export default function CheckoutPage() {
               shippingMethod={
                 step >= 3 ? selectedShippingOption?.name || null : null
               }
-              discountAmount={appliedCoupon?.calculatedDiscount || 0}
+              discountAmount={kuponIndirimi}
               couponCode={appliedCoupon?.code || null}
+              kampanya={kampanya}
             />
+            <KampanyaNotu kampanya={kampanya} className="mt-4" />
             {/* Kupon Girisi */}
             <div className="mt-4">
               <CouponInput
-                orderTotal={total}
+                orderTotal={odenecekUrunTutari}
+                kampanyaIndirimi={kampanya.indirim}
                 appliedCoupon={appliedCoupon}
                 onCouponApplied={(coupon) => setAppliedCoupon(coupon)}
                 onCouponRemoved={() => setAppliedCoupon(null)}

@@ -1,4 +1,5 @@
 import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
+import { BIRE_BIR, kampanyaAktif } from "@/lib/kampanya";
 import { IsikZinciri } from "@/components/yilbasi/IsikZinciri";
 
 // ==========================================
@@ -32,9 +33,12 @@ const MADDELER = [
 // Yılbaşı döneminde şeridin başına sezon maddeleri eklenir ve
 // şerit çam yeşiline döner (bkz. lib/yilbasi.ts).
 const YILBASI_MADDELERI = [
-  `Yılbaşına teslim için son sipariş: ${YILBASI.sonSiparisYazi}`,
+  `Yılbaşına yetişmesi için son sipariş günü: ${YILBASI.sonSiparisYazi}`,
   "Yılbaşı koleksiyonu atölyeden çıktı",
 ];
+
+// Kampanya maddesi şeridin en başında durur
+const KAMPANYA_MADDESI = `Yılbaşına kadar tüm ürünlerde ${BIRE_BIR.ad}: pahalı olanı ödersiniz`;
 
 function Seri({ gizli, maddeler }: { gizli?: boolean; maddeler: string[] }) {
   return (
@@ -53,7 +57,12 @@ function Seri({ gizli, maddeler }: { gizli?: boolean; maddeler: string[] }) {
 
 export function AnnouncementBar() {
   const yilbasi = yilbasiAktif();
-  const maddeler = yilbasi ? [...YILBASI_MADDELERI, ...MADDELER] : MADDELER;
+  const kampanya = kampanyaAktif();
+  const maddeler = [
+    ...(kampanya ? [KAMPANYA_MADDESI] : []),
+    ...(yilbasi ? YILBASI_MADDELERI : []),
+    ...MADDELER,
+  ];
 
   return (
     <>

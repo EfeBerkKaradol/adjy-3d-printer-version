@@ -5,6 +5,7 @@ import { YILBASI_KOLEKSIYON_ADRESI } from "@/lib/yilbasi";
 import { GeriSayim } from "./GeriSayim";
 import { Isiltilar } from "./Isiltilar";
 import { YilbasiPaketleri } from "./YilbasiPaketleri";
+import { KampanyaDuyurusu } from "@/components/kampanya/KampanyaDuyurusu";
 
 // ==========================================
 // ANA SAYFA — YILBAŞI VİTRİNİ
@@ -39,6 +40,7 @@ export function YilbasiVitrini({ urunler }: { urunler: RailProduct[] }) {
               İsimli süsler, kutulu süs setleri, ışıklı fener, çelenk ve
               masaüstü ağaç. Siparişinize göre atölyede basılır.
             </p>
+            <KampanyaDuyurusu className="mt-6" />
             <Link
               href={YILBASI_KOLEKSIYON_ADRESI}
               className="group mt-8 inline-flex items-center gap-3 bg-[var(--yilbasi-on)] px-6 py-3.5 text-sm font-semibold text-[var(--yilbasi)] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--yilbasi-on)] active:translate-y-0"

@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ valid: false, error: "Gecersiz veri" }, { status: 400 });
   }
 
-  const { code, orderTotal, shippingCost } = parsed.data;
+  const { code, orderTotal, shippingCost, kampanyaIndirimi } = parsed.data;
 
   // Kuponu bul
   const coupon = await prisma.coupon.findUnique({
@@ -45,6 +45,16 @@ export async function POST(request: NextRequest) {
   // Kullanim limiti kontrolu
   if (coupon.maxUses && coupon.usedCount >= coupon.maxUses) {
     return NextResponse.json({ valid: false, error: "Bu kupon kullanim limitine ulasmis" });
+  }
+
+  // Yılbaşı 1 alana 1 bedava: yüzde/tutar kuponu kampanyayla
+  // birleşmez, kargo kuponu birleşir (bkz. lib/kampanya.ts).
+  // Sipariş oluşturulurken aynı kural sunucuda yeniden uygulanır.
+  if (coupon.type !== "FREE_SHIPPING" && (kampanyaIndirimi ?? 0) > 0) {
+    return NextResponse.json({
+      valid: false,
+      error: "Bu kupon 1 alana 1 bedava kampanyasıyla birlikte kullanılamaz. Kargo kuponları geçerli.",
+    });
   }
 
   // Minimum siparis tutari kontrolu
