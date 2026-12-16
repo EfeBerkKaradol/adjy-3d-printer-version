@@ -33,12 +33,12 @@ const MADDELER = [
 // Yılbaşı döneminde şeridin başına sezon maddeleri eklenir ve
 // şerit çam yeşiline döner (bkz. lib/yilbasi.ts).
 const YILBASI_MADDELERI = [
-  `Yılbaşı siparişleri için son gün: ${YILBASI.sonSiparisYazi}`,
+  `Yılbaşına yetişmesi için son sipariş günü: ${YILBASI.sonSiparisYazi}`,
   "Yılbaşı koleksiyonu atölyeden çıktı",
 ];
 
 // Kampanya maddesi şeridin en başında durur
-const KAMPANYA_MADDESI = `Yılbaşına özel tüm ürünlerde ${BIRE_BIR.ad}: pahalı olanı ödersiniz`;
+const KAMPANYA_MADDESI = `Yılbaşına kadar tüm ürünlerde ${BIRE_BIR.ad}: pahalı olanı ödersiniz`;
 
 function Seri({ gizli, maddeler }: { gizli?: boolean; maddeler: string[] }) {
   return (

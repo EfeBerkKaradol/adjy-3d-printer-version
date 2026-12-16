@@ -44,7 +44,7 @@ export function GeriSayim() {
   if (an === null) {
     return (
       <p className="text-lg font-medium">
-        Yılbaşı siparişleri için son gün: {YILBASI.sonSiparisYazi}
+        Yılbaşına yetişmesi için son sipariş günü: {YILBASI.sonSiparisYazi}
       </p>
     );
   }
@@ -61,10 +61,11 @@ export function GeriSayim() {
     return (
       <div>
         <p className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-tight tracking-[-0.02em]">
-          Yılbaşı geri sayımı bitti.
+          Yılbaşına yetişecek son sipariş günü geçti.
         </p>
         <p className="mt-2 max-w-md text-[15px] leading-relaxed">
-          Siparişler açık; yeni siparişler yılbaşından sonra ulaşabilir.
+          Siparişler açık ve 1 alana 1 bedava yılbaşına kadar sürüyor;
+          yeni siparişler yılbaşından sonra ulaşabilir.
         </p>
       </div>
     );
@@ -78,18 +79,22 @@ export function GeriSayim() {
   return (
     <div>
       <p className="text-[15px] leading-snug">
-        Yılbaşı siparişleri için son gün
+        Yılbaşına yetişmesi için son sipariş günü
         <span className="mt-1 block text-xl font-semibold tracking-[-0.01em]">
           {YILBASI.sonSiparisYazi}
         </span>
       </p>
       <p
         className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2"
-        aria-label={`Yılbaşı siparişleri için son güne ${gun} gün ${saat} saat ${dakika} dakika kaldı`}
+        aria-label={`Yılbaşına yetişecek son sipariş gününe ${gun} gün ${saat} saat ${dakika} dakika kaldı`}
       >
         {parca(gun, "gün")}
         {parca(saat, "saat")}
         {parca(dakika, "dakika")}
+      </p>
+      <p className="mt-4 max-w-sm text-xs leading-relaxed opacity-80">
+        Masa lambası gibi büyük ürünlerin üretimi 4–7 iş günü sürer;
+        bunlar için siparişinizi birkaç gün erken verin.
       </p>
     </div>
   );

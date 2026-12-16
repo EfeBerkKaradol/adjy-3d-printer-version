@@ -27,8 +27,8 @@ export function YilbasiBandi({ className = "" }: { className?: string }) {
           </p>
           <p className="mt-1 text-sm">
             {kampanyaAktif()
-              ? `Tüm ürünlerde 1 alana 1 bedava · Yılbaşı siparişleri için son gün: ${YILBASI.sonSiparisYazi}`
-              : `Yılbaşı siparişleri için son gün: ${YILBASI.sonSiparisYazi}`}
+              ? `Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava · Yılbaşına yetişmesi için son sipariş: ${YILBASI.sonSiparisYazi}`
+              : `Yılbaşına yetişmesi için son sipariş: ${YILBASI.sonSiparisYazi}`}
           </p>
         </div>
         <Link

@@ -82,8 +82,8 @@ export default function YilbasiSayfasi() {
             </h1>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed">
               İsmi, yılı, motifi ve rengi siz seçin; siparişinize göre atölyede basılır.
-              Tüm ürünlerde 1 alana 1 bedava; yılbaşı siparişleri için son gün:{" "}
-              {YILBASI.sonSiparisYazi}.
+              Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava. Yılbaşına yetişmesi
+              için son sipariş günü: {YILBASI.sonSiparisYazi}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a

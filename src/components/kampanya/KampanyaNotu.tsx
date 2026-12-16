@@ -33,7 +33,7 @@ export function KampanyaNotu({
     >
       <p className="text-sm font-semibold">Yılbaşı: {BIRE_BIR.ad}</p>
       <p className="mt-0.5 text-xs leading-relaxed">
-        {mesaj} Tüm ürünlerde, {BIRE_BIR.sonGunYazi} sonuna kadar.
+        {mesaj} Tüm ürünlerde, yılbaşına kadar.
       </p>
     </div>
   );

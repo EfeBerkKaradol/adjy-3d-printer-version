@@ -25,10 +25,9 @@
 export const BIRE_BIR = {
   /** Kampanyanın başladığı an (TSİ) */
   baslangic: new Date("2026-12-16T00:00:00+03:00"),
-  /** Kampanyanın bittiği an: yılbaşı geri sayımıyla aynı (27 Aralık 00:00) */
-  bitis: new Date("2026-12-27T00:00:00+03:00"),
+  /** Kampanyanın bittiği an: yılbaşı (1 Ocak 00:00 TSİ) */
+  bitis: new Date("2027-01-01T00:00:00+03:00"),
   ad: "1 alana 1 bedava",
-  sonGunYazi: "26 Aralık Cumartesi",
 } as const;
 
 export function kampanyaAktif(an: Date = new Date()): boolean {
