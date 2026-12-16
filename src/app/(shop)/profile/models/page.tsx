@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { Loader2 } from "lucide-react";
+import { LoadingStatus, PageHeaderSkeleton, ProductGridSkeleton } from "@/components/ui/skeletons";
 import { Button } from "@/components/ui/button";
 import { formatTRY } from "@/lib/slicer";
 import { formatDimensions } from "@/lib/units";
@@ -50,8 +50,10 @@ export default function MyModelsPage() {
 
   if (status === "loading") {
     return (
-      <div className="adjy-container adjy-section flex justify-center">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
+      <div className="adjy-container adjy-section" aria-busy>
+        <LoadingStatus />
+        <PageHeaderSkeleton />
+        <ProductGridSkeleton columns={3} count={3} className="mt-12" />
       </div>
     );
   }
@@ -82,8 +84,9 @@ export default function MyModelsPage() {
       {error && <p className="mt-8 text-sm text-destructive">{error}</p>}
 
       {!models && !error && (
-        <div className="mt-12 flex justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
+        <div className="mt-12" aria-busy>
+          <LoadingStatus label="Modeller yükleniyor" />
+          <ProductGridSkeleton columns={3} count={3} />
         </div>
       )}
 

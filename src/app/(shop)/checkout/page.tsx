@@ -27,6 +27,7 @@ import type {
   ShippingAddressInput,
   BillingAddressInput,
 } from "@/lib/validations/order";
+import { CheckoutSkeleton } from "@/components/ui/page-skeletons";
 
 // ==========================================
 // CHECKOUT SAYFASI
@@ -266,9 +267,7 @@ export default function CheckoutPage() {
   // Auth yükleniyor
   if (status === "loading" || (!addressesLoaded && session?.user)) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
+      <CheckoutSkeleton />
     );
   }
 

@@ -330,6 +330,64 @@
 }
 
 /* ==========================================
+   YÜKLEME İSKELETİ
+   Eski iskelet --accent rengindeydi: zeminden yalnızca bir ton
+   koyu, üstüne yarı saydamlığa inen yumuşak bir nabız. Açık
+   temada neredeyse görünmüyordu. Artık zeminin üstünde belirgin
+   bir blok; yazıcı ekranı gibi basamaklı yanıp söner, üstünden
+   piksel adımlarla bir ışık şeridi geçer.
+   Hareket azaltılmışsa (base katmanındaki kural) blok durağan
+   ama görünür kalır.
+   ========================================== */
+.adjy-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 14%, var(--background));
+  animation: adjy-skeleton-blink 1.2s steps(4, jump-none) infinite;
+}
+.adjy-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--background) 70%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: adjy-skeleton-sweep 1.6s steps(12) infinite;
+}
+@keyframes adjy-skeleton-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes adjy-skeleton-sweep {
+  to { transform: translateX(100%); }
+}
+
+/* İskelet kartlar sırayla yanıp söner: hepsi aynı anda değil,
+   soldan sağa dalga gibi (ProductCardSkeleton → --i). */
+.adjy-skeleton-wave .adjy-skeleton,
+.adjy-skeleton-wave .adjy-skeleton::after {
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* "YÜKLENİYOR_" — mono yazı, sonunda yanıp sönen piksel imleç */
+.adjy-loading-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.2em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: adjy-caret 1s steps(1) infinite;
+}
+@keyframes adjy-caret {
+  50% { opacity: 0; }
+}
+
+/* ==========================================
    KART İÇİ ÖLÇÜ KAYDIRICISI
    Ürün kartının altında duran ince kaydırıcı. Tarayıcıların
    varsayılan görünümü kartın tipografisiyle uyuşmuyor; dolu

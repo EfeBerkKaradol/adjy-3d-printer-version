@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { LoadingImage } from "@/components/ui/loading-image";
 import dynamic from "next/dynamic";
 import { Box, ChevronLeft, ChevronRight, Image as ImageIcon, Loader2 } from "lucide-react";
 import { FILAMENT_COLORS } from "@/lib/slicer";
@@ -140,7 +141,8 @@ export function ProductStage({
             yüklenemezse görünür kalır. */}
         <div className={sekme === "3d" && model3dVar ? "invisible" : ""}>
           {images[aktifFoto] && (
-            <Image
+            <LoadingImage
+              key={images[aktifFoto]}
               src={images[aktifFoto]}
               alt={name}
               fill

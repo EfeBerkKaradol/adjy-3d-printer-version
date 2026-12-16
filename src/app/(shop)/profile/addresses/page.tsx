@@ -23,6 +23,7 @@ import {
   Lock,
 } from "lucide-react";
 import Link from "next/link";
+import { ProfileSkeleton } from "@/components/ui/page-skeletons";
 
 interface Address {
   id: string;
@@ -144,9 +145,7 @@ export default function AddressesPage() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
+      <ProfileSkeleton content="list" />
     );
   }
 
