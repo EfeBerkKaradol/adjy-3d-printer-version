@@ -5,8 +5,9 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { Loader2, User, Package, MapPin, Heart, Lock } from "lucide-react";
+import { User, Package, MapPin, Heart, Lock } from "lucide-react";
 import Link from "next/link";
+import { ProfileSkeleton } from "@/components/ui/page-skeletons";
 
 interface WishlistProduct {
   id: string;
@@ -59,9 +60,7 @@ export default function FavoritesPage() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
+      <ProfileSkeleton content="grid" />
     );
   }
 

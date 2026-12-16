@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Star, ThumbsUp, CheckCircle, MessageSquare, Loader2 } from "lucide-react";
+import { ReviewsSkeleton } from "@/components/ui/page-skeletons";
 
 interface Review {
   id: string;
@@ -100,9 +101,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
 
   if (loading) {
     return (
-      <div className="flex justify-center py-8">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-      </div>
+      <ReviewsSkeleton />
     );
   }
 

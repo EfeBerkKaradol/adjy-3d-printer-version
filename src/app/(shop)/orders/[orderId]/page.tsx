@@ -24,6 +24,7 @@ import {
   PackageCheck,
   CircleDot,
 } from "lucide-react";
+import { OrderDetailSkeleton } from "@/components/ui/page-skeletons";
 
 interface OrderDetail {
   id: string;
@@ -181,9 +182,7 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
+      <OrderDetailSkeleton />
     );
   }
 

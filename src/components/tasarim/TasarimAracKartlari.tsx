@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LoadingImage } from "@/components/ui/loading-image";
 import Link from "next/link";
 import {
   ONE_CIKANLAR,
@@ -103,7 +104,7 @@ export function TasarimAracKartlari({
                 )}
               >
                 {gorsel ? (
-                  <Image
+                  <LoadingImage
                     src={gorsel}
                     alt={a.ad}
                     fill

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { LoadingImage } from "@/components/ui/loading-image";
 import { ProductImageFallback } from "./ProductImageFallback";
 import { KartVideosu } from "@/components/tasarim/KartVideosu";
 import { aracAnimasyonu, aracBul, slugdanAracId } from "@/lib/tasarim/catalog";
@@ -75,7 +76,7 @@ export function ProductCardImage({ slug, name, src, hoverSrc, sizes, priority }:
   if (animasyon) {
     return (
       <>
-        <Image
+        <LoadingImage
           ref={kapakRef}
           src={src}
           alt={name}
@@ -97,7 +98,7 @@ export function ProductCardImage({ slug, name, src, hoverSrc, sizes, priority }:
 
   return (
     <>
-      <Image
+      <LoadingImage
         ref={kapakRef}
         src={src}
         alt={name}

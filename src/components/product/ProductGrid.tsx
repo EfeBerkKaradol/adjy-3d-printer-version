@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ProductCard, type ProductCardProduct } from "./ProductCard";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PRODUCT_GRID_CLASS, ProductGridSkeleton } from "@/components/ui/skeletons";
 import { Button } from "@/components/ui/button";
 import { SearchX } from "lucide-react";
 
@@ -22,28 +22,10 @@ interface ProductGridProps {
 }
 
 export function ProductGrid({ products, isLoading, columns = 4 }: ProductGridProps) {
-  const gridClass =
-    columns === 3
-      ? "grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3"
-      : columns === 5
-        ? "grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-        : "grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4";
+  const gridClass = PRODUCT_GRID_CLASS[columns];
 
   if (isLoading) {
-    return (
-      <div className={gridClass}>
-        {Array.from({ length: columns === 3 ? 6 : columns === 5 ? 10 : 8 }).map((_, i) => (
-          <div key={i} className="adjy-pixel-card">
-            <Skeleton className="aspect-square rounded-none" />
-            <div className="border-t-2 border-dashed border-foreground/30 px-3.5 py-3">
-              <Skeleton className="h-3 w-1/3" />
-              <Skeleton className="mt-2.5 h-4 w-3/4" />
-              <Skeleton className="mt-2 h-4 w-1/4" />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+    return <ProductGridSkeleton columns={columns} />;
   }
 
   if (products.length === 0) {

@@ -14,6 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, User, Package, MapPin, Heart, Lock, Shield } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import { ProfileSkeleton } from "@/components/ui/page-skeletons";
 
 export default function SecurityPage() {
   const { data: session, status } = useSession();
@@ -71,9 +72,7 @@ export default function SecurityPage() {
 
   if (status === "loading" || loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
+      <ProfileSkeleton />
     );
   }
 
