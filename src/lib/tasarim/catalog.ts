@@ -1471,6 +1471,46 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     anahtarKelimeler: ["sabun damgası", "sabun mührü", "kişiye özel sabun damgası", "seramik imza damgası", "mum damgası", "logolu damga", "el yapımı sabun logosu"],
   },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm (üretim projesi) — Ex Libris
+    // 46 × 62 16,0 g / 34 dk; iki renkli plakada her katta değişim (30 değişim,
+    // 2 sa 11 dk). Kâğıt payı, kabartma, plaka ve menteşe ölçüleri araçta gizli.
+    // Fiyat: hazır metal kabartma mühürler 1.000 ₺'nin üstünde; kişiye özel PLA
+    // mühür bandın alt ucunda (600–1.200 ₺), 16 g'lık varsayılan kurulumun
+    // maliyetinin çok üstünde: tasarım ve tek parça menteşe işçiliği değeri.
+    id: "kagit-kabartma-muhru",
+    ad: "Kağıt Kabartma Mührü",
+    ozet: "Kitap, davetiye ve kurumsal kâğıtlar için kişiye özel, menteşeli kabartma mührü.",
+    aciklama:
+      "Kâğıdı iki plakanın arasına koyup bastırın: yazınız, simgeniz ya da logonuz kâğıtta kabarık çıkar. Kitaplarınız için Ex Libris, düğün davetiyesi için monogram, şirket evrakı için daire mühür ya da ürün etiketiniz için marka mührü; hazır bir mühürle başlayın, yazıyı ve simgeyi sürükleyerek yerleştirin. Kendi logonuzu da yükleyebilirsiniz. İnce kâğıt, davetiye kartonu ya da kalın karton seçin; kalıbın payı ve kabartma yüksekliği ona göre ayarlanır. Kapağın üstüne de bir yazı gömülür. Mühür menteşesiyle tek parça basılır; vida, yapıştırıcı yok.",
+    ayarlar: ["Hazır mühür: Ex Libris, kurumsal, düğün, zanaat, şirket", "İki satır yazı ve yazı tipi", "Hazır simge ya da kendi logonuz", "Yazıyı ve simgeyi sürükleyerek yerleşim", "Kutu ya da daire çerçeve, çevre yazısı", "Ölçü, kâğıt kalınlığı ve giriş yönü", "Kapak yazısı ve plaka rengi"],
+    kategoriler: ["koleksiyon-kisiye-ozel", "hediye", "ofis-aksesuarlari"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 16.4, sureSaat: 0.56 },
+    // En küçük: 30 × 30 mm, çerçevesiz, tek renk
+    enUcuz: { kutleG: 5.5, sureSaat: 0.32 },
+    // En büyük: 110 × 110 mm, iki renkli plaka
+    sinir: { kutleG: [5, 85], sureSaat: [0.3, 3.4] },
+    piyasaFiyati: 649,
+    teslim: "Sipariş sonrası üretilir, 1–3 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Kâğıdınıza göre", metin: "İnce kâğıt, davetiye kartonu ya da kalın karton: kalıbın payı ve kabartma yüksekliği seçiminize göre." },
+      { baslik: "Kâğıtta düz okunur", metin: "Kalıplar karşılıklı aynalı; kabartmayı önizlemede kâğıdın üstünde görürsünüz. Türkçe harfler olduğu gibi basılır." },
+      { baslik: "Tek parça menteşe", metin: "İki plaka menteşesiyle birlikte basılır; vida, yapıştırıcı, montaj yok." },
+    ],
+    gorseller: ["Kapalı mühür ve kabartılmış Ex Libris kartı", "Açık: alt plakada kabarık, kapakta çukur kalıp", "Ex Libris: kâğıtta kabartma", "Düğün monogramı: davetiye kartında", "Daire şirket mührü", "Altın renk düğün mührü"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Alt plaka STL", sec: "#km-stl-alt", tur: "stl", nesne: "Mühür" },
+      { ad: "Üst plaka STL", sec: "#km-stl-ust", tur: "stl", nesne: "Mühür" },
+      RENKLI_PAKET,
+      { ad: "Tek parça STL (menteşeli iki plaka)", sec: "#km-stl-tek", tur: "cad" },
+      { ad: "Mühür bilgisi (CSV)", sec: "#km-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["kabartma mühür", "kağıt kabartma mührü", "ex libris mühür", "kitap mührü", "davetiye kabartma", "monogram mühür", "şirket kabartma mührü", "logolu kabartma mühür"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
+  },
 ];
 
 /**

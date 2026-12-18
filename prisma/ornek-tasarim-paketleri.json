@@ -4918,5 +4918,112 @@
    "kutleG": 457.06,
    "sureSaat": 13.71
   }
+ },
+ "kagit-kabartma-muhru": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "km-satir1": "EX LIBRIS",
+    "km-satir2": "ELİF YILMAZ",
+    "km-yazi-tipi": "klasik",
+    "km-simge": "kitap",
+    "km-logo-ters": false,
+    "km-logo-esik": "50",
+    "km-s1-boy": "4.8",
+    "km-s1-x": "0",
+    "km-s1-y": "-8",
+    "km-s2-boy": "3.4",
+    "km-s2-x": "0",
+    "km-s2-y": "-14.5",
+    "km-simge-boy": "20",
+    "km-simge-x": "0",
+    "km-simge-y": "8",
+    "km-cerceve": "cift",
+    "km-cember": false,
+    "km-en": "46",
+    "km-boy": "62",
+    "km-kagit": "ince",
+    "km-kenar": "alt",
+    "km-kapak": true,
+    "km-kapak-yazi": "EX LIBRIS",
+    "km-kapak-boy": "5",
+    "km-renk-alt": "lacivert",
+    "km-renk-ust": "lacivert",
+    "km-kalinlik": "3",
+    "km-mentese": "0.3",
+    "km-bosluk": "",
+    "km-kabartma": "",
+    "km-kose": "6"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Birinci satır",
+    "deger": "EX LIBRIS"
+   },
+   {
+    "ad": "İkinci satır",
+    "deger": "ELİF YILMAZ"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Simge ya da logonuz",
+    "deger": "Kitap"
+   },
+   {
+    "ad": "Çerçeve",
+    "deger": "Çift kutu"
+   },
+   {
+    "ad": "Yazılar dairenin çevresinde",
+    "deger": "Hayır"
+   },
+   {
+    "ad": "Mührün eni",
+    "deger": "46 mm"
+   },
+   {
+    "ad": "Mührün boyu",
+    "deger": "62 mm"
+   },
+   {
+    "ad": "Ne kabartacaksınız?",
+    "deger": "İnce kâğıt"
+   },
+   {
+    "ad": "Kâğıdı hangi yandan sokacaksınız?",
+    "deger": "Alttan"
+   },
+   {
+    "ad": "Kapağın üstüne yazı",
+    "deger": "Evet"
+   },
+   {
+    "ad": "Kapak yazısı",
+    "deger": "EX LIBRIS"
+   },
+   {
+    "ad": "Alt plaka",
+    "deger": "Lacivert"
+   },
+   {
+    "ad": "Üst plaka (kapak)",
+    "deger": "Lacivert"
+   },
+   {
+    "ad": "Mühür",
+    "deger": "46 × 62 mm, çift kutu"
+   }
+  ],
+  "olcum": {
+   "kutleG": 16.38,
+   "sureSaat": 0.56
+  }
  }
 }

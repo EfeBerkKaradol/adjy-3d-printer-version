@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kağıt Kabartma Mührü — Kitap, Davetiye ve Kurumsal Mühür</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    /* Mühür yazı tipleri (açık lisanslı; Türkçe harflerin hepsi var) */
+    @font-face { font-family: "KM Cormorant"; src: url("./fonts/CormorantSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "KM Cinzel"; src: url("./fonts/CinzelDecorative-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "KM Zilla"; src: url("./fonts/ZillaSlab-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "KM Poppins"; src: url("./fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "KM Bebas"; src: url("./fonts/BebasNeue-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "KM SpaceMono"; src: url("./fonts/SpaceMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    .yb-seg button.km-yt-klasik { font-family: "KM Cormorant", serif; font-weight: 700; font-size: 14px; }
+    .yb-seg button.km-yt-susli { font-family: "KM Cinzel", serif; font-weight: 700; }
+    .yb-seg button.km-yt-daktilo { font-family: "KM Zilla", serif; font-weight: 700; }
+    .yb-seg button.km-yt-modern { font-family: "KM Poppins", sans-serif; font-weight: 700; }
+    .yb-seg button.km-yt-dar { font-family: "KM Bebas", sans-serif; font-weight: 400; font-size: 15px; letter-spacing: .04em; }
+    .yb-seg button.km-yt-mono { font-family: "KM SpaceMono", monospace; font-weight: 700; }
+    .yb-sekiller svg.km-cizgi { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .km-gorunum { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); }
+    .km-gorunum button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .km-gorunum button[aria-pressed="true"] { border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); color: var(--a-vurgu, #5b34d6); }
+    .yb-seg-coklu { grid-template-columns: repeat(3, 1fr); }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır mühürler</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="exlibris"><b>Ex Libris</b><small>Kitap mührü</small></button>
+          <button type="button" data-hazir="kurumsal"><b>Kurumsal</b><small>Logo mührü</small></button>
+          <button type="button" data-hazir="dugun"><b>Düğün</b><small>Davetiye monogramı</small></button>
+          <button type="button" data-hazir="zanaat"><b>Zanaat</b><small>Ürün etiketi</small></button>
+          <button type="button" data-hazir="daire"><b>Şirket mührü</b><small>Daire, çevre yazılı</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-tasarim">
+        <h2 class="yb-baslik">Tasarım</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-satir1">Birinci satır</label>
+          <input type="text" id="km-satir1" class="yb-metin" maxlength="28" value="EX LIBRIS" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-satir2">İkinci satır</label>
+          <input type="text" id="km-satir2" class="yb-metin" maxlength="32" value="ELİF YILMAZ" placeholder="İsim, tarih ya da şehir" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-yazi-tipi">Yazı tipi</label>
+          <select id="km-yazi-tipi" class="yb-gizli-secim">
+            <option value="klasik" selected>Klasik</option>
+            <option value="susli">Süslü</option>
+            <option value="daktilo">Daktilo</option>
+            <option value="modern">Modern</option>
+            <option value="dar">Dar</option>
+            <option value="mono">Mono</option>
+          </select>
+          <div class="yb-seg yb-seg-coklu" data-secim="km-yazi-tipi">
+            <button type="button" data-v="klasik" class="km-yt-klasik">Klasik</button>
+            <button type="button" data-v="susli" class="km-yt-susli">Süslü</button>
+            <button type="button" data-v="daktilo" class="km-yt-daktilo">Daktilo</button>
+            <button type="button" data-v="modern" class="km-yt-modern">Modern</button>
+            <button type="button" data-v="dar" class="km-yt-dar">Dar</button>
+            <button type="button" data-v="mono" class="km-yt-mono">Mono</button>
+          </div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-simge">Simge ya da logonuz</label>
+          <select id="km-simge" class="yb-gizli-secim">
+            <option value="yok">Yok</option>
+            <option value="kitap" selected>Kitap</option>
+            <option value="arma">Arma</option>
+            <option value="yildiz">Yıldız</option>
+            <option value="halka">Yüzükler</option>
+            <option value="defne">Defne</option>
+            <option value="tac">Taç</option>
+            <option value="yaprak">Yaprak</option>
+            <option value="kalem">Tüy kalem</option>
+            <option value="dosya">Kendi logom</option>
+          </select>
+          <div class="yb-sekiller" data-secim="km-simge">
+            <button type="button" data-v="yok"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M8 24L24 8"/></svg>Yok</button>
+            <button type="button" data-v="kitap"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 9c-4-2.4-8.6-2.6-12-1.4v16c3.4-1.2 8-1 12 1.4zM17 9c4-2.4 8.6-2.6 12-1.4v16c-3.4-1.2-8-1-12 1.4z"/></svg>Kitap</button>
+            <button type="button" data-v="arma"><svg viewBox="0 0 100 100" aria-hidden="true" fill-rule="evenodd"><path d="M50 6L90 28V72L50 94L10 72V28ZM50 15L18 33V67L50 85L82 67V33Z"/><path d="M50 26L68 68H60L55.5 57H44.5L40 68H32ZM50 38L46.8 50H53.2Z"/></svg>Arma</button>
+            <button type="button" data-v="yildiz"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L59 41L96 50L59 59L50 96L41 59L4 50L41 41Z"/></svg>Yıldız</button>
+            <button type="button" data-v="halka"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true" style="stroke-width:2.6"><circle cx="12" cy="18" r="8"/><circle cx="20" cy="18" r="8"/><path d="M20 4l3 3-3 3-3-3z"/></svg>Yüzükler</button>
+            <button type="button" data-v="defne"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C8 28 3 21 4 13" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 28c8 0 13-7 12-15" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="5" cy="9" rx="1.6" ry="3.2"/><ellipse cx="4.2" cy="16" rx="1.6" ry="3.2" transform="rotate(-25 4.2 16)"/><ellipse cx="7" cy="22.5" rx="1.6" ry="3.2" transform="rotate(-50 7 22.5)"/><ellipse cx="27" cy="9" rx="1.6" ry="3.2"/><ellipse cx="27.8" cy="16" rx="1.6" ry="3.2" transform="rotate(25 27.8 16)"/><ellipse cx="25" cy="22.5" rx="1.6" ry="3.2" transform="rotate(50 25 22.5)"/></svg>Defne</button>
+            <button type="button" data-v="tac"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V10l6 6 6-9 6 9 6-6v13z"/><rect x="4" y="25" width="24" height="3" rx="1"/></svg>Taç</button>
+            <button type="button" data-v="yaprak"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 4C12 4 5 11 6.5 22.5L4 26.5l1.8 1.3 2.4-3.6C20 25.5 27 18 26 4z"/></svg>Yaprak</button>
+            <button type="button" data-v="kalem"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 3C17 5 10 12 8 22l-3 7 2 1 3-6C20 22 26 14 27 3z"/></svg>Tüy kalem</button>
+            <button type="button" data-v="dosya"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l7 7h-5v9h-4v-9H9zM5 22h4v4h14v-4h4v8H5z"/></svg>Kendi logom</button>
+          </div>
+        </div>
+        <div class="param-row" id="km-dosya-satir" hidden>
+          <label class="yb-etiket" for="km-logo-dosya">Logo dosyası</label>
+          <input type="file" id="km-logo-dosya" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          <label class="yb-kutu"><input type="checkbox" id="km-logo-ters" /> <span>Açık renkli yerler kabarsın</span></label>
+          <p class="yb-not" id="km-logo-not">Tek renkli, sade bir logo en iyi sonucu verir (PNG, JPG ya da SVG). Koyu yerler kabarır.</p>
+        </div>
+        <div class="param-row" id="km-esik-satir" hidden>
+          <label class="yb-etiket" for="km-logo-esik">Logo koyuluk ayarı</label>
+          <div class="yb-kaydir"><input type="range" id="km-logo-esik" min="15" max="85" step="1" value="50" /><span class="num-wrap"><input type="number" data-bagli="km-logo-esik" min="15" max="85" step="1" value="50" aria-label="Logo koyuluk ayarı" /><span class="unit">%</span></span></div>
+        </div>
+        <div class="param-row" id="km-yerlesim-ince">
+          <label class="yb-etiket" for="km-s1-boy">Birinci satır: boy, yatay, dikey</label>
+          <div class="yb-kaydir"><input type="range" id="km-s1-boy" min="2.5" max="30" step="0.1" value="4.8" /><span class="num-wrap"><input type="number" data-bagli="km-s1-boy" min="2.5" max="30" step="0.1" value="4.8" aria-label="Birinci satır boyu" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-s1-x" min="-55" max="55" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="km-s1-x" min="-55" max="55" step="0.5" value="0" aria-label="Birinci satır yatay" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-s1-y" min="-55" max="55" step="0.5" value="-8" /><span class="num-wrap"><input type="number" data-bagli="km-s1-y" min="-55" max="55" step="0.5" value="-8" aria-label="Birinci satır dikey" /><span class="unit">mm</span></span></div>
+          <label class="yb-etiket" for="km-s2-boy">İkinci satır: boy, yatay, dikey</label>
+          <div class="yb-kaydir"><input type="range" id="km-s2-boy" min="2.5" max="30" step="0.1" value="3.4" /><span class="num-wrap"><input type="number" data-bagli="km-s2-boy" min="2.5" max="30" step="0.1" value="3.4" aria-label="İkinci satır boyu" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-s2-x" min="-55" max="55" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="km-s2-x" min="-55" max="55" step="0.5" value="0" aria-label="İkinci satır yatay" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-s2-y" min="-55" max="55" step="0.5" value="-14.5" /><span class="num-wrap"><input type="number" data-bagli="km-s2-y" min="-55" max="55" step="0.5" value="-14.5" aria-label="İkinci satır dikey" /><span class="unit">mm</span></span></div>
+          <label class="yb-etiket" for="km-simge-boy">Simge: boy, yatay, dikey</label>
+          <div class="yb-kaydir"><input type="range" id="km-simge-boy" min="5" max="100" step="0.5" value="20" /><span class="num-wrap"><input type="number" data-bagli="km-simge-boy" min="5" max="100" step="0.5" value="20" aria-label="Simge boyu" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-simge-x" min="-55" max="55" step="0.5" value="0" /><span class="num-wrap"><input type="number" data-bagli="km-simge-x" min="-55" max="55" step="0.5" value="0" aria-label="Simge yatay" /><span class="unit">mm</span></span></div>
+          <div class="yb-kaydir"><input type="range" id="km-simge-y" min="-55" max="55" step="0.5" value="8" /><span class="num-wrap"><input type="number" data-bagli="km-simge-y" min="-55" max="55" step="0.5" value="8" aria-label="Simge dikey" /><span class="unit">mm</span></span></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-cerceve">
+        <h2 class="yb-baslik">Çerçeve</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-cerceve">Çerçeve</label>
+          <select id="km-cerceve" class="yb-gizli-secim">
+            <option value="yok">Yok</option>
+            <option value="tek">Tek kutu</option>
+            <option value="cift" selected>Çift kutu</option>
+            <option value="daire">Daire</option>
+            <option value="cift-daire">Çift daire</option>
+          </select>
+          <div class="yb-sekiller" data-secim="km-cerceve">
+            <button type="button" data-v="yok"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4" stroke-dasharray="2 3"/></svg>Yok</button>
+            <button type="button" data-v="tek"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/></svg>Tek kutu</button>
+            <button type="button" data-v="cift"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="4"/><rect x="8" y="8" width="16" height="16" rx="2"/></svg>Çift kutu</button>
+            <button type="button" data-v="daire"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/></svg>Daire</button>
+            <button type="button" data-v="cift-daire"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><circle cx="16" cy="16" r="8.5"/></svg>Çift daire</button>
+          </div>
+        </div>
+        <div class="param-row" id="km-cember-satir" hidden>
+          <label class="yb-kutu"><input type="checkbox" id="km-cember" /> <span>Yazılar dairenin çevresinde</span></label>
+          <p class="yb-not">Birinci satır üstte, ikinci satır altta, yay boyunca dizilir.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-boyut">
+        <h2 class="yb-baslik">Boyut ve kâğıt</h2>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-en">Mührün eni</label>
+          <div class="yb-kaydir"><input type="range" id="km-en" min="30" max="110" step="1" value="46" /><span class="num-wrap"><input type="number" data-bagli="km-en" min="30" max="110" step="1" value="46" aria-label="Mührün eni" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-boy">Mührün boyu</label>
+          <div class="yb-kaydir"><input type="range" id="km-boy" min="30" max="110" step="1" value="62" /><span class="num-wrap"><input type="number" data-bagli="km-boy" min="30" max="110" step="1" value="62" aria-label="Mührün boyu" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-kagit">Ne kabartacaksınız?</label>
+          <select id="km-kagit" class="yb-gizli-secim">
+            <option value="ince" selected>İnce kâğıt</option>
+            <option value="davetiye">Davetiye kartonu</option>
+            <option value="kalin">Kalın karton</option>
+          </select>
+          <div class="yb-sekiller" data-secim="km-kagit">
+            <button type="button" data-v="ince"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14l20-4v2L6 16z"/><path d="M6 20l20-4v1.2L6 21.2z" opacity=".45"/></svg>İnce kâğıt</button>
+            <button type="button" data-v="davetiye"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l22-4v4L5 17z"/><path d="M5 21l22-4v2.4L5 23.4z" opacity=".45"/></svg>Davetiye kartonu</button>
+            <button type="button" data-v="kalin"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12l24-4v6.5L4 18.5z"/><path d="M4 23l24-4v4L4 27z" opacity=".45"/></svg>Kalın karton</button>
+          </div>
+          <p class="yb-not" id="km-kagit-not"></p>
+        </div>
+        <div class="param-row">
+          <label class="yb-etiket" for="km-kenar">Kâğıdı hangi yandan sokacaksınız?</label>
+          <select id="km-kenar" class="yb-gizli-secim">
+            <option value="alt" selected>Alttan</option>
+            <option value="sol">Soldan</option>
+            <option value="sag">Sağdan</option>
+            <option value="ust">Üstten</option>
+          </select>
+          <div class="yb-sekiller" data-secim="km-kenar">
+            <button type="button" data-v="alt"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="16" rx="3"/><path d="M16 30v-8M12.5 25.5L16 22l3.5 3.5"/></svg>Alttan</button>
+            <button type="button" data-v="sol"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="8" width="16" height="16" rx="3"/><path d="M2 16h8M6.5 12.5L10 16l-3.5 3.5"/></svg>Soldan</button>
+            <button type="button" data-v="sag"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="16" height="16" rx="3"/><path d="M30 16h-8M25.5 12.5L22 16l3.5 3.5"/></svg>Sağdan</button>
+            <button type="button" data-v="ust"><svg class="km-cizgi" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="12" width="18" height="16" rx="3"/><path d="M16 2v8M12.5 6.5L16 10l3.5-3.5"/></svg>Üstten</button>
+          </div>
+          <p class="yb-not">Kabartma, kâğıdı soktuğunuz yönde düz okunur.</p>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-kapak">
+        <h2 class="yb-baslik">Kapak yazısı</h2>
+        <div class="param-row">
+          <label class="yb-kutu"><input type="checkbox" id="km-kapak" checked /> <span>Kapağın üstüne yazı</span></label>
+          <input type="text" id="km-kapak-yazi" class="yb-metin" maxlength="20" value="EX LIBRIS" autocomplete="off" spellcheck="false" aria-label="Kapak yazısı" />
+          <p class="yb-not">Mühür kapalıyken üstte, hafif gömülü okunur.</p>
+        </div>
+        <div class="param-row" id="km-kapak-ince">
+          <label class="yb-etiket" for="km-kapak-boy">Kapak yazısı boyu</label>
+          <div class="yb-kaydir"><input type="range" id="km-kapak-boy" min="3" max="12" step="0.1" value="5" /><span class="num-wrap"><input type="number" data-bagli="km-kapak-boy" min="3" max="12" step="0.1" value="5" aria-label="Kapak yazısı boyu" /><span class="unit">mm</span></span></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renk</h2>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="km-renk-alt">Alt plaka</label>
+          <select id="km-renk-alt" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option>
+            <option value="kahve">Kahverengi</option><option value="toprak">Pişmiş toprak</option><option value="kirmizi">Kırmızı</option><option value="altin">Altın</option>
+            <option value="bakir">Bakır</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert" selected>Lacivert</option><option value="mavi">Mavi</option>
+            <option value="mor">Mor</option><option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="km-renk-alt">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
+            <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
+            <button type="button" data-v="toprak" style="--r:#c45a3a" title="Pişmiş toprak"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın"></button>
+            <button type="button" data-v="bakir" style="--r:#b5845c" title="Bakır"></button>
+            <button type="button" data-v="yesil" style="--r:#2f8f46" title="Yeşil"></button>
+            <button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+        </div>
+        <div class="param-row yb-renk-satir">
+          <label class="yb-etiket" for="km-renk-ust">Üst plaka (kapak)</label>
+          <select id="km-renk-ust" class="yb-gizli-secim">
+            <option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option>
+            <option value="kahve">Kahverengi</option><option value="toprak">Pişmiş toprak</option><option value="kirmizi">Kırmızı</option><option value="altin">Altın</option>
+            <option value="bakir">Bakır</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert" selected>Lacivert</option><option value="mavi">Mavi</option>
+            <option value="mor">Mor</option><option value="pembe">Pembe</option>
+          </select>
+          <div class="yb-renkler" data-secim="km-renk-ust">
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
+            <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
+            <button type="button" data-v="toprak" style="--r:#c45a3a" title="Pişmiş toprak"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın"></button>
+            <button type="button" data-v="bakir" style="--r:#b5845c" title="Bakır"></button>
+            <button type="button" data-v="yesil" style="--r:#2f8f46" title="Yeşil"></button>
+            <button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı"></button>
+            <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
+            <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+          </div>
+          <p class="yb-not">İki plaka menteşesiyle tek parça basılır. Plakalar ayrı renkte olursa baskı uzar.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="km-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="km-olcu-yazi">—</span>
+        <span class="yb-uyari" id="km-uyari" hidden></span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="km-gorunum" role="group" aria-label="Önizleme">
+          <button type="button" id="km-gor-acik" aria-pressed="true">Açık</button>
+          <button type="button" id="km-gor-kapali" aria-pressed="false">Kapalı</button>
+          <button type="button" id="km-gor-kagit" aria-pressed="false">Kâğıtta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="km-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="km-kalinlik">Plaka kalınlığı</label><span class="num-wrap"><input type="number" id="km-kalinlik" min="2.4" max="4" step="0.1" value="3" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="km-mentese">Menteşe boşluğu</label><span class="num-wrap"><input type="number" id="km-mentese" min="0.15" max="0.65" step="0.05" value="0.3" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="km-bosluk">Kâğıt payı (boşsa kâğıda göre)</label><span class="num-wrap"><input type="number" id="km-bosluk" min="0.15" max="0.8" step="0.05" value="" placeholder="oto" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="km-kabartma">Kabartma yüksekliği (boşsa kâğıda göre)</label><span class="num-wrap"><input type="number" id="km-kabartma" min="0.5" max="2" step="0.05" value="" placeholder="oto" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="km-kose">Köşe yarıçapı</label><span class="num-wrap"><input type="number" id="km-kose" min="0" max="15" step="0.5" value="6" /><span class="unit">mm</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="km-stl-tek">Mühür, tek parça (STL)</button>
+        <button type="button" class="yb-cikti" id="km-stl-alt">Alt plaka (STL)</button>
+        <button type="button" class="yb-cikti" id="km-stl-ust">Üst plaka (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="km-csv">Mühür bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Menteşe açık, iki plaka tablada yan yana; aradaki boşluklarla tek parça basılır, destek yok. Alt ve üst plaka dosyaları aynı orijinde: birlikte açılınca menteşe yerinde durur. PLA, 0,2 mm katman, 3 çevre, %40 dolgu. Baskıdan sonra menteşeyi birkaç kez yavaşça açıp kapatın.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
