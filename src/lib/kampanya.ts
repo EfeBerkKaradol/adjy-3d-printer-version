@@ -9,7 +9,8 @@
 //   6 adet → en pahalı 3'ü ödenir
 //   Tek sayıda artan adet ödenir: 3 adet → en pahalı 2'si ödenir
 //
-// Dev boy fındıkkıran dışında tüm ürünler kampanyaya dahildir (HARIC).
+// Dev boy fındıkkıran ile TUMU_HARIC'teki araçlar dışında tüm ürünler
+// kampanyaya dahildir.
 // Kapsam dışı ürün hep ödenir ve sayıma girmez: yanındaki ürünü de
 // bedava yapmaz. Hesap sunucuda (/api/orders) yeniden yapılır; sepette
 // görünen indirim yalnızca bilgi içindir.
@@ -31,7 +32,7 @@ export const BIRE_BIR = {
   bitis: new Date("2027-01-01T00:00:00+03:00"),
   ad: "1 alana 1 bedava",
   /** "Tüm ürünlerde" denen her yerde yazılır */
-  istisna: "Dev boy fındıkkıran hariç",
+  istisna: "Dev boy fındıkkıran, mantar lamba, sulamalı saksı ve masa istasyonu hariç",
 } as const;
 
 export function kampanyaAktif(an: Date = new Date()): boolean {
@@ -46,12 +47,24 @@ export function kampanyaAktif(an: Date = new Date()): boolean {
  */
 const HARIC: Record<string, number> = { "findikkiran-asker": 1500 };
 
-/** Araçta kampanya dışı kalan bir kurulum var mı? */
-export const kampanyaIstisnasiVar = (aracId: string) => aracId in HARIC;
+/**
+ * Her ayarı kampanya dışı araçlar: fiyatları maliyetlerinin iki katına
+ * varmıyor (1,5–1,6), çift satılınca zarar ettiriyorlar.
+ */
+const TUMU_HARIC = new Set(["mantar-lamba", "sulamali-saksi", "masa-istasyonu"]);
+
+/** Ürün sayfasındaki kampanya istisnası cümlesi; ürün tümüyle dâhilse null */
+export function kampanyaIstisnaYazisi(aracId: string): string | null {
+  if (TUMU_HARIC.has(aracId)) return `Bu ürün ${BIRE_BIR.ad} kampanyasına dâhil değildir.`;
+  if (aracId in HARIC) return `${BIRE_BIR.ad}: Dev boy hariç.`;
+  return null;
+}
 
 /** Sepet/sipariş satırının parametrelerine göre kampanya dışı mı? */
 export function kampanyaDisiMi(parametreler: Record<string, unknown> | null | undefined): boolean {
-  const sinir = HARIC[String(parametreler?.tasarimAraci)];
+  const aracId = String(parametreler?.tasarimAraci);
+  if (TUMU_HARIC.has(aracId)) return true;
+  const sinir = HARIC[aracId];
   const olcum = parametreler?.olcum as { kutleG?: unknown } | null | undefined;
   return sinir !== undefined && Number(olcum?.kutleG) > sinir;
 }

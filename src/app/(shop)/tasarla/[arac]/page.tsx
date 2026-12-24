@@ -18,7 +18,7 @@ import { resolvePublicImage } from "@/lib/publicAsset";
 import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
 import { ProductReviews } from "@/components/product/ProductReviews";
-import { BIRE_BIR, kampanyaAktif, kampanyaIstisnasiVar } from "@/lib/kampanya";
+import { kampanyaAktif, kampanyaIstisnaYazisi } from "@/lib/kampanya";
 import { YilbasinaYetisir } from "@/components/yilbasi/YilbasinaYetisir";
 import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
@@ -228,9 +228,9 @@ export default async function TasarimUrunPage({
                 </div>
               </dl>
               {yilbasiAraciMi(arac) && <YilbasinaYetisir teslim={arac.teslim} />}
-              {kampanyaIstisnasiVar(arac.id) && kampanyaAktif() && (
+              {kampanyaAktif() && kampanyaIstisnaYazisi(arac.id) && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {BIRE_BIR.ad}: {BIRE_BIR.istisna}.
+                  {kampanyaIstisnaYazisi(arac.id)}
                 </p>
               )}
             </div>
