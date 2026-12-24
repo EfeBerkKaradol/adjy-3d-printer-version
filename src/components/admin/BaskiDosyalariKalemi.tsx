@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Download, FileBox, FolderDown, Loader2 } from "lucide-react";
 import { boyutYaz, type BaskiDosyasi } from "@/lib/baskiDosyalari";
 import { baskiDosyasiAl, blobIndir } from "@/lib/baskiDosyasiYukle";
+import { kalipBul } from "@/lib/kaliplar";
 import {
   klasoreYaz,
   klasoruHazirla,
@@ -23,6 +24,7 @@ import {
 
 interface Props {
   productId: string | null;
+  slug: string | null;
   urunAdi: string;
   adet: number;
   dosyalar: BaskiDosyasi[];
@@ -31,7 +33,7 @@ interface Props {
   altKlasor: string | null;
 }
 
-export function BaskiDosyalariKalemi({ productId, urunAdi, adet, dosyalar, siparis, altKlasor }: Props) {
+export function BaskiDosyalariKalemi({ productId, slug, urunAdi, adet, dosyalar, siparis, altKlasor }: Props) {
   const [islem, setIslem] = useState<string | null>(null);
   const [sonuc, setSonuc] = useState<KayitSonucu | null>(null);
   const [hata, setHata] = useState<string | null>(null);
@@ -137,6 +139,16 @@ export function BaskiDosyalariKalemi({ productId, urunAdi, adet, dosyalar, sipar
             </li>
           ))}
         </ul>
+      )}
+
+      {slug && kalipBul(slug) && (
+        <Link
+          href={`/admin/kaliplar#kalip-${slug}`}
+          className="mt-2.5 inline-flex items-center gap-1.5 text-sm underline underline-offset-2"
+        >
+          <FileBox className="h-4 w-4 text-muted-foreground" aria-hidden />
+          Silikon kalıp dosyaları
+        </Link>
       )}
 
       {islem && <p className="mt-2 text-xs text-muted-foreground">{islem}</p>}

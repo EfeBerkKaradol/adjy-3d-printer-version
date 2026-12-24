@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeft, Loader2, Save, Trash2 } from "lucide-react";
 import { ImageUpload } from "@/components/admin/ImageUpload";
 import { ProductModelUpload } from "@/components/admin/ProductModelUpload";
+import { KalipKarti } from "@/components/admin/KalipKarti";
 import { ProductPrintFiles } from "@/components/admin/ProductPrintFiles";
 import { toast } from "sonner";
 import { GlassSelect } from "@/components/ui/glass-select";
@@ -341,6 +342,8 @@ export default function EditProductPage() {
           <div id="baski-dosyalari" className="scroll-mt-24">
             <ProductPrintFiles productId={productId} surum={baskiSurum} />
           </div>
+
+          <KalipKarti slug={form.slug} adimBagi />
         </div>
 
         <Button type="submit" disabled={saving || uploading} className="gap-2">

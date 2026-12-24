@@ -114,6 +114,7 @@ export const ETIKET_ADLARI: Record<string, string> = {
   "koleksiyon-oyun-odasi": "Oyun Odası Koleksiyonu",
   "koleksiyon-ani": "Anı Koleksiyonu",
   "koleksiyon-kisiye-ozel": "Kişiye Özel",
+  "koleksiyon-heykelsi": "Heykelsi Koleksiyon",
 };
 
 /** Araçların ortak mağaza kategorisi — eşleşen kategori yoksa buraya düşer */

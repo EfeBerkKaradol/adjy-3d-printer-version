@@ -149,8 +149,8 @@ def keten(x0, x1, y0, y1, renk="#cfc3ad", z=0.0):
     o.modifiers.new("kal", "SOLIDIFY").thickness = 0.0014
 
 
-def tutsu(dip, yon, boy=0.215, yanan=True):
-    """Çubuk tütsü: alt ucu çıplak bambu, üst ucu kor"""
+def tutsu(dip, yon, boy=0.21, yanan=True):
+    """Gerçek ölçüde çubuk tütsü: 21 cm, alt 4,5 cm çıplak bambu Ø1,5, hamuru Ø3; üst ucu kor"""
     yon = Vector(yon).normalized()
     cubuk("bambu", dip, dip + yon * 0.045, 0.00075, mat_duz("bambu", "#c49a5f", 0.7), 12)
     cubuk("tutsu", dip + yon * 0.045, dip + yon * boy, 0.00155, mat_duz("tutsu", "#4b3626", 0.95), 16)
@@ -203,14 +203,14 @@ def serit(ad, yol, en, alfa, mat, nu=22, nv=180, burk=0.0):
 
 
 def duman(uc, boy=0.24, guc=0.5, tohum=1.0, egil=0.0):
-    """Yükselen tütsü dumanı: önce düz ip, sonra kıvrılan tül"""
+    """Yükselen tütsü dumanı: ilk 7–8 cm düz ince ip, sonra kıvrılan tül"""
     m = mat_duman(guc)
     for k in range(5):
         def yol(v, k=k):
-            g = max(0, v - 0.18) ** 1.5
+            g = max(0, v - 0.3) ** 1.5 * 1.5
             return uc + Vector((g * 0.075 * noise.noise(Vector((v * 3.4 + tohum, k * 0.22, 0))) + egil * v * v + g * 0.03 * math.sin(v * 9 + tohum), g * 0.05 * noise.noise(Vector((v * 3 + 9, k * 0.3, tohum))), v * boy))
-        serit(f"duman{k}", yol, lambda v, k=k: 0.0014 + 0.05 * max(0, v - 0.12) ** 1.4 * (0.6 + 0.2 * k),
-              lambda u, v, k=k: (math.sin(math.pi * u) ** 1.6) * (1 - v) ** 1.3 * min(1, 0.22 + 0.5 / (1 + 22 * max(0, v - 0.12))) * (0.6 + 0.8 * abs(noise.noise(Vector((u * 2.2 + k, v * 7, tohum))))), m, burk=1.2 + k * 0.5)
+        serit(f"duman{k}", yol, lambda v, k=k: 0.0014 + 0.06 * max(0, v - 0.24) ** 1.4 * (0.6 + 0.2 * k),
+              lambda u, v, k=k: (math.sin(math.pi * u) ** 1.6) * (1 - v) ** 1.3 * min(1, 0.22 + 0.5 / (1 + 22 * max(0, v - 0.24))) * (0.6 + 0.8 * abs(noise.noise(Vector((u * 2.2 + k, v * 7, tohum))))), m, burk=1.2 + k * 0.5)
 
 
 def mum(dip, boy, r, yanan=True):
@@ -271,7 +271,8 @@ if SLUG == "sandik-tutsuluk":
     for i in range(5):  # yedek çubuklar
         a = Vector((-0.02 + i * 0.006, -0.105 + rnd.uniform(-0.004, 0.004), 0.0022))
         w = Vector((math.cos(-0.35 + rnd.uniform(-0.08, 0.08)), math.sin(-0.35 + rnd.uniform(-0.08, 0.08)), 0))
-        cubuk("yedek", a - w * 0.06, a + w * 0.1, 0.0015, mat_duz("tutsuY", "#4b3626", 0.95), 14)
+        cubuk("yedek", a - w * 0.05, a + w * 0.115, 0.0015, mat_duz("tutsuY", "#4b3626", 0.95), 14)
+        cubuk("yedekB", a - w * 0.095, a - w * 0.05, 0.00075, mat_duz("bambuY", "#c49a5f", 0.7), 10)
     if KARE == 1:
         m = Vector((0.0, 0.0, 0.06))
         bak(m + Vector((-0.12, -0.92, 0.40)), m, 72, 5.6, (0, -0.03, 0.03))
@@ -283,12 +284,13 @@ elif SLUG == "besik-palo-santo-tablasi":
     masa("tas", 0.44, "#b7a48d")
     isik(15, 2.5)
     R = Euler((0, 0, math.radians(12))).to_matrix()
-    # Palo santo çubuğu iki beşikte; bir ucu yanık
-    z1 = yer(*(R @ Vector((0.0035, 0, 0))).xy).z
+    # Palo santo: 92 × 12,5 × 11,5 mm (piyasadaki çubuk 8–10 cm). İki V beşiğe (x −9 ve +45)
+    # oturur, iki ucu da tepsinin içinde kalır; yanan uç tepsinin geniş yanında, külü içine düşer.
+    zb = max(yer(*(R @ Vector((x, y, 0))).xy).z for x in (-0.009, 0.045) for y in (-0.0062, 0.0062)) + 0.00575
     ag = mat_ahsap("palo", "#8f6238", "#dcb27c", math.pi / 2, derz=0, cila=0.0)
-    p = kutu("palo", (0.095, 0.0125, 0.0115), R @ Vector((0.036, 0, z1 + 0.0068)), math.radians(12), ag, 0.0012)
-    kutu("yanik", (0.007, 0.0127, 0.0117), R @ Vector((0.0855, 0, z1 + 0.0068)), math.radians(12), mat_duz("yanik", "#1c1614", 0.95), 0.0014)
-    duman(R @ Vector((0.088, 0, z1 + 0.014)), 0.24, 0.5, 5.0, 0.02)
+    kutu("palo", (0.086, 0.0125, 0.0115), R @ Vector((0.011, 0, zb)), math.radians(12), ag, 0.0012)
+    kutu("yanik", (0.007, 0.0127, 0.0117), R @ Vector((0.0565, 0, zb)), math.radians(12), mat_duz("yanik", "#1c1614", 0.95), 0.0014)
+    duman(R @ Vector((0.0585, 0, zb + 0.0085)), 0.24, 0.5, 5.0, 0.02)
     keten(-0.28, 0.02, -0.2, 0.3, "#c9bca4")
     g[0].location.z = 0.0034
     for n in ("palo", "yanik"):
@@ -306,27 +308,20 @@ elif SLUG == "mantar-tutsuluk":
     masa("ceviz", 0.44, DERIN)
     isik(14, 3)
     R = Euler((0, 0, math.radians(-6))).to_matrix()
-    # Büyük şapkanın çukuru ve küçük şapkanın deliği: modelin en yüksek iki tepesi
-    v = [R @ q.co for q in g[0].data.vertices]
-    b = max(v, key=lambda q: q.z)
-    k = max((q for q in v if q.x > 0.03), key=lambda q: q.z)
-    yakin = [q for q in v if (q - b).length < 0.022 and q.z > b.z - 0.0012]
-    bm = sum(yakin, Vector()) / len(yakin)
-    kn = [q for q in v if (q - k).length < 0.006 and q.z > k.z - 0.0005]
-    km = sum(kn, Vector()) / len(kn)
-    t = yer(bm.x, bm.y)
-    kt = doner("koni", [(0, 0), (0.0062, 0), (0.0062, 0.001), (0.0012, 0.021), (0, 0.022)], t, mat_duz("koni", "#5a4634", 0.95), 48)
+    # Ağdan okundu: büyük şapkadaki Ø18 düz çukurun tabanı, küçük şapkadaki Ø3 deliğin dibi ve ekseni
+    t = R @ Vector((-0.02686, 0.00164, 0.0638))
+    kt = doner("koni", [(0, 0), (0.0062, 0), (0.0065, 0.001), (0.0011, 0.027), (0, 0.028)], t, mat_duz("koni", "#5a4634", 0.95), 48)
     kr = mat_duz("korK", "#2a0d06", 0.9)
     kr.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = rgb("#ff5a1c")
     kr.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 5
-    doner("korK", [(0.0013, 0.0205), (0.0009, 0.0225), (0, 0.0232)], t, kr, 24)
-    duman(t + Vector((0, 0, 0.023)), 0.22, 0.55, 3.0)
-    tutsu(Vector((km.x, km.y, km.z - 0.004)), (0.16, 0.05, 1), 0.15, False)
+    doner("korK", [(0.0014, 0.0262), (0.0009, 0.0284), (0, 0.0291)], t, kr, 24)
+    duman(t + Vector((0, 0, 0.029)), 0.22, 0.55, 3.0)
+    tutsu(R @ Vector((0.03315, 0.00357, 0.02805)), R @ Vector((0, -0.17, 0.985)), 0.21, False)
     vazo_dal(Vector((-0.2, 0.22, 0)), 0.7, "#d9cfbd")
     kitaplar(Vector((0.25, 0.24, 0)), 0.2, rnd)
     if KARE == 1:
-        m = Vector((0.0, 0.0, 0.066))
-        bak(m + Vector((0.06, -0.72, 0.28)), m, 76, 5.6, (0, -0.03, 0.04))
+        m = Vector((0.0, 0.0, 0.106))
+        bak(m + Vector((0.06, -0.98, 0.32)), m, 76, 5.6, (0, -0.03, 0.04))
     else:
         m = Vector((-0.008, 0.0, 0.045))
         bak(m + Vector((0.17, -0.36, 0.22)), m, 72, 5.6, (-0.01, -0.02, 0.05))
@@ -335,14 +330,15 @@ elif SLUG == "peri-bacasi-geri-akis-tutsuluk":
     masa("ceviz", 0.44, "#4d5149")
     isik(11, 1.6, dis=0.16)
     v = [q.co for q in g[0].data.vertices]
-    ust = max(q.z for q in v)
-    h = [q for q in v if q.z > ust - 0.0008]
-    b = sum(h, Vector()) / len(h)
-    t = yer(b.x, b.y)
-    doner("koni", [(0, 0), (0.0068, 0), (0.0068, 0.0015), (0.0014, 0.024), (0, 0.0255)], Vector((b.x, b.y, max(t.z, ust - 0.006))), mat_duz("koni", "#5a4634", 0.95), 48)
-    kz = max(t.z, ust - 0.006)
+    # Koni yuvası (ağdan): merkez −8,7 / 26,7, taban z 125; ortasındaki Ø5 kanal ön pencereye iner
+    b = Vector((-0.0087, 0.0267, 0.125))
+    doner("koni", [(0, 0), (0.0062, 0), (0.0065, 0.001), (0.0011, 0.027), (0, 0.028)], b, mat_duz("koni", "#5a4634", 0.95), 48)
+    kr = mat_duz("korK", "#2a0d06", 0.9)
+    kr.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = rgb("#ff5a1c")
+    kr.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 5
+    doner("korK", [(0.0014, 0.0262), (0.0009, 0.0284), (0, 0.0291)], b, kr, 24)
     # Geri akış: duman ön oluktan iner, havuza yayılır
-    dm = mat_duman(0.42)
+    dm = mat_duman(0.8)
     delik = [q for q in v if abs(q.x - b.x) < 0.004 and 0.055 < q.z < 0.075]
     ony = min((q.y for q in delik), default=b.y - 0.012)
     yolZ = [0.068 - i * 0.002 for i in range(26)]
@@ -359,17 +355,18 @@ elif SLUG == "peri-bacasi-geri-akis-tutsuluk":
         q = noktalar[i].lerp(noktalar[i + 1], x - i)
         return q + Vector((0.0012 * noise.noise(Vector((v * 6, k * 2.0, 0))), -0.0012 * k, 0))
     for k in range(4):
-        serit(f"akis{k}", lambda v, k=k: ak(v, k), lambda v, k=k: 0.006 + 0.012 * v * v + 0.002 * k, lambda u, v, k=k: math.sin(math.pi * u) ** 1.3 * min(1, v * 9) * (0.55 + 0.6 * abs(noise.noise(Vector((u * 2 + k, v * 6, 2))))), dm, burk=0.0)
+        serit(f"akis{k}", lambda v, k=k: ak(v, k), lambda v, k=k: 0.0055 + 0.016 * v * v + 0.002 * k, lambda u, v, k=k: math.sin(math.pi * u) ** 1.3 * min(1, v * 9) * (0.3 + 1.3 * abs(noise.noise(Vector((u * 3.5 + k * 1.7, v * 4, 2))))), dm, burk=0.0)
     hz = yer(b.x + 0.004, -0.024)
     son = Vector((b.x + 0.004, -0.024, 0))
     for k in range(9):  # havuzdaki tabaka
         zt = hz.z + 0.0015 + 0.0013 * k
         r = 0.046 - 0.003 * k
-        o = yuzey(f"havuz{k}", 90, 30, lambda u, v, r=r, zt=zt, k=k: Vector((son.x, son.y, zt)) + Vector((r * 1.15 * v * math.cos(math.tau * u), r * 0.56 * v * math.sin(math.tau * u), 0.003 * noise.noise(Vector((v * 3 * math.cos(math.tau * u), v * 3 * math.sin(math.tau * u), k * 0.4))))), dm, True)
+        o = yuzey(f"havuz{k}", 90, 30, lambda u, v, r=r, zt=zt, k=k: Vector((son.x, son.y, zt)) + Vector((r * 1.15 * v * math.cos(math.tau * u), r * 0.56 * v * math.sin(math.tau * u), 0.005 * noise.noise(Vector((v * 3 * math.cos(math.tau * u), v * 3 * math.sin(math.tau * u), k * 0.4))))), dm, True)
         at = o.data.attributes.new("alfa", "FLOAT", "POINT")
-        at.data.foreach_set("value", [max(0, (1 - j / 30)) ** 0.8 * max(0, 0.32 + 0.75 * noise.noise(Vector((2.4 * j / 30 * math.cos(math.tau * i / 90), 2.4 * j / 30 * math.sin(math.tau * i / 90), k * 0.35)))) for j in range(31) for i in range(90)])
+        at.data.foreach_set("value", [max(0, (1 - j / 30)) ** 0.8 * max(0, 0.42 + 1.0 * noise.noise(Vector((2.4 * j / 30 * math.cos(math.tau * i / 90), 2.4 * j / 30 * math.sin(math.tau * i / 90), k * 0.35)))) for j in range(31) for i in range(90)])
         o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
-    duman(Vector((b.x, b.y, kz + 0.026)), 0.12, 0.3, 4.0)
+    # Geri akış konisinde duman aşağı iner; uçtan yalnız kısa, soluk bir iz çıkar
+    duman(b + Vector((0, 0, 0.029)), 0.05, 0.16, 4.0)
     vazo_dal(Vector((0.2, 0.2, 0)), 0.75, "#8c7a66", "#7c8266")
     for x, y, r, c in ((-0.15, -0.03, 0.017, "#6b645b"), (-0.175, 0.02, 0.024, "#a79c8c")):
         cakil(x, y, r, c)
@@ -384,7 +381,7 @@ elif SLUG == "amfi-cubuk-tutsuluk":
     masa("tas", 0.46, "#8f8272")
     isik(15, 3)
     # Modeldeki deliğin dibi ve ekseni (22°): ağdan okundu
-    u = tutsu(Vector((-0.1122, -0.0008, 0.0114)), Vector((0.927, 0, 0.374)), 0.235)
+    u = tutsu(Vector((-0.1122, -0.0008, 0.0114)), Vector((0.927, 0, 0.374)))
     duman(u, 0.24, 0.55, 6.0)
     kitaplar(Vector((0.2, 0.21, 0)), 0.25, rnd)
     for x, y, r, c in ((-0.14, -0.05, 0.016, "#7b746a"), (-0.17, -0.015, 0.022, "#c3b8a6"), (-0.115, -0.075, 0.010, "#4f4a44")):
@@ -531,6 +528,6 @@ elif SLUG == "cam-tuplu-koklendirme-standi":
 
 if KARE == 1:
     kam = sc.camera.data
-    kam.lens *= {"sandik-tutsuluk": 1.32, "amfi-cubuk-tutsuluk": 1.42, "besik-palo-santo-tablasi": 1.25, "boyanabilir-alci-figur-seti": 1.5, "mantar-tutsuluk": 1.18, "peri-bacasi-geri-akis-tutsuluk": 1.2, "sarilan-cift-heykeli": 1.15, "cam-tuplu-koklendirme-standi": 1.25}.get(SLUG, 1.0)
+    kam.lens *= {"sandik-tutsuluk": 1.32, "amfi-cubuk-tutsuluk": 1.42, "besik-palo-santo-tablasi": 1.25, "boyanabilir-alci-figur-seti": 1.5, "mantar-tutsuluk": 1.38, "peri-bacasi-geri-akis-tutsuluk": 1.2, "sarilan-cift-heykeli": 1.15, "cam-tuplu-koklendirme-standi": 1.25}.get(SLUG, 1.0)
 sc.render.filepath = CIKTI
 bpy.ops.render.render(write_still=True)

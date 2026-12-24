@@ -1,0 +1,400 @@
+{
+ "amfi-cubuk-tutsuluk": {
+  "silikonMl": 241,
+  "alciMl": 138,
+  "dosyalar": [
+   {
+    "ad": "Kalıp",
+    "dosya": "kalip.stl",
+    "boyut": 193984,
+    "olcu": [
+     197,
+     197,
+     28
+    ]
+   }
+  ]
+ },
+ "besik-palo-santo-tablasi": {
+  "silikonMl": 324,
+  "alciMl": 214,
+  "dosyalar": [
+   {
+    "ad": "Kalıp",
+    "dosya": "kalip.stl",
+    "boyut": 269784,
+    "olcu": [
+     193,
+     121,
+     32
+    ]
+   }
+  ]
+ },
+ "boyanabilir-alci-figur-seti": {
+  "silikonMl": 1183,
+  "alciMl": 373,
+  "dosyalar": [
+   {
+    "ad": "Baykuş: yarım A",
+    "dosya": "baykus-yarim-a.stl",
+    "boyut": 514584,
+    "olcu": [
+     74,
+     90,
+     37
+    ]
+   },
+   {
+    "ad": "Baykuş: yarım B",
+    "dosya": "baykus-yarim-b.stl",
+    "boyut": 584484,
+    "olcu": [
+     74,
+     90,
+     37
+    ]
+   },
+   {
+    "ad": "Baykuş: sıkma kasası",
+    "dosya": "baykus-kasa.stl",
+    "boyut": 21484,
+    "olcu": [
+     75,
+     69,
+     88
+    ]
+   },
+   {
+    "ad": "Kardan adam: yarım A",
+    "dosya": "kardan-adam-yarim-a.stl",
+    "boyut": 560984,
+    "olcu": [
+     78,
+     89,
+     37
+    ]
+   },
+   {
+    "ad": "Kardan adam: yarım B",
+    "dosya": "kardan-adam-yarim-b.stl",
+    "boyut": 651084,
+    "olcu": [
+     78,
+     89,
+     37
+    ]
+   },
+   {
+    "ad": "Kardan adam: sıkma kasası",
+    "dosya": "kardan-adam-kasa.stl",
+    "boyut": 16084,
+    "olcu": [
+     78,
+     69,
+     87
+    ]
+   },
+   {
+    "ad": "Kirpi: yarım A",
+    "dosya": "kirpi-yarim-a.stl",
+    "boyut": 614784,
+    "olcu": [
+     106,
+     64,
+     44
+    ]
+   },
+   {
+    "ad": "Kirpi: yarım B",
+    "dosya": "kirpi-yarim-b.stl",
+    "boyut": 648284,
+    "olcu": [
+     106,
+     64,
+     44
+    ]
+   },
+   {
+    "ad": "Kirpi: sıkma kasası",
+    "dosya": "kirpi-kasa.stl",
+    "boyut": 16884,
+    "olcu": [
+     106,
+     82,
+     61
+    ]
+   },
+   {
+    "ad": "Mantar ev: yarım A",
+    "dosya": "mantar-ev-yarim-a.stl",
+    "boyut": 467584,
+    "olcu": [
+     81,
+     83,
+     43
+    ]
+   },
+   {
+    "ad": "Mantar ev: yarım B",
+    "dosya": "mantar-ev-yarim-b.stl",
+    "boyut": 533584,
+    "olcu": [
+     81,
+     83,
+     43
+    ]
+   },
+   {
+    "ad": "Mantar ev: sıkma kasası",
+    "dosya": "mantar-ev-kasa.stl",
+    "boyut": 18284,
+    "olcu": [
+     82,
+     82,
+     81
+    ]
+   }
+  ]
+ },
+ "heykelsi-samdan": {
+  "silikonMl": 723,
+  "alciMl": 368,
+  "dosyalar": [
+   {
+    "ad": "Yarım A",
+    "dosya": "yarim-a.stl",
+    "boyut": 1794284,
+    "olcu": [
+     93,
+     163,
+     49
+    ]
+   },
+   {
+    "ad": "Yarım B",
+    "dosya": "yarim-b.stl",
+    "boyut": 1792784,
+    "olcu": [
+     93,
+     163,
+     49
+    ]
+   },
+   {
+    "ad": "Sıkma kasası",
+    "dosya": "kasa.stl",
+    "boyut": 14684,
+    "olcu": [
+     93,
+     93,
+     161
+    ]
+   }
+  ]
+ },
+ "mantar-tutsuluk": {
+  "silikonMl": 1178,
+  "alciMl": 206,
+  "dosyalar": [
+   {
+    "ad": "Yarım A",
+    "dosya": "yarim-a.stl",
+    "boyut": 580284,
+    "olcu": [
+     173,
+     79,
+     72
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı A",
+    "dosya": "dolgu-a.stl",
+    "boyut": 6084,
+    "olcu": [
+     173,
+     67,
+     19
+    ]
+   },
+   {
+    "ad": "Yarım B",
+    "dosya": "yarim-b.stl",
+    "boyut": 619684,
+    "olcu": [
+     173,
+     79,
+     75
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı B",
+    "dosya": "dolgu-b.stl",
+    "boyut": 6084,
+    "olcu": [
+     173,
+     67,
+     19
+    ]
+   },
+   {
+    "ad": "Sıkma kasası",
+    "dosya": "kasa.stl",
+    "boyut": 15484,
+    "olcu": [
+     174,
+     142,
+     77
+    ]
+   }
+  ]
+ },
+ "peri-bacasi-geri-akis-tutsuluk": {
+  "silikonMl": 2173,
+  "alciMl": 342,
+  "dosyalar": [
+   {
+    "ad": "Yarım A",
+    "dosya": "yarim-a.stl",
+    "boyut": 747284,
+    "olcu": [
+     177,
+     142,
+     67
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı A",
+    "dosya": "dolgu-a.stl",
+    "boyut": 5084,
+    "olcu": [
+     177,
+     125,
+     19
+    ]
+   },
+   {
+    "ad": "Yarım B",
+    "dosya": "yarim-b.stl",
+    "boyut": 937184,
+    "olcu": [
+     177,
+     142,
+     99
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı B",
+    "dosya": "dolgu-b.stl",
+    "boyut": 5284,
+    "olcu": [
+     177,
+     127,
+     19
+    ]
+   },
+   {
+    "ad": "Sıkma kasası",
+    "dosya": "kasa.stl",
+    "boyut": 15284,
+    "olcu": [
+     178,
+     139,
+     140
+    ]
+   },
+   {
+    "ad": "Duman kanalı çubuğu",
+    "dosya": "kanal-cubugu.stl",
+    "boyut": 9684,
+    "olcu": [
+     5,
+     5,
+     74
+    ]
+   }
+  ]
+ },
+ "sandik-tutsuluk": {
+  "silikonMl": 797,
+  "alciMl": 318,
+  "dosyalar": [
+   {
+    "ad": "Kutu",
+    "dosya": "kutu.stl",
+    "boyut": 84484,
+    "olcu": [
+     220,
+     220,
+     44
+    ]
+   },
+   {
+    "ad": "Kapak",
+    "dosya": "kapak.stl",
+    "boyut": 145384,
+    "olcu": [
+     203,
+     203,
+     27
+    ]
+   }
+  ]
+ },
+ "sarilan-cift-heykeli": {
+  "silikonMl": 1243,
+  "alciMl": 420,
+  "dosyalar": [
+   {
+    "ad": "Yarım A",
+    "dosya": "yarim-a.stl",
+    "boyut": 1767184,
+    "olcu": [
+     121,
+     200,
+     51
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı A",
+    "dosya": "dolgu-a.stl",
+    "boyut": 4884,
+    "olcu": [
+     121,
+     184,
+     14
+    ]
+   },
+   {
+    "ad": "Yarım B",
+    "dosya": "yarim-b.stl",
+    "boyut": 1877484,
+    "olcu": [
+     121,
+     200,
+     51
+    ]
+   },
+   {
+    "ad": "Dolgu kapağı B",
+    "dosya": "dolgu-b.stl",
+    "boyut": 5084,
+    "olcu": [
+     121,
+     182,
+     14
+    ]
+   },
+   {
+    "ad": "Sıkma kasası",
+    "dosya": "kasa.stl",
+    "boyut": 15484,
+    "olcu": [
+     122,
+     98,
+     198
+    ]
+   }
+  ]
+ }
+}

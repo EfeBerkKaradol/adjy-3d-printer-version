@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   env: { GORSEL_SURUMU: gorselSurumu() },
   reactCompiler: true,
+  // Alçı kalıp STL'leri public dışında; yönetici rotasıyla birlikte paketlensin
+  outputFileTracingIncludes: { "/api/admin/kaliplar/[slug]/[dosya]": ["./ozel/kaliplar/**/*"] },
 
   images: {
     // Vercel görsel optimizasyonu kotası dolunca /_next/image 402 döndü ve

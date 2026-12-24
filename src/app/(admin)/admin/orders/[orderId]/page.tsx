@@ -468,6 +468,7 @@ export default function AdminOrderDetailPage() {
                   {!tasarimUrunuMu(product?.sku ? String(product.sku) : null) && (
                     <BaskiDosyalariKalemi
                       productId={product?.id ? String(product.id) : null}
+                      slug={product?.slug ? String(product.slug) : null}
                       urunAdi={String(item.productName)}
                       adet={item.quantity as number}
                       dosyalar={baskiDosyalariniOku(product?.printFiles)}
