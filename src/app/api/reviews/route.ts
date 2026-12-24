@@ -1,15 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { aracBul } from "@/lib/tasarim/catalog";
+import { tasarimUrunuBul } from "@/lib/tasarim/ensure";
+
+// Tasarım ürününün sayfası veritabanına dokunmaz, ürün satırının
+// kimliğini bilmez; aracın kimliğini gönderir, satır burada bulunur.
+async function urunKimligi(productId: unknown, arac: unknown): Promise<string | null> {
+  if (typeof productId === "string" && productId) return productId;
+  const bulunan = typeof arac === "string" ? aracBul(arac) : undefined;
+  return bulunan ? tasarimUrunuBul(bulunan) : null;
+}
 
 // ==========================================
-// GET /api/reviews?productId=xxx
+// GET /api/reviews?productId=xxx (tasarım ürününde ?arac=xxx)
 // Ürüne ait değerlendirmeleri listeler.
 // ==========================================
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const productId = searchParams.get("productId");
+    const productId = await urunKimligi(searchParams.get("productId"), searchParams.get("arac"));
     const page = Number(searchParams.get("page") || "1");
     const limit = Number(searchParams.get("limit") || "10");
 
@@ -104,7 +114,8 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { productId, rating, title, comment } = body;
+    const { rating, title, comment } = body;
+    const productId = await urunKimligi(body.productId, body.arac);
 
     if (!productId || !rating) {
       return NextResponse.json(

@@ -26,11 +26,12 @@ interface ReviewStats {
   distribution: Record<number, number>;
 }
 
-interface ProductReviewsProps {
-  productId: string;
-}
+// Mağaza ürünü satır kimliğiyle, tasarım ürünü aracın kimliğiyle gelir
+type ProductReviewsProps =
+  | { productId: string; arac?: undefined }
+  | { arac: string; productId?: undefined };
 
-export function ProductReviews({ productId }: ProductReviewsProps) {
+export function ProductReviews({ productId, arac }: ProductReviewsProps) {
   const { data: session } = useSession();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [stats, setStats] = useState<ReviewStats | null>(null);
@@ -45,7 +46,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
 
   const fetchReviews = useCallback(async () => {
     try {
-      const res = await fetch(`/api/reviews?productId=${productId}`);
+      const res = await fetch(`/api/reviews?${arac ? `arac=${arac}` : `productId=${productId}`}`);
       const data = await res.json();
       if (res.ok) {
         setReviews(data.reviews);
@@ -56,7 +57,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
     } finally {
       setLoading(false);
     }
-  }, [productId]);
+  }, [productId, arac]);
 
   useEffect(() => {
     fetchReviews();
@@ -76,7 +77,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
       const res = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId, rating, title, comment }),
+        body: JSON.stringify({ productId, arac, rating, title, comment }),
       });
 
       const data = await res.json();
@@ -98,6 +99,9 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
       setSubmitting(false);
     }
   };
+
+  // Tasarım ürününde boş bölüm durmaz: yorum yoksa ziyaretçiye görünmez
+  if (arac && !session?.user && !stats?.totalCount) return null;
 
   if (loading) {
     return (

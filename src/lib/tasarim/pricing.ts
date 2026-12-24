@@ -77,7 +77,8 @@ export function olcumuDogrula(
  */
 export function tasarimFiyatiniYuvarla(tutar: number): number {
   if (tutar < 100) return Math.ceil(tutar / 5) * 5;
-  return Math.ceil((tutar + 1) / 10) * 10 - 1;
+  // Kuruş atılır: aracın yuvarlanmamış ölçümü 899,3 verince 909 oluyordu
+  return Math.ceil((Math.floor(tutar) + 1) / 10) * 10 - 1;
 }
 
 /** Filament + makine + hazırlık + fire + filament dışı parçalar (₺) */

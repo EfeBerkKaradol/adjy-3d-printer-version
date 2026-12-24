@@ -273,6 +273,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Defalarca açılır", metin: "Kapak pirinç vida yuvalarına vidalanır; plastik diş gibi birkaç açışta sıyırmaz." },
     ],
     gorseller: ["Evde: masanın üstünde", "Kompakt sensör kutusu", "Geniş denetleyici kutusu", "Güç kaynağı kutusu", "Kredi kartı boyutunda karta kutu"],
+    animasyon: true,
     ciktilar: [
       { ad: "Alt kutu STL", sec: "#btn-dl-base-stl", tur: "stl" },
       { ad: "Kapak STL", sec: "#btn-dl-lid-stl", tur: "stl" },
@@ -308,6 +309,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dört form, kendi ölçünüz", metin: "Silindir, panel, altıgen ya da ay küre; çevirip kilitlenen tabanla." },
     ],
     gorseller: ["Silindir, ışık açık","Altıgen form","Kavisli panel","Portre fotoğrafıyla"],
+    animasyon: true,
     ciktilar: [
       { ad: "Litofan gövde STL", sec: "#btn-dl-litho-stl", tur: "stl" },
       { ad: "Taban STL", sec: "#btn-dl-base-stl", tur: "stl" },
@@ -340,6 +342,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Stand ya da anahtarlık", metin: "Masa standı; otel, kalkan ya da altıgen anahtarlık." },
     ],
     gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Sosyal medya rozeti, siyah ve kırmızı", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı", "Klinik resepsiyonu: beyaz plaka, ahşap taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık", "İçinde: NFC etiket yuvası", "Renk seçenekleri, taban bloklu"],
+    animasyon: true,
     ciktilar: [
       { ad: "Tekil üretim STL", sec: "#btn-dl-stl-unit", tur: "stl" },
       RENKLI_PAKET,
@@ -370,6 +373,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Masanıza oturur", metin: "Tabla M6 delikli optik masaların 25 ve 50 mm aralığına göre delinir; vidalayıp çalışmaya başlarsınız." },
     ],
     gorseller: ["Evde: masanın üstünde", "Kalem fikstürü", "Jeton fikstürü", "Matara fikstürü", "Kart fikstürü, 2×3"],
+    animasyon: true,
     ciktilar: [
       { ad: "Fikstür STL", sec: "#btnExportSTL", tur: "stl" },
       RENKLI_PAKET,
@@ -433,6 +437,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Her parça ayrı", metin: "Dolaplar odadan ayrı basılır ve yerine oturur; yerlerini değiştirip başka bir dizilimi deneyebilirsiniz." },
     ],
     gorseller: ["Evde: masanın üstünde", "Salon ve sehpa", "Yatak odası ve gardırop", "Çalışma odası ve kitaplık", "Mutfak"],
+    animasyon: true,
     ciktilar: [
       { ad: "Tam set STL", sec: "#btnExportAllSTL", tur: "stl" },
       RENKLI_PAKET,
@@ -558,8 +563,8 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     malzemeSabit: true,
     varsayilan: { kutleG: 457.1, sureSaat: 13.71 },
     enUcuz: { kutleG: 166.3, sureSaat: 5.57 },
-    // En küçük: 2 süs, 60 mm, geçme kapak; en büyük: 4 süs, 100 mm
-    sinir: { kutleG: [150, 650], sureSaat: [5, 19.5] },
+    // Araçtan: en küçük 2 kalp, 60 mm, geçme (142,7 g); en büyük 4 madalyon, 100 mm, geçme (655,3 g); 6 süs en çok 527 g
+    sinir: { kutleG: [140, 670], sureSaat: [4.8, 19.8] },
     piyasaFiyati: 1199,
     teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
     vurgular: [
@@ -567,7 +572,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yuvasına oturan süsler", metin: "Her süs, krem yastıktaki kendi biçimindeki yuvaya yatar; kutu sallansa da yerinden oynamaz." },
       { baslik: "Kapaklı, plakalı kutu", metin: "Arkadan açılan menteşeli ya da geçme kapak; önde iki satırlı kabartma isim plakası." },
     ],
-    gorseller: ["Hediye kutusu: dört isimli süs, bölmeli kutuda", "Parçalar: madalyon, plaka, renk örnekleri"],
+    gorseller: ["Hediye kutusu: dört isimli süs, bölmeli kutuda", "Parçalar: madalyon, plaka, renk örnekleri", "İkili çift kutusu: mürdüm, altın yazı", "Altılı aile kutusu: herkese ayrı süs", "Kurumsal: kendi logonuz madalyonlarda", "Yakından: yuvasına oturan süsler"],
     animasyon: true,
     ciktilar: [
       { ad: "Kutu STL", sec: "#hk-stl-kutu", tur: "stl", nesne: "Kutu" },
@@ -643,6 +648,51 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Ağaç bilgisi (CSV)", sec: "#ag-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["masaüstü yılbaşı ağacı", "3d baskı yılbaşı ağacı", "ışıklı yılbaşı ağacı", "led yılbaşı ağacı", "burgulu çam ağacı", "yılbaşı dekorasyon"],
+    etiketler: ["koleksiyon-yilbasi"],
+  },
+  {
+    // Fiyat tahmindir (piyasa taraması yapılmadı): Masa boyu 699 ₺; Büyük ve Dev
+    // malzeme ve süreyle orantılı. Ölçüm: Anycubic Slicer Next,
+    // Kobra S1, 0,2 mm: Masa 120 g / 5,3 sa, Büyük 877 g / 26,5 sa, Dev 3085 g / 79,2 sa.
+    // enUzunMm verilmez: Dev boyda da her baskı parçası 240 mm'nin altında.
+    id: "findikkiran-asker",
+    ad: "Fındıkkıran Asker",
+    ozet: "Masanıza 24 cm ya da kapınıza 95 cm: renkleri, şapkası, sakalı ve ismi sizden.",
+    aciklama:
+      "Ahşap fındıkkıran askerlerin geleneğinde, baştan sona özgün çizilmiş yılbaşı askeri. Masa boyundan kapı yanında duran neredeyse bir metrelik Dev boya üç ölçüden birini seçin; kırmızı, pembe-altın, lacivert, orman yeşili ya da beyaz-gümüş takımla başlayıp istediğiniz bölgenin rengini değiştirin. Kalpak, taç ya da tüylü miğfer takın; sakalını, elindekini ve kaidesini belirleyin, altındaki plakaya isim ve yıl yazın. Apoletler, düğmeler, bıyık ve gözler boya değil, ayrı renkte basılmış parçalardır. Büyük boylar içi boş, pimle hizalanan parçalardan birleşir. Süs figürüdür, fındık kırmaz.",
+    ayarlar: ["Hazır asker", "Boy: Masa, Büyük, Dev", "Renk takımı ya da bölge başına renk", "Şapka: kalpak, taç, tüylü miğfer", "Sakal biçimi ve al yanaklar", "Elinde asa, kılıç, fener ya da boş", "Kaide biçimi, isim ve yıl"],
+    kategoriler: ["yilbasi-dekorasyon", "yilbasi", "hediye-yilbasi", "ev-dekorasyon"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 125.7, sureSaat: 5.36 },
+    // En ucuz: Masa boyu, taçlı, eli boş, sakalsız, al yanaksız
+    enUcuz: { kutleG: 116.6, sureSaat: 5.07 },
+    // En büyük: Dev boy, kalpaklı, asalı, uzun sakallı
+    sinir: { kutleG: [110, 3300], sureSaat: [4.8, 84] },
+    piyasaFiyati: 699,
+    teslim: "Sipariş sonrası üretilir: Masa boyu 3–5 iş günü, Büyük boy 1–2 hafta, Dev boy 2–3 hafta içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Masadan kapıya üç boy", metin: "Masa yaklaşık 24, Büyük 56, Dev 95 cm. Önizlemede üç boyu yan yana, bir insan boyuyla karşılaştırırsınız." },
+      { baslik: "Boya değil, renkli parça", metin: "Ceket, düğme, apolet, bıyık ve göz ayrı renkte basılır. Altın ve gümüş ipek parlaklığında." },
+      { baslik: "İsmi kaidesinde", metin: "Plakaya isim, yıl ya da karşılama yazısı; Türkçe harfler olduğu gibi. Yazıyı sürükleyerek yerleştirirsiniz." },
+    ],
+    gorseller: ["Masa boyu, yılbaşı ağacının yanında", "Yüzü, apoletleri ve düğmeleri yakından", "Pembe-Altın Dev, kapının yanında", "Beş renk takımı yan yana", "Büyük boyun pimle birleşen parçaları", "Kaidede isim ve yıl"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Kaide STL", sec: "#fa-stl-kaide", tur: "stl" },
+      { ad: "Plaka STL", sec: "#fa-stl-plaka", tur: "stl" },
+      { ad: "Çizme ve pantolon STL", sec: "#fa-stl-bacak", tur: "stl" },
+      { ad: "Gövde STL", sec: "#fa-stl-govde", tur: "stl" },
+      { ad: "Kol ve apolet STL", sec: "#fa-stl-kol", tur: "stl" },
+      { ad: "Baş ve saç STL", sec: "#fa-stl-bas", tur: "stl" },
+      { ad: "Yüz, göğüs ve arma STL", sec: "#fa-stl-yuz", tur: "stl" },
+      { ad: "Şapka STL", sec: "#fa-stl-sapka", tur: "stl" },
+      { ad: "Elindeki STL", sec: "#fa-stl-nesne", tur: "stl" },
+      { ad: "Pimler STL", sec: "#fa-stl-pim", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Asker bilgisi ve parça listesi (CSV)", sec: "#fa-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["fındıkkıran asker", "fındıkkıran", "nutcracker", "yılbaşı askeri", "yılbaşı dekorasyon", "kapı önü yılbaşı süsü", "büyük fındıkkıran", "isimli yılbaşı hediyesi"],
     etiketler: ["koleksiyon-yilbasi"],
   },
   // ---------------- KUM TEPESİ / ÇÖL ----------------
@@ -1202,7 +1252,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Telefonla okutulur", metin: "Arkadaki yuvaya NFC etiketi yapışır: telefonu yaklaştırınca kartvizitiniz ya da iletişim bilginiz açılır." },
     ],
     gorseller: ["Evde: anahtarların yanında", "Kalp: iki isim, el yazısı", "Çanta etiketi: NFC yuvalı, turuncu", "Yalnız yazı: harfler anahtarlık", "Klasik isimli, lacivert-beyaz"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#an-stl-govde", tur: "stl", nesne: "Anahtarlık" },
       { ad: "Kabarık yazı STL", sec: "#an-stl-yazi", tur: "stl", nesne: "Anahtarlık" },
@@ -1332,7 +1382,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kapağında adı", metin: "İsim ve kısa not kapağın üstünde kabarık, ayrı renkte; kapak en altta tık diye oturur." },
     ],
     gorseller: ["Masada: hediye kutusu", "Para hediyesi: orman yeşili ve krem", "Hediye kartı: lacivert gövde, tırtıllı kapak", "Yüzük kutusu: bordo ve pudra pembe", "İki kat kilit: iç içe iki labirent"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#lk-stl-govde", tur: "stl" },
       { ad: "Kapak STL", sec: "#lk-stl-kapak", tur: "stl", nesne: "Kapak" },
@@ -1365,7 +1415,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Ortada sizin adınız", metin: "Firma adı, logo, isim ya da yıl; ikinci renkte kabarık. Toplu kurumsal hediye için ideal." },
     ],
     gorseller: ["Evde: masada", "Masa takvimi: krem, lacivert rakamlar", "Firma adıyla: dik disk, kaidede söz", "Yılın takvimi: siyah ve altın, tam ay adları", "Küçük: 10 cm, adaçayı yeşili"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Takvim ve halkalar STL", sec: "#tk-stl-govde", tur: "stl", nesne: "Takvim" },
       { ad: "Rakamlar ve yazılar STL (2. renk)", sec: "#tk-stl-yazi", tur: "stl", nesne: "Takvim" },
@@ -1398,7 +1448,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İsim ve tarih kaidede", metin: "Pusula çizgilerinin arasında, ayrı renkte kabarık yazı; Türkçe harfler olduğu gibi." },
     ],
     gorseller: ["Evde: komodinin üstünde", "Evlendiğimiz gece, İzmir", "Doğduğu sabah, İstanbul", "İlk buluşma: Ankara, bordo", "Çocuk odası, büyük kubbe"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Kubbe STL", sec: "#yh-stl-kubbe", tur: "stl" },
       { ad: "Kaide STL", sec: "#yh-stl-kaide", tur: "stl", nesne: "Kaide" },
@@ -1513,6 +1563,84 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     anahtarKelimeler: ["kabartma mühür", "kağıt kabartma mührü", "ex libris mühür", "kitap mührü", "davetiye kabartma", "monogram mühür", "şirket kabartma mührü", "logolu kabartma mühür"],
     etiketler: ["koleksiyon-kisiye-ozel"],
+  },
+  {
+    // Fiyat tahmindir (piyasa taraması yapılmadı): üçlü raf 899 ₺; öteki boylar
+    // malzeme ve süreyle orantılı, dokuz şişelik kule ~2.280 ₺.
+    id: "moduler-sarap-rafi",
+    ad: "Modüler Şarap Rafı",
+    ozet: "Üst üste kilitlenen oluklu modüller: 2–9 şişe, dilediğiniz renklerde.",
+    aciklama:
+      "Dalga kesitli modüller üst üste gelir, yarım adım kayar ve kilitlenir; vida ve yapıştırıcı yok. Bordo, Burgonya ya da Şampanya şişesine göre yuva, iki ile dokuz şişe arasında petek ya da kule dizilim seçin. Her modül ayrı renkte olabilir; dış yüz oluklu, düz, dalgalı ya da elmas dokulu basılır. Küçük raflara taşıma kulpu, ön yüze isim ya da kısa bir yazı eklenir. Şişeler görselde örnek içindir, ürüne dâhil değildir.",
+    ayarlar: ["Hazır raf", "Şişe tipi: Bordo, Burgonya, Şampanya", "2–9 şişe; petek ya da kule dizilim", "Dış doku ve derinlik", "Taşıma kulpu", "Ön yüze isim ya da kısa yazı", "Modül başına renk"],
+    kategoriler: ["mutfak", "ev-dekorasyon", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 272.6, sureSaat: 7.88 },
+    // En küçük: iki Bordo şişesi, düz doku, 7 cm derin, kulpsuz
+    enUcuz: { kutleG: 120.3, sureSaat: 3.49 },
+    // En büyük: dokuz Şampanya şişesi, elmas doku, 16 cm derin, isimlikli
+    sinir: { kutleG: [115, 1650], sureSaat: [3.3, 47] },
+    piyasaFiyati: 899,
+    teslim: "Sipariş sonrası üretilir, 2–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Üst üste kilitlenir", metin: "Modülü arkadan indirin, öne itin: sağa, sola ve yukarı oynamaz. Vida ve yapıştırıcı yok." },
+      { baslik: "Şişenize göre yuva", metin: "Bordo, Burgonya ve Şampanya şişeleri için ayrı yuva çapı; ağırlık tabanın içinde kalacak derinlik kendiliğinden ayarlanır." },
+      { baslik: "Renk ve isim sizden", metin: "Her modül ayrı renkte; ön yüzdeki isim ikinci renkte gömülür, Türkçe harfler olduğu gibi basılır." },
+    ],
+    gorseller: ["Tezgâhta: altılı petek", "Üst modül kilide inerken", "Üçlü masa rafı, kulplu", "İsimli hediye: ön yüzde gömme yazı", "Modüller ayrı ayrı", "Dokuz şişelik kule", "Şampanya ikilisi, elmas doku"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "1. modül (taban) STL", sec: "#sr-stl-1", tur: "stl", nesne: "Taban modülü" },
+      { ad: "Gömme yazı STL", sec: "#sr-stl-yazi", tur: "stl", nesne: "Taban modülü" },
+      { ad: "2. modül STL", sec: "#sr-stl-2", tur: "stl" },
+      { ad: "3. modül STL", sec: "#sr-stl-3", tur: "stl" },
+      { ad: "4. modül STL", sec: "#sr-stl-4", tur: "stl" },
+      { ad: "5. modül STL", sec: "#sr-stl-5", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Raf bilgisi (CSV)", sec: "#sr-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["modüler şarap rafı", "şarap şişesi rafı", "şaraplık", "tezgah üstü şaraplık", "petek şarap rafı", "şampanya rafı", "isimli şarap rafı", "3d baskı şaraplık"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm — Tek Koni 61 g / 3 sa 36 dk,
+    // Üçlü Gün Batımı 123 g / 7 sa 51 dk (renk başına ayrı tabla), desteksiz.
+    // Fiyat: kablosu ve duyu içinde tek abajurlu 3B baskı sarkıtlar 700–1.200 ₺;
+    // üç abajurlu takım ~1.300 ₺ ile küçük tasarım sarkıtların alt bandında.
+    id: "moduler-sarkit-lamba",
+    ad: "Modüler Sarkıt Lamba",
+    ozet: "Tek duya bir, iki ya da üç delikli abajur: biçimi, yönü ve rengi sizden.",
+    aciklama:
+      "Tek E27 duya üst üste takılan bir, iki ya da üç abajur. Koni, çan, kâse, tabak, disk ya da silindir seçin; her abajurun yönünü, ölçüsünü, delik desenini ve rengini ayrı ayrı belirleyin. Abajurlar duyun halkasına dizilir, duyun kendi bileziği hepsini sıkar; vida ve yapıştırıcı yok, sonradan yeri değişir ya da yenisi eklenir. Işığı yakıp desenin odada nasıl göründüğünü sipariş vermeden görürsünüz. Yalnız LED ampulle, en çok 9 W kullanılır.",
+    ayarlar: ["Hazır lamba", "Bir, iki ya da üç abajur", "Altı biçim: koni, çan, kâse, tabak, disk, silindir", "Yukarı ya da aşağı yön", "Çap ve yükseklik", "Delik deseni ve boyu", "Abajur başına renk, kablo rengi"],
+    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 62.3, sureSaat: 3.68 },
+    // En küçük: 8 cm çapında tek abajur
+    enUcuz: { kutleG: 9.6, sureSaat: 0.41 },
+    // En büyük: 21 × 20 cm üç deliksiz silindir
+    sinir: { kutleG: [9, 730], sureSaat: [0.4, 40] },
+    ekMaliyet: 110,
+    ekMaliyetAciklamasi: "Duy, kablo ve ampul",
+    piyasaFiyati: 899,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Tek duy, üç abajur", metin: "Abajurlar aynı duya dizilir, duyun bileziği hepsini sıkar. Canınız isteyince sırasını değiştirin ya da birini çıkarın." },
+      { baslik: "Işık desenden süzülür", metin: "Baklava, damla ya da yarık: delikler duvara ve tavana vurur. Işık açık önizlemede görürsünüz." },
+      { baslik: "Duyu ve ampulü birlikte", metin: "E27 duy, kablo ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 9 W." },
+    ],
+    gorseller: ["Üçlü Gün Batımı, yemek masasının üstünde", "Nordik İkili, gündüz ışığında", "Çan + Tabak: delik deseni duvarda", "Tek Koni, yakından", "Yalın Disk", "Üç abajur, duy ve ampul"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "1. abajur STL", sec: "#ms-stl-1", tur: "stl" },
+      { ad: "2. abajur STL", sec: "#ms-stl-2", tur: "stl" },
+      { ad: "3. abajur STL", sec: "#ms-stl-3", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Lamba bilgisi (CSV)", sec: "#ms-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["modüler sarkıt lamba", "3d baskı sarkıt", "delikli abajur", "renkli abajur", "üç katlı sarkıt lamba", "E27 abajur", "nordik sarkıt"],
   },
 ];
 

@@ -20,6 +20,8 @@ export function YilbasinaYetisir({ teslim }: { teslim: string }) {
   if (an < YILBASI.baslangic || an >= YENI_YIL) return null;
   const t = tahminiTeslim(teslim, an);
   if (!t) return null;
+  // Boya göre değişen üründe ("Masa boyu 3–5 iş günü, …") tahmin ilk boyundur
+  const boy = /(\S+ boyu) \d/.exec(teslim)?.[1];
   const [baslik, renk] =
     t.son < YENI_YIL
       ? ["Yılbaşına yetişir", "bg-[var(--yilbasi)] text-[var(--yilbasi-on)]"]
@@ -30,7 +32,7 @@ export function YilbasinaYetisir({ teslim }: { teslim: string }) {
     <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
       <span className={`adjy-yilbasi px-2 py-1 text-xs font-semibold ${renk}`}>{baslik}</span>
       <span className="text-muted-foreground">
-        Bugün verirseniz {yaz(t.ilk)} – {yaz(t.son)}
+        {boy ? `${boy} için, bugün` : "Bugün"} verirseniz {yaz(t.ilk)} – {yaz(t.son)}
       </span>
     </p>
   );

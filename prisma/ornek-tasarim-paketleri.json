@@ -5025,5 +5025,280 @@
    "kutleG": 16.38,
    "sureSaat": 0.56
   }
+ },
+ "moduler-sarap-rafi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sr-sise": "bordo",
+    "sr-adet": "3",
+    "sr-dizilim": "petek",
+    "sr-doku": "oluklu",
+    "sr-derinlik": "90",
+    "sr-kulp": true,
+    "sr-yazi": "",
+    "sr-tip": "klasik",
+    "sr-yazi-boy": "15",
+    "sr-yazi-x": "0",
+    "sr-yazi-y": "0",
+    "sr-renk-1": "toprak",
+    "sr-renk-2": "krem",
+    "sr-renk-3": "krem",
+    "sr-renk-4": "krem",
+    "sr-renk-5": "krem",
+    "sr-renk-yazi": "siyah",
+    "sr-et": "2.6",
+    "sr-pay": "0.3",
+    "sr-oluk": "1.6"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Şişe tipi",
+    "deger": "Bordo"
+   },
+   {
+    "ad": "Kaç şişe?",
+    "deger": "3 şişe"
+   },
+   {
+    "ad": "Dizilim",
+    "deger": "Petek"
+   },
+   {
+    "ad": "Dış doku",
+    "deger": "Oluklu"
+   },
+   {
+    "ad": "Derinlik",
+    "deger": "90 mm"
+   },
+   {
+    "ad": "Taşıma kulpu",
+    "deger": "Evet"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "1. modül rengi",
+    "deger": "Pişmiş toprak"
+   },
+   {
+    "ad": "2. modül rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "3. modül rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "4. modül rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "5. modül rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Yazı rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Raf",
+    "deger": "3 şişe, 2 modül · 17 × 9 × 20 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 272.6,
+   "sureSaat": 7.88
+  }
+ },
+ "moduler-sarkit-lamba": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "ms-kat": "1",
+    "ms-k1-bicim": "koni",
+    "ms-k1-yon": "asagi",
+    "ms-k1-cap": "190",
+    "ms-k1-boy": "125",
+    "ms-k2-bicim": "tabak",
+    "ms-k2-yon": "asagi",
+    "ms-k2-cap": "205",
+    "ms-k2-boy": "30",
+    "ms-k3-bicim": "kase",
+    "ms-k3-yon": "yukari",
+    "ms-k3-cap": "120",
+    "ms-k3-boy": "50",
+    "ms-k1-desen": "baklava",
+    "ms-k1-delik": "9",
+    "ms-k1-renk": "beyaz",
+    "ms-k2-desen": "yarik",
+    "ms-k2-delik": "9",
+    "ms-k2-renk": "toprak",
+    "ms-k3-desen": "damla",
+    "ms-k3-delik": "9",
+    "ms-k3-renk": "sari",
+    "ms-kablo": "siyah",
+    "ms-et": "1.2",
+    "ms-duy": "40.5",
+    "ms-flans": "2",
+    "ms-kopru": "1.6",
+    "ms-pay": "3",
+    "ms-ampul": "15",
+    "ms-oran": "56"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Abajur sayısı",
+    "deger": "1"
+   },
+   {
+    "ad": "1. abajur biçimi",
+    "deger": "Koni"
+   },
+   {
+    "ad": "1. abajur yönü",
+    "deger": "Aşağı açık"
+   },
+   {
+    "ad": "1. abajur çapı",
+    "deger": "190 mm"
+   },
+   {
+    "ad": "1. abajur yüksekliği",
+    "deger": "125 mm"
+   },
+   {
+    "ad": "1. abajur deseni",
+    "deger": "Baklava"
+   },
+   {
+    "ad": "1. abajur delik boyu",
+    "deger": "Orta"
+   },
+   {
+    "ad": "1. abajur rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Kablo rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Lamba ölçüsü",
+    "deger": "Ø19,1 × 12,5 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 62.31,
+   "sureSaat": 3.68
+  }
+ },
+ "findikkiran-asker": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "fa-boy": "masa",
+    "fa-palet": "klasik",
+    "fa-bolge": "ceket",
+    "fa-renk-ceket": "kirmizi",
+    "fa-renk-yelek": "beyaz",
+    "fa-renk-pantolon": "beyaz",
+    "fa-renk-cizme": "siyah",
+    "fa-renk-sus": "altin",
+    "fa-renk-sapka": "siyah",
+    "fa-renk-sac": "beyaz",
+    "fa-renk-kaide": "koyuyesil",
+    "fa-renk-yazi": "siyah",
+    "fa-renk-ten": "ten",
+    "fa-sapka": "kalpak",
+    "fa-sakal": "uzun",
+    "fa-yanak": true,
+    "fa-nesne": "asa",
+    "fa-kaide": "kare",
+    "fa-yazi1": "Mutlu Yıllar",
+    "fa-yazi2": "2027",
+    "fa-tip": "klasik",
+    "fa-y1-boy": "6.2",
+    "fa-y1-x": "0",
+    "fa-y1-y": "2.3",
+    "fa-y2-boy": "3.7",
+    "fa-y2-x": "0",
+    "fa-y2-y": "-3.1",
+    "fa-pay": "0.3",
+    "fa-duvar": ""
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Boy",
+    "deger": "Masa"
+   },
+   {
+    "ad": "Renk takımı",
+    "deger": "Klasik Kırmızı"
+   },
+   {
+    "ad": "Ten",
+    "deger": "Buğday"
+   },
+   {
+    "ad": "Şapka",
+    "deger": "Kalpak"
+   },
+   {
+    "ad": "Sakal",
+    "deger": "Uzun"
+   },
+   {
+    "ad": "Al yanaklar",
+    "deger": "Evet"
+   },
+   {
+    "ad": "Elindeki",
+    "deger": "Asa"
+   },
+   {
+    "ad": "Kaide biçimi",
+    "deger": "Kare"
+   },
+   {
+    "ad": "İsim",
+    "deger": "Mutlu Yıllar"
+   },
+   {
+    "ad": "Alt satır",
+    "deger": "2027"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Yükseklik",
+    "deger": "Masa, 24 cm"
+   },
+   {
+    "ad": "Renkler",
+    "deger": "ceket kırmızı, göğüs ve manşet beyaz, pantolon beyaz, çizme ve kemer siyah, süsler altın (ipek), şapka siyah, saç ve sakal beyaz, kaide koyu yeşil, kaide yazısı siyah"
+   }
+  ],
+  "olcum": {
+   "kutleG": 125.72,
+   "sureSaat": 5.36
+  }
  }
 }

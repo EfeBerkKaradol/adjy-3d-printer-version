@@ -13,7 +13,7 @@ export function YilbasiPaketleri({ className = "" }: { className?: string }) {
       <h3 id="yilbasi-paketleri" className="adjy-eyebrow !text-current">
         Hazır yılbaşı paketleri · ismi yazın, sepete ekleyin
       </h3>
-      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {paketler.map((p) => (
           <li key={p.adres}>
             <Link

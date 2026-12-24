@@ -168,6 +168,33 @@
    "sureSaat": 2.35
   }
  ],
+ "findikkiran-asker": [
+  {
+   "ad": "Klasik Kırmızı",
+   "kutleG": 125.7,
+   "sureSaat": 5.36
+  },
+  {
+   "ad": "Pembe-Altın Dev",
+   "kutleG": 3080.6,
+   "sureSaat": 78.45
+  },
+  {
+   "ad": "Lacivert Muhafız",
+   "kutleG": 884.1,
+   "sureSaat": 26.69
+  },
+  {
+   "ad": "İsimli Yılbaşı Askeri",
+   "kutleG": 120.5,
+   "sureSaat": 5.19
+  },
+  {
+   "ad": "Kar Beyazı",
+   "kutleG": 124.8,
+   "sureSaat": 5.33
+  }
+ ],
  "foto-duvar-panosu": [
   {
    "ad": "Tek pano",
@@ -814,6 +841,60 @@
    "ad": "ODA 06",
    "kutleG": 180.8,
    "sureSaat": 3.93
+  }
+ ],
+ "moduler-sarap-rafi": [
+  {
+   "ad": "Üçlü Masa",
+   "kutleG": 272.6,
+   "sureSaat": 7.88
+  },
+  {
+   "ad": "Altılı Petek",
+   "kutleG": 462.1,
+   "sureSaat": 13.31
+  },
+  {
+   "ad": "Dokuzlu Kule",
+   "kutleG": 758.8,
+   "sureSaat": 21.85
+  },
+  {
+   "ad": "Şampanya İkilisi",
+   "kutleG": 222.9,
+   "sureSaat": 6.36
+  },
+  {
+   "ad": "İsimli Hediye",
+   "kutleG": 393.9,
+   "sureSaat": 11.42
+  }
+ ],
+ "moduler-sarkit-lamba": [
+  {
+   "ad": "Tek Koni",
+   "kutleG": 62.3,
+   "sureSaat": 3.68
+  },
+  {
+   "ad": "Çan + Tabak",
+   "kutleG": 85.4,
+   "sureSaat": 4.82
+  },
+  {
+   "ad": "Üçlü Gün Batımı",
+   "kutleG": 125.2,
+   "sureSaat": 7.36
+  },
+  {
+   "ad": "Yalın Disk",
+   "kutleG": 46.0,
+   "sureSaat": 2.26
+  },
+  {
+   "ad": "Nordik İkili",
+   "kutleG": 87.5,
+   "sureSaat": 4.86
   }
  ],
  "neon-sahil-tabela": [

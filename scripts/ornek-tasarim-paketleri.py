@@ -29,6 +29,9 @@ ARACLAR = [
     "isimli-anahtarlik", "mama-kabi-standi", "kapi-tabelasi", "harita-kabartma",
     "labirent-kutu", "surekli-takvim", "yildiz-haritasi-lamba", "eklemli-ejderha",
     "yilbasi-hediye-kutusu", "kagit-kabartma-muhru",
+    "moduler-sarap-rafi",
+    "moduler-sarkit-lamba",
+    "findikkiran-asker",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar
 HAZIRLIK = {

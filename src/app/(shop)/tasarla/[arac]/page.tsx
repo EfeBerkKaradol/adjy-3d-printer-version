@@ -17,6 +17,7 @@ import { hazirPaketler, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
+import { ProductReviews } from "@/components/product/ProductReviews";
 import { YilbasinaYetisir } from "@/components/yilbasi/YilbasinaYetisir";
 import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
@@ -362,6 +363,8 @@ export default async function TasarimUrunPage({
             </PixelLink>
           </div>
         </section>
+
+        <ProductReviews arac={arac.id} />
 
         {/* ---------- DİĞER TASARIM ÜRÜNLERİ ---------- */}
         <section className="mt-20 pb-20" aria-labelledby="diger-baslik">
