@@ -207,6 +207,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Duyu ve ampulü birlikte", metin: "E27 ya da E14 duya göre üretilir; duy ve ampul kutudan çıkar." },
     ],
     gorseller: ["Evde: yemek masasının üstünde asılı", "Mimari plise", "Yalın silindir", "Kompakt, E14", "Klasik dalga, E27"],
+    animasyon: true,
     ciktilar: [
       { ad: "Avize STL", sec: "#btn-export-stl", tur: "stl" },
       RENKLI_PAKET,
@@ -238,6 +239,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Masa kenarınıza göre", metin: "Yan panel masa kenarından sarkar, masa üstü ray tablanın üstünde kalır; ikisini birlikte ya da ayrı kullanırsınız." },
     ],
     gorseller: ["Evde: çalışma masasının kenarında, kulaklıkla", "Derin kancalı model", "Kafes gövdeli model", "Stüdyo modeli", "Üst beşik ve alt kanca"],
+    animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#btn-stl-body", tur: "stl" },
       { ad: "Vida STL", sec: "#btn-stl-screw", tur: "stl" },
@@ -341,7 +343,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Logonuz kabartma", metin: "Logonuzu yükleyin; QR ile, yazıyla ya da tek başına basılır." },
       { baslik: "Stand ya da anahtarlık", metin: "Masa standı; otel, kalkan ya da altıgen anahtarlık." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Sosyal medya rozeti, siyah ve kırmızı", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı", "Klinik resepsiyonu: beyaz plaka, ahşap taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık", "İçinde: NFC etiket yuvası", "Renk seçenekleri, taban bloklu"],
+    gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Altıgen stand, lacivert ve beyaz", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı", "Klinik resepsiyonu: beyaz plaka, ahşap taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık", "İçinde: NFC etiket yuvası", "Renk seçenekleri, taban bloklu"],
     animasyon: true,
     ciktilar: [
       { ad: "Tekil üretim STL", sec: "#btn-dl-stl-unit", tur: "stl" },
@@ -405,6 +407,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kendi modeliniz de olur", metin: "Revit, Rhino ya da SketchUp'tan çıkardığınız modeli yüklersiniz; aynı şekilde katlara bölünür." },
     ],
     gorseller: ["Evde: masanın üstünde", "Ofis kulesi, 1:500", "Pavyon, 1:100", "Karma kullanım, 1:200", "Konut bloğu, 1:200"],
+    animasyon: true,
     ciktilar: [
       { ad: "Tüm katlar, ayrı ayrı (STL)", sec: "#btn-download-all-stl", tur: "stl" },
       RENKLI_PAKET,
@@ -473,6 +476,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yerleşimi siz kurarsınız", metin: "Kutuları tek tek ekler, siler, içlerine bölme koyarsınız; büyük, küçük ve bölmeli kutular aynı çekmecede yan yana durur." },
     ],
     gorseller: ["Evde: komodinin çekmecesinde", "Evde: duvar ızgarası, tezgâhın üstünde", "Üstten: kutu yerleşimi", "Duvar ızgarası ve askılı kutular", "Küçük çekmece, 33 × 28 cm", "Çekmece organizeri, 59 × 48 cm"],
+    animasyon: true,
     ciktilar: [
       { ad: "Tabla ve kilit STL", sec: "#exPlates", tur: "stl" },
       { ad: "Kutular STL", sec: "#exBins", tur: "stl" },
@@ -506,6 +510,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Uçlar her zaman oturur", metin: "Parça ne kadar yükselse ya da yatsa da uçları düzdür: diğer parçalara takılır, yükselen ucu kendi ayaklarıyla durur." },
     ],
     gorseller: ["Evde: masanın üstünde", "Oval pist: 4 parça, kendi üstüne kapanır", "Eğimli viraj, 90°", "Sarmal: dönerek yükselen viraj", "Tepe: çıkış, düz yol, iniş", "Korkuluklu viraj: dış kenar ortada yükselir", "Looping atlayışı: iniş, düz yol ve Ø200 mm looping"],
+    animasyon: true,
     ciktilar: [
       { ad: "Yol parçaları STL (çok parçada ZIP)", sec: "#hw-stl", tur: "stl" },
       { ad: "Bağlantı parçaları STL", sec: "#hw-baglayici-stl", tur: "stl" },
@@ -1286,7 +1291,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Önünde onun adı", metin: "İsim iki renkli levhada kabartma ya da oyma; yanında pati, kemik ya da balık. Geniş taban ve kaymaz pedlerle devrilmez." },
     ],
     gorseller: ["Evde: mutfakta, mama ve su kabıyla", "İki kaplı stand, adaçayı yeşili", "Oyma isim, antrasit", "Kedi için alçak stand, pati simgeli", "Büyük köpek için yüksek stand"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Üst tabla STL", sec: "#mk-stl-tabla", tur: "stl" },
       { ad: "Gövde STL", sec: "#mk-stl-govde", tur: "stl" },
@@ -1318,7 +1323,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dışarıda dayanır", metin: "Güneşte solmayan, yağmurdan etkilenmeyen malzeme; vidayla, bantla ya da gizli askıyla takılır." },
     ],
     gorseller: ["Evde: kapıda", "Klasik: lacivert plaka, beyaz numara", "Bahçe kapısı: kemer, yaprak", "Yeni yuva: ev biçimi, kalp", "Yalnız numara: antrasit"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Plaka STL", sec: "#kt-stl-plaka", tur: "stl", nesne: "Tabela" },
       { ad: "Yazı ve numara STL", sec: "#kt-stl-yazi", tur: "stl", nesne: "Tabela" },
@@ -1349,7 +1354,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Altında sizin sözünüz", metin: "Yer adı ve bir tarih ya da kısa bir söz, çerçevenin alt bandında kabartma yazılır." },
     ],
     gorseller: ["Evde: rafta", "Moda, Kadıköy: antrasit ve krem", "Gece: lacivert zemin, altın kalp", "Yuvarlak, konum iğnesi", "Kâğıt: beyaz zemin, koyu binalar"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Taban, çerçeve ve yollar STL", sec: "#hk-stl-taban", tur: "stl", nesne: "Harita" },
       { ad: "Binalar STL", sec: "#hk-stl-bina", tur: "stl", nesne: "Harita" },
@@ -1479,7 +1484,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sizin yaratığınız", metin: "Tür, boy, diken, pul, göz ve üç renge kadar seçim; her biri ayrı tasarlanır." },
     ],
     gorseller: ["Evde: masada", "Zümrüt ejderha: altın plakalar, krem isim", "Ateş ejderhası: kırmızı, siyah yüzgeç", "Gece yılanı: mor ve gümüş", "Bahçe kertenkelesi: turkuaz, yaprak sırt"],
-    animasyon: false,
+    animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#ej-stl-govde", tur: "stl", nesne: "Ejderha" },
       { ad: "Sırt plakaları STL", sec: "#ej-stl-plaka", tur: "stl", nesne: "Ejderha" },

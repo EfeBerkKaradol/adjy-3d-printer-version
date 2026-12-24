@@ -364,6 +364,13 @@ def ciz(sahneYolu, cikti):
         uzak, fov = ortam.masa_kenari(S, mn, mx, bk, veriler, np)
     else:
         uzak, fov = studyo(S, sc, mn, mx, c, R, z0, bakis)
+    # "icIsik": lambanın içindeki kaynak (aracın ekseninde mm): deliklerden ışık sızar
+    for k in S.get("icIsik") or []:
+        l = bpy.data.lights.new("icIsik", "POINT")
+        l.energy, l.shadow_soft_size, l.color = float(k["guc"]), float(k.get("cap", 2)) / 2 * OLCEK, k.get("renk", (1.0, 0.8, 0.55))
+        o = bpy.data.objects.new("icIsik", l)
+        o.location = C @ Vector(k["konum"]) * OLCEK
+        sc.collection.objects.link(o)
     boy = int(S.get("boy", BOY))
     pikselMm = (2 * uzak * math.tan(fov / 2) / boy) / OLCEK
 
@@ -399,6 +406,8 @@ def ciz(sahneYolu, cikti):
     cy.use_adaptive_sampling = True
     cy.adaptive_threshold = 0.02
     cy.use_denoising = True
+    # Gürültü giderme varsayılanda işlemcide: kare başına ~12 sn; ekran kartında < 1 sn
+    cy.denoising_use_gpu = cy.device == "GPU"
     cy.max_bounces = 8
     cy.transparent_max_bounces = 12
     cy.filter_width = 1.3

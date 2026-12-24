@@ -18,6 +18,7 @@ import importlib.util
 import json
 import re
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -57,7 +58,7 @@ ESKI = {
         ("nfc-qr.jpg", [("tikla", '[data-preset="cafe_arch"]')], 2.5, {}),
         ("nfc-qr-2.jpg", [("tikla", '[data-preset="hotel_medallion"]')], 2.5, {}),
         ("nfc-qr-3.jpg", [("tikla", '[data-preset="corner_keychain"]')], 2.5, {}),
-        ("nfc-qr-4.jpg", [("tikla", '[data-preset="crest_social"]'), ("tikla", '#color-pair-swatches [data-emboss="#E04F33"]')], 2.5, {}),
+        ("nfc-qr-4.jpg", [("tikla", '[data-preset="altigen_stand"]')], 2.5, {}),
         ("nfc-qr-5.jpg", [("tikla", '[data-preset="landscape_split"]'), ("tikla", '#color-pair-swatches [data-base="#F2EFE9"]')], 2.5, {}),
         ("nfc-qr-6.jpg", [("tikla", '[data-preset="octagon_ind"]'), ("tikla", '#color-pair-swatches [data-base="#142238"]')], 2.5, {}),
     ],
@@ -131,9 +132,46 @@ EK_ORTAM = {
 # aradaki karelerde sayısal alanlar (boy, çap, dalga sayısı…) adım adım değişir,
 # seçimler (renk, biçim) geçişin ortasında döner. Her kare aynı ev ortamında,
 # sabit kamerayla çizilir ve <arac>.mp4 olarak birleştirilir.
-ANIM = {"gecis": 7, "bekle": 3, "kareHizi": 10, "boy": 640, "ornek": 16}
+ANIM = {"gecis": 5, "bekle": 5, "kareHizi": 10, "boy": 640, "ornek": int(os.environ.get("ADJY_ORNEK", 32))}
 if "--anim-deneme" in sys.argv:  # hızlı deneme: az kare, küçük boy
     ANIM.update({"gecis": 2, "bekle": 1, "boy": 480, "ornek": 12})
+
+# Yalnız animasyonda geçerli ortam ayarı. "icLamba": adı verilen gövdenin içinde ışık yanar
+# (akşam odası; delikler gerçek ağdan gelir, duvardaki yıldızlar izdüşümün kendisidir)
+ANIM_ORTAM = {
+    "yildiz-haritasi-lamba": {"gunes": 0, "isik": 6, "dunya": 0.09, "icLamba": ("kubbe", 45), "ornek": 64},
+    # İnce uzun ve yassı ürünler: kadrajı doldursun
+    "eklemli-ejderha": {"doluluk": 0.94, "egim": 50, "defter": False},
+    "harita-kabartma": {"doluluk": 0.92},
+    "isimli-anahtarlik": {"doluluk": 0.92},
+    "kapi-tabelasi": {"duvar": "adacayi", "doluluk": 0.62},  # açık duvar güneşte patlıyordu
+    "mama-kabi-standi": {"gunes": 0.9, "isik": 23},  # krem ve pembe gövde patlıyordu
+    "avize": {"duvar": "mavi", "gunes": 0.9, "isik": 24, "doluluk": 0.95},  # beyaz şapka açık duvarda kayboluyordu
+    "araba-yolu": {"duvar": "adacayi", "doluluk": 1.0},
+    "mimari-maket": {"duvar": "mavi", "gunes": 0.9, "isik": 24, "doluluk": 0.95},
+    # Kanca biçimi ayardan ayara değişir: kulaklık her birine oturmaz, ürün tek başına
+    "kelepce-askilik": {"kulaklik": False, "doluluk": 0.75, "gunes": 3, "isik": 60},
+    # Çekmece ölçüye göre değişir, kamera oynardı: organizeri masada göster
+    "organizator": {"ortam": "masa", "doluluk": 0.95},
+}
+
+# Animasyonda ürün kareleri yerine kullanılacak kurulumlar
+ANIM_KARE = {
+    # Uydurma adlı, sosyal medya simgesiz stantlar
+    "nfc-qr": [("", [("tikla", f'[data-preset="{v}"]')], 2.5, {}) for v in ("kafe_menu", "klinik_standi", "logolu_kemer", "altigen_stand", "yorum_standi")],
+    "araba-yolu": _tikla("", '[data-yol="{}"]', ["looping", "oval", "tepe", "s", "kare"], bekle=3),
+    "moduler-dolap": _tikla("", '[data-room="{}"]', ["ODA_01_Mutfak", "ODA_02_Salon_Sehpa", "ODA_03_Yatak_Gardirop", "ODA_05_Calisma_Kitaplik", "ODA_06_Banyo_Camasir"], bekle=3.5),
+    # Bina bitişik durur; ikinci kurulumda katlar açılıp içini gösterir
+    "mimari-maket": [("", [("sec", "#preset-select", v), ("alan", {"explode-range": k})], 4, {}) for v, k in (("konut_200", 0), ("konut_200", 45), ("pavyon_50", 0), ("karma_100", 0))],
+    # 42 mm ızgaranın tam katları: kenarda boş dolgu şeridi kalmaz
+    "organizator": [("", [("alan", {"ctxToggle": False, "r_W": w, "r_D": d, "r_H": h})], 3, {}) for w, d, h in ((420, 420, 50), (462, 294, 35), (294, 252, 28), (336, 420, 63))],
+}
+
+# Kurulumu düğmelerle (alanlarda görünmeyen durumla) değişen araçlar: ara adım yok, 40 kare kurulumlara bölünür
+# (harita-kabartma: binalar ara adımda henüz kurulmamış oluyor, harita yanıp sönüyordu)
+ANIM_SABIT = {"araba-yolu", "nfc-qr", "moduler-dolap", "kelepce-askilik", "harita-kabartma", "eklemli-ejderha"}
+# Kurulumları aynı noktadan başlayıp farklı yöne uzayanlar: her biri kadraj ortasına alınır
+ANIM_ORTALI = {"araba-yolu", "eklemli-ejderha"}
 
 # Sayfadaki bütün ayar alanları: { id: [tür, değer, adım] }
 DURUM_JS = r"""() => {
@@ -165,13 +203,13 @@ def ara_durum(a, b, t):
 
 def anim_kareleri(sayfa, arac, tur, tanim):
     """Döner: her kare için sahne verisi listesi."""
-    kareler = (tanim[1] if tur == "yb" else tanim)[:4]
+    kareler = ANIM_KARE.get(arac) or (tanim[1] if tur == "yb" else tanim)[: 6 if arac in ANIM_SABIT else 4]
     hazir = lambda: sayfa.wait_for_function(
-        f"() => window.{tanim[0]} && window.{tanim[0]}.hazir" if tur == "yb" else "() => window.ADJY && window.ADJY.hazirMi()", timeout=60000)
-    sayfa.goto(ADRES.format(arac=arac), wait_until="networkidle")
+        f"() => window.{tanim[0]} && window.{tanim[0]}.hazir" if tur == "yb" else "() => window.ADJY && window.ADJY.hazirMi()", timeout=180000)
+    sayfa.goto(ADRES.format(arac=arac), wait_until="load", timeout=120000)
     hazir()
     sayfa.wait_for_timeout(1200)
-    durumlar = []
+    durumlar, sabit = [], []
     for kare in kareler:
         if tur == "yb":
             _dosya, onayar, alanlar, _y = kare[:4]
@@ -191,6 +229,8 @@ def anim_kareleri(sayfa, arac, tur, tanim):
                       e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }""", [adim[1], adim[2]])
                 elif adim[0] == "tikla":
                     sayfa.evaluate("s => document.querySelector(s).click()", adim[1])
+                elif adim[0] == "alan":
+                    sayfa.evaluate(_k.ALAN_JS, adim[1])
                 elif adim[0] == "js":
                     sayfa.evaluate(adim[1])
                 sayfa.wait_for_timeout(900)
@@ -198,6 +238,10 @@ def anim_kareleri(sayfa, arac, tur, tanim):
         # Modelini ayrı iş parçacığında kuran araçlar (hazır bayrağı kurulurken false): bitmesini bekle
         hazir()
         durumlar.append(sayfa.evaluate(DURUM_JS))
+        if arac in ANIM_SABIT:
+            sabit += [sayfa.evaluate(AL_JS)] + [None] * (40 // len(kareler) - 1)
+    if sabit:
+        return sabit
     n = len(durumlar)
     dizi = []
     for i in range(n):
@@ -213,6 +257,11 @@ def anim_kareleri(sayfa, arac, tur, tanim):
             sayfa.evaluate(_k.ALAN_JS, degisen)
             ornekDegisti = any(k.endswith("-ornek") for k in degisen)
             sayfa.wait_for_timeout(2600 if ornekDegisti else 1300 if yavas else 550)
+            hazir()  # modelini işçide kuran araçlar: eski ağ alınmasın
+            sayfa.wait_for_timeout(150)
+        elif cikti:
+            cikti.append(None)  # bekleme karesi: öncekiyle aynı
+            continue
         onceki = durum
         veri = sayfa.evaluate(AL_JS)
         if veri and veri["aglar"]:
@@ -221,19 +270,28 @@ def anim_kareleri(sayfa, arac, tur, tanim):
 
 
 def animasyon(sayfa, arac, tur, tanim, hedef: Path, gecici: Path):
-    veriler = anim_kareleri(sayfa, arac, tur, tanim)
-    if len(veriler) < 8:
+    hepsi = anim_kareleri(sayfa, arac, tur, tanim)
+    veriler = [v for v in hepsi if v]
+    if len(hepsi) < 8 or not veriler:
         print("ANIMASYON YOK", arac, len(veriler))
         return
     ayar = dict(ORTAM.get(arac, {}))
     ayar.pop("kare", None)
+    ayar.update(ANIM_ORTAM.get(arac, {}))
+    icLamba = ayar.pop("icLamba", None)
+    if ayar.get("ortam", "masa") == "masa":  # birleşik kutu tek üründen geniş: kadraj biraz daha dolu
+        ayar.setdefault("doluluk", 0.8)
     # Bütün karelerin birleşik kutusu: kamera ve eşyalar sabit kalır
     mn = [min(a["kutu"][i] for v in veriler for a in v["aglar"]) for i in range(3)]
     mx = [max(a["kutu"][i + 3] for v in veriler for a in v["aglar"]) for i in range(3)]
     klasor = gecici / f"{arac}-anim"
     isler = []
     for no, veri in enumerate(veriler):
-        veri.update({"ortam": "masa", "tohum": sum(map(ord, arac)), **ayar, "boy": ANIM["boy"], "ornek": ANIM["ornek"]})
+        veri.update({"ortam": "masa", "tohum": sum(map(ord, arac)), "ornek": ANIM["ornek"], **ayar, "boy": ANIM["boy"]})
+        if icLamba:
+            govde = next((a["kutu"] for a in veri["aglar"] if a["ad"] == icLamba[0]), None)
+            if govde:
+                veri["icIsik"] = [{"konum": [(govde[0] + govde[3]) / 2, (govde[1] + govde[4]) / 2, govde[2] + 8], "guc": icLamba[1], "cap": 1.5}]
         veri["bakis"] = veriler[0]["bakis"]
         # Zemin gibi ayıklanan düzlemler kutuya girmesin diye kutu, yazımdan sonra yeniden hesaplanır
         yol = sahne_yaz(veri, klasor / f"k{no:03d}", 1.0)
@@ -242,24 +300,37 @@ def animasyon(sayfa, arac, tur, tanim, hedef: Path, gecici: Path):
     sayilir = lambda a: not (ayar.get("ortam") == "duvar" and re.search(r"ayak|stand", a.get("ad", ""), re.I))
     mn = [min(a["kutu"][i] for v in veriler for a in v["aglar"] if sayilir(a)) for i in range(3)]
     mx = [max(a["kutu"][i + 3] for v in veriler for a in v["aglar"] if sayilir(a)) for i in range(3)]
+    sinirlar = lambda v, i: (min(a["kutu"][i] for a in v["aglar"]), max(a["kutu"][i + 3] for a in v["aglar"]))
     for is_ in isler:
         v = json.loads(Path(is_["sahne"]).read_text(encoding="utf-8"))
-        v["kutu"] = [mn, mx]
+        v["kutu"] = [list(mn), list(mx)]
+        for i in (0, 1) if arac in ANIM_ORTALI else ():
+            yari = max(b - a for a, b in (sinirlar(w, i) for w in veriler)) / 2
+            orta = sum(sinirlar(v, i)) / 2
+            v["kutu"][0][i], v["kutu"][1][i] = orta - yari, orta + yari
         Path(is_["sahne"]).write_text(json.dumps(v), encoding="utf-8")
     isYolu = klasor / "isler.json"
     isYolu.write_text(json.dumps(isler), encoding="utf-8")
     r = subprocess.run([BLENDER, "-b", "-P", str(KOK / "render" / "studyo_blender.py"), "--", str(isYolu)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     hata = [s for s in (r.stdout + r.stderr).splitlines() if s.startswith("HATA")]
-    cizilen = sorted(klasor.glob("kare_*.jpg"))
+    # Klasörde önceki denemeden kalan kare olabilir: yalnız bu çizimde yazılanlar sayılır
+    cizilen = [i for i in isler if Path(i["cikti"]).exists() and Path(i["cikti"]).stat().st_mtime >= isYolu.stat().st_mtime]
+    # Bekleme kareleri yeniden çizilmez, kopyalanır: video/ altında sıralı numara
+    dizi, n = klasor / "video", -1
+    dizi.mkdir(exist_ok=True)
+    for sira, v in enumerate(hepsi):
+        n += v is not None
+        if (klasor / f"kare_{n:03d}.jpg").exists():
+            shutil.copyfile(klasor / f"kare_{n:03d}.jpg", dizi / f"kare_{sira:03d}.jpg")
     if hata or len(cizilen) != len(isler):
         print("ANIMASYON EKSİK", arac, len(cizilen), "/", len(isler), hata[:2])
         return
     mp4 = hedef / f"{arac}.mp4"
-    f = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(ANIM["kareHizi"]), "-i", str(klasor / "kare_%03d.jpg"),
+    f = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(ANIM["kareHizi"]), "-i", str(dizi / "kare_%03d.jpg"),
                         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", "-an", str(mp4)],
                        capture_output=True, text=True)
-    print("ANIMASYON", arac, len(isler), "kare", mp4.stat().st_size // 1024 if mp4.exists() else 0, "KB", f.stderr[:200])
+    print("ANIMASYON", arac, len(hepsi), "kare", mp4.stat().st_size // 1024 if mp4.exists() else 0, "KB", f.stderr[:200])
 
 
 def ilk_adi(arac: str, dosya: str, n: int) -> str:

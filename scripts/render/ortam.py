@@ -722,7 +722,7 @@ def masa_kenari(S, mn, mx, bk, veriler, np):
     kitaplar(yuzey + Vector((-derin + 0.17, -0.42, 0)), 1.4, rnd)
     kupa(yuzey + Vector((-0.2, -0.24, 0)), 0.6)
     defter(yuzey + Vector((-0.3, 0.12, 0)), 1.9, rnd)
-    hmn, hmx = kulaklik(veriler, np)
+    hmn, hmx = kulaklik(veriler, np) if S.get("kulaklik", True) else (mn, mx)
 
     kmn = Vector((min(mn.x, hmn.x), min(mn.y, hmn.y), min(mn.z, hmn.z)))
     kmx = Vector((max(mx.x, hmx.x), max(mx.y, hmx.y), max(mx.z, hmx.z, ust)))

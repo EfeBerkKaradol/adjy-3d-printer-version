@@ -554,6 +554,11 @@ function yontuAl(anahtar, kur) {
     }
     v = kur();
     YONTU.set(anahtar, v);
+  } else {
+    // Kullanılan kayıt sona geçer: temizlik en eskiden başlar, o an kurulan
+    // modelin yontusunu silmesin (en çok 24 boğum + kafa, 45 kayıt kalır)
+    YONTU.delete(anahtar);
+    YONTU.set(anahtar, v);
   }
   return v;
 }
