@@ -75,6 +75,9 @@ CEK_JS = """async ([GEN, YUK]) => {
   let cx = (x0 + x1) / 2 * W, cy = (y0 + y1) / 2 * H;
   let w = Math.max((x1 - x0) * W, 40) * 1.18, h = Math.max((y1 - y0) * H, 40) * 1.18;
   if (w / h > GEN / YUK) h = w * YUK / GEN; else w = h * GEN / YUK;
+  // Model sığıyorsa kırpım tuvalin içinde kalsın: kenarda düz renk şerit çıkmaz
+  const sig = Math.min(1, W / w, H / h);
+  if (sig * 1.18 >= 1.01) { w *= sig; h *= sig; cx = Math.min(W - w / 2, Math.max(w / 2, cx)); cy = Math.min(H - h / 2, Math.max(h / 2, cy)); }
   const bg = getComputedStyle(t.parentElement || t).backgroundColor;
   const zemin = (!bg || bg === 'rgba(0, 0, 0, 0)') ? '#ECEAE5' : bg;
   return await new Promise(son => requestAnimationFrame(() => {

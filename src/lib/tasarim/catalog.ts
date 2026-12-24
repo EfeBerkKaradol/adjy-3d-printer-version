@@ -310,7 +310,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sonucu önceden görürsünüz", metin: "Fotoğrafı yükleyip ışığı açar kapatırsınız; lamba nasıl görünecekse modelde öyle görünür." },
       { baslik: "Dört form, kendi ölçünüz", metin: "Silindir, panel, altıgen ya da ay küre; çevirip kilitlenen tabanla." },
     ],
-    gorseller: ["Silindir, ışık açık","Altıgen form","Kavisli panel","Portre fotoğrafıyla"],
+    gorseller: ["Fotoğrafınız gece ışığında","Işık kapalı ve açık hali","Altıgen form, altı yüzü çepeçevre","Kavisli panel, yatay fotoğraf için","Ay küre form","Kabartma yazı ve siyah taban","Kutudan çıkanlar: gövde, taban, duy, ampul, kablo"],
     animasyon: true,
     ciktilar: [
       { ad: "Litofan gövde STL", sec: "#btn-dl-litho-stl", tur: "stl" },

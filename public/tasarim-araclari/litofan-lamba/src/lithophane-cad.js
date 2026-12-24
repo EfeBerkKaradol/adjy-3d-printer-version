@@ -47,6 +47,16 @@ export const SUNGU = {
 /** Ay küre: desteksiz baskı için enlem sınırları (≤45°) ve boyun yuvarlatması */
 const AY = { phiMin: -40 * DEG2RAD, phiMax: 45 * DEG2RAD, filetMm: 8 };
 
+/**
+ * Fotoğrafın ağa işlendiği sıklık (sütun 6'nın katı: altıgen köşeleri). 540 × 360,
+ * Ø120 × 150 mm gövdede 0,7 × 0,42 mm: 0,4'lük ucun basabildiği ayrıntıya yakın.
+ */
+export function agYogunlugu(quality) {
+  if (quality === 'ultra') return { sutun: 720, satir: 480 };
+  if (quality === 'fast') return { sutun: 240, satir: 160 };
+  return { sutun: 540, satir: 360 };
+}
+
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }
@@ -377,8 +387,7 @@ function applyDfmVerticalOverhangClamp(outerGrid, colStride, colCount, Nv, dyMm)
 export function buildLithophaneGeometry(spec, luminanceGrid, quality = 'high') {
   const { formType, heightMm, innerRefMm, panelArcRad, hexGecisMm, grooveDepthMm } = spec;
 
-  const Nu = quality === 'ultra' ? 468 : quality === 'fast' ? 240 : 360;
-  const Nv = quality === 'ultra' ? 312 : quality === 'fast' ? 160 : 240;
+  const { sutun: Nu, satir: Nv } = agYogunlugu(quality);
   const dyMm = heightMm / Nv;
 
   if (formType === 'Moon_Sphere') {
@@ -476,7 +485,7 @@ export function buildLithophaneGeometry(spec, luminanceGrid, quality = 'high') {
     return geom;
   }
 
-  // Closed Genus-1 Annular Tube: Cylinder or Hexagon (Nu divisible by 6: 240, 360, 468)
+  // Closed Genus-1 Annular Tube: Cylinder or Hexagon (Nu divisible by 6: bkz. agYogunlugu)
   const wallVertCount = Nu * (Nv + 1);
   const totalVerts = wallVertCount * 2;
   const isHex = formType === 'Hexagon';
@@ -1068,48 +1077,42 @@ export function computeMeshMetrology(geometry) {
 }
 
 /**
- * Exact Directed Half-Edge 2-Manifold Watertightness Verifier (supports >1M vertices safely via BigInt/Map).
+ * Kapalı 2-manifold denetimi: her kenar iki üçgende, ters yönlerde geçmeli.
+ * Açık adresli karma tablo (Map 1,2 milyon kenarda ~1 sn sürüyordu).
  */
 export function verifyWatertightManifold(geometry) {
   const idx = geometry.index ? geometry.index.array : null;
   if (!idx) {
     return { isWatertight: false, boundaryEdges: -1, nonManifoldEdges: -1 };
   }
-
-  // Note: up to 1,000,000 vertices -> lo * 2097152 + hi fits safely inside 42-bit JS IEEE-754 integer (< 2^53)!
+  // Köşe sayısı 2^21'in altında: lo * 2^21 + hi tam sayı olarak sığar
   const STRIDE = 2097152;
-  const edgeCounts = new Map();
-  const edgeBalance = new Map();
-
-  const addHalfEdge = (u, v) => {
-    const lo = u < v ? u : v;
-    const hi = u < v ? v : u;
-    const sign = u < v ? 1 : -1;
-    const key = lo * STRIDE + hi;
-    edgeCounts.set(key, (edgeCounts.get(key) || 0) + 1);
-    edgeBalance.set(key, (edgeBalance.get(key) || 0) + sign);
-  };
-
-  for (let i = 0; i < idx.length; i += 3) {
-    const a = idx[i], b = idx[i + 1], c = idx[i + 2];
-    addHalfEdge(a, b);
-    addHalfEdge(b, c);
-    addHalfEdge(c, a);
+  const boy = 2 ** Math.ceil(Math.log2(Math.max(16, idx.length)));
+  const anahtar = new Float64Array(boy).fill(-1);
+  const sayi = new Uint8Array(boy);
+  const denge = new Int8Array(boy);
+  let totalEdges = 0;
+  for (let i = 0; i < idx.length; i++) {
+    const u = idx[i], v = idx[i % 3 === 2 ? i - 2 : i + 1];
+    const lo = u < v ? u : v, hi = u < v ? v : u;
+    const k = lo * STRIDE + hi;
+    let h = (Math.imul(lo, 73856093) ^ Math.imul(hi, 19349663)) >>> 0;
+    h = (h ^ (h >>> 15)) & (boy - 1);
+    while (anahtar[h] !== k && anahtar[h] !== -1) h = (h + 1) & (boy - 1);
+    if (anahtar[h] === -1) {
+      anahtar[h] = k;
+      totalEdges++;
+    }
+    if (sayi[h] < 255) sayi[h]++;
+    denge[h] += u < v ? 1 : -1;
   }
-
   let boundaryEdges = 0;
   let nonManifoldEdges = 0;
-  for (const [key, cnt] of edgeCounts.entries()) {
-    if (cnt === 1) boundaryEdges++;
-    else if (cnt !== 2 || edgeBalance.get(key) !== 0) nonManifoldEdges++;
+  for (let h = 0; h < boy; h++) {
+    if (sayi[h] === 1) boundaryEdges++;
+    else if (sayi[h] && (sayi[h] !== 2 || denge[h] !== 0)) nonManifoldEdges++;
   }
-
-  return {
-    isWatertight: boundaryEdges === 0 && nonManifoldEdges === 0,
-    boundaryEdges,
-    nonManifoldEdges,
-    totalEdges: edgeCounts.size
-  };
+  return { isWatertight: boundaryEdges === 0 && nonManifoldEdges === 0, boundaryEdges, nonManifoldEdges, totalEdges };
 }
 
 /**

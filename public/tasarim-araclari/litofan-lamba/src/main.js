@@ -14,6 +14,7 @@ import {
 } from './image-processor.js';
 
 import {
+  agYogunlugu,
   buildLithophaneLampAssembly,
   createCreasedDisplayGeometry,
   computeAssemblySpec,
@@ -86,135 +87,62 @@ const KELVIN_COLORS = {
 };
 
 // ============================================================================
-// PROCEDURAL PBR STUDIO SLATE TEXTURE & INFINITY CYCLORAMA STAGE
+// SAHNE: AHŞAP MASA + SIVA DUVAR (dokular koddan üretilir)
 // ============================================================================
-function createProceduralSlateTextures() {
-  const size = 512;
-  const diffCanvas = document.createElement('canvas');
-  diffCanvas.width = size;
-  diffCanvas.height = size;
-  const dctx = diffCanvas.getContext('2d');
-
-  const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = size;
-  bumpCanvas.height = size;
-  const bctx = bumpCanvas.getContext('2d');
-
-  const dImg = dctx.createImageData(size, size);
-  const bImg = bctx.createImageData(size, size);
-
-  // Isotropic fine micro-grain matte basalt / studio plaster (zero periodic sine stripes!)
-  let seed = 48271;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
+/** Kafes gürültüsü: 0..1, kenarda kesintisiz sarar (px, py: kafes boyu) */
+function gurultu(tohum, px, py) {
+  let s = tohum;
+  const t = Float32Array.from({ length: px * py }, () => (s = (s * 16807) % 2147483647) / 2147483647);
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    let fx = x - xi, fy = y - yi;
+    fx = fx * fx * (3 - 2 * fx);
+    fy = fy * fy * (3 - 2 * fy);
+    const al = (i, j) => t[(((j % py) + py) % py) * px + (((i % px) + px) % px)];
+    const u = al(xi, yi) + (al(xi + 1, yi) - al(xi, yi)) * fx;
+    const v = al(xi, yi + 1) + (al(xi + 1, yi + 1) - al(xi, yi + 1)) * fx;
+    return u + (v - u) * fy;
   };
-
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const idx = (y * size + x) * 4;
-      const fineGrain = (rand() - 0.5) * 7.0;
-      const subtleCloud =
-        Math.sin(x * 0.0122 + y * 0.0122) * 1.8 +
-        Math.cos(x * 0.0245 - y * 0.0184) * 1.4;
-      const baseVal = 34 + fineGrain * 0.42 + subtleCloud;
-
-      dImg.data[idx] = Math.max(18, Math.min(58, Math.round(baseVal)));
-      dImg.data[idx + 1] = Math.max(19, Math.min(60, Math.round(baseVal + 1)));
-      dImg.data[idx + 2] = Math.max(22, Math.min(66, Math.round(baseVal + 3)));
-      dImg.data[idx + 3] = 255;
-
-      const bVal = Math.max(0, Math.min(255, Math.round(128 + fineGrain * 2.2)));
-      bImg.data[idx] = bVal;
-      bImg.data[idx + 1] = bVal;
-      bImg.data[idx + 2] = bVal;
-      bImg.data[idx + 3] = 255;
-    }
-  }
-
-  dctx.putImageData(dImg, 0, 0);
-  bctx.putImageData(bImg, 0, 0);
-
-  const colorTex = new THREE.CanvasTexture(diffCanvas);
-  colorTex.wrapS = colorTex.wrapT = THREE.RepeatWrapping;
-  colorTex.repeat.set(4, 4);
-  colorTex.colorSpace = THREE.SRGBColorSpace;
-
-  const bumpTex = new THREE.CanvasTexture(bumpCanvas);
-  bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
-  bumpTex.repeat.set(4, 4);
-
-  return { colorTex, bumpTex };
 }
 
-/**
- * Builds a seamless curved L-sweep Studio Infinity Cyclorama (tabletop + 190mm cove fillet + backdrop wall)
- * so directional & spotlight shadows sweep naturally across the floor and backdrop without hard horizon seams.
- */
-function createStudioCycloramaGeometry() {
-  const width = 1500;
-  const segX = 48;
-  const profileYZ = [];
-
-  // Front table edge z = +460 -> z = -150 at y = 0
-  const flatSteps = 22;
-  for (let i = 0; i <= flatSteps; i++) {
-    const z = 460 - (i / flatSteps) * 610;
-    profileYZ.push([0, z]);
-  }
-  // Smooth studio cove curve (radius 210mm from z=-150..z=-360, y=0..210)
-  const coveSteps = 18;
-  const R = 210;
-  for (let i = 1; i <= coveSteps; i++) {
-    const ang = (i / coveSteps) * (Math.PI * 0.5);
-    const y = R - R * Math.cos(ang);
-    const z = -150 - R * Math.sin(ang);
-    profileYZ.push([y, z]);
-  }
-  // Vertical backdrop wall up to y = 760
-  const wallSteps = 12;
-  for (let i = 1; i <= wallSteps; i++) {
-    const y = 210 + (i / wallSteps) * 550;
-    profileYZ.push([y, -360]);
-  }
-
-  const rows = profileYZ.length;
-  const cols = segX + 1;
-  const positions = new Float32Array(rows * cols * 3);
-  const uvs = new Float32Array(rows * cols * 2);
-  const indices = [];
-
-  for (let r = 0; r < rows; r++) {
-    const [py, pz] = profileYZ[r];
-    const vCoord = r / (rows - 1);
-    for (let c = 0; c < cols; c++) {
-      const uCoord = c / segX;
-      const px = (uCoord - 0.5) * width;
-      const idx = r * cols + c;
-      positions[idx * 3] = px;
-      positions[idx * 3 + 1] = py;
-      positions[idx * 3 + 2] = pz;
-      uvs[idx * 2] = uCoord * 3.5;
-      uvs[idx * 2 + 1] = vCoord * 3.5;
+function dokuYap(boy, tekrarX, tekrarY, renk) {
+  const c = document.createElement('canvas');
+  c.width = c.height = boy;
+  const x = c.getContext('2d');
+  const im = x.createImageData(boy, boy);
+  for (let j = 0, k = 0; j < boy; j++) {
+    for (let i = 0; i < boy; i++, k += 4) {
+      const [r, g, b] = renk(i / boy, j / boy);
+      im.data[k] = r;
+      im.data[k + 1] = g;
+      im.data[k + 2] = b;
+      im.data[k + 3] = 255;
     }
   }
+  x.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(tekrarX, tekrarY);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
 
-  for (let r = 0; r < rows - 1; r++) {
-    for (let c = 0; c < segX; c++) {
-      const a = r * cols + c;
-      const b = a + 1;
-      const d = (r + 1) * cols + c;
-      const e = d + 1;
-      indices.push(a, b, e, a, e, d);
-    }
-  }
-
-  const geom = new THREE.BufferGeometry();
-  geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-  geom.setIndex(indices);
-  geom.computeVertexNormals();
-  return geom;
+/** Ceviz: lif boyunca (x) uzun, enine sık damar */
+function ahsapDokusu() {
+  const iri = gurultu(48271, 3, 14), damar = gurultu(1777, 5, 90), ince = gurultu(913, 14, 380);
+  return dokuYap(768, 2, 2, (u, v) => {
+    const k = iri(u * 3, v * 14);
+    const t = Math.min(1, Math.max(0, 0.16 + 0.34 * k + 0.38 * damar(u * 5, v * 90 + 2.2 * k) + 0.16 * ince(u * 14, v * 380)));
+    return [44 + 74 * t, 27 + 47 * t, 17 + 29 * t];
+  });
+}
+function sivaDokusu() {
+  const iri = gurultu(733, 7, 7), ince = gurultu(5511, 160, 160);
+  return dokuYap(512, 3, 2, (u, v) => {
+    const t = 104 + 9 * iri(u * 7, v * 7) + 5 * ince(u * 160, v * 160);
+    return [t, t * 0.97, t * 0.93];
+  });
 }
 
 // ============================================================================
@@ -246,7 +174,7 @@ pmrem.dispose();
 
 // Cameras (1 unit = 1.00 mm) — Framed to showcase both front Galata relief AND long diagonal cast shadow!
 const perspCamera = new THREE.PerspectiveCamera(33, 1, 1, 3200);
-perspCamera.position.set(115, 152, 395);
+perspCamera.position.set(118, 168, 425);
 
 const orthoCamera = new THREE.OrthographicCamera(-160, 160, 160, -160, -1500, 3200);
 orthoCamera.position.copy(perspCamera.position);
@@ -256,7 +184,7 @@ let activeCamera = perspCamera;
 const controls = new OrbitControls(activeCamera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.07;
-controls.target.set(22, 74, -8);
+controls.target.set(0, 82, 0);
 controls.maxDistance = 960;
 controls.minDistance = 42;
 controls.maxPolarAngle = Math.PI * 0.492; // Keep camera above studio tabletop
@@ -314,26 +242,32 @@ interiorPointLight.shadow.bias = -0.0004;
 interiorPointLight.shadow.radius = 4.2;
 scene.add(interiorPointLight);
 
+// 4) Aydınlanan gövdenin kendisi: fotoğraftan süzülen ışık masaya ve duvara vurur (gölgesiz)
+const govdeIsigi = new THREE.PointLight(0xffb454, 0, 0, 1.15);
+govdeIsigi.position.set(0, 95, 0);
+scene.add(govdeIsigi);
+
 // ============================================================================
 // STUDIO STAGE: CYCLORAMA + CONTACT AO & PHOTO-CAUSTIC GOBO TABLE LAYER
 // ============================================================================
 const floorGroup = new THREE.Group();
 scene.add(floorGroup);
 
-const { colorTex: slateColorTex, bumpTex: slateBumpTex } = createProceduralSlateTextures();
-const studioCycloramaMat = new THREE.MeshStandardMaterial({
-  map: slateColorTex,
-  bumpMap: slateBumpTex,
-  bumpScale: 0.06,
-  roughness: 0.88,
-  metalness: 0.02,
-  envMapIntensity: 0.04 // Minimal IBL wash on floor so cast SpotLight shadows stay deep & crisp!
-});
-
-const cycloramaMesh = new THREE.Mesh(createStudioCycloramaGeometry(), studioCycloramaMat);
-cycloramaMesh.position.y = -0.05;
-cycloramaMesh.receiveShadow = true;
-floorGroup.add(cycloramaMesh);
+const masa = new THREE.Mesh(
+  new THREE.PlaneGeometry(1800, 900),
+  new THREE.MeshStandardMaterial({ map: ahsapDokusu(), roughness: 0.5, metalness: 0, envMapIntensity: 0.12 })
+);
+masa.rotation.x = -Math.PI / 2;
+masa.position.set(0, -0.05, 230);
+masa.receiveShadow = true;
+// Duvar tek yüzlü: arkadan bakan kamera onu görmez, lamba kapanmaz
+const duvar = new THREE.Mesh(
+  new THREE.PlaneGeometry(1800, 1100),
+  new THREE.MeshStandardMaterial({ map: sivaDokusu(), roughness: 0.95, metalness: 0, envMapIntensity: 0.06 })
+);
+duvar.position.set(0, 550, -220);
+duvar.receiveShadow = true;
+floorGroup.add(masa, duvar);
 
 // Azimuthal 256x1 Beer-Lambert Photo Transmission Lookup Texture for Tabletop Caustic Glow & Shadow Rays
 const AZIMUTH_BINS = 256;
@@ -516,7 +450,9 @@ lithoOpticalMaterial.onBeforeCompile = (shader) => {
       `#include <color_fragment>
        float spanT_c = max(0.15, uMaxThick - uMinThick);
        float normT_c = clamp((vThickness - uMinThick) / spanT_c, 0.0, 1.0);
-       float fdmLayer_c = 0.974 + 0.026 * sin(vLithoPos.y * 39.27);
+       // 0,2 mm katman; ekranda pikselden inceyse söner (harelenme olmasın)
+       float katmanFaz = vLithoPos.y * 31.416;
+       float fdmLayer_c = 1.0 - 0.05 * (0.5 - 0.5 * sin(katmanFaz)) * clamp(1.6 - fwidth(katmanFaz), 0.0, 1.0);
        vec3 unlitPla = diffuseColor.rgb * fdmLayer_c;
        // Thick relief zones absorb interior light and catch external raking spotlight shadows
        vec3 backlitAlbedo = mix(vec3(0.40, 0.32, 0.22), vec3(0.052, 0.036, 0.026), pow(normT_c, 0.72)) * fdmLayer_c;
@@ -527,27 +463,36 @@ lithoOpticalMaterial.onBeforeCompile = (shader) => {
       `#include <emissivemap_fragment>
        float spanT = max(0.15, uMaxThick - uMinThick);
        float normT = clamp((vThickness - uMinThick) / spanT, 0.0, 1.0);
-       float fdmLayer = 0.976 + 0.024 * sin(vLithoPos.y * 39.27);
-       float beer = exp(-3.18 * normT);
+       float fdmLayer = fdmLayer_c;
+       // Beyaz PLA: her mm ışığı kısar, mavi yeşilden, yeşil kırmızıdan önce soğurulur
+       float t_mm = max(0.0, vThickness - uMinThick);
+       vec3 gecen = exp(-vec3(0.98, 1.38, 2.05) * t_mm * (2.4 / spanT));
+       // Ampulün hizası biraz daha parlak
        float dy = (vLithoPos.y - uMidY) / max(42.0, uMidY);
-       float radialBulb = 1.0 - 0.12 * clamp(dy * dy, 0.0, 1.3);
-       float transmitted = beer * radialBulb * fdmLayer * uBacklight;
-       vec3 hiColor = mix(vec3(1.0, 0.96, 0.86), uLedColor * 1.16, 0.62);
-       vec3 midColor = uLedColor * vec3(0.96, 0.56, 0.20);
-       vec3 loColor = uLedColor * vec3(0.54, 0.17, 0.04);
-       vec3 subsurfaceHue = normT < 0.45
-         ? mix(hiColor, midColor, normT / 0.45)
-         : mix(midColor, loColor, (normT - 0.45) / 0.55);
-       totalEmissiveRadiance += subsurfaceHue * transmitted * 2.12;`
+       float parlak = 0.80 + 0.26 * exp(-1.6 * dy * dy);
+       vec3 isikRengi = mix(vec3(1.0, 0.90, 0.72), uLedColor, 0.45);
+       totalEmissiveRadiance += isikRengi * gecen * parlak * fdmLayer * uBacklight * 1.7;`
     );
 };
 
 const baseCadMaterial = new THREE.MeshStandardMaterial({
-  color: 0x1d1f26,
-  roughness: 0.34,
-  metalness: 0.28,
+  color: 0x1b1c1f,
+  roughness: 0.58,
+  metalness: 0,
+  envMapIntensity: 0.7,
   side: THREE.DoubleSide
 });
+// Mat baskı: 0,2 mm katman çizgisi yüzeyi hafifçe dalgalandırır, pikselden inceyse söner
+baseCadMaterial.onBeforeCompile = (shader) => {
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\n varying float vKatY;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\n vKatY = position.y;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\n varying float vKatY;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+       float faz = vKatY * 31.416;
+       diffuseColor.rgb *= 1.0 + 0.22 * sin(faz) * clamp(1.6 - fwidth(faz), 0.0, 1.0);`);
+};
 
 const cadShadedLithoMat = new THREE.MeshStandardMaterial({
   color: 0xe8e4da,
@@ -587,13 +532,12 @@ const cobFilamentMat = new THREE.MeshStandardMaterial({
   roughness: 0.15
 });
 
-const bulbGlassMat = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff,
-  transparent: true,
-  opacity: 0.28,
-  roughness: 0.08,
-  metalness: 0.05,
-  transmission: 0.65
+// Opal LED ampul: içi görünmez, bütün yüzeyi ışır
+const bulbGlassMat = new THREE.MeshStandardMaterial({
+  color: 0xf6f3ec,
+  emissive: 0xffd9a0,
+  emissiveIntensity: 0,
+  roughness: 0.42
 });
 
 function rebuildHardwareReference(spec) {
@@ -658,29 +602,46 @@ function rebuildHardwareReference(spec) {
     glassGeom.scale(1, camBoy, 1);
     glassGeom.translate(0, bulbCenterY, 0);
     hardwareRefGroup.add(new THREE.Mesh(glassGeom, bulbGlassMat));
-
-    for (let f = 0; f < 4; f++) {
-      const ang = (f / 4) * Math.PI * 2 + Math.PI / 4;
-      const filGeom = new THREE.CylinderGeometry(0.65, 0.65, 22, 8);
-      filGeom.translate(Math.cos(ang) * 4.2, bulbCenterY - 1, Math.sin(ang) * 4.2);
-      hardwareRefGroup.add(new THREE.Mesh(filGeom, cobFilamentMat));
-    }
   }
 
   interiorPointLight.position.set(0, ayMi ? govdeMerkezY : bulbCenterY, 0);
 
-  const rearR = spec.outerBoundingDepthMm * 0.5 + 48;
-  const cordCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 8.2, 0),
-    new THREE.Vector3(0, 4.2, -12),
-    new THREE.Vector3(0, 3.4, -rearR * 0.55),
-    new THREE.Vector3(0, 2.8, -rearR)
-  ]);
-  const cordGeom = new THREE.TubeGeometry(cordCurve, 36, spec.duyKodu === 'USB' ? 1.8 : 2.75, 14, false);
-  const cordMesh = new THREE.Mesh(cordGeom, phenolicMat);
-  cordMesh.castShadow = true;
-  cordMesh.receiveShadow = true;
-  hardwareRefGroup.add(cordMesh);
+  kabloKur(spec, phenolicMat);
+}
+
+// Kablo zemin grubunda durur: ölçü çizgileri son grubu (lambayı) ölçer, kablo
+// derinliğe katılmasın
+const kabloGrubu = new THREE.Group();
+floorGroup.add(kabloGrubu);
+
+/** Arkadaki tünelden çıkar, masada sağa kıvrılır; üstünde ara anahtar */
+function kabloKur(spec, mat) {
+  disposeGroupMeshes(kabloGrubu);
+  const usb = spec.duyKodu === 'USB';
+  const r = usb ? 1.8 : 2.9;
+  const arka = spec.outerBoundingDepthMm * 0.5;
+  const sag = spec.outerBoundingWidthMm * 0.5;
+  const yol = new THREE.CatmullRomCurve3([
+    [0, 8.2, 0], [0, 4.4, -14], [0, r + 0.4, -arka - 4], [16, r, -arka - 34], [sag * 0.9, r, -arka - 44],
+    [sag + 46, r, -arka + 2], [sag + 96, r, -arka + 12], [sag + 190, r, -arka - 60], [sag + 420, r, -arka - 90]
+  ].map((p) => new THREE.Vector3(...p)));
+  const ekle = (geo) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = m.receiveShadow = true;
+    kabloGrubu.add(m);
+    return m;
+  };
+  ekle(new THREE.TubeGeometry(yol, 160, r, 14, false));
+  if (!usb) {
+    const t = 0.62, k = yol.getPointAt(t), y = yol.getTangentAt(t);
+    const govde = ekle(new THREE.CapsuleGeometry(9, 34, 8, 24));
+    govde.scale.set(1, 1, 0.78);
+    govde.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+      new THREE.Vector3(-y.z, 0, y.x).normalize(), new THREE.Vector3(y.x, 0, y.z).normalize(), new THREE.Vector3(0, 1, 0)));
+    govde.position.set(k.x, 7.1, k.z);
+    const tus = ekle(new THREE.CylinderGeometry(4.6, 4.6, 2, 32));
+    tus.position.set(k.x, 14.6, k.z);
+  }
 }
 
 /**
@@ -777,6 +738,11 @@ function applyRenderAndAssemblyModes() {
     m.needsUpdate = true;
   });
 
+  // Kenar çizgileri yalnız teknik görünümde gerekir (taban ağında ~0,2 sn)
+  if (state.renderMode !== 'optical' && state.renderMode !== 'wireframe' && !baseEdgesMesh) {
+    baseEdgesMesh = new THREE.LineSegments(new THREE.EdgesGeometry(state.assembly.baseGeom, 25), baseEdgeLineMat);
+    baseMeshGroup.add(baseEdgesMesh);
+  }
   if (state.renderMode === 'optical') {
     lithoDisplayMesh.material = lithoOpticalMaterial;
     baseDisplayMesh.material = baseCadMaterial;
@@ -813,6 +779,7 @@ function applyRenderAndAssemblyModes() {
   }
 
   const seatY = spec.grooveFloorYMm;
+  kabloGrubu.visible = state.assemblyMode === 'assembled' || state.assemblyMode === 'exploded';
   if (state.assemblyMode === 'assembled') {
     lithoMeshGroup.visible = true;
     baseMeshGroup.visible = true;
@@ -841,6 +808,7 @@ function applyRenderAndAssemblyModes() {
   updateBacklightSimulation();
 }
 
+const BEYAZ = new THREE.Color(0xffffff);
 const GUNDUZ_FON = new THREE.Color(0x23252c);
 const GECE_FON = new THREE.Color(0x07080b);
 
@@ -903,18 +871,27 @@ function updateBacklightSimulation() {
 
   // Gündüz ↔ gece: oda ışığı kısılır, fon kararır (yalnız gerçekçi görünümde)
   if (isOptical) {
-    keySpotLight.intensity *= 1 - 0.68 * L;
-    hemiLight.intensity = THREE.MathUtils.lerp(0.36, hemiLight.intensity * 0.5, L);
+    keySpotLight.intensity *= 0.9 * (1 - 0.84 * L);
+    hemiLight.intensity = THREE.MathUtils.lerp(0.3, hemiLight.intensity * 0.5, L);
     rimDirLight.intensity = THREE.MathUtils.lerp(0.32, rimDirLight.intensity * 0.5, L);
+    // Ortam ışığı (sahne geneli): gece odada yalnız lamba aydınlatır
+    scene.environmentIntensity = THREE.MathUtils.lerp(0.42, 0.085, L);
     scene.background.copy(GUNDUZ_FON).lerp(GECE_FON, L);
     scene.fog.color.copy(scene.background);
+  } else {
+    scene.environmentIntensity = 1;
   }
 
-  lithoOpticalMaterial.envMapIntensity = isOptical ? Math.max(0.14, 0.78 - pct * 0.62) : 0.82;
+  lithoOpticalMaterial.envMapIntensity = isOptical ? Math.max(0.05, 0.6 - pct * 0.66) : 0.82;
   interiorPointLight.color.copy(col);
-  interiorPointLight.intensity = isOptical ? pct * 1.85 : 0.15;
+  interiorPointLight.intensity = isOptical ? pct * 1.7 : 0.15;
+  govdeIsigi.color.copy(col);
+  govdeIsigi.position.y = state.assembly ? state.assembly.spec.assembledTotalHeightMm * 0.55 : 95;
+  govdeIsigi.intensity = isOptical ? pct * 300 : 0;
   cobFilamentMat.emissive.copy(col);
   cobFilamentMat.emissiveIntensity = isOptical ? 0.4 + pct * 5.2 : 0.25;
+  bulbGlassMat.emissive.copy(col).lerp(BEYAZ, 0.45);
+  bulbGlassMat.emissiveIntensity = isOptical ? pct * 2.6 : 0;
 
   bloomPass.strength = isOptical ? 0.08 + pct * 0.22 : 0.04;
   renderer.toneMappingExposure = isOptical ? 1.04 : 1.08;
@@ -943,8 +920,7 @@ function rebuildLuminanceFromSource() {
   const circumferenceOrArcMm = form === 'Curved_Panel' ? span * 1.18 : ayMi ? cevreMm : Math.PI * span;
   const targetAspect = Math.max(0.5, Math.min(3.8, circumferenceOrArcMm / h));
 
-  const cols = state.meshQuality === 'ultra' ? 468 : state.meshQuality === 'fast' ? 240 : 360;
-  const rows = state.meshQuality === 'ultra' ? 312 : state.meshQuality === 'fast' ? 160 : 240;
+  const { sutun: cols, satir: rows } = agYogunlugu(state.meshQuality);
 
   // Alt yazı bandı: kürede bant alt enlemlerde, çevre orada daha kısa
   let yaziBandi = null;
@@ -1099,10 +1075,6 @@ function rebuildFullCadAssembly() {
   baseDisplayMesh.castShadow = true;
   baseDisplayMesh.receiveShadow = true;
   baseMeshGroup.add(baseDisplayMesh);
-
-  const baseEdgesGeom = new THREE.EdgesGeometry(assembly.baseGeom, 25);
-  baseEdgesMesh = new THREE.LineSegments(baseEdgesGeom, baseEdgeLineMat);
-  baseMeshGroup.add(baseEdgesMesh);
 
   rebuildHardwareReference(assembly.spec);
   updateAzimuthalCausticTexture();
