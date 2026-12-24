@@ -9,6 +9,8 @@
 // Diğer bütün görseller (veritabanındaki ürün görselleri, svg'ler)
 // eskisi gibi olduğu gibi sunulur.
 
+import { surumlu } from "./gorselSurumu";
+
 const KARE = /^\/tasarim-araclari\/_gorsel\/([a-z0-9-]+)\.jpg$/;
 
 // scripts/gorsel-webp.mjs ile aynı liste
@@ -18,5 +20,5 @@ export default function gorselYukleyici({ src, width }: { src: string; width: nu
   const m = KARE.exec(src);
   if (!m) return src;
   const w = GENISLIKLER.find((g) => g >= width) ?? GENISLIKLER[GENISLIKLER.length - 1];
-  return `/tasarim-araclari/_gorsel/w/${m[1]}-${w}.webp`;
+  return surumlu(`/tasarim-araclari/_gorsel/w/${m[1]}-${w}.webp`);
 }

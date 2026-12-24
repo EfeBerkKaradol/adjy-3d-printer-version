@@ -1093,7 +1093,7 @@
           img.alt = "";
           img.loading = "lazy";
           img.decoding = "async";
-          img.src = KOK + "../_gorsel/hazir/" + AYAR.id + "-" + (i + 1) + ".webp";
+          img.src = KOK + "../_gorsel/hazir/" + AYAR.id + "-" + (i + 1) + ".webp?r=2"; // eski uzun önbellekli adresten ayrılsın
           b.insertBefore(img, b.firstChild);
           b.setAttribute("data-adjy-gorselli", "");
           var kap = b.parentElement;

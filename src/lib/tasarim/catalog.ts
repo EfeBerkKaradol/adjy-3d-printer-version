@@ -21,6 +21,7 @@
 // ==========================================
 
 // Göreli yol: örnek sipariş betiği "@/" takma adını çözemiyor.
+import { surumlu } from "../gorselSurumu";
 import { YILBASI, yilbasiAktif } from "../yilbasi";
 
 export interface TasarimCiktisi {
@@ -1783,7 +1784,7 @@ export function aracGorselleri(arac: TasarimAraci): { adres: string; altyazi: st
 
 /** Özelleştirme animasyonunun adresi; araçta yoksa null */
 export function aracAnimasyonu(arac: TasarimAraci): string | null {
-  return arac.animasyon ? `/tasarim-araclari/_gorsel/${arac.id}.mp4` : null;
+  return arac.animasyon ? surumlu(`/tasarim-araclari/_gorsel/${arac.id}.mp4`) : null;
 }
 
 /** Veritabanındaki ürünün adres parçası */

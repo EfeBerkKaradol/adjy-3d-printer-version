@@ -1,7 +1,25 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
+
+// Ürün kareleri ve videoları yenilenince dosya adı aynı kalıyor; tarayıcı
+// eskisini günlerce göstermesin diye adrese içerikten hesaplanan sürüm
+// eklenir (?v=…, bkz. src/lib/gorselSurumu.ts).
+function gorselSurumu(): string {
+  const kok = path.join(process.cwd(), "public", "tasarim-araclari", "_gorsel");
+  const h = createHash("sha1");
+  for (const alt of ["", "hazir"]) {
+    for (const d of readdirSync(path.join(kok, alt)).sort()) {
+      if (/\.(jpg|mp4|webp)$/.test(d)) h.update(d).update(readFileSync(path.join(kok, alt, d)));
+    }
+  }
+  return h.digest("hex").slice(0, 8);
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  env: { GORSEL_SURUMU: gorselSurumu() },
   reactCompiler: true,
 
   images: {
@@ -122,10 +140,12 @@ const nextConfig: NextConfig = {
               source: "/tasarim-araclari/_adjy/vendor/:path*",
               headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
             },
-            // Ürün kareleri seyrek değişir: bir gün taze, sonra arka planda yenilenir
+            // Ürün kareleri: sürümlü adres (?v=) hiç değişmez. Sürümsüz istenen
+            // aynı dosya yukarıdaki kurala uyar, her açılışta sorulur.
             {
               source: "/tasarim-araclari/_gorsel/:path*",
-              headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+              has: [{ type: "query" as const, key: "v" }],
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
             },
           ]
         : []),

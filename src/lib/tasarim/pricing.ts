@@ -27,6 +27,7 @@
 
 // Göreli yol: örnek sipariş betiği (ornekSiparisler.ts) "@/" takma
 // adını çözemiyor ve fiyatı buradan alıyor.
+import { surumlu } from "../gorselSurumu";
 import { productionCost } from "../production";
 import { aracBul, aracOzellestirmeAdresi, slugdanAracId, type TasarimAraci } from "./catalog";
 import HAZIR_PAKETLER from "./hazirPaketler.json";
@@ -118,7 +119,7 @@ export function hazirPaketler(arac: TasarimAraci): HazirPaket[] {
   const olcumler: Record<string, ({ ad: string } & TasarimOlcumu)[]> = HAZIR_PAKETLER;
   return (olcumler[arac.id] ?? []).map((p, i) => ({
     ad: p.ad,
-    gorsel: `/tasarim-araclari/_gorsel/hazir/${arac.id}-${i + 1}.webp`,
+    gorsel: surumlu(`/tasarim-araclari/_gorsel/hazir/${arac.id}-${i + 1}.webp`),
     adres: `${aracOzellestirmeAdresi(arac.id)}?hazir=${i + 1}`,
     fiyat: tasarimFiyati(arac, p),
   }));
