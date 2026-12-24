@@ -193,7 +193,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     aciklama:
       "Işığı dilimlerinden süzen, tek parça basılan avize gövdesi. Çapı ve yüksekliği odanıza göre seçin; dalga sıklığı ve burgu açısı gölgenin karakterini belirler. E27 ya da E14 duya göre üretilir, ışığın nasıl görüneceğini sipariş vermeden önce modelde görürsünüz.",
     ayarlar: ["Çap ve yükseklik", "Dalga ve burgu", "Dilim sayısı", "E27 / E14 duy", "Malzeme"],
-    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    kategoriler: ["aydinlatma-sarkit", "aydinlatma-masa-gece", "aydinlatma"],
     malzeme: "PLA",
     varsayilan: { kutleG: 216, sureSaat: 15.6 },
     enUcuz: { kutleG: 113.5, sureSaat: 9.56 },
@@ -1215,7 +1215,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     aciklama:
       "Geniş bir karından ince bir boyna süzülen ve ağızda yeniden açılan, zambak soğanı biçiminde bir vazo. Gövdesini saran yivleri siz kurarsınız: dikey durabilir, sağa ya da sola burulabilir, yatay halkalara dönebilir; bütün gövdeyi sarabilir ya da yalnızca karında, boyunda ya da ağızda kalabilir. Dalga sayısını ve derinliğini, boyu ve en geniş çapı siz belirlersiniz; lilyum, lale ve sütun olmak üzere üç biçim vardır. Dalgalar içe doğrudur: seçtiğiniz çap değişmez. Yüzeyi pürüzsüz bırakabilir ya da mat, kumlu bir dokuyla pürüzlü seçebilirsiniz. Vazo su tutar: duvarı ve tabanı tam dolu basılır, canlı çiçek koyabilirsiniz. Ağız kenarı yuvarlatılmıştır; tek parça, desteksiz basılır.",
     ayarlar: ["Hazır vazo", "Biçim: lilyum, lale, sütun", "Boy ve en geniş çap", "Dalganın yönü: dikey, sağa burgu, sola burgu, yatay", "Dalganın yeri: bütün gövde, karın, boyun, ağız", "Dalga sayısı ve derinliği", "Renk", "Yüzey: pürüzsüz ya da pürüzlü"],
-    kategoriler: ["vazo-saksi", "vazo-saksi-saksilar", "ev-dekorasyon", "hediye"],
+    kategoriler: ["vazo-saksi-vazolar", "vazo-saksi", "vazo-saksi-saksilar", "ev-dekorasyon", "hediye"],
     malzeme: "PLA",
     malzemeSabit: true,
     varsayilan: { kutleG: 196, sureSaat: 7.06 },
@@ -1620,7 +1620,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     aciklama:
       "Tek E27 duya üst üste takılan bir, iki ya da üç abajur. Koni, çan, kâse, tabak, disk ya da silindir seçin; her abajurun yönünü, ölçüsünü, delik desenini ve rengini ayrı ayrı belirleyin. Abajurlar duyun halkasına dizilir, duyun kendi bileziği hepsini sıkar; vida ve yapıştırıcı yok, sonradan yeri değişir ya da yenisi eklenir. Işığı yakıp desenin odada nasıl göründüğünü sipariş vermeden görürsünüz. Yalnız LED ampulle, en çok 9 W kullanılır.",
     ayarlar: ["Hazır lamba", "Bir, iki ya da üç abajur", "Altı biçim: koni, çan, kâse, tabak, disk, silindir", "Yukarı ya da aşağı yön", "Çap ve yükseklik", "Delik deseni ve boyu", "Abajur başına renk, kablo rengi"],
-    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    kategoriler: ["aydinlatma-sarkit", "aydinlatma-masa-gece", "aydinlatma"],
     malzeme: "PLA",
     malzemeSabit: true,
     varsayilan: { kutleG: 62.3, sureSaat: 3.68 },
@@ -1648,6 +1648,156 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     anahtarKelimeler: ["modüler sarkıt lamba", "3d baskı sarkıt", "delikli abajur", "renkli abajur", "üç katlı sarkıt lamba", "E27 abajur", "nordik sarkıt"],
   },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, dış saksı 0,28 mm / 4 çevre —
+    // Fitilli Ø14,5 × 13: 299 g / 8 sa 05 dk, Ayaklı Ø18 × 16: 588 g / 15 sa 40 dk; desteksiz.
+    // Fiyat: mağazanın eski sabit saksıları 399–449 ₺ idi (tek kap, hazne ve ayak yok).
+    id: "sulamali-saksi",
+    ad: "Kendinden Sulamalı Saksı",
+    ozet: "Altındaki gizli su haznesiyle bitkinizi kendi kendine sular; kabartmasını ve ayağını siz seçersiniz.",
+    aciklama:
+      "İki katlı saksı: içtekinde bitki, dıştakinin altında su haznesi. Su, haznenin içine inen toprak dolu kaptan köke doğru yürür; bitki ihtiyacı kadarını çeker. Yandaki ağızdan su doldurursunuz, ağızdaki su haznedekiyle aynı düzeydedir: içindeki çizgiye kadar doldurun, azalınca ekleyin. Dış yüzeyi düz, fitilli, berberi motifli, elmas ya da dalgalı seçin; çapı ve yüksekliği bitkinize göre ayarlayın, isterseniz üç ayaklı standa oturtun. Kesit görünümünde hazneyi, suyu ve toprağı sipariş vermeden görürsünüz.",
+    ayarlar: ["Hazır saksı", "Beş yüzey: düz, fitilli, berberi, elmas, dalga", "Çap ve yükseklik, 9–20 cm", "Ayaksız, alçak ya da yüksek üç ayak", "Dış saksı, iç saksı ve ayak rengi"],
+    kategoriler: ["vazo-saksi-saksilar", "vazo-saksi"],
+    malzeme: "PETG",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 298, sureSaat: 8.17 },
+    // En küçük: Ø9 × 9 cm düz, ayaksız
+    enUcuz: { kutleG: 113.2, sureSaat: 2.22 },
+    // En büyük: Ø20 × 20 cm fitilli, yüksek ayak
+    sinir: { kutleG: [100, 800], sureSaat: [2, 23] },
+    piyasaFiyati: 699,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Suyunu kendi çeker", metin: "Kök, haznedeki suyu toprak dolu kaptan alır. Hazne saksının boyuna göre büyür; kaç mililitre olduğunu ayarlarken görürsünüz." },
+      { baslik: "Yandan doldurulur", metin: "Su ağzı aynı zamanda göstergedir: ağızda gördüğünüz su, haznedeki suyun düzeyidir." },
+      { baslik: "Kabartması ve ayağı sizden", metin: "Beş yüzey, üç ayrı renk. Yerde duracaksa üç ayaklı standı ekleyin." },
+    ],
+    gorseller: ["Fitilli, pencere önünde", "Ayaklı büyük boy, salonda", "İskandinav, Fesleğen ve Elmas mutfakta", "Berberi kabartma, yakından", "Kesit: hazne, su ve toprak", "Kutudan çıkanlar"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Hazneli dış saksı STL", sec: "#sl-stl-dis", tur: "stl" },
+      { ad: "İç saksı STL", sec: "#sl-stl-ic", tur: "stl" },
+      { ad: "Toprak kabı STL", sec: "#sl-stl-fitil", tur: "stl" },
+      { ad: "Ayak tablası STL", sec: "#sl-stl-tabla", tur: "stl" },
+      { ad: "Üç ayak STL", sec: "#sl-stl-bacak", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Saksı bilgisi (CSV)", sec: "#sl-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["kendinden sulamalı saksı", "su hazneli saksı", "ayaklı saksı", "berberi saksı", "kabartmalı saksı", "3d baskı saksı", "otomatik sulamalı saksı"],
+  },
+  {
+    id: "mantar-lamba",
+    ad: "Mantar Masa Lambası",
+    ozet: "Şapkasını, gövdesini ve üç rengini sizin seçtiğiniz masa ve gece lambası.",
+    aciklama:
+      "Işığı şapkasından süzen masa lambası. Şapka sivri, kubbe, yassı ya da çan olur; yüzeyi düz, plise, dalgalı ya da kabartma benekli, eteği düz ya da fistolu. Gövde biçimini, çapı, boyu ve üç parçanın rengini ayrı ayrı seçin; ışığı yakıp sonucu sipariş vermeden görün. Kablo gövdenin içinden geçip kaidenin arkasından çıkar. Gövde kaideye çevrilip kilitlenir, şapka üstüne oturur; yapıştırıcı yok, ampul şapka kaldırılınca değişir. Ara anahtarlı kablo, E14 duy ve LED mum ampul birlikte gelir. Yalnız LED ampul, en çok 6 W kullanılır.",
+    ayarlar: ["Hazır lamba", "Şapka: sivri, kubbe, yassı, çan", "Yüzey: düz, plise, dalga, benek", "Dilim sayısı, fistolu etek", "Şapka çapı ve lamba boyu", "Gövde: konik, boğumlu, bombeli", "Şapka, gövde ve kaide rengi"],
+    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 286.1, sureSaat: 9.26 },
+    // En küçük: Ø13 cm düz sivri şapka, 18 cm boy
+    enUcuz: { kutleG: 121.8, sureSaat: 3.52 },
+    // En büyük: Ø23,5 cm dalgalı fistolu kubbe, 34 cm boy (413 g, 13 sa) ve atölye payı
+    sinir: { kutleG: [115, 480], sureSaat: [3.3, 16] },
+    ekMaliyet: 130,
+    ekMaliyetAciklamasi: "Duy, ara anahtarlı kablo ve ampul",
+    piyasaFiyati: 929,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Şapka ışığı yumuşatır", metin: "Açık tonlu şapka ışığı süzer, altından masaya sıcak bir halka vurur. Işık açık önizlemede görürsünüz." },
+      { baslik: "Devrilmeyen kaide", metin: "Kaide, seçtiğiniz çapa ve boya göre genişler; kenarı yüksek tabağı yüzük ve anahtar da tutar." },
+      { baslik: "Tak, çalıştır", metin: "Ara anahtarlı kablo, duy ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 6 W." },
+    ],
+    gorseller: ["Pliseli Sivri, gece başucunda", "Yuvarlak Kubbe, gündüz konsolda", "Dört hazır lamba yan yana", "Plise dokusu, yakından", "Benekli Orman: benekler ışıkta belirir", "Fistolu Etek, çalışma masasında", "Şapka, gövde, kaide, duy, ampul ve anahtarlı kablo"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Şapka STL", sec: "#mn-stl-sapka", tur: "stl" },
+      { ad: "Gövde STL", sec: "#mn-stl-govde", tur: "stl" },
+      { ad: "Kaide STL", sec: "#mn-stl-kaide", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Lamba bilgisi (CSV)", sec: "#mn-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["mantar lamba", "mantar masa lambası", "gece lambası", "başucu lambası", "plise abajur", "3d baskı lamba", "E14 masa lambası"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 2 çevre, %10 dolgu — Çalışma
+    // Masası 300 g / 8 sa 30 dk, Yalnız Kulaklık 115 g / 2 sa 40 dk; desteksiz.
+    // Fiyat: mağazanın eski kulaklık standlı masa düzenleyicisi 649 ₺, oyun kolu
+    // standı 299 ₺, tablet standı 249 ₺ idi; istasyon üçünü tek tabanda toplar.
+    id: "masa-istasyonu",
+    ad: "Modüler Masa İstasyonu",
+    ozet: "Kulaklık, oyun kolu, telefon, kalem: modülleri tek tabana siz dizin.",
+    aciklama:
+      "Masada duran tek taban, üstünde bir ile dört yuva. Her yuvaya kulaklık direği, bir ya da iki oyun kolu tutucu, telefon veya tablet yuvası, kalemlik ya da tepsi seçin; modüller kızakla arkadan sürülür, yerine oturur, alet ve yapıştırıcı istemez. Şarj kablosu telefonun altındaki kanaldan arkaya geçer. Taban, modül ve vurgu renklerini ayrı seçin, isterseniz ön yüze kabartma isim yazdırın. Geniş dizilimlerde taban iki ya da daha çok parça basılır, alttan geçmeyle birleşir. Kulaklık, telefon ve diğer eşyalar ürüne dâhil değildir.",
+    ayarlar: ["Hazır istasyon", "1–4 yuva", "Yuva başına modül: kulaklık, oyun kolu, iki oyun kolu, telefon, tablet, kalemlik, tepsi", "Taban, modül ve vurgu rengi", "Ön yüzde isim ve yazı tipi"],
+    kategoriler: ["masa-ofis-duzenleyiciler", "ofis-aksesuarlari", "masa-ofis-standlar"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 301.4, sureSaat: 8.46 },
+    // En küçük: tek yuva, oyun kolu tutucu
+    enUcuz: { kutleG: 81.4, sureSaat: 1.82 },
+    // En büyük: dört tablet yuvası ya da dört ikili oyun kolu, isimli
+    sinir: { kutleG: [80, 590], sureSaat: [1.8, 17.5] },
+    piyasaFiyati: 699,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Dizilimi siz kurarsınız", metin: "Yedi modülden istediğinizi istediğiniz yuvaya koyun. Modelde modüle dokunun, yerine başkasını seçin." },
+      { baslik: "Kızakla geçer, tık diye oturur", metin: "Modüller tabana arkadan sürülür; vida, yapıştırıcı, alet yok. İleride yerlerini değiştirebilirsiniz." },
+      { baslik: "Kulaklık takılıyken devrilmez", metin: "Taban derinliği 350 gramlık kulaklık ve dolu oyun kolu tutucu hesabıyla belirlendi." },
+    ],
+    gorseller: ["Çalışma Masası, sabah ışığında", "Oyuncu: kulaklık ve iki oyun kolu", "Modüller ve renkler, boş hâliyle", "Ön yüzde kabartma isim", "Giriş Tepsisi, kapı yanında", "Tablet + Kalem, mutfakta", "Kızakla geçen parçalar"],
+    animasyon: true,
+    ciktilar: [
+      ...[1, 2, 3, 4].map((n): TasarimCiktisi => ({ ad: `Taban, ${n}. parça STL`, sec: `#mi-stl-t${n}`, tur: "stl" })),
+      ...[1, 2, 3, 4].flatMap((n): TasarimCiktisi[] => [
+        { ad: `${n}. modül STL`, sec: `#mi-stl-m${n}`, tur: "stl" },
+        { ad: `${n}. modülün vurgu parçası STL`, sec: `#mi-stl-v${n}`, tur: "stl" },
+      ]),
+      { ad: "İsimlik levhası STL", sec: "#mi-stl-isimlik", tur: "stl", nesne: "İsimlik" },
+      { ad: "İsimlik harfleri STL", sec: "#mi-stl-harf", tur: "stl", nesne: "İsimlik" },
+      RENKLI_PAKET,
+      { ad: "İstasyon bilgisi (CSV)", sec: "#mi-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["masa düzenleyici", "kulaklık standı", "oyun kolu standı", "telefon standı", "tablet standı", "modüler masa düzenleyici", "isimli kulaklık standı", "kalemlik"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 3 çevre — Elmas 161 g / 7 sa 05 dk,
+    // Teras 195 g / 5 sa 10 dk, Lamel 360 g / 13 sa 15 dk; tek parça, desteksiz.
+    // Fiyat: mağazanın eski sabit sarkıt abajurları 899–1.149 ₺ idi.
+    id: "desenli-sarkit-abajur",
+    ad: "Desenli Sarkıt Abajur",
+    ozet: "Sekiz desen, dört form: masanızın üstüne kendi sarkıtınızı kurun.",
+    aciklama:
+      "Tek parça sarkıt abajur; deseni, formu, ölçüsü ve rengi sizden. Elmas kafes, yumuşak teras, dönen burgu, dik lamel, şevron, pileli yelpaze, hasır örgü ya da pul: her desenin sıklığını, derinliğini ve burgusunu ayarlayın, ışığı açıp odada nasıl göründüğüne sipariş vermeden bakın. Kafes desen duvara gölge düşürür, dolu desenler açık renklerde ışığı yumuşatarak geçirir. Duy, kablo ve LED ampul kutudan çıkar. Yalnız LED ampulle, en çok 9 W kullanılır.",
+    ayarlar: ["Hazır abajur", "Dört form: koni, kubbe, çan, fener", "Çap ve yükseklik", "Sekiz desen", "Desen sıklığı ve derinliği", "Burgu", "Abajur ve kablo rengi"],
+    kategoriler: ["aydinlatma-sarkit", "aydinlatma-masa-gece", "aydinlatma"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 164.1, sureSaat: 7.38 },
+    // En küçük: Ø16 × 12 cm burgu
+    enUcuz: { kutleG: 80.4, sureSaat: 2.15 },
+    // En büyük: Ø23,6 × 23,5 cm, sık ve derin lamel
+    sinir: { kutleG: [75, 1150], sureSaat: [2, 43] },
+    ekMaliyet: 110,
+    ekMaliyetAciklamasi: "Duy, kablo ve ampul",
+    piyasaFiyati: 999,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Sekiz desen, tek abajur", metin: "Elmas, teras, burgu, lamel, şevron, yelpaze, hasır, pul. Sıklığını ve derinliğini siz ayarlarsınız." },
+      { baslik: "Işığı önce görün", metin: "Işık açık önizlemede desenin odada nasıl belirdiğini, kafesin duvara düşen gölgesini görürsünüz." },
+      { baslik: "Duyu ve ampulü birlikte", metin: "E27 duy, kablo ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 9 W." },
+    ],
+    gorseller: ["Elmas, yemek masasının üstünde", "Yelpaze, gündüz ışığında", "Lamel, Teras ve Burgu bir arada", "Elmas: kafesin gölgesi duvarda", "Kozalak, yakından", "Şevron, okuma köşesinde", "On hazır abajur"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Abajur STL", sec: "#da-stl", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Abajur bilgisi (CSV)", sec: "#da-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["sarkıt abajur", "avize", "3d baskı abajur", "elmas desenli abajur", "lamel sarkıt", "yemek masası lambası", "E27 abajur", "nordik sarkıt"],
+  },
 ];
 
 /**
@@ -1664,10 +1814,13 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
 const ONE_CIKAN_SIRASI: string[] = [
   "ses-dalgasi-plaketi",
   "findikkiran-asker",
+  "desenli-sarkit-abajur",
   "moduler-sarkit-lamba",
   "foto-kutu",
   "moduler-sarap-rafi",
+  "mantar-lamba",
   "isimli-yilbasi-susu",
+  "sulamali-saksi",
   "foto-yapboz",
   "neon-sahil-tabela",
   "dalgali-vazo",

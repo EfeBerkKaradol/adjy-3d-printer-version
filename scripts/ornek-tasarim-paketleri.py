@@ -31,6 +31,9 @@ ARACLAR = [
     "yilbasi-hediye-kutusu", "kagit-kabartma-muhru",
     "moduler-sarap-rafi",
     "moduler-sarkit-lamba",
+    "sulamali-saksi",
+    "mantar-lamba",
+    "masa-istasyonu", "desenli-sarkit-abajur",
     "findikkiran-asker",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar

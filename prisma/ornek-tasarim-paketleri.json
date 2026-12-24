@@ -5300,5 +5300,267 @@
    "kutleG": 125.72,
    "sureSaat": 5.36
   }
+ },
+ "masa-istasyonu": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "mi-yazi": "",
+    "mi-tip": "modern",
+    "mi-adet": "3",
+    "mi-y1": "kulaklik",
+    "mi-y2": "telefon",
+    "mi-y3": "kalemlik",
+    "mi-y4": "tepsi",
+    "mi-renk-taban": "krem",
+    "mi-renk-modul": "adacayi",
+    "mi-renk-vurgu": "toprak",
+    "mi-pay": "0.25"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Yuva sayısı",
+    "deger": "3"
+   },
+   {
+    "ad": "1. yuva",
+    "deger": "Kulaklık"
+   },
+   {
+    "ad": "2. yuva",
+    "deger": "Telefon"
+   },
+   {
+    "ad": "3. yuva",
+    "deger": "Kalemlik"
+   },
+   {
+    "ad": "Taban rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Modül rengi",
+    "deger": "Adaçayı"
+   },
+   {
+    "ad": "Vurgu rengi",
+    "deger": "Pişmiş toprak"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "3 yuva · 29 × 11 × 24 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 301.44,
+   "sureSaat": 8.46
+  }
+ },
+ "mantar-lamba": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "mn-bicim": "sivri",
+    "mn-yuzey": "plise",
+    "mn-dilim": "32",
+    "mn-etek": "duz",
+    "mn-cap": "220",
+    "mn-boy": "300",
+    "mn-govde": "konik",
+    "mn-renk-sapka": "beyaz",
+    "mn-renk-govde": "kum",
+    "mn-renk-kaide": "krem",
+    "mn-et": "1.2",
+    "mn-pay": "0.25",
+    "mn-ampul": "15"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Şapka biçimi",
+    "deger": "Sivri"
+   },
+   {
+    "ad": "Şapka yüzeyi",
+    "deger": "Plise"
+   },
+   {
+    "ad": "Dilim sayısı",
+    "deger": "32"
+   },
+   {
+    "ad": "Etek",
+    "deger": "Düz"
+   },
+   {
+    "ad": "Şapka çapı",
+    "deger": "220 mm"
+   },
+   {
+    "ad": "Lamba boyu",
+    "deger": "300 mm"
+   },
+   {
+    "ad": "Gövde biçimi",
+    "deger": "Konik"
+   },
+   {
+    "ad": "Şapka rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Gövde rengi",
+    "deger": "Kum"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Lamba ölçüsü",
+    "deger": "Ø22,0 × 30,0 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 286.1,
+   "sureSaat": 9.26
+  }
+ },
+ "sulamali-saksi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sl-desen": "fitil",
+    "sl-cap": "145",
+    "sl-boy": "130",
+    "sl-renk-dis": "adacayi",
+    "sl-renk-ic": "beyaz",
+    "sl-renk-ayak": "ahsap",
+    "sl-ayak": "yok",
+    "sl-et": "2.2",
+    "sl-et-ic": "1.4",
+    "sl-taban": "2.6",
+    "sl-pay": "0.2",
+    "sl-hazne": "30"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Dış yüzey",
+    "deger": "Fitil"
+   },
+   {
+    "ad": "Çap",
+    "deger": "145 mm"
+   },
+   {
+    "ad": "Yükseklik",
+    "deger": "130 mm"
+   },
+   {
+    "ad": "Dış saksı rengi",
+    "deger": "Adaçayı"
+   },
+   {
+    "ad": "İç saksı rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Ayak",
+    "deger": "Yok"
+   },
+   {
+    "ad": "Saksı ölçüsü",
+    "deger": "Ø14,5 × 13,0 cm"
+   },
+   {
+    "ad": "Su haznesi",
+    "deger": "390 ml"
+   }
+  ],
+  "olcum": {
+   "kutleG": 298,
+   "sureSaat": 8.17
+  }
+ },
+ "desenli-sarkit-abajur": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "da-renk": "beyaz",
+    "da-kablo": "siyah",
+    "da-form": "koni",
+    "da-cap": "230",
+    "da-boy": "175",
+    "da-desen": "elmas",
+    "da-sik": "45",
+    "da-derin": "60",
+    "da-burgu": "0",
+    "da-et": "1.4",
+    "da-duy": "40.5",
+    "da-flans": "2.4",
+    "da-ampul": "15",
+    "da-egim": "45"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Abajur rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Kablo rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Form",
+    "deger": "Koni"
+   },
+   {
+    "ad": "Çap",
+    "deger": "230 mm"
+   },
+   {
+    "ad": "Yükseklik",
+    "deger": "175 mm"
+   },
+   {
+    "ad": "Desen",
+    "deger": "Elmas"
+   },
+   {
+    "ad": "Desen sıklığı",
+    "deger": "45 %"
+   },
+   {
+    "ad": "Desen derinliği",
+    "deger": "60 %"
+   },
+   {
+    "ad": "Burgu",
+    "deger": "0 °"
+   },
+   {
+    "ad": "Abajur ölçüsü",
+    "deger": "Ø23,0 × 17,5 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 164.08,
+   "sureSaat": 7.38
+  }
  }
 }

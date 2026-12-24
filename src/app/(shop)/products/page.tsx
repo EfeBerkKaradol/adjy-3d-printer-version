@@ -367,8 +367,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           Ürünler
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-          Kendi atölyemizde üretilen ADJY ürünleri. Çoğunun ölçüsünü kartın
-          altındaki kaydırıcıdan kendinize göre ayarlayabilirsiniz.
+          Kendi atölyemizde üretilen ADJY ürünleri. Çoğunun ölçüsünü,
+          rengini ve biçimini ürün sayfasından kendinize göre ayarlayabilirsiniz.
         </p>
       </header>
 

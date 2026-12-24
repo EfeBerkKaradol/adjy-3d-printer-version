@@ -794,7 +794,8 @@
     renkBulucu.baskin = baskin;
     return function (k) {
       var l = dizin.get(k.n);
-      if (!l) return null;
+      // Sahnede tek filament varsa renk bellidir (STL sahneden sık ağlı olabilir)
+      if (!l) return birlesik.size === 1 ? baskin : null;
       var en = null, fark = Infinity;
       l.forEach(function (x) {
         var d = Math.abs(x.hacim - k.hacim);

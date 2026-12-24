@@ -146,6 +146,58 @@
    "sureSaat": 5
   }
  ],
+ "desenli-sarkit-abajur": [
+  {
+   "ad": "Elmas",
+   "kutleG": 164.1,
+   "sureSaat": 7.38
+  },
+  {
+   "ad": "Teras",
+   "kutleG": 193.2,
+   "sureSaat": 5.18
+  },
+  {
+   "ad": "Burgu",
+   "kutleG": 169.2,
+   "sureSaat": 4.54
+  },
+  {
+   "ad": "Lamel",
+   "kutleG": 353.8,
+   "sureSaat": 13.02
+  },
+  {
+   "ad": "Şevron",
+   "kutleG": 304.8,
+   "sureSaat": 12.56
+  },
+  {
+   "ad": "Yelpaze",
+   "kutleG": 175.1,
+   "sureSaat": 12.68
+  },
+  {
+   "ad": "Hasır",
+   "kutleG": 222.8,
+   "sureSaat": 7.49
+  },
+  {
+   "ad": "Kozalak",
+   "kutleG": 384.6,
+   "sureSaat": 11.08
+  },
+  {
+   "ad": "Lale",
+   "kutleG": 180.9,
+   "sureSaat": 8.54
+  },
+  {
+   "ad": "Kovan",
+   "kutleG": 210.3,
+   "sureSaat": 5.64
+  }
+ ],
  "eklemli-ejderha": [
   {
    "ad": "Zümrüt ejderha",
@@ -779,6 +831,75 @@
    "sureSaat": 6.6
   }
  ],
+ "mantar-lamba": [
+  {
+   "ad": "Pliseli Sivri",
+   "kutleG": 286.1,
+   "sureSaat": 9.26
+  },
+  {
+   "ad": "Yuvarlak Kubbe",
+   "kutleG": 289.8,
+   "sureSaat": 7.2
+  },
+  {
+   "ad": "Yassı Şapka",
+   "kutleG": 341.4,
+   "sureSaat": 11.13
+  },
+  {
+   "ad": "Fistolu Etek",
+   "kutleG": 288.3,
+   "sureSaat": 7.29
+  },
+  {
+   "ad": "Benekli Orman",
+   "kutleG": 310.4,
+   "sureSaat": 8.28
+  },
+  {
+   "ad": "Mini Başucu",
+   "kutleG": 158.1,
+   "sureSaat": 5.74
+  }
+ ],
+ "masa-istasyonu": [
+  {
+   "ad": "Çalışma Masası",
+   "kutleG": 301.4,
+   "sureSaat": 8.46
+  },
+  {
+   "ad": "Oyuncu",
+   "kutleG": 250.9,
+   "sureSaat": 5.78
+  },
+  {
+   "ad": "Telefon + Kalem",
+   "kutleG": 177.3,
+   "sureSaat": 5.6
+  },
+  {
+   "ad": "Giriş Tepsisi",
+   "kutleG": 160.9,
+   "sureSaat": 4.58
+  },
+  {
+   "ad": "Yalnız Kulaklık",
+   "kutleG": 115.8,
+   "sureSaat": 2.68
+  },
+  {
+   "ad": "Tablet + Kalem",
+   "kutleG": 223.6,
+   "sureSaat": 6.97
+  },
+  {
+   "ad": "Tam İstasyon",
+   "kutleG": 361.1,
+   "sureSaat": 10.08
+  }
+ ],
  "mimari-maket": [
   {
    "ad": "Konut bloğu",
@@ -1087,6 +1208,38 @@
    "ad": "Bizim şarkı",
    "kutleG": 43.6,
    "sureSaat": 1.53
+  }
+ ],
+ "sulamali-saksi": [
+  {
+   "ad": "Fitilli Adaçayı",
+   "kutleG": 298,
+   "sureSaat": 8.17
+  },
+  {
+   "ad": "Berberi Kabartma",
+   "kutleG": 356.9,
+   "sureSaat": 8.86
+  },
+  {
+   "ad": "Ayaklı Fitilli",
+   "kutleG": 588.6,
+   "sureSaat": 15.9
+  },
+  {
+   "ad": "Elmas Kesim",
+   "kutleG": 295.1,
+   "sureSaat": 8.03
+  },
+  {
+   "ad": "Düz İskandinav",
+   "kutleG": 344.4,
+   "sureSaat": 6.94
+  },
+  {
+   "ad": "Fesleğen",
+   "kutleG": 178.0,
+   "sureSaat": 4.05
   }
  ],
  "surekli-takvim": [

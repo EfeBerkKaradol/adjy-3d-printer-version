@@ -15,9 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true },
   });
 
-  // Tüm kategorileri çek
+  // İçinde (ya da alt kategorisinde) aktif ürün olan kategoriler: boş raf dizine girmesin
+  const dolu = { products: { some: { isActive: true } } };
   const categories = await prisma.category.findMany({
-    where: { isActive: true },
+    where: { isActive: true, OR: [dolu, { children: { some: { isActive: true, ...dolu } } }] },
     select: { slug: true },
   });
 

@@ -2,11 +2,11 @@
 // YAZICININ BASTIĞI ÜRÜNLER
 //
 // Yazıcı mağazadaki bütün aktif ürünleri rastgele sırayla basar.
-// Aşağıdaki altı ürünün piksel hâli elle çizildi; diğer her ürün
+// Aşağıdaki beş ürünün piksel hâli elle çizildi; diğer her ürün
 // için kategorisine uyan bir tür seçilip slug'ından türetilen
 // renk ve oranlarla üretilir (sprites.ts → spriteFor).
 //
-// Veritabanına ulaşılamazsa yalnızca bu altısı, kategori
+// Veritabanına ulaşılamazsa yalnızca bu beşi, kategori
 // bağlantılarıyla oynar.
 // ==========================================
 
@@ -21,12 +21,11 @@ export interface PrintableDef {
 }
 
 export const PRINTABLES: PrintableDef[] = [
-  { key: "vazo", slug: "comlek-dokulu-vazo", fallbackName: "Çömlek Dokulu Vazo", categorySlug: "vazo-saksi-vazolar" },
-  { key: "mantar", slug: "mantar-masa-lambasi", fallbackName: "Mantar Masa Lambası", categorySlug: "aydinlatma-masa-gece" },
-  { key: "kedi", slug: "minimal-kedi-biblo-seti", fallbackName: "Minimal Kedi Biblo Seti", categorySlug: "dekorasyon-biblo-heykel" },
-  { key: "saksi", slug: "ayakli-saksi", fallbackName: "Ayaklı Saksı", categorySlug: "vazo-saksi-saksilar" },
-  { key: "ay", slug: "ay-gece-lambasi", fallbackName: "Ay Gece Lambası", categorySlug: "aydinlatma-masa-gece" },
-  { key: "agac", slug: "isikli-masaustu-yilbasi-agaci", fallbackName: "Işıklı Masaüstü Yılbaşı Ağacı", categorySlug: "aydinlatma-masa-gece" },
+  { key: "vazo", slug: "tasarla-dalgali-vazo", fallbackName: "Dalgalı Vazo", categorySlug: "vazo-saksi-vazolar" },
+  { key: "mantar", slug: "tasarla-mantar-lamba", fallbackName: "Mantar Masa Lambası", categorySlug: "aydinlatma-masa-gece" },
+  { key: "saksi", slug: "tasarla-sulamali-saksi", fallbackName: "Kendinden Sulamalı Saksı", categorySlug: "vazo-saksi-saksilar" },
+  { key: "ay", slug: "tasarla-litofan-lamba", fallbackName: "Fotoğraflı Litofan Lamba", categorySlug: "aydinlatma-litofan" },
+  { key: "agac", slug: "tasarla-burgulu-yilbasi-agaci", fallbackName: "Burgulu Yılbaşı Ağacı", categorySlug: "aydinlatma-masa-gece" },
 ];
 
 /** Karşılamaya giden, istemciye hazır hâli */

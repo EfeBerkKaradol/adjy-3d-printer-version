@@ -136,7 +136,7 @@ function toRailProduct(
  * Karşılamadaki piksel yazıcının bastığı ürünler: mağazadaki bütün
  * aktif ürünler (sırayı yazıcı rastgele seçer). Her ürünün piksel
  * hâli kategorisinden türetilir. Veritabanına ulaşılamazsa koddaki
- * altı ürünle devam edilir — animasyon her durumda oynar.
+ * beş ürünle devam edilir — animasyon her durumda oynar.
  */
 async function getPrintables(): Promise<PrintItem[]> {
   try {
@@ -154,16 +154,17 @@ async function getPrintables(): Promise<PrintItem[]> {
     if (rows.length > 0) {
       return rows.map((r) => {
         const elle = HAND_DRAWN[r.slug];
-        // Elle çizilen altı ürün birebir o ürün: adı ve fiyatı yazılır.
+        // Elle çizilen beş ürün birebir o ürün: adı ve fiyatı yazılır.
         // Diğerlerinin çizimi kategorisinden türetildiği için ürün adı
         // çizimle uyuşmayabiliyordu; altına kategorisi yazılır ve
         // bağlantı kategoriye gider.
         if (elle) {
+          const gosterim = satirGosterimi(r);
           return {
             key: elle,
-            name: r.name,
+            name: gosterim.name,
             href: `/products/${r.slug}`,
-            price: formatTRY(Number(r.basePrice)),
+            price: formatTRY(gosterim.basePrice),
           };
         }
         return {
