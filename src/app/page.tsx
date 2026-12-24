@@ -21,6 +21,7 @@ import { YilbasiVitrini } from "@/components/yilbasi/YilbasiVitrini";
 import { TASARIM_ARACLARI, aracBul, oneCikanlar } from "@/lib/tasarim/catalog";
 import { TasarimAracKartlari } from "@/components/tasarim/TasarimAracKartlari";
 import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { cokSatanlar } from "@/lib/cokSatan";
 
 // Vitrin veritabanından beslenir; statik kalırsa yeni ürünler ancak
 // yeni bir deploy ile görünür. 5 dakikada bir tazelenir.
@@ -214,17 +215,36 @@ async function getCategories(): Promise<HomeCategory[]> {
   }
 }
 
-async function getFeaturedRail(compareAt: Map<string, number>): Promise<RailProduct[]> {
-  try {
+/**
+ * Dört kartlık şerit: yeterli gerçek satış varsa çok satanlar, yoksa
+ * vitrindeki altı ürünün devamı (oneCikanlar 7-10).
+ */
+async function getFeaturedRail(
+  compareAt: Map<string, number>
+): Promise<{ urunler: RailProduct[]; satisaGore: boolean }> {
+  const oku = async (alan: "id" | "slug", sira: string[]) => {
     const rows = await prisma.product.findMany({
-      where: { isActive: true, thumbnailUrl: { not: null } },
-      orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
-      take: 4,
+      where: {
+        isActive: true,
+        thumbnailUrl: { not: null },
+        [alan]: { in: sira },
+        // Dönemi geçen yılbaşı ürünü çok satmış olsa da öne çıkmaz
+        ...(yilbasiAktif() ? {} : { NOT: { tags: collectionFilter(YILBASI.koleksiyon) } }),
+      },
       select: RAIL_SELECT,
     });
-    return rows.map((p) => toRailProduct(p, true, compareAt.get(p.id) ?? null));
+    return rows
+      .sort((a, b) => sira.indexOf(a[alan]) - sira.indexOf(b[alan]))
+      .slice(0, 4)
+      .map((p) => toRailProduct(p, true, compareAt.get(p.id) ?? null));
+  };
+  try {
+    const satanlar = await oku("id", await cokSatanlar());
+    if (satanlar.length === 4) return { urunler: satanlar, satisaGore: true };
+    const secilen = oneCikanlar().slice(6).map((id) => `tasarla-${id}`);
+    return { urunler: await oku("slug", secilen), satisaGore: false };
   } catch {
-    return [];
+    return { urunler: [], satisaGore: false };
   }
 }
 
@@ -377,11 +397,15 @@ export default async function HomePage() {
       )}
 
 
-      {featured.length > 0 && (
+      {featured.urunler.length > 0 && (
         <section className="adjy-container adjy-section border-t-2 border-dashed border-foreground/25">
-          <SectionHeading eyebrow="Öne çıkanlar" title="Çok sevilen ürünler" />
+          {featured.satisaGore ? (
+            <SectionHeading eyebrow="Çok satanlar" title="En çok sipariş verilenler" />
+          ) : (
+            <SectionHeading eyebrow="Öne çıkanlar" title="Atölyenin önerdikleri" />
+          )}
           <div className="mt-8">
-            <ProductRail products={featured} moreHref="/products" />
+            <ProductRail products={featured.urunler} moreHref="/products" />
           </div>
         </section>
       )}

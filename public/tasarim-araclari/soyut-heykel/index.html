@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soyut Masa Heykeli — Biçimi, Boyu ve Yazısı Sizden</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    @font-face { font-family: "SH Cormorant"; src: url("../kagit-kabartma-muhru/fonts/CormorantSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "SH Zilla"; src: url("../kagit-kabartma-muhru/fonts/ZillaSlab-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "SH Poppins"; src: url("../kagit-kabartma-muhru/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    .yb-seg button.sh-yt-klasik { font-family: "SH Cormorant", serif; font-weight: 700; font-size: 14px; }
+    .yb-seg button.sh-yt-modern { font-family: "SH Poppins", sans-serif; font-weight: 700; }
+    .yb-seg button.sh-yt-el { font-family: "Pacifico", cursive; font-weight: 400; }
+    .yb-seg button.sh-yt-daktilo { font-family: "SH Zilla", serif; font-weight: 700; }
+    .yb-sekiller { grid-template-columns: repeat(4, 1fr); }
+    .yb-sekiller.sh-uclu { grid-template-columns: repeat(3, 1fr); }
+    .sh-gorunum { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); }
+    .sh-gorunum button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .sh-gorunum button[aria-pressed="true"] { border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); color: var(--a-vurgu, #5b34d6); }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır heykeller</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="halka"><b>Sonsuz Halka</b><small>Bakır, çizgili</small></button>
+          <button type="button" data-hazir="alev"><b>Üç Dilli Alev</b><small>Kahve, basamaklı kaide</small></button>
+          <button type="button" data-hazir="burgu"><b>Çifte Burgu</b><small>Altın, siyah kaide</small></button>
+          <button type="button" data-hazir="kivrim"><b>Yükselen Kıvrım</b><small>Beyaz, yalın</small></button>
+          <button type="button" data-hazir="odul"><b>Teşekkür Ödülü</b><small>Altın, yazılı kaide</small></button>
+          <button type="button" data-hazir="cift"><b>Yıl Dönümü</b><small>İki isim, bir tarih</small></button>
+          <button type="button" data-hazir="faset"><b>Fasetli Alev</b><small>Antrasit, altıgen</small></button>
+          <button type="button" data-hazir="konsol"><b>Uzun Konsol</b><small>32 cm, adaçayı</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-bicim">
+        <h2 class="yb-baslik">Biçim</h2>
+        <div class="param-row" id="sh-bicim-satir">
+          <label class="yb-etiket" for="sh-bicim">Biçim</label>
+          <select id="sh-bicim" class="yb-gizli-secim"><option value="sonsuz" selected>Sonsuzluk</option><option value="alev">Alev</option><option value="burgu">Burgu</option><option value="kivrim">Kıvrım</option></select>
+          <div class="yb-sekiller" data-secim="sh-bicim"><button type="button" data-v="sonsuz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C10 9 5 12 5 18c0 5 6 8 11 11 5-3 11-6 11-11 0-6-5-9-11-15zm0 6c3 4 6 6 6 9.500 0 3-3 5-6 7.500-3-2.500-6-4.500-6-7.500C10 15 13 13 16 9z" fill-rule="evenodd"/></svg>Sonsuzluk</button><button type="button" data-v="alev"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 2c2 6-1 9-4 13-2 3-2 6 1 9 3-3 6-6 4-13 4 3 6 7 5 11-1 5-4 7-8 8-5 0-9-3-9-8 0-2 0-4 1-6 1 2 2 3 3 3C10 12 16 9 18 2z"/></svg>Alev</button><button type="button" data-v="burgu"><svg viewBox="0 0 32 32" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3c0 7 9 7 9 13s-9 6-9 13M20 3c0 7-9 7-9 13s9 6 9 13"/></svg>Burgu</button><button type="button" data-v="kivrim"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 2c-6 5 1 8 0 12-1 5-9 6-8 11 .6 3 4 5 8 5 5 0 8-4 6-9-1.500-4-5-6-4-10 .6-3 2-5-2-9z"/></svg>Kıvrım</button></div>
+        </div>
+        <div class="param-row" id="sh-halka-satir">
+          <label class="yb-etiket" for="sh-halka">Halka sayısı</label>
+          <select id="sh-halka" class="yb-gizli-secim"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select>
+          <div class="yb-seg" data-secim="sh-halka"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+        </div>
+        <div class="param-row" id="sh-dil-satir" hidden>
+          <label class="yb-etiket" for="sh-dil">Alev dili</label>
+          <select id="sh-dil" class="yb-gizli-secim"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
+          <div class="yb-seg" data-secim="sh-dil"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
+        </div>
+        <div class="param-row" id="sh-kol-satir" hidden>
+          <label class="yb-etiket" for="sh-kol">Kol sayısı</label>
+          <select id="sh-kol" class="yb-gizli-secim"><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+          <div class="yb-seg" data-secim="sh-kol"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
+        </div>
+        <div class="param-row" id="sh-dalga-satir" hidden>
+          <label class="yb-etiket" for="sh-dalga">Boğum sayısı</label>
+          <select id="sh-dalga" class="yb-gizli-secim"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+          <div class="yb-seg" data-secim="sh-dalga"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+        </div>
+        <div class="param-row" id="sh-burgu-satir">
+          <label class="yb-etiket" for="sh-burgu">Burulma</label>
+          <div class="yb-kaydir"><input type="range" id="sh-burgu" min="0" max="100" step="5" value="60" /><span class="num-wrap"><input type="number" data-bagli="sh-burgu" min="0" max="100" step="5" value="60" aria-label="Burulma" /><span class="unit">%</span></span></div>
+        </div>
+        <div class="param-row" id="sh-yuzey-satir">
+          <label class="yb-etiket" for="sh-yuzey">Yüzey</label>
+          <select id="sh-yuzey" class="yb-gizli-secim"><option value="duz">Düz</option><option value="nervur" selected>Çizgili</option><option value="faset">Fasetli</option></select>
+          <div class="yb-sekiller sh-uclu" data-secim="sh-yuzey"><button type="button" data-v="duz"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v22H9z"/></svg>Düz</button><button type="button" data-v="nervur"><svg viewBox="0 0 32 32" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M8 4c4 8-4 16 0 24M13.500 4c4 8-4 16 0 24M19 4c4 8-4 16 0 24M24.500 4c4 8-4 16 0 24"/></svg>Çizgili</button><button type="button" data-v="faset"><svg viewBox="0 0 32 32" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M9 5h14l3 11-7 11h-8L5 15zM9 5l7 9 7-9M16 14l10 2M16 14L5 15M16 14l3 13M16 14l-5 13"/></svg>Fasetli</button></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-olcu">
+        <h2 class="yb-baslik">Ölçü</h2>
+        <div class="param-row" id="sh-boy-satir">
+          <label class="yb-etiket" for="sh-boy">Heykel boyu</label>
+          <div class="yb-kaydir"><input type="range" id="sh-boy" min="150" max="340" step="5" value="210" /><span class="num-wrap"><input type="number" data-bagli="sh-boy" min="150" max="340" step="5" value="210" aria-label="Heykel boyu" /><span class="unit">mm</span></span></div>
+        </div>
+        <p class="yb-not" id="sh-boy-not" hidden>Bu boyda heykel iki parça gelir; pimle birleşir.</p>
+      </section>
+
+      <section class="yb-grup" id="grup-kaide">
+        <h2 class="yb-baslik">Kaide</h2>
+        <div class="param-row" id="sh-kaide-satir">
+          <label class="yb-etiket" for="sh-kaide">Kaide biçimi</label>
+          <select id="sh-kaide" class="yb-gizli-secim"><option value="blok" selected>Blok</option><option value="basamak">Basamaklı</option><option value="yuvarlak">Yuvarlak</option><option value="altigen">Altıgen</option></select>
+          <div class="yb-sekiller" data-secim="sh-kaide"><button type="button" data-v="blok"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h26v11H3z"/></svg>Blok</button><button type="button" data-v="basamak"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18v7h4v8H3v-8h4z"/></svg>Basamaklı</button><button type="button" data-v="yuvarlak"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13c0-3 6-5 13-5s13 2 13 5v7c0 3-6 5-13 5S3 23 3 20z"/></svg>Yuvarlak</button><button type="button" data-v="altigen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 8h14l6 5v7l-6 5H9l-6-5v-7z"/></svg>Altıgen</button></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-yazi">
+        <h2 class="yb-baslik">Yazı</h2>
+        <div class="param-row" id="sh-yazi-satir">
+          <label class="yb-etiket" for="sh-yazi">Kaide yazısı</label>
+          <input type="text" id="sh-yazi" class="yb-metin" maxlength="22" value="" placeholder="İsim ya da kısa söz" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="sh-yazi2-satir">
+          <label class="yb-etiket" for="sh-yazi2">Alt satır</label>
+          <input type="text" id="sh-yazi2" class="yb-metin" maxlength="28" value="" placeholder="Tarih, ünvan (isteğe bağlı)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="sh-tip-satir" hidden>
+          <label class="yb-etiket" for="sh-tip">Yazı tipi</label>
+          <select id="sh-tip" class="yb-gizli-secim"><option value="klasik" selected>Klasik</option><option value="modern">Modern</option><option value="el">El yazısı</option><option value="daktilo">Daktilo</option></select>
+          <div class="yb-seg yb-seg-coklu" data-secim="sh-tip"><button type="button" data-v="klasik" class="sh-yt-klasik">Klasik</button><button type="button" data-v="modern" class="sh-yt-modern">Modern</button><button type="button" data-v="el" class="sh-yt-el">El yazısı</button><button type="button" data-v="daktilo" class="sh-yt-daktilo">Daktilo</button></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renkler</h2>
+        <div class="param-row yb-renk-satir" id="sh-renk-heykel-satir">
+          <label class="yb-etiket" for="sh-renk-heykel">Heykel</label>
+          <select id="sh-renk-heykel" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="kum">Kum</option><option value="altin">Altın (ipek)</option><option value="bakir" selected>Bakır (ipek)</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="turuncu">Turuncu</option><option value="tozpembe">Toz pembe</option><option value="adacayi">Adaçayı</option><option value="koyuyesil">Koyu yeşil</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option></select>
+          <div class="yb-renkler" data-secim="sh-renk-heykel"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem" aria-label="Krem"></button><button type="button" data-v="kum" style="--r:#c8a283" title="Kum" aria-label="Kum"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button><button type="button" data-v="bakir" style="--r:#b87a58" title="Bakır (ipek)" aria-label="Bakır (ipek)"></button><button type="button" data-v="gumus" style="--r:#9ea4ac" title="Gümüş (ipek)" aria-label="Gümüş (ipek)"></button><button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit" aria-label="Antrasit"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi" aria-label="Kahverengi"></button><button type="button" data-v="bordo" style="--r:#8a1c34" title="Bordo" aria-label="Bordo"></button><button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="turuncu" style="--r:#ee7a1f" title="Turuncu" aria-label="Turuncu"></button><button type="button" data-v="tozpembe" style="--r:#eba3bd" title="Toz pembe" aria-label="Toz pembe"></button><button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı" aria-label="Adaçayı"></button><button type="button" data-v="koyuyesil" style="--r:#1f5a3c" title="Koyu yeşil" aria-label="Koyu yeşil"></button><button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="sh-renk-kaide-satir">
+          <label class="yb-etiket" for="sh-renk-kaide">Kaide</label>
+          <select id="sh-renk-kaide" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="kum">Kum</option><option value="altin">Altın (ipek)</option><option value="bakir">Bakır (ipek)</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="kahve">Kahverengi</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="turuncu">Turuncu</option><option value="tozpembe">Toz pembe</option><option value="adacayi">Adaçayı</option><option value="koyuyesil">Koyu yeşil</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option></select>
+          <div class="yb-renkler" data-secim="sh-renk-kaide"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem" aria-label="Krem"></button><button type="button" data-v="kum" style="--r:#c8a283" title="Kum" aria-label="Kum"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button><button type="button" data-v="bakir" style="--r:#b87a58" title="Bakır (ipek)" aria-label="Bakır (ipek)"></button><button type="button" data-v="gumus" style="--r:#9ea4ac" title="Gümüş (ipek)" aria-label="Gümüş (ipek)"></button><button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit" aria-label="Antrasit"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi" aria-label="Kahverengi"></button><button type="button" data-v="bordo" style="--r:#8a1c34" title="Bordo" aria-label="Bordo"></button><button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="turuncu" style="--r:#ee7a1f" title="Turuncu" aria-label="Turuncu"></button><button type="button" data-v="tozpembe" style="--r:#eba3bd" title="Toz pembe" aria-label="Toz pembe"></button><button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı" aria-label="Adaçayı"></button><button type="button" data-v="koyuyesil" style="--r:#1f5a3c" title="Koyu yeşil" aria-label="Koyu yeşil"></button><button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="sh-renk-yazi-satir">
+          <label class="yb-etiket" for="sh-renk-yazi">Yazı</label>
+          <select id="sh-renk-yazi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="kum">Kum</option><option value="altin">Altın (ipek)</option><option value="bakir" selected>Bakır (ipek)</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="turuncu">Turuncu</option><option value="tozpembe">Toz pembe</option><option value="adacayi">Adaçayı</option><option value="koyuyesil">Koyu yeşil</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option></select>
+          <div class="yb-renkler" data-secim="sh-renk-yazi"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem" aria-label="Krem"></button><button type="button" data-v="kum" style="--r:#c8a283" title="Kum" aria-label="Kum"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button><button type="button" data-v="bakir" style="--r:#b87a58" title="Bakır (ipek)" aria-label="Bakır (ipek)"></button><button type="button" data-v="gumus" style="--r:#9ea4ac" title="Gümüş (ipek)" aria-label="Gümüş (ipek)"></button><button type="button" data-v="antrasit" style="--r:#4a4d52" title="Antrasit" aria-label="Antrasit"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi" aria-label="Kahverengi"></button><button type="button" data-v="bordo" style="--r:#8a1c34" title="Bordo" aria-label="Bordo"></button><button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="turuncu" style="--r:#ee7a1f" title="Turuncu" aria-label="Turuncu"></button><button type="button" data-v="tozpembe" style="--r:#eba3bd" title="Toz pembe" aria-label="Toz pembe"></button><button type="button" data-v="adacayi" style="--r:#a3bb8e" title="Adaçayı" aria-label="Adaçayı"></button><button type="button" data-v="koyuyesil" style="--r:#1f5a3c" title="Koyu yeşil" aria-label="Koyu yeşil"></button><button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="sh-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="sh-olcu-yazi">—</span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="sh-gorunum" role="group" aria-label="Önizleme">
+          <button type="button" id="sh-gor-montaj" aria-pressed="true">Bütün</button>
+          <button type="button" id="sh-gor-parca" aria-pressed="false">Parçalar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="sh-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="sh-pay">Geçme payı</label><span class="num-wrap"><input type="number" id="sh-pay" min="0.15" max="0.4" step="0.05" value="0.25" /><span class="unit">mm</span></span></div>
+        <div class="param-row"><label class="yb-etiket" for="sh-aci">En çok sarkma</label><span class="num-wrap"><input type="number" id="sh-aci" min="35" max="50" step="1" value="47" /><span class="unit">°</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="sh-stl-govde">Heykel (STL)</button>
+        <button type="button" class="yb-cikti" id="sh-stl-ust" hidden>Heykelin üst yarısı (STL)</button>
+        <button type="button" class="yb-cikti" id="sh-stl-kaide">Kaide (STL)</button>
+        <button type="button" class="yb-cikti" id="sh-stl-plaket" hidden>Plaket (STL)</button>
+        <button type="button" class="yb-cikti" id="sh-stl-harf" hidden>Plaket harfleri (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="sh-csv">Heykel bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm; her STL baskı duruşunda, destek yok. Heykel ayakta basılır, ayağındaki tırnaklar tablada. Plaket sırtüstü; harflerle aynı orijinde, son 4 katmanda renk değişir. PLA, 0,2 mm katman, 2 çevre. Montaj: plaket kaideye alttan sürülür, heykel kaideye bastırılıp yaklaşık 50° saat yönünün tersine çevrilir ve kilitlenir. Uzun heykelde üst yarı pime oturur; bir damla yapıştırıcı kalıcı yapar.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

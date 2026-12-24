@@ -1722,6 +1722,84 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     anahtarKelimeler: ["mantar lamba", "mantar masa lambası", "gece lambası", "başucu lambası", "plise abajur", "3d baskı lamba", "E14 masa lambası"],
   },
   {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm — İnce Alev 136 g / 4 sa 22 dk,
+    // Nervürlü Damla 211 g / 8 sa 23 dk; desteksiz. Dilim ve boy aralığının tamamında
+    // (108 kurulum) ampulle duvar arası en az 15 mm, devrilme açısı en az 30°.
+    // Fiyat: TR 3D baskı masa lambası 700–1.000 ₺ (Aralık 2026).
+    id: "alev-lamba",
+    ad: "Alev Masa Lambası",
+    ozet: "Alev, damla ya da sarmal: biçiminin içinden ışık veren heykelsi lamba.",
+    aciklama:
+      "Yandığında biçimi ortaya çıkan masa lambası. Alev, kıvrılıp sivrilen dilimlerden kurulur ve ışık aradaki yarıktan süzülür. Damlanın nervürleri arasında duvar incelir, ışık çizgi çizgi görünür. Sarmalın şeritleri salınıp birleşir, aralarında açıklıklar bırakır. Dilim sayısını, burguyu, boyu, genişliği ve iki rengi seçin; ışığı yakıp sonucu sipariş vermeden görün. Gövde kaideye çevrilip kilitlenir, yapıştırıcı yok; ampul gövde kaldırılınca değişir. Ara anahtarlı kablo, E14 duy ve LED mum ampul birlikte gelir. Yalnız LED ampul, en çok 6 W kullanılır.",
+    ayarlar: ["Hazır lamba", "Biçim: alev, damla, sarmal", "Dilim sayısı", "Burgu", "Boy, 20–25 cm", "Genişlik, 10–14 cm", "Gövde ve kaide rengi"],
+    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 136.8, sureSaat: 4.38 },
+    // En küçük: dört dilimli burgusuz alev, 10 cm genişlik
+    enUcuz: { kutleG: 122.7, sureSaat: 3.9 },
+    // En büyük: 25 cm boyunda, 14 cm genişlikte sık nervürlü damla (255 g, 11 sa) ve atölye payı
+    sinir: { kutleG: [115, 290], sureSaat: [3.7, 12.8] },
+    ekMaliyet: 130,
+    ekMaliyetAciklamasi: "Duy, ara anahtarlı kablo ve ampul",
+    piyasaFiyati: 849,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Işık biçimin içinden gelir", metin: "Yarıklardan parlak, ince duvardan yumuşak ışık süzülür. Işık açık önizlemede görürsünüz." },
+      { baslik: "Sönükken de heykel", metin: "Gündüz masada küçük bir heykel gibi durur. Kaide rengini gövdeyle aynı ya da zıt seçin." },
+      { baslik: "Tak, çalıştır", metin: "Ara anahtarlı kablo, duy ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 6 W." },
+    ],
+    gorseller: ["İnce Alev, akşam konsolda", "Nervürlü Damla, gündüz", "Dört hazır lamba yan yana", "İki Yapraklı Kor: ışık yarıktan süzülür", "Mercan Sarmal, çalışma masasında", "Gövde, duy ayağı, kaide, ampul ve anahtarlı kablo"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Gövde STL", sec: "#av-stl-govde", tur: "stl" },
+      { ad: "Duy ayağı STL", sec: "#av-stl-ayak", tur: "stl" },
+      { ad: "Kaide STL", sec: "#av-stl-kaide", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Lamba bilgisi (CSV)", sec: "#av-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["alev lamba", "heykelsi masa lambası", "dekoratif masa lambası", "gece lambası", "başucu lambası", "3d baskı lamba", "E14 masa lambası"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm — Siyah Sarmal 225 g / 7 sa 56 dk,
+    // Beyaz Lotus 293 g / 10 sa 7 dk; desteksiz. Çap ve boy aralığının tamamında (72 kurulum)
+    // ampulle küre arası en az 15 mm, devrilme açısı en az 16°.
+    // Fiyat: TR ay lamba 290–1.350 ₺, 3D baskı masa lambası 700–1.000 ₺ (Aralık 2026).
+    id: "ay-kureli-lamba",
+    ad: "Ay Küreli Lamba",
+    ozet: "Kraterleri ışıkta beliren ay, heykelsi bir ayağın üstünde.",
+    aciklama:
+      "Gündüz pürüzlü bir küre, yakınca dolunay: kürenin duvarı koyu düzlüklerde kalın, kraterlerin çevresinde incedir, bu yüzden desen ışıkta belirir. Ay, üç ayaktan birinin üstünde durur: iki ya da üç bantlı sarmal, ortası boş halka, küreyi kavrayan yapraklar. Ayın çapını, lambanın boyunu, ayın tonunu ve ayağın rengini seçin; isterseniz kaideye isim ya da tarih yazdırın. Kablo ayağın içinden geçer, kaidenin arkasından çıkar. Ay yuvasına oturur, ampul küre kaldırılınca değişir. Ara anahtarlı kablo, E14 duy ve LED mum ampul birlikte gelir. Yalnız LED ampul, en çok 6 W kullanılır.",
+    ayarlar: ["Hazır lamba", "Ayak: sarmal, halka, yapraklar", "Bant ya da yaprak sayısı", "Ay çapı, 11–18 cm", "Lamba boyu, 24–33 cm", "Ay tonu ve ayak rengi", "Kaidede isim ya da tarih"],
+    kategoriler: ["aydinlatma-masa-gece", "aydinlatma"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 222.3, sureSaat: 7.76 },
+    // En küçük: Ø11 cm ay, 24 cm boy, iki bantlı sarmal
+    enUcuz: { kutleG: 187.9, sureSaat: 6.52 },
+    // En büyük: Ø18 cm ay, 33 cm boy, beş yaprak (426 g, 14 sa 50 dk) ve atölye payı
+    sinir: { kutleG: [180, 470], sureSaat: [6.2, 16.5] },
+    ekMaliyet: 130,
+    ekMaliyetAciklamasi: "Duy, ara anahtarlı kablo ve ampul",
+    piyasaFiyati: 1119,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Desen ışıkta belirir", metin: "Koyu düzlükler ve kraterler boya değil, duvarın kalınlığıdır. Işık açık önizlemede görürsünüz." },
+      { baslik: "Kablo ayağın içinde", metin: "Kablo kolun içinden geçip kaidenin arkasından çıkar; önden görünmez." },
+      { baslik: "Kaidesine yazdırın", metin: "İsim ya da tarih kaidenin ön yüzüne oyulur. Boş bırakırsanız kaide düz kalır." },
+    ],
+    gorseller: ["Siyah Sarmal, gece başucunda", "Kahve Yaprak, gündüz konsolda", "Dört hazır lamba yan yana", "Beyaz Lotus: kraterler ve küreyi kavrayan yapraklar", "Gece Halkası, çalışma masasında", "Ay, ayak, duy borusu, ampul ve anahtarlı kablo"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Ay STL", sec: "#ak-stl-ay", tur: "stl" },
+      { ad: "Ayak STL", sec: "#ak-stl-ayak", tur: "stl" },
+      { ad: "Duy borusu STL", sec: "#ak-stl-duy", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Lamba bilgisi (CSV)", sec: "#ak-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["ay lamba", "ay küre lamba", "ay gece lambası", "isimli lamba", "dolunay lamba", "3d baskı ay lamba", "E14 masa lambası"],
+  },
+  {
     // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 2 çevre, %10 dolgu — Çalışma
     // Masası 300 g / 8 sa 30 dk, Yalnız Kulaklık 115 g / 2 sa 40 dk; desteksiz.
     // Fiyat: mağazanın eski kulaklık standlı masa düzenleyicisi 649 ₺, oyun kolu
@@ -1799,34 +1877,170 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     anahtarKelimeler: ["sarkıt abajur", "avize", "3d baskı abajur", "elmas desenli abajur", "lamel sarkıt", "yemek masası lambası", "E27 abajur", "nordik sarkıt"],
   },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 2 çevre, %8 dolgu — Sonsuz Halka
+    // 88 g / 4 sa 10 dk, Çifte Burgu 76 g / 3 sa 15 dk, Uzun Konsol 185 g / 7 sa 20 dk;
+    // desteksiz. Heykelin en dik sarkması 47°, araç her biçimde ağdan ölçer.
+    id: "soyut-heykel",
+    ad: "Soyut Masa Heykeli",
+    ozet: "Sonsuzluk, alev, burgu ya da kıvrım: konsolunuza kendi heykeliniz.",
+    aciklama:
+      "Kaide üstünde duran soyut heykel. Dört biçimden birini seçin: burulan sonsuzluk halkası, kıvrılan alev, birbirine sarılan burgu ya da tek şeritle yükselen kıvrım. Kol sayısını, burulmayı, yüzeyi ve boyu ayarlayın; heykelin ve kaidenin rengini ayrı seçin. Gövde 15 cm'den 34 cm'e kadar uzar; 23 cm'den uzun gövde iki parça basılıp pimle birleşir. Kaidenin önüne iki satır kabartma yazı ekleyip ödül, teşekkür ya da yıl dönümü hediyesi yapabilirsiniz. Heykel kaideye oturur, çevrilince kilitlenir; yapıştırıcı istemez.",
+    ayarlar: ["Hazır heykel", "Biçim: sonsuzluk, alev, burgu, kıvrım", "Halka, dil ya da kol sayısı", "Burulma", "Yüzey: düz, çizgili, fasetli", "Gövde boyu, 15–34 cm", "Kaide: blok, basamaklı, yuvarlak, altıgen", "Kaidede iki satır yazı ve yazı tipi", "Heykel, kaide ve yazı rengi"],
+    kategoriler: ["dekorasyon-biblo-heykel", "ev-dekorasyon", "ofis-aksesuarlari", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 88.7, sureSaat: 4.09 },
+    // En küçük: 15 cm fasetli kıvrım, yuvarlak kaide
+    enUcuz: { kutleG: 31.1, sureSaat: 1.8 },
+    // En büyük: 34 cm çizgili halka, basamaklı kaide, iki satır yazı
+    sinir: { kutleG: [30, 310], sureSaat: [1.7, 11] },
+    piyasaFiyati: 599,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Dört biçim, sizin yorumunuz", metin: "Kolları çoğaltın, burulmayı artırın, yüzeyi çizgili ya da fasetli yapın; heykel siz ayarladıkça değişir." },
+      { baslik: "Kaidede sizin yazınız", metin: "İki satır kabartma yazı: ödül, teşekkür, isim ya da tarih. Yazı ayrı renkte basılır." },
+      { baslik: "Çevirince kilitlenir", metin: "Heykel kaideye oturur, çevrilince tık diye kilitlenir. Kaide, boya göre genişler; kolay devrilmez." },
+    ],
+    gorseller: ["Sonsuz Halka, konsolda", "Üç Dilli Alev, kitaplıkta", "Teşekkür Ödülü: kaidede kabartma yazı", "Yıl Dönümü, iki isim ve tarihle", "Dört biçim yan yana", "Uzun Konsol: 32 cm gövde", "Heykel, kaide ve yazı plaketi"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Heykel STL", sec: "#sh-stl-govde", tur: "stl" },
+      { ad: "Heykelin üst yarısı STL", sec: "#sh-stl-ust", tur: "stl" },
+      { ad: "Kaide STL", sec: "#sh-stl-kaide", tur: "stl" },
+      { ad: "Plaket STL", sec: "#sh-stl-plaket", tur: "stl", nesne: "Plaket" },
+      { ad: "Plaket harfleri STL", sec: "#sh-stl-harf", tur: "stl", nesne: "Plaket" },
+      RENKLI_PAKET,
+      { ad: "Heykel bilgisi (CSV)", sec: "#sh-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur"],
+    anahtarKelimeler: ["soyut heykel", "masa heykeli", "konsol heykeli", "sonsuzluk heykeli", "dekoratif heykel", "teşekkür ödülü", "yıl dönümü hediyesi", "öğretmen ödülü", "ofis dekorasyonu"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, %10 dolgu — Sıcak Dalga
+    // 276 g / 11 sa 10 dk (10 tabla), Ay Tutulması 324 g / 11 sa 50 dk; desteksiz,
+    // her parça sırtı düz yatar. Maliyet ~556 TL; 1.249 TL onun 2,2 katı.
+    id: "katmanli-duvar-panosu",
+    ad: "Katmanlı Yuvarlak Duvar Panosu",
+    ozet: "Üst üste kabaran 3–6 katman; her katın rengini siz seçin.",
+    aciklama:
+      "Üst üste binen kabartma katlardan kurulan yuvarlak duvar panosu. Dört biçimden birini seçin: güneşin çevresinde dolanan dalga, kayan hilallerle ay tutulması, ortası açık ağaç halkası ya da altın damarlı çatlak. Her katın rengi ayrı; yüzey düz, ahşap damarlı ya da fırça izli olur. Desen numarasını değiştirdikçe hatlar yeniden çizilir, çevirdikçe pano döner. Çap 20 ile 46 cm arasında. Büyük panoların katları parçalı basılır; ek yerleri kattan kata kaydırılıp birbirini örter. Pano atölyede birleştirilmiş gelir: arkasındaki gizli çember onu duvardan 8 mm önde tutar, iki vidaya asılır.",
+    ayarlar: ["Hazır pano", "Biçim: dalga, tutulma, halka, çatlak", "Yüzey: düz, ahşap damarı, fırça izi", "Çap, 20–46 cm", "Kat sayısı, 3–6", "Desen numarası ve çevirme", "Kat başına renk"],
+    kategoriler: ["dekor-duvar", "ev-dekorasyon"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 276.4, sureSaat: 10.83 },
+    // En küçük: Ø20 cm, üç katlı düz ay tutulması
+    enUcuz: { kutleG: 124.8, sureSaat: 3.96 },
+    // En büyük: Ø46 cm, altı katlı çatlak ve ağaç halkası (848 g, 35 sa) ve atölye payı
+    sinir: { kutleG: [118, 900], sureSaat: [3.7, 37] },
+    ekMaliyet: 90,
+    ekMaliyetAciklamasi: "Birleştirme işçiliği, yapıştırıcı, vida, dübel ve delme şablonu",
+    piyasaFiyati: 1249,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Gerçek derinlik", metin: "Resim değil, üst üste binen kabartma katlar. Gölge gün boyu yer değiştirir." },
+      { baslik: "Her kat ayrı renk", metin: "Üç ile altı kat, on dört renk. Koltuğunuza ya da duvarınıza uyan tonu önizlemede deneyin." },
+      { baslik: "Kurulu gelir, iki vidaya asılır", metin: "Katlar atölyede birleşir. Vida, dübel ve gerçek boy delme şablonu kutudan çıkar." },
+    ],
+    gorseller: ["Sıcak Dalga, konsolun üstünde", "Ay Tutulması, akşam ışığında", "Ahşap damarı ve kat kenarları, yakından", "Dört hazır pano bir duvarda", "Altın Damar, siyah taş görünümü", "Katlar ve arkadaki askı çemberi"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "1. kat STL", sec: "#kd-stl-1", tur: "stl" },
+      { ad: "2. kat STL", sec: "#kd-stl-2", tur: "stl" },
+      { ad: "3. kat STL", sec: "#kd-stl-3", tur: "stl" },
+      { ad: "4. kat STL", sec: "#kd-stl-4", tur: "stl" },
+      { ad: "5. kat STL", sec: "#kd-stl-5", tur: "stl" },
+      { ad: "6. kat STL", sec: "#kd-stl-6", tur: "stl" },
+      { ad: "Askı çemberi STL", sec: "#kd-stl-cember", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Delme şablonu (PDF)", sec: "#kd-sablon", tur: "belge" },
+      { ad: "Pano bilgisi (CSV)", sec: "#kd-csv", tur: "belge" },
+    ],
+    anahtarKelimeler: ["katmanlı duvar panosu", "yuvarlak duvar panosu", "3 boyutlu duvar dekoru", "rölyef pano", "ahşap görünümlü pano", "ay tutulması pano", "ağaç halkası duvar dekoru"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, %8 dolgu — Altın ve Kömür
+    // 226 g / 7 sa 50 dk, Üç Akıntı 397 g / 13 sa 20 dk, Mini İkili 131 g / 5 sa 5 dk;
+    // desteksiz, en dik sarkma 45°, her parça tablada en az 6° devrilme paylı.
+    // Maliyet ~418 TL; 929 TL onun 2,2 katı.
+    id: "serit-duvar-heykeli",
+    ad: "Dalga Duvar Heykeli",
+    ozet: "Duvarınızda kıvrılıp burulan bir, iki ya da üç şerit.",
+    aciklama:
+      "Duvarda kıvrılırken kendi ekseninde burulan şeritlerden bir heykel. Bir, iki ya da üç şerit seçin; boyu 40 ile 90 cm arasında, genişliği, kıvrımı ve burgusu sizin elinizde. Şeritler dikey ya da yatay durur, her birinin rengi ayrıdır. Her şerit birkaç parça gelir; parçalar içeride kalan pimlerle birleşir. Her şeridin arkasındaki iki gizli ayak heykeli duvardan 10 mm önde tutar, gölge şeridin çevresinde dolanır. Gerçek boy delme şablonu, vida ve dübel kutudadır.",
+    ayarlar: ["Hazır heykel", "Şerit sayısı, 1–3", "Boy, 40–90 cm", "Kıvrım", "Burgu: yok, yarım tur, tam tur", "Şerit genişliği", "Yön: dikey, yatay", "Şerit başına renk"],
+    kategoriler: ["dekor-duvar", "dekorasyon-biblo-heykel", "ev-dekorasyon"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 226.4, sureSaat: 7.71 },
+    // En küçük: tek şerit, 40 cm, dar ve burgusuz
+    enUcuz: { kutleG: 56.2, sureSaat: 2.48 },
+    // En büyük: üç şerit, 90 cm, en geniş, tam tur burgu (639 g, 18,7 sa) ve atölye payı
+    sinir: { kutleG: [52, 680], sureSaat: [2.3, 20] },
+    ekMaliyet: 40,
+    ekMaliyetAciklamasi: "Vida, dübel, yapıştırıcı ve delme şablonu",
+    piyasaFiyati: 929,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Yürüdükçe değişir", metin: "Şerit kıvrılırken burulur; önünden geçerken yüzü döner, duvardaki gölgesi uzar." },
+      { baslik: "Askısı görünmez", metin: "Arkadaki iki küçük ayak vidaya oturur ve şeridi duvardan 10 mm önde tutar." },
+      { baslik: "Şablonla tek seferde", metin: "Gerçek boy delme şablonunu duvara bantlayın, artıları delin, şeritleri asın." },
+    ],
+    gorseller: ["Altın ve Kömür, konsolun üstünde", "Üç Akıntı, tam tur burgulu", "Yatay Ufuk, 75 cm", "Burgu, yakından", "Mini İkili ve Sakin Kıvrım", "Arkadan: parçalar, gizli pimler ve askı ayakları"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "1. şerit STL", sec: "#sh-stl-1", tur: "stl" },
+      { ad: "2. şerit STL", sec: "#sh-stl-2", tur: "stl" },
+      { ad: "3. şerit STL", sec: "#sh-stl-3", tur: "stl" },
+      { ad: "Askı ayakları STL", sec: "#sh-stl-ayak", tur: "stl" },
+      { ad: "Pimler STL", sec: "#sh-stl-pim", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Delme şablonu (PDF)", sec: "#sh-sablon", tur: "belge" },
+      { ad: "Heykel bilgisi (CSV)", sec: "#sh-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur"],
+    anahtarKelimeler: ["duvar heykeli", "dalga duvar dekoru", "şerit duvar heykeli", "modern duvar dekoru", "3 boyutlu duvar heykeli", "salon duvar dekoru", "yatak odası duvar dekoru"],
+  },
 ];
 
 /**
  * Öne çıkan ürünler, sırasıyla: listelerin başında durur, mağazada
  * "Öne çıkanlar" işaretini alır. İlki ızgaranın başındaki büyük kart.
  *
- * Seçim ölçütü: hediye olarak alınması kolay (kişiye özel, fotoğraflı,
- * isimli), fiyatı 200–600 ₺ bandında, sosyal medyada paylaşılınca kendini
- * anlatan ve özelleştirme animasyonu olan ürünler. Ses dalgası plaketi
- * başta: bir sesi elde tutulan bir nesneye çeviriyor, başka mağazada
- * benzeri yok ve aralık sezonunda (yılbaşı, yıl dönümü) en çok
- * aranan hediye türüne giriyor.
+ * Seçim ölçütü (24 Aralık 2026 pazar taraması): ışıklı lamba, vazo,
+ * isimli tabela ve anahtarlık, dekoratif heykel, askı ve stant türleri
+ * pazar yerlerinde en çok talep görenler. Fiyatı maliyetinin iki katına
+ * varmayan ürünler (mantar lamba, sulamalı saksı, masa istasyonu) sonda:
+ * "1 alana 1 bedava" kampanyasında çift satılınca zarar ettiriyorlar.
+ * Yılbaşı ürünlerinin ana sayfada kendi bölümü var. Gerçek satış
+ * birikince mağazada çok satanlar bu listenin önüne geçer (cokSatan.ts).
  */
 const ONE_CIKAN_SIRASI: string[] = [
-  "ses-dalgasi-plaketi",
-  "findikkiran-asker",
-  "desenli-sarkit-abajur",
-  "moduler-sarkit-lamba",
-  "foto-kutu",
-  "moduler-sarap-rafi",
-  "mantar-lamba",
-  "isimli-yilbasi-susu",
-  "sulamali-saksi",
-  "foto-yapboz",
-  "neon-sahil-tabela",
+  "ay-kureli-lamba",
+  "litofan-lamba",
   "dalgali-vazo",
-  "isikli-yilbasi-feneri",
+  "neon-sahil-tabela",
+  "alev-lamba",
+  "soyut-heykel",
+  "desenli-sarkit-abajur",
+  "isimli-anahtarlik",
+  "kelepce-askilik",
+  "ses-dalgasi-plaketi",
+  "foto-kutu",
+  "eklemli-ejderha",
+  "katmanli-duvar-panosu",
+  "moduler-sarkit-lamba",
+  "foto-yapboz",
+  "serit-duvar-heykeli",
+  "moduler-sarap-rafi",
   "foto-duvar-panosu",
+  "findikkiran-asker",
+  "isimli-yilbasi-susu",
+  "isikli-yilbasi-feneri",
+  "mantar-lamba",
+  "sulamali-saksi",
+  "masa-istasyonu",
 ];
 
 /** Yılbaşı koleksiyonundan mı (dönem bitince öne çıkarılmaz) */
@@ -1863,7 +2077,7 @@ export function benzerAraclar(arac: TasarimAraci, adet: number): TasarimAraci[] 
 }
 
 /** Izgaranın başında büyük duran ürün */
-export const VITRIN_ARACI = ONE_CIKAN_SIRASI[0];
+export const VITRIN_ARACI = oneCikanlar()[0];
 
 /**
  * Listeleme sırası: önce öne çıkanlar (yukarıdaki sırayla), sonra

@@ -1,4 +1,36 @@
 {
+ "alev-lamba": [
+  {
+   "ad": "İnce Alev",
+   "kutleG": 136.8,
+   "sureSaat": 4.38
+  },
+  {
+   "ad": "İki Yapraklı Kor",
+   "kutleG": 134.7,
+   "sureSaat": 4.3
+  },
+  {
+   "ad": "Nervürlü Damla",
+   "kutleG": 212.3,
+   "sureSaat": 8.44
+  },
+  {
+   "ad": "Beyaz Girdap",
+   "kutleG": 169.2,
+   "sureSaat": 5.32
+  },
+  {
+   "ad": "Burgulu Bal",
+   "kutleG": 199.2,
+   "sureSaat": 8.6
+  },
+  {
+   "ad": "Mercan Sarmal",
+   "kutleG": 153.3,
+   "sureSaat": 4.82
+  }
+ ],
  "araba-yolu": [
   {
    "ad": "Tek parça",
@@ -56,6 +88,38 @@
    "ad": "Burgu",
    "kutleG": 237.1,
    "sureSaat": 17.04
+  }
+ ],
+ "ay-kureli-lamba": [
+  {
+   "ad": "Siyah Sarmal",
+   "kutleG": 222.3,
+   "sureSaat": 7.76
+  },
+  {
+   "ad": "Gece Halkası",
+   "kutleG": 259.8,
+   "sureSaat": 9.06
+  },
+  {
+   "ad": "Beyaz Lotus",
+   "kutleG": 292.5,
+   "sureSaat": 10.18
+  },
+  {
+   "ad": "Kahve Yaprak",
+   "kutleG": 242.0,
+   "sureSaat": 8.42
+  },
+  {
+   "ad": "Kum Burgu",
+   "kutleG": 211.2,
+   "sureSaat": 7.34
+  },
+  {
+   "ad": "Mini Mavi Ay",
+   "kutleG": 193.4,
+   "sureSaat": 6.7
   }
  ],
  "burgulu-yilbasi-agaci": [
@@ -596,6 +660,38 @@
    "ad": "Yalın",
    "kutleG": 5.1,
    "sureSaat": 0.29
+  }
+ ],
+ "katmanli-duvar-panosu": [
+  {
+   "ad": "Sıcak Dalga",
+   "kutleG": 276.4,
+   "sureSaat": 10.83
+  },
+  {
+   "ad": "Ay Tutulması",
+   "kutleG": 317.6,
+   "sureSaat": 11.47
+  },
+  {
+   "ad": "Ağaç Halkası",
+   "kutleG": 354.5,
+   "sureSaat": 14.14
+  },
+  {
+   "ad": "Altın Damar",
+   "kutleG": 345.9,
+   "sureSaat": 12.57
+  },
+  {
+   "ad": "Gece Denizi",
+   "kutleG": 491.0,
+   "sureSaat": 18.21
+  },
+  {
+   "ad": "Mini Hilal",
+   "kutleG": 124.8,
+   "sureSaat": 3.96
   }
  ],
  "kelepce-askilik": [
@@ -1188,6 +1284,38 @@
    "sureSaat": 8.7
   }
  ],
+ "serit-duvar-heykeli": [
+  {
+   "ad": "Altın ve Kömür",
+   "kutleG": 226.4,
+   "sureSaat": 7.71
+  },
+  {
+   "ad": "Tek Dalga",
+   "kutleG": 187.3,
+   "sureSaat": 5.6
+  },
+  {
+   "ad": "Üç Akıntı",
+   "kutleG": 399.4,
+   "sureSaat": 13.08
+  },
+  {
+   "ad": "Sakin Kıvrım",
+   "kutleG": 245.8,
+   "sureSaat": 8.07
+  },
+  {
+   "ad": "Yatay Ufuk",
+   "kutleG": 303.5,
+   "sureSaat": 9.59
+  },
+  {
+   "ad": "Mini İkili",
+   "kutleG": 130.6,
+   "sureSaat": 5.47
+  }
+ ],
  "ses-dalgasi-plaketi": [
   {
    "ad": "Seni seviyorum",
@@ -1208,6 +1336,48 @@
    "ad": "Bizim şarkı",
    "kutleG": 43.6,
    "sureSaat": 1.53
+  }
+ ],
+ "soyut-heykel": [
+  {
+   "ad": "Sonsuz Halka",
+   "kutleG": 88.7,
+   "sureSaat": 4.09
+  },
+  {
+   "ad": "Üç Dilli Alev",
+   "kutleG": 98.3,
+   "sureSaat": 3.63
+  },
+  {
+   "ad": "Çifte Burgu",
+   "kutleG": 72.9,
+   "sureSaat": 3.23
+  },
+  {
+   "ad": "Yükselen Kıvrım",
+   "kutleG": 73.0,
+   "sureSaat": 3.49
+  },
+  {
+   "ad": "Teşekkür Ödülü",
+   "kutleG": 87.9,
+   "sureSaat": 3.67
+  },
+  {
+   "ad": "Yıl Dönümü",
+   "kutleG": 74.5,
+   "sureSaat": 3.32
+  },
+  {
+   "ad": "Fasetli Alev",
+   "kutleG": 57.9,
+   "sureSaat": 2.68
+  },
+  {
+   "ad": "Uzun Konsol",
+   "kutleG": 190.3,
+   "sureSaat": 7.18
   }
  ],
  "sulamali-saksi": [

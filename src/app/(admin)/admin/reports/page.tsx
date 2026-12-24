@@ -15,6 +15,11 @@ interface Stats {
   printingItems: number;
 }
 
+interface CokSatan {
+  gun: number;
+  urunler: { productId: string; ad: string; adet: number; siparis: number; yayinda: boolean }[];
+}
+
 function formatCurrency(amount: number) {
   return new Intl.NumberFormat("tr-TR", {
     style: "currency",
@@ -24,6 +29,7 @@ function formatCurrency(amount: number) {
 
 export default function AdminReportsPage() {
   const [stats, setStats] = useState<Stats | null>(null);
+  const [cokSatan, setCokSatan] = useState<CokSatan | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -33,6 +39,7 @@ export default function AdminReportsPage() {
         if (res.ok) {
           const data = await res.json();
           setStats(data.stats);
+          setCokSatan(data.cokSatan ?? null);
         }
       } catch {
         // Hata
@@ -128,6 +135,33 @@ export default function AdminReportsPage() {
           );
         })}
       </div>
+
+      {cokSatan && (
+        <div className="bg-card adjy-pixel-frame rounded-xl p-6">
+          <h3 className="font-semibold">En Çok Satan Ürünler</h3>
+          <p className="text-xs text-muted-foreground mt-1 mb-4">
+            Son {cokSatan.gun} gün, ödenmiş siparişler. En az dört ürün ikişer adet satınca
+            ana sayfadaki şerit kendiliğinden bu listeye geçer.
+          </p>
+          {cokSatan.urunler.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Bu sürede ödenmiş sipariş yok.</p>
+          ) : (
+            <ol className="space-y-3">
+              {cokSatan.urunler.map((u, i) => (
+                <li key={u.productId} className="flex justify-between items-center gap-4 text-sm">
+                  <span className="min-w-0 truncate">
+                    {i + 1}. {u.ad}
+                    {!u.yayinda && <span className="text-muted-foreground"> (yayında değil)</span>}
+                  </span>
+                  <span className="shrink-0 font-medium">
+                    {u.adet} adet · {u.siparis} sipariş
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      )}
 
       {/* Özet Bilgileri */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

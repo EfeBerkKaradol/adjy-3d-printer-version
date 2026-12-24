@@ -30,11 +30,12 @@ ARACLAR = [
     "labirent-kutu", "surekli-takvim", "yildiz-haritasi-lamba", "eklemli-ejderha",
     "yilbasi-hediye-kutusu", "kagit-kabartma-muhru",
     "moduler-sarap-rafi",
-    "moduler-sarkit-lamba",
+    "moduler-sarkit-lamba", "alev-lamba", "ay-kureli-lamba",
     "sulamali-saksi",
-    "mantar-lamba",
+    "mantar-lamba", "soyut-heykel",
     "masa-istasyonu", "desenli-sarkit-abajur",
     "findikkiran-asker",
+    "katmanli-duvar-panosu", "serit-duvar-heykeli",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar
 HAZIRLIK = {

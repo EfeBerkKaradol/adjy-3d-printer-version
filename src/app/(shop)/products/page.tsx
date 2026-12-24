@@ -20,7 +20,8 @@ import {
 } from "@/lib/categoryTree";
 import type { FilterCategory } from "@/components/product/ProductFilters";
 import { tasarimUrunleriniHazirla } from "@/lib/tasarim/ensure";
-import { TASARIM_KATEGORISI } from "@/lib/tasarim/catalog";
+import { TASARIM_KATEGORISI, oneCikanlar } from "@/lib/tasarim/catalog";
+import { cokSatanlar } from "@/lib/cokSatan";
 import { satirGosterimi } from "@/lib/tasarim/pricing";
 import { MAGAZA_LISTELERI_ETIKETI, MAGAZA_LISTELERI_SURESI } from "./onbellek";
 import { koleksiyonBul } from "@/lib/koleksiyonlar";
@@ -153,6 +154,18 @@ function aralaraDagit<T extends { slug: string }>(sirali: T[]): T[] {
   return sonuc;
 }
 
+/** Önce gerçekten çok satanlar, sonra vitrin sırası; kalanların sırası korunur */
+function oneAl<T extends { id: string; slug: string }>(liste: T[], satanlar: string[]): T[] {
+  const vitrin = oneCikanlar().map((id) => `tasarla-${id}`);
+  const puan = (p: T) => {
+    const s = satanlar.indexOf(p.id);
+    if (s >= 0) return s - satanlar.length;
+    const v = vitrin.indexOf(p.slug);
+    return v >= 0 ? v : vitrin.length;
+  };
+  return [...liste].sort((a, b) => puan(a) - puan(b));
+}
+
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
@@ -272,11 +285,15 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         return { rows, count };
       }
 
-      const sira = await prisma.product.findMany({
-        where,
-        orderBy: buildOrderBy(params.sort),
-        select: { id: true, slug: true },
-      });
+      const [ham, satanlar] = await Promise.all([
+        prisma.product.findMany({
+          where,
+          orderBy: buildOrderBy(params.sort),
+          select: { id: true, slug: true },
+        }),
+        cokSatanlar(),
+      ]);
+      const sira = oneAl(ham, satanlar);
       const sayfaKimlikleri = aralaraDagit(sira)
         .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
         .map((p) => p.id);

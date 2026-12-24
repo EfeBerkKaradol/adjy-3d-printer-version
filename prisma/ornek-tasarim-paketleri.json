@@ -5562,5 +5562,325 @@
    "kutleG": 164.08,
    "sureSaat": 7.38
   }
+ },
+ "soyut-heykel": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sh-kaide": "blok",
+    "sh-yazi": "",
+    "sh-yazi2": "",
+    "sh-tip": "klasik",
+    "sh-bicim": "sonsuz",
+    "sh-halka": "1",
+    "sh-dil": "3",
+    "sh-kol": "2",
+    "sh-dalga": "2",
+    "sh-burgu": "60",
+    "sh-yuzey": "nervur",
+    "sh-boy": "210",
+    "sh-renk-heykel": "bakir",
+    "sh-renk-kaide": "siyah",
+    "sh-renk-yazi": "bakir",
+    "sh-pay": "0.25",
+    "sh-aci": "47"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Kaide biçimi",
+    "deger": "Blok"
+   },
+   {
+    "ad": "Biçim",
+    "deger": "Sonsuzluk"
+   },
+   {
+    "ad": "Halka sayısı",
+    "deger": "1"
+   },
+   {
+    "ad": "Burulma",
+    "deger": "60 %"
+   },
+   {
+    "ad": "Yüzey",
+    "deger": "Çizgili"
+   },
+   {
+    "ad": "Heykel boyu",
+    "deger": "210 mm"
+   },
+   {
+    "ad": "Heykel rengi",
+    "deger": "Bakır (ipek)"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Kaideyle ölçü",
+    "deger": "15,8 × 6,2 × 23,7 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 88.72,
+   "sureSaat": 4.09
+  }
+ },
+ "alev-lamba": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "av-bicim": "alev",
+    "av-dilim": "1",
+    "av-burgu": "60",
+    "av-boy": "245",
+    "av-en": "116",
+    "av-renk-govde": "beyaz",
+    "av-renk-kaide": "kahve",
+    "av-et": "1.3",
+    "av-pay": "0.25",
+    "av-ampul": "15"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Biçim",
+    "deger": "Alev"
+   },
+   {
+    "ad": "Dilim sayısı",
+    "deger": "3"
+   },
+   {
+    "ad": "Burgu",
+    "deger": "60 %"
+   },
+   {
+    "ad": "Lamba boyu",
+    "deger": "245 mm"
+   },
+   {
+    "ad": "Genişlik",
+    "deger": "116 mm"
+   },
+   {
+    "ad": "Gövde rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Kahve"
+   },
+   {
+    "ad": "Lamba ölçüsü",
+    "deger": "11,6 × 24,5 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 136.82,
+   "sureSaat": 4.38
+  }
+ },
+ "ay-kureli-lamba": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "ak-ayak": "sarmal",
+    "ak-bant": "2",
+    "ak-kanat": "4",
+    "ak-cap": "130",
+    "ak-boy": "285",
+    "ak-renk-ay": "beyaz",
+    "ak-renk-ayak": "siyah",
+    "ak-yazi": "",
+    "ak-et": "1.2",
+    "ak-pay": "0.25"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Ayak biçimi",
+    "deger": "Sarmal"
+   },
+   {
+    "ad": "Bant sayısı",
+    "deger": "2"
+   },
+   {
+    "ad": "Ay çapı",
+    "deger": "130 mm"
+   },
+   {
+    "ad": "Lamba boyu",
+    "deger": "285 mm"
+   },
+   {
+    "ad": "Ay tonu",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Ayak rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Lamba ölçüsü",
+    "deger": "Ay Ø13,0 · boy 28,5 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 222.29,
+   "sureSaat": 7.76
+  }
+ },
+ "katmanli-duvar-panosu": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "kd-bicim": "dalga",
+    "kd-doku": "ahsap",
+    "kd-desen": "3",
+    "kd-cap": "280",
+    "kd-kat": "4",
+    "kd-don": "0",
+    "kd-renk-1": "ceviz",
+    "kd-renk-2": "altin",
+    "kd-renk-3": "kahve",
+    "kd-renk-4": "mese",
+    "kd-renk-5": "kum",
+    "kd-renk-6": "krem",
+    "kd-taban": "2.2",
+    "kd-kabarik": "3.4",
+    "kd-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Desen",
+    "deger": "Dalga ve güneş"
+   },
+   {
+    "ad": "Yüzey",
+    "deger": "Ahşap damarı"
+   },
+   {
+    "ad": "Desen numarası",
+    "deger": "3"
+   },
+   {
+    "ad": "Çap",
+    "deger": "280 mm"
+   },
+   {
+    "ad": "Kat sayısı",
+    "deger": "4"
+   },
+   {
+    "ad": "Döndürme",
+    "deger": "0 °"
+   },
+   {
+    "ad": "1. kat rengi",
+    "deger": "Ceviz"
+   },
+   {
+    "ad": "2. kat rengi",
+    "deger": "Altın"
+   },
+   {
+    "ad": "3. kat rengi",
+    "deger": "Kahve"
+   },
+   {
+    "ad": "4. kat rengi",
+    "deger": "Meşe"
+   },
+   {
+    "ad": "Pano ölçüsü",
+    "deger": "Ø28 × 1,9 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 276.38,
+   "sureSaat": 10.83
+  }
+ },
+ "serit-duvar-heykeli": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sh-adet": "2",
+    "sh-kivrim": "80",
+    "sh-burgu": "1",
+    "sh-boy": "600",
+    "sh-gen": "46",
+    "sh-yon": "dikey",
+    "sh-renk-1": "altin",
+    "sh-renk-2": "siyah",
+    "sh-renk-3": "bakir",
+    "sh-kal": "11",
+    "sh-ara": "10",
+    "sh-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Şerit sayısı",
+    "deger": "2"
+   },
+   {
+    "ad": "Kıvrım",
+    "deger": "80 %"
+   },
+   {
+    "ad": "Burgu",
+    "deger": "Yarım tur"
+   },
+   {
+    "ad": "Boy",
+    "deger": "600 mm"
+   },
+   {
+    "ad": "Şerit genişliği",
+    "deger": "46 mm"
+   },
+   {
+    "ad": "Yön",
+    "deger": "Dikey"
+   },
+   {
+    "ad": "1. şerit rengi",
+    "deger": "Altın"
+   },
+   {
+    "ad": "2. şerit rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Heykel ölçüsü",
+    "deger": "19,3 × 63,6 × 5,6 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 226.37,
+   "sureSaat": 7.71
+  }
  }
 }

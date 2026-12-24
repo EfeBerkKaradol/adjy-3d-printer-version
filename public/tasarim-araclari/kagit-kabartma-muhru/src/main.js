@@ -116,6 +116,8 @@ const KALINLIK = 0.04;
  */
 function satirKontur(metin, tipAd, boy) {
   if (!metin) return null;
+  // Küçük büyük harfli yazı tipinde i noktasız basılıyor: nokta ayrıca eklenir
+  if (tipAd === "klasik") metin = metin.replace(/i/g, "i\u0307");
   return bellekte(`s|${tipAd}|${boy.toFixed(2)}|${metin}`, () => {
     const tip = YAZI_TIPI[tipAd];
     const font = yaziTipi(tip, boy);
@@ -158,11 +160,12 @@ function cevreKontur(ust, alt, tipAd, Rdis, bant) {
     const a0 = ref.actualBoundingBoxAscent || F0 * 0.75, d0 = ref.actualBoundingBoxDescent || F0 * 0.1;
     const F = (F0 * bant) / (a0 + d0);
     const iz = 0.12; // harf arası (em)
+    const harfleri = (metin) => Array.from(metin, (ch) => (tipAd === "klasik" && ch === "i" ? "i\u0307" : ch));
     const ikisi = !!(ust && alt);
     const enAci = { ust: ((ikisi ? 160 : 300) * Math.PI) / 180, alt: (120 * Math.PI) / 180 };
     const genislik = (metin, f) => {
       olcer.font = yaziTipi(tip, f);
-      return Array.from(metin).map((ch) => olcer.measureText(ch).width + iz * f);
+      return harfleri(metin).map((ch) => olcer.measureText(ch).width + iz * f);
     };
     const yerlesim = (metin, altta) => {
       let f = F;
@@ -185,7 +188,7 @@ function cevreKontur(ust, alt, tipAd, Rdis, bant) {
       const yaz = (metin, altta) => {
         const y = yerlesim(metin, altta);
         c.font = yaziTipi(tip, y.f);
-        const harfler = Array.from(metin);
+        const harfler = harfleri(metin);
         const toplam = y.w.reduce((t, w) => t + w, 0) - iz * y.f;
         const A = toplam / y.Rm;
         let s = 0;

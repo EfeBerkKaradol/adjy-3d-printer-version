@@ -55,6 +55,8 @@ let yaziBellek = { anahtar: "", sonuc: null };
 /** Kontur (mm, sınır kutusu ortalı); isimlik yüksekliğine ve enCok genişliğe sığar */
 function yaziKontur(metin, tipAd, enCok) {
   if (!metin) return null;
+  // Küçük büyük harfli yazı tipinde i noktasız basılıyor: nokta ayrıca eklenir
+  if (tipAd === "klasik") metin = metin.replace(/i/g, "i\u0307");
   const anahtar = [metin, tipAd, enCok.toFixed(1)].join("|");
   if (yaziBellek.anahtar === anahtar) return yaziBellek.sonuc;
   const tip = YAZI_TIPI[tipAd], font = (b) => `${tip.agirlik} ${b}px ${tip.aile}, "Geist", sans-serif`;

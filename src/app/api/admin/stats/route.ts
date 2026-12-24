@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { requireAdmin, isUnauthorized } from "@/lib/admin";
+import { SATIS_GUN, urunSatislari } from "@/lib/cokSatan";
 import { getFromCache, setCache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
 
 export async function GET() {
@@ -116,7 +117,26 @@ export async function GET() {
     CANCELLED: "Iptal",
   };
 
+  // En çok satanlar: ödenmiş siparişler, son 90 gün
+  const satislar = (await urunSatislari()).slice(0, 10);
+  const adlar = new Map(
+    (
+      await prisma.product.findMany({
+        where: { id: { in: satislar.map((s) => s.productId) } },
+        select: { id: true, name: true, isActive: true },
+      })
+    ).map((p) => [p.id, p])
+  );
+
   const response = {
+    cokSatan: {
+      gun: SATIS_GUN,
+      urunler: satislar.map((s) => ({
+        ...s,
+        ad: adlar.get(s.productId)?.name ?? "Silinmiş ürün",
+        yayinda: adlar.get(s.productId)?.isActive ?? false,
+      })),
+    },
     stats: {
       totalOrders,
       monthlyOrders,
