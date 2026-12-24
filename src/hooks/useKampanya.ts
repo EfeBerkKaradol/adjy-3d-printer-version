@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import type { CartItemState } from "@/store/cartStore";
-import { kampanyaHesapla, type KampanyaSonucu } from "@/lib/kampanya";
+import { kampanyaDisiMi, kampanyaHesapla, type KampanyaSonucu } from "@/lib/kampanya";
 
 /**
  * Sepetteki 1 alana 1 bedava indirimini hesaplar (yalnızca gösterim;
@@ -15,6 +15,7 @@ export function useKampanya(items: CartItemState[]): KampanyaSonucu {
         items.map((i) => ({
           birimFiyat: i.calculatedPrice ?? i.product.basePrice,
           adet: i.quantity,
+          haric: kampanyaDisiMi(i.customization?.parameters),
         }))
       ),
     [items]

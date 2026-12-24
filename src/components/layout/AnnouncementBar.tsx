@@ -38,7 +38,7 @@ const YILBASI_MADDELERI = [
 ];
 
 // Kampanya maddesi şeridin en başında durur
-const KAMPANYA_MADDESI = `Yılbaşına kadar tüm ürünlerde ${BIRE_BIR.ad}`;
+const KAMPANYA_MADDESI = `Yılbaşına kadar tüm ürünlerde ${BIRE_BIR.ad} (${BIRE_BIR.istisna})`;
 
 function Seri({ gizli, maddeler }: { gizli?: boolean; maddeler: string[] }) {
   return (

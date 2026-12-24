@@ -13,7 +13,7 @@ import {
   tasarimiCoz,
 } from "@/lib/tasarim/order";
 import { applyShippingCoupon, getShippingPrice } from "@/lib/shipping";
-import { BIRE_BIR, kampanyaHesapla } from "@/lib/kampanya";
+import { BIRE_BIR, kampanyaDisiMi, kampanyaHesapla } from "@/lib/kampanya";
 import { parseAttachmentIds, getAttachmentPriceMap } from "@/lib/panelAttachmentPricing";
 import { CUSTOM_PRINT_SLUG, isCustomPrintParams } from "@/lib/customPrint";
 import { estimatePrint, calculatePrintPrice, MAX_MODEL_DIMENSION_MM } from "@/lib/slicer";
@@ -364,7 +364,11 @@ export async function POST(request: NextRequest) {
       // sepet ne gösterirse göstersin indirim buradan çıkar.
       // ==========================================
       const kampanya = kampanyaHesapla(
-        itemsWithPrice.map((i) => ({ birimFiyat: i.unitPrice, adet: i.quantity }))
+        itemsWithPrice.map((i) => ({
+          birimFiyat: i.unitPrice,
+          adet: i.quantity,
+          haric: kampanyaDisiMi(i.customParams),
+        }))
       );
       const kampanyaIndirimi = kampanya.indirim;
       // Ücretsiz kargo sınırı ve kupon alt limiti ödenecek ürün

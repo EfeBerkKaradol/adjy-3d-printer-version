@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { BIRE_BIR } from "@/lib/kampanya";
 import { YILBASI, YILBASI_KOLEKSIYON_ADRESI } from "@/lib/yilbasi";
 import { aracAdresi, aracOzellestirmeAdresi } from "@/lib/tasarim/catalog";
 import { YilbasiPaketleri } from "@/components/yilbasi/YilbasiPaketleri";
@@ -82,7 +83,7 @@ export default function YilbasiSayfasi() {
             </h1>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed">
               İsmi, yılı, motifi ve rengi siz seçin; siparişinize göre atölyede basılır.
-              Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava. Yılbaşına yetişmesi
+              Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava ({BIRE_BIR.istisna}). Yılbaşına yetişmesi
               için son sipariş günü: {YILBASI.sonSiparisYazi}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

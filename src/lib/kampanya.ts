@@ -9,8 +9,10 @@
 //   6 adet → en pahalı 3'ü ödenir
 //   Tek sayıda artan adet ödenir: 3 adet → en pahalı 2'si ödenir
 //
-// Tüm ürünler kampanyaya dahildir. Hesap sunucuda (/api/orders)
-// yeniden yapılır; sepette görünen indirim yalnızca bilgi içindir.
+// Dev boy fındıkkıran dışında tüm ürünler kampanyaya dahildir (HARIC).
+// Kapsam dışı ürün hep ödenir ve sayıma girmez: yanındaki ürünü de
+// bedava yapmaz. Hesap sunucuda (/api/orders) yeniden yapılır; sepette
+// görünen indirim yalnızca bilgi içindir.
 //
 // Kuponlarla birleşme:
 //   - Kargo kuponu (FREE_SHIPPING, ör. KARGO100) kampanyayla
@@ -28,21 +30,46 @@ export const BIRE_BIR = {
   /** Kampanyanın bittiği an: yılbaşı (1 Ocak 00:00 TSİ) */
   bitis: new Date("2027-01-01T00:00:00+03:00"),
   ad: "1 alana 1 bedava",
+  /** "Tüm ürünlerde" denen her yerde yazılır */
+  istisna: "Dev boy fındıkkıran hariç",
 } as const;
 
 export function kampanyaAktif(an: Date = new Date()): boolean {
   return an >= BIRE_BIR.baslangic && an < BIRE_BIR.bitis;
 }
 
+/**
+ * Kampanya dışı kurulumlar: aracın bu ağırlıktan (gram) ağır hâlleri.
+ * Boy adına değil ağırlığa bakılır, çünkü fiyat da ağırlıktan çıkar:
+ * tarayıcıdan gelen metni değiştirmek kuralı aşmaya yetmez.
+ * Asker: Büyük en çok 927 g, Dev en az 2.988 g.
+ */
+const HARIC: Record<string, number> = { "findikkiran-asker": 1500 };
+
+/** Araçta kampanya dışı kalan bir kurulum var mı? */
+export const kampanyaIstisnasiVar = (aracId: string) => aracId in HARIC;
+
+/** Sepet/sipariş satırının parametrelerine göre kampanya dışı mı? */
+export function kampanyaDisiMi(parametreler: Record<string, unknown> | null | undefined): boolean {
+  const sinir = HARIC[String(parametreler?.tasarimAraci)];
+  const olcum = parametreler?.olcum as { kutleG?: unknown } | null | undefined;
+  return sinir !== undefined && Number(olcum?.kutleG) > sinir;
+}
+
 export type KampanyaSatiri = {
   /** Birim fiyat (TL) */
   birimFiyat: number;
   adet: number;
+  /** Kampanya dışı ürün (kampanyaDisiMi): ödenir, sayılmaz */
+  haric?: boolean;
 };
 
 export type KampanyaSonucu = {
   aktif: boolean;
+  /** Kampanyaya giren adet */
   toplamAdet: number;
+  /** Kampanya dışı adet */
+  haricAdet: number;
   odenenAdet: number;
   bedavaAdet: number;
   /** Kampanya indirimi (TL, kuruşa yuvarlı) */
@@ -52,6 +79,7 @@ export type KampanyaSonucu = {
 const BOS: KampanyaSonucu = {
   aktif: false,
   toplamAdet: 0,
+  haricAdet: 0,
   odenenAdet: 0,
   bedavaAdet: 0,
   indirim: 0,
@@ -66,10 +94,15 @@ export function kampanyaHesapla(
 
   // Kuruşla çalış: kayan nokta toplamı kuruş kaydırmasın
   const birimler: number[] = [];
+  let haricAdet = 0;
   for (const s of satirlar) {
     const kurus = Math.max(0, Math.round(Number(s.birimFiyat) * 100));
     const adet = Math.max(0, Math.floor(Number(s.adet)));
     if (!Number.isFinite(kurus)) continue;
+    if (s.haric) {
+      haricAdet += adet;
+      continue;
+    }
     for (let i = 0; i < adet; i++) birimler.push(kurus);
   }
 
@@ -77,7 +110,7 @@ export function kampanyaHesapla(
   const odenenAdet = Math.ceil(toplamAdet / 2);
   const bedavaAdet = toplamAdet - odenenAdet;
   if (bedavaAdet === 0) {
-    return { ...BOS, aktif: true, toplamAdet, odenenAdet };
+    return { ...BOS, aktif: true, toplamAdet, haricAdet, odenenAdet };
   }
 
   birimler.sort((a, b) => b - a);
@@ -86,6 +119,7 @@ export function kampanyaHesapla(
   return {
     aktif: true,
     toplamAdet,
+    haricAdet,
     odenenAdet,
     bedavaAdet,
     indirim: indirimKurus / 100,

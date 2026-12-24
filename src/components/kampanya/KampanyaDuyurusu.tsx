@@ -37,7 +37,7 @@ export function KampanyaDuyurusu({
         Yılbaşına kadar tüm ürünlerde {BIRE_BIR.ad}
       </p>
       <p className="mt-1 text-sm leading-relaxed">
-        2 ürünün 1&apos;i, 4 ürünün 2&apos;si, 6 ürünün 3&apos;ü bedava.
+        2 ürünün 1&apos;i, 4 ürünün 2&apos;si, 6 ürünün 3&apos;ü bedava. {BIRE_BIR.istisna}.
       </p>
     </div>
   );

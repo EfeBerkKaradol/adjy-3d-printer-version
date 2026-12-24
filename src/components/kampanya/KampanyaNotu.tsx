@@ -24,6 +24,8 @@ export function KampanyaNotu({
       ? `${kampanya.bedavaAdet} ürün bedava!`
       : kampanya.toplamAdet === 1
         ? "Sepete 1 ürün daha ekleyin, biri bedava."
+        : kampanya.toplamAdet === 0
+          ? "Sepetinizdeki ürün kampanyaya dâhil değil; başka 2 ürün ekleyin, biri bedava."
         : "Sepete 1 ürün daha ekleyin, bir ürün daha bedava.";
 
   return (
@@ -33,7 +35,7 @@ export function KampanyaNotu({
     >
       <p className="text-sm font-semibold">Yılbaşı: {BIRE_BIR.ad}</p>
       <p className="mt-0.5 text-xs leading-relaxed">
-        {mesaj} Tüm ürünlerde, yılbaşına kadar.
+        {mesaj} Yılbaşına kadar tüm ürünlerde; {BIRE_BIR.istisna}.
       </p>
     </div>
   );

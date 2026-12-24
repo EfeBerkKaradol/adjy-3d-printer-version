@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PixelArrow } from "@/components/home/PixelMoreButton";
 import { YILBASI, YILBASI_KOLEKSIYON_ADRESI } from "@/lib/yilbasi";
 import { Isiltilar } from "./Isiltilar";
-import { kampanyaAktif } from "@/lib/kampanya";
+import { BIRE_BIR, kampanyaAktif } from "@/lib/kampanya";
 
 // ==========================================
 // MAĞAZA — YILBAŞI BANDI
@@ -27,7 +27,7 @@ export function YilbasiBandi({ className = "" }: { className?: string }) {
           </p>
           <p className="mt-1 text-sm">
             {kampanyaAktif()
-              ? `Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava · Yılbaşına yetişmesi için son sipariş: ${YILBASI.sonSiparisYazi}`
+              ? `Yılbaşına kadar tüm ürünlerde 1 alana 1 bedava (${BIRE_BIR.istisna}) · Yılbaşına yetişmesi için son sipariş: ${YILBASI.sonSiparisYazi}`
               : `Yılbaşına yetişmesi için son sipariş: ${YILBASI.sonSiparisYazi}`}
           </p>
         </div>
