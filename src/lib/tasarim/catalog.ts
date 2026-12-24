@@ -21,6 +21,7 @@
 // ==========================================
 
 // Göreli yol: örnek sipariş betiği "@/" takma adını çözemiyor.
+import { KOLEKSIYONLAR } from "../koleksiyonlar";
 import { surumlu } from "../gorselSurumu";
 import { YILBASI, yilbasiAktif } from "../yilbasi";
 
@@ -108,14 +109,7 @@ export interface TasarimAraci {
 }
 
 /** Etiket ilk kez açılırken kullanılacak adlar */
-export const ETIKET_ADLARI: Record<string, string> = {
-  "koleksiyon-yilbasi": "Yılbaşı Koleksiyonu",
-  "koleksiyon-kum-tepesi": "Kum Tepesi Koleksiyonu",
-  "koleksiyon-oyun-odasi": "Oyun Odası Koleksiyonu",
-  "koleksiyon-ani": "Anı Koleksiyonu",
-  "koleksiyon-kisiye-ozel": "Kişiye Özel",
-  "koleksiyon-heykelsi": "Heykelsi Koleksiyon",
-};
+export const ETIKET_ADLARI: Record<string, string> = Object.fromEntries(KOLEKSIYONLAR.map((k) => [k.slug, k.ad]));
 
 /** Araçların ortak mağaza kategorisi — eşleşen kategori yoksa buraya düşer */
 export const TASARIM_KATEGORISI = {
@@ -322,6 +316,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Metraj tablosu (CSV)", sec: "#btn-dl-metraj-csv", tur: "belge" },
       { ad: "OpenSCAD", sec: "#btn-dl-scad", tur: "cad" },
     ],
+    etiketler: ["koleksiyon-kisiye-ozel"],
     anahtarKelimeler: ["litofan lamba", "fotoğraflı lamba", "kişiye özel gece lambası", "hediye lamba"],
   },
   {
@@ -519,6 +514,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       RENKLI_PAKET,
       { ad: "Parça bilgisi (CSV)", sec: "#hw-csv", tur: "belge" },
     ],
+    etiketler: ["koleksiyon-oyun-odasi"],
     anahtarKelimeler: ["oyuncak araba yolu", "hot wheels yol parçası", "hot wheels viraj", "araba pisti", "1:64 araba yolu", "rampa", "looping", "araba yolu looping"],
   },
   // ---------------- YILBAŞI ----------------
@@ -700,7 +696,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Asker bilgisi ve parça listesi (CSV)", sec: "#fa-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["fındıkkıran asker", "fındıkkıran", "nutcracker", "yılbaşı askeri", "yılbaşı dekorasyon", "kapı önü yılbaşı süsü", "büyük fındıkkıran", "isimli yılbaşı hediyesi"],
-    etiketler: ["koleksiyon-yilbasi"],
+    etiketler: ["koleksiyon-yilbasi", "koleksiyon-figur"],
   },
   // ---------------- KUM TEPESİ / ÇÖL ----------------
   {
@@ -761,7 +757,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Kalemlik bilgisi (CSV)", sec: "#ck-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["çöl kurdu kalemlik", "kum kurdu kalemlik", "dune temalı kalemlik", "ilginç kalemlik", "3d baskı kalemlik", "dişli saksı"],
-    etiketler: ["koleksiyon-kum-tepesi"],
+    etiketler: ["koleksiyon-kum-tepesi", "koleksiyon-figur"],
   },
   {
     id: "kum-dalgasi-kase",
@@ -1090,7 +1086,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Yapboz bilgisi (CSV)", sec: "#fy-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["fotoğraflı yapboz", "kişiye özel puzzle", "fotoğraftan yapboz", "isimli çerçeveli yapboz", "sevgiliye hediye yapboz", "çok renkli 3d baskı"],
-    etiketler: ["koleksiyon-ani", "koleksiyon-kisiye-ozel"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
   },
   {
     id: "foto-duvar-panosu",
@@ -1136,7 +1132,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Pano bilgisi (CSV)", sec: "#fp-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["fotoğraf duvar panosu", "kişiye özel duvar süsü", "fotoğraftan tablo", "üçlü pano", "çok renkli 3d baskı tablo", "hediye duvar dekoru"],
-    etiketler: ["koleksiyon-ani", "koleksiyon-kisiye-ozel"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
   },
   {
     id: "foto-kutu",
@@ -1174,7 +1170,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Kutu bilgisi (CSV)", sec: "#fk-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["fotoğraflı kutu", "kişiye özel hediye kutusu", "takı kutusu", "hatıra kutusu", "fotoğraflı takı kutusu", "çok renkli 3d baskı"],
-    etiketler: ["koleksiyon-ani", "koleksiyon-kisiye-ozel"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
   },
   {
     id: "ses-dalgasi-plaketi",
@@ -1207,7 +1203,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Plaket bilgisi (CSV)", sec: "#sd-csv", tur: "belge" },
     ],
     anahtarKelimeler: ["ses dalgası plaketi", "ses kaydından hediye", "sevgiliye kişiye özel hediye", "bebek ilk kelime hatırası", "şarkı dalgası tablo", "çok renkli 3d baskı"],
-    etiketler: ["koleksiyon-ani", "koleksiyon-kisiye-ozel"],
+    etiketler: ["koleksiyon-kisiye-ozel"],
   },
   {
     id: "dalgali-vazo",
@@ -1268,6 +1264,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Tabla dizilimi STL", sec: "#an-dizi", tur: "cad" },
       { ad: "Anahtarlık bilgisi (CSV)", sec: "#an-csv", tur: "belge" },
     ],
+    etiketler: ["koleksiyon-kisiye-ozel"],
     anahtarKelimeler: ["isimli anahtarlık", "kişiye özel anahtarlık", "isim yazılı anahtarlık", "nfc anahtarlık", "çanta etiketi", "bavul etiketi", "toplu anahtarlık"],
   },
   {
@@ -1463,6 +1460,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       RENKLI_PAKET,
       { ad: "Lamba bilgisi ve lisanslar (CSV)", sec: "#yh-csv", tur: "belge" },
     ],
+    etiketler: ["koleksiyon-kisiye-ozel"],
     anahtarKelimeler: ["yıldız haritası lamba", "kişiye özel gece lambası", "doğum günü yıldız haritası", "evlilik yıl dönümü hediyesi", "projeksiyon gece lambası", "takımyıldız lambası"],
   },
   {
@@ -1496,6 +1494,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { ad: "Tek parça STL (tek renk)", sec: "#ej-stl-tek", tur: "cad" },
       { ad: "Model bilgisi (CSV)", sec: "#ej-csv", tur: "belge" },
     ],
+    etiketler: ["koleksiyon-figur"],
     anahtarKelimeler: ["eklemli ejderha", "isimli ejderha", "flexi ejderha", "oynar eklemli yılan", "kişiye özel oyuncak", "çocuk hediyesi", "çok renkli 3d baskı"],
   },
   {
@@ -1761,6 +1760,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       RENKLI_PAKET,
       { ad: "İstasyon bilgisi (CSV)", sec: "#mi-csv", tur: "belge" },
     ],
+    etiketler: ["koleksiyon-oyun-odasi"],
     anahtarKelimeler: ["masa düzenleyici", "kulaklık standı", "oyun kolu standı", "telefon standı", "tablet standı", "modüler masa düzenleyici", "isimli kulaklık standı", "kalemlik"],
   },
   {

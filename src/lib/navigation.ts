@@ -9,6 +9,8 @@
 // Header, mobil çekmece ve footer aynı kaynaktan beslenir.
 // ==========================================
 
+import { KOLEKSIYONLAR, koleksiyonAdresi } from "./koleksiyonlar";
+
 export interface NavLink {
   label: string;
   href: string;
@@ -58,17 +60,9 @@ export const MAIN_NAV: NavLink[] = [
           title: "Keşfet",
           links: [
             { label: "Tüm Ürünler", href: "/products" },
-            { label: "Kendin Tasarla", href: "/tasarla" },
             { label: "Öne Çıkanlar", href: "/products?featured=true" },
-            { label: "Ölçüsü Ayarlanabilir", href: "/products?customizable=true" },
-            { label: "Hediye Fikirleri", href: "/products?koleksiyon=koleksiyon-hediye" },
-            { label: "Kişiye Özel", href: "/products?koleksiyon=koleksiyon-kisiye-ozel" },
-            { label: "Yılbaşı", href: "/products?koleksiyon=koleksiyon-yilbasi" },
-            { label: "Kum Tepesi", href: "/products?koleksiyon=koleksiyon-kum-tepesi" },
-            { label: "Oyun Odası", href: "/products?koleksiyon=koleksiyon-oyun-odasi" },
-            { label: "Anı Koleksiyonu", href: "/products?koleksiyon=koleksiyon-ani" },
-            { label: "Heykelsi Koleksiyon", href: "/products?koleksiyon=koleksiyon-heykelsi" },
-            { label: "Alçı Koleksiyonu", href: "/products?koleksiyon=koleksiyon-alci" },
+            { label: "Kendin Tasarla", href: "/tasarla" },
+            { label: "Koleksiyonlar", href: "/collections" },
           ],
         },
       ],
@@ -187,48 +181,11 @@ export const MAIN_NAV: NavLink[] = [
       groups: [
         {
           title: "Koleksiyonlar",
-          links: [
-            {
-              label: "Hediye Fikirleri",
-              href: "/products?koleksiyon=koleksiyon-hediye",
-              description: "Sevdiklerine ölçüsüyle yapılmış bir şey",
-            },
-            {
-              label: "Kişiye Özel",
-              href: "/products?koleksiyon=koleksiyon-kisiye-ozel",
-              description: "İsim, ölçü ve renk senden",
-            },
-            {
-              label: "Yılbaşı",
-              href: "/products?koleksiyon=koleksiyon-yilbasi",
-              description: "Yeni yıla hazırlık",
-            },
-            {
-              label: "Kum Tepesi",
-              href: "/products?koleksiyon=koleksiyon-kum-tepesi",
-              description: "Çölün dokusu: tepeler, dalgalar, kurtlar",
-            },
-            {
-              label: "Oyun Odası",
-              href: "/products?koleksiyon=koleksiyon-oyun-odasi",
-              description: "Neon tabela, kahraman amblemi, zar tepsisi",
-            },
-            {
-              label: "Anı Koleksiyonu",
-              href: "/products?koleksiyon=koleksiyon-ani",
-              description: "Fotoğraflı yapboz, pano, kutu ve ses dalgası plaketi",
-            },
-            {
-              label: "Heykelsi Koleksiyon",
-              href: "/products?koleksiyon=koleksiyon-heykelsi",
-              description: "Alev lamba, ay küresi, duvar heykeli",
-            },
-            {
-              label: "Alçı Koleksiyonu",
-              href: "/products?koleksiyon=koleksiyon-alci",
-              description: "Elde dökülen tütsülük, şamdan ve biblo",
-            },
-          ],
+          links: KOLEKSIYONLAR.map((k) => ({
+            label: k.ad,
+            href: koleksiyonAdresi(k.slug),
+            description: k.aciklama,
+          })),
         },
       ],
       footer: { label: "Tüm koleksiyonlar", href: "/collections" },
@@ -276,7 +233,6 @@ export const SHOP_FALLBACK: NavMenuGroup[] = [
   { title: "Dekorasyon", href: "/products?category=ev-dekorasyon", links: [{ label: "Biblo & Heykel", href: "/products?category=dekorasyon-biblo-heykel" }, { label: "Şamdan & Tütsülük", href: "/products?category=dekorasyon-samdan-tutsuluk" }, { label: "Kase & Tepsi", href: "/products?category=dekorasyon-kase-tepsi" }, { label: "Süsler", href: "/products?category=dekorasyon-susler" }] },
   { title: "Masa & Ofis", href: "/products?category=ofis-aksesuarlari", links: [{ label: "Standlar", href: "/products?category=masa-ofis-standlar" }, { label: "Masa Düzenleyiciler", href: "/products?category=masa-ofis-duzenleyiciler" }] },
   { title: "Düzen & Depolama", href: "/products?category=duzen-depolama", links: [{ label: "Duvar Rafları", href: "/products?category=duzen-duvar-raflari" }, { label: "Delikli Pano & Aksesuar", href: "/products?category=duzen-delikli-pano" }, { label: "Kutular", href: "/products?category=duzen-kutular" }] },
-  { title: "Hobi & Boyama", href: "/products?category=hobi-boyama", links: [{ label: "Boyanabilir Alçı Setleri", href: "/products?category=hobi-alci-setleri" }] },
   { title: "Mimari Maketler", href: "/products?category=mimari-maket", links: [{ label: "Antik", href: "/products?category=maket-antik" }, { label: "Orta Çağ & Gotik", href: "/products?category=maket-gotik" }, { label: "Rönesans & Barok", href: "/products?category=maket-barok" }, { label: "Modern", href: "/products?category=maket-modern" }, { label: "Çağdaş", href: "/products?category=maket-cagdas" }] },
 ];
 

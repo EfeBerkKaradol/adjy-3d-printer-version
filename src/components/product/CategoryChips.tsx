@@ -21,14 +21,11 @@ interface CategoryChipsProps {
   categories: FilterCategory[];
   /** Hediye, Yılbaşı gibi koleksiyonlar (etiket) */
   collections?: FilterCollection[];
-  /** Yapılandırılabilir nesne sayısı — 0 ise sekme gösterilmez */
-  configurableCount?: number;
 }
 
 export function CategoryChips({
   categories,
   collections = [],
-  configurableCount = 0,
 }: CategoryChipsProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -111,24 +108,6 @@ export function CategoryChips({
             </button>
           </li>
         ))}
-
-        {configurableCount > 0 && (
-          <li>
-            <button
-              type="button"
-              onClick={() =>
-                go({ customizable: customizable ? null : "true", category: null })
-              }
-              aria-current={customizable ? "page" : undefined}
-              className={chip(customizable)}
-            >
-              Yapılandırılabilir
-              <span className="ml-1.5 tabular-nums text-muted-foreground">
-                {configurableCount}
-              </span>
-            </button>
-          </li>
-        )}
       </ul>
 
       {/* Alt kategoriler — yalnızca seçili ana kategoride birden fazla varsa */}

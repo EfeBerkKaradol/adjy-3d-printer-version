@@ -49,6 +49,19 @@ const nextConfig: NextConfig = {
   // adresler de sadeleşti.
   async redirects() {
     return [
+      // Birleşen koleksiyonlar ve kapanan kategori (bkz. src/lib/koleksiyonlar.ts)
+      ...[
+        ["koleksiyon", "koleksiyon-hediye", "koleksiyon=koleksiyon-kisiye-ozel"],
+        ["koleksiyon", "koleksiyon-ani", "koleksiyon=koleksiyon-kisiye-ozel"],
+        ["koleksiyon", "koleksiyon-heykelsi", "koleksiyon=koleksiyon-figur"],
+        ["category", "hobi-boyama", "category=dekorasyon-biblo-heykel"],
+        ["category", "hobi-alci-setleri", "category=dekorasyon-biblo-heykel"],
+      ].map(([key, value, hedef]) => ({
+        source: "/products",
+        has: [{ type: "query" as const, key, value }],
+        destination: `/products?${hedef}`,
+        permanent: true,
+      })),
       {
         source: "/customize/:productId",
         destination: "/configure/:productId",

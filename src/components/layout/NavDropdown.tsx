@@ -26,7 +26,8 @@ const KENAR = 16;
 interface ApiCategory {
   name: string;
   slug: string;
-  children?: { name: string; slug: string }[];
+  _count?: { products: number };
+  children?: { name: string; slug: string; _count?: { products: number } }[];
 }
 
 /** Mağaza menüsünün kategori sütunları — canlı ağaçtan, bir kez çekilir */
@@ -43,14 +44,20 @@ export function useShopGroups(enabled: boolean): NavMenuGroup[] {
       .then((data: { categories?: ApiCategory[] } | null) => {
         const cats = data?.categories;
         if (!cats?.length) return;
-        shopCache = cats.map((c) => ({
-          title: c.name,
-          href: `/products?category=${c.slug}`,
-          links: (c.children ?? []).map((k) => ({
-            label: k.name,
-            href: `/products?category=${k.slug}`,
-          })),
-        }));
+        // Ürünü olmayan raf menüde görünmez. "Kendin Tasarla" kategorisi de:
+        // sağdaki Keşfet sütununda zaten var.
+        const dolu = (k: { _count?: { products: number } }) => (k._count?.products ?? 1) > 0;
+        shopCache = cats
+          .map((c) => ({ ...c, children: (c.children ?? []).filter(dolu) }))
+          .filter((c) => c.slug !== "kisiye-ozel-tasarim" && (c.children.length > 0 || dolu(c)))
+          .map((c) => ({
+            title: c.name,
+            href: `/products?category=${c.slug}`,
+            links: c.children.map((k) => ({
+              label: k.name,
+              href: `/products?category=${k.slug}`,
+            })),
+          }));
         if (!iptal) setGroups(shopCache);
       })
       .catch(() => {

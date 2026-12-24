@@ -73,7 +73,7 @@ export function FilterDropdown({
     <div ref={rootRef} className="relative">
       {/* Araç çubuğu: filtre düğmesi, sonuç sayısı, sıralama */}
       <div className="flex items-center justify-between gap-2 border-b-2 border-dashed border-foreground/25 pb-4">
-        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
@@ -99,12 +99,12 @@ export function FilterDropdown({
               </span>
             )}
             <ChevronDown
-              className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")}
+              className={cn("h-3.5 w-3.5 transition-transform max-[419px]:hidden", open && "rotate-180")}
               aria-hidden
             />
           </button>
           <p className="whitespace-nowrap text-sm text-muted-foreground">
-            <span className="font-medium tabular-nums text-foreground">{resultCount}</span> ürün
+            <span className="font-medium tabular-nums text-foreground">{resultCount}</span><span className="max-[379px]:sr-only"> ürün</span>
           </p>
         </div>
         <SortDropdown />

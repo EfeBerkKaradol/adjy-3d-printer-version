@@ -23,6 +23,7 @@ import { tasarimUrunleriniHazirla } from "@/lib/tasarim/ensure";
 import { TASARIM_KATEGORISI } from "@/lib/tasarim/catalog";
 import { satirGosterimi } from "@/lib/tasarim/pricing";
 import { MAGAZA_LISTELERI_ETIKETI, MAGAZA_LISTELERI_SURESI } from "./onbellek";
+import { koleksiyonBul } from "@/lib/koleksiyonlar";
 import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
 import { YilbasiBandi } from "@/components/yilbasi/YilbasiBandi";
 import { YilbasiPaketleri } from "@/components/yilbasi/YilbasiPaketleri";
@@ -193,7 +194,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   let categories: FilterCategory[] = [];
   let collections: CollectionTag[] = [];
   let materialChoices: MaterialOption[] = [];
-  let configurableCount = 0;
   let failed = false;
 
   const yilbasi = yilbasiAktif();
@@ -312,7 +312,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         hoverImageUrl: secondImageOf(p.thumbnailUrl, gallery),
       })),
       count,
-      configurableCount,
       materialTypes,
       collections: collectionTags,
       categories: tree
@@ -334,13 +333,13 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     materialChoices = materialOptions(data.materialTypes);
     categories = data.categories;
     collections = data.collections;
-    configurableCount = data.configurableCount;
   } catch (error) {
     console.error("Ürünler yüklenirken hata:", error);
     failed = true;
   }
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+  const secili = koleksiyonBul(params.koleksiyon);
 
   return (
     <div className="adjy-container py-10 md:py-14">
@@ -362,13 +361,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
       {/* Başlık */}
       <header className="max-w-2xl">
-        <p className="adjy-eyebrow mb-4">Mağaza</p>
+        <p className="adjy-eyebrow mb-4">{secili ? "Koleksiyon" : "Mağaza"}</p>
         <h1 className="adjy-display text-[clamp(2rem,4vw,3rem)]">
-          Ürünler
+          {secili?.ad ?? "Ürünler"}
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-          Kendi atölyemizde üretilen ADJY ürünleri. Çoğunun ölçüsünü,
-          rengini ve biçimini ürün sayfasından kendinize göre ayarlayabilirsiniz.
+          {secili
+            ? `${secili.aciklama}.`
+            : "Kendi atölyemizde üretilen ADJY ürünleri. Çoğunun ölçüsünü, rengini ve biçimini ürün sayfasından kendinize göre ayarlayabilirsiniz."}
         </p>
       </header>
 
@@ -377,7 +377,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           <CategoryChips
             categories={categories}
             collections={collections}
-            configurableCount={configurableCount}
           />
         </Suspense>
       </div>

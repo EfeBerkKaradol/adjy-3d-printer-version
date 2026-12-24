@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
+import { KOLEKSIYONLAR } from "@/lib/koleksiyonlar";
 
 // ==========================================
 // KATEGORİ AĞACI
@@ -102,7 +103,13 @@ export async function loadCollectionTags(prisma: PrismaClient): Promise<Collecti
       _count: { select: { products: { where: { product: { isActive: true } } } } },
     },
   });
+  // Sıra koleksiyonlar.ts'teki sıra; listede olmayan (panelden açılan) sona
+  const yer = (slug: string) => {
+    const i = KOLEKSIYONLAR.findIndex((k) => k.slug === slug);
+    return i < 0 ? KOLEKSIYONLAR.length : i;
+  };
   return rows
     .map((t) => ({ id: t.id, name: t.name, slug: t.slug, productCount: t._count.products }))
-    .filter((t) => t.productCount > 0);
+    .filter((t) => t.productCount > 0)
+    .sort((a, b) => yer(a.slug) - yer(b.slug));
 }

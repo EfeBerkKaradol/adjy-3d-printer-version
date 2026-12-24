@@ -45,8 +45,9 @@ export async function GET() {
         children: {
           where: { isActive: true },
           orderBy: { sortOrder: "asc" },
+          include: { _count: { select: { products: { where: { isActive: true } } } } },
         },
-        _count: { select: { products: true } },
+        _count: { select: { products: { where: { isActive: true } } } },
       },
       orderBy: { sortOrder: "asc" },
     });
