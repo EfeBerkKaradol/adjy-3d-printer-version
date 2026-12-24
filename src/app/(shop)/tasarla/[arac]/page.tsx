@@ -10,11 +10,14 @@ import {
   aracAnimasyonu,
   aracGorselleri,
   aracOzellestirmeAdresi,
+  benzerAraclar,
+  yilbasiAraciMi,
 } from "@/lib/tasarim/catalog";
-import { tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
+import { hazirPaketler, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
+import { YilbasinaYetisir } from "@/components/yilbasi/YilbasinaYetisir";
 import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -46,6 +49,9 @@ import { formatTRY } from "@/lib/slicer";
 // yalnızca her istekte bir sorgu bekletiyordu. Satırı, sepetin
 // ona gerçekten bağlandığı özelleştirme sayfası açar; mağaza,
 // /tasarla ve /uret listeleri de kendi ziyaretlerinde açar.
+// Günde bir tazelenir: yılbaşı dönemi bitince öneriler değişir.
+export const revalidate = 86400;
+
 export function generateStaticParams() {
   return TASARIM_ARACLARI.map((a) => ({ arac: a.id }));
 }
@@ -101,7 +107,8 @@ export default async function TasarimUrunPage({
   // Yalnızca gerçekten var olan görseller: eksik bir kare galeride
   // boş kutu olarak durmasın.
   const gorseller = aracGorselleri(arac).filter((g) => resolvePublicImage(g.adres));
-  const digerleri = TASARIM_ARACLARI.filter((a) => a.id !== arac.id).slice(0, 4);
+  const digerleri = benzerAraclar(arac, 4);
+  const paketler = hazirPaketler(arac);
   const ozellestir = aracOzellestirmeAdresi(arac.id);
   const animasyon = aracAnimasyonu(arac);
 
@@ -182,15 +189,14 @@ export default async function TasarimUrunPage({
               );
             })()}
 
-            {/* Fiyat gerçek bir kurulumun fiyatı: araçta kurulabilecek
-                en ucuz hâlin (catalog.ts enUcuz). */}
+            {/* Fiyat gerçek bir kurulumun fiyatı: en ucuz hazır paketin */}
             <div id="siparis" className="adjy-pixel-frame mt-8 bg-muted/40 p-5 sm:p-6">
               <p className="adjy-eyebrow">Başlayan fiyat · KDV dâhil</p>
               <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight lg:text-5xl">
                 {formatTRY(fiyat)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                En sade kurulumun fiyatı; ölçüyle değişir.
+                {paketler.length > 0 ? "En uygun hazır paketin" : "En sade kurulumun"} fiyatı; ölçüyle değişir.
                 {arac.ekMaliyetAciklamasi
                   ? ` ${arac.ekMaliyetAciklamasi} fiyata dâhildir.`
                   : ""}
@@ -219,7 +225,38 @@ export default async function TasarimUrunPage({
                   <dd className="mt-1.5 text-muted-foreground">{arac.teslim}</dd>
                 </div>
               </dl>
+              {yilbasiAraciMi(arac) && <YilbasinaYetisir teslim={arac.teslim} />}
             </div>
+
+            {/* ---------- HAZIR PAKETLER ---------- */}
+            {paketler.length > 0 && (
+              <section className="mt-10" aria-labelledby="paketler-baslik">
+                <h2 id="paketler-baslik" className="adjy-eyebrow">
+                  Hazır seçin, isterseniz değiştirin
+                </h2>
+                <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {paketler.map((p) => (
+                    <li key={p.adres}>
+                      <Link href={p.adres} className="adjy-pixel-card group flex h-full flex-col">
+                        <span className="relative block aspect-[4/3] overflow-hidden bg-surface-2">
+                          <Image
+                            src={p.gorsel}
+                            alt=""
+                            fill
+                            sizes="(max-width: 640px) 50vw, 200px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                          />
+                        </span>
+                        <span className="flex flex-1 flex-col justify-between gap-1 border-t-2 border-dashed border-foreground/80 px-3 py-2.5">
+                          <span className="text-sm font-semibold leading-tight">{p.ad}</span>
+                          <span className="font-mono text-xs tabular-nums">{formatTRY(p.fiyat)}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* ---------- NELERİ DEĞİŞTİREBİLİRSİNİZ ---------- */}
             <section className="mt-10" aria-labelledby="ayarlar-baslik">
@@ -242,15 +279,12 @@ export default async function TasarimUrunPage({
                   />
                 </figure>
               )}
-              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                {arac.ayarlar.map((ayar, i) => (
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {arac.ayarlar.map((ayar) => (
                   <li
                     key={ayar}
-                    className="flex items-start gap-3 border-2 border-dashed border-foreground/15 px-3.5 py-3 text-sm leading-snug"
+                    className="border-2 border-dashed border-foreground/15 px-2.5 py-1.5 text-[13px] leading-snug"
                   >
-                    <span className="mt-px font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     {ayar}
                   </li>
                 ))}
@@ -319,7 +353,7 @@ export default async function TasarimUrunPage({
               {arac.ad}, sizin ölçünüzde.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              En sade kurulumda {formatTRY(fiyat)}; her değişiklik fiyata anında yansır.
+              {formatTRY(fiyat)}&apos;den başlar; her değişiklik fiyata anında yansır.
             </p>
           </div>
           <div className="px-6 pb-8 sm:py-8 sm:pr-8">

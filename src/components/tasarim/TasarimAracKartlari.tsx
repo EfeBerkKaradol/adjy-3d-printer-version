@@ -2,10 +2,10 @@ import Image from "next/image";
 import { LoadingImage } from "@/components/ui/loading-image";
 import Link from "next/link";
 import {
-  ONE_CIKANLAR,
   aracAdresi,
   aracAnimasyonu,
   aracGorseli,
+  oneCikanlar,
   vitrinSirasi,
   type TasarimAraci,
 } from "@/lib/tasarim/catalog";
@@ -64,6 +64,7 @@ export function TasarimAracKartlari({
   kompakt = false,
 }: Props) {
   const Baslik = baslikEtiketi;
+  const one = oneCikanlar();
   const temel = sirala ? vitrinSirasi(araclar) : araclar;
   const sirali = vitrin
     ? [...temel].sort((a, b) => Number(b.id === vitrin) - Number(a.id === vitrin))
@@ -83,7 +84,7 @@ export function TasarimAracKartlari({
         const gorsel = resolvePublicImage(aracGorseli(a.id));
         const ikinci = resolvePublicImage(`/tasarim-araclari/_gorsel/${a.id}-2.jpg`);
         const animasyon = aracAnimasyonu(a);
-        const oneCikan = ONE_CIKANLAR.includes(a.id);
+        const oneCikan = one.includes(a.id);
         return (
           <li
             key={a.id}

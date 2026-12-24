@@ -28,7 +28,8 @@
 // Göreli yol: örnek sipariş betiği (ornekSiparisler.ts) "@/" takma
 // adını çözemiyor ve fiyatı buradan alıyor.
 import { productionCost } from "../production";
-import { aracBul, slugdanAracId, type TasarimAraci } from "./catalog";
+import { aracBul, aracOzellestirmeAdresi, slugdanAracId, type TasarimAraci } from "./catalog";
+import HAZIR_PAKETLER from "./hazirPaketler.json";
 
 export interface TasarimOlcumu {
   /** Basılacak toplam filament (g) */
@@ -102,12 +103,36 @@ export function tasarimFiyati(
   return tasarimFiyatiniYuvarla(Math.max(oranli, maliyet * TABAN_KAT));
 }
 
+export interface HazirPaket {
+  ad: string;
+  /** Küçük resim (scripts/hazir-kareleri.py) */
+  gorsel: string;
+  /** Aracı bu paket seçili açar */
+  adres: string;
+  fiyat: number;
+}
+
+/** Aracın hazır paketleri, araçtaki sırayla (ölçümler: scripts/hazir-paketler.py) */
+export function hazirPaketler(arac: TasarimAraci): HazirPaket[] {
+  const olcumler: Record<string, ({ ad: string } & TasarimOlcumu)[]> = HAZIR_PAKETLER;
+  return (olcumler[arac.id] ?? []).map((p, i) => ({
+    ad: p.ad,
+    gorsel: `/tasarim-araclari/_gorsel/hazir/${arac.id}-${i + 1}.webp`,
+    adres: `${aracOzellestirmeAdresi(arac.id)}?hazir=${i + 1}`,
+    fiyat: tasarimFiyati(arac, p),
+  }));
+}
+
 /**
  * Kartlarda, ürün sayfasında ve arama sonuçlarında gösterilen başlangıç
- * fiyatı: müşterinin araçta kurabileceği en ucuz hâlin fiyatı. Ölçülmemiş
- * araçta varsayılan kurulum.
+ * fiyatı: en ucuz hazır paket. Araçta kurulabilecek en küçük hâl değil:
+ * onun fiyatı (organizerde 429 ₺) açılan kurulumunkinin (5.699 ₺) çok
+ * altında kalıyor, kart yanıltıyordu. Paketi ölçülmemiş araçta en ucuz
+ * ya da varsayılan kurulum.
  */
 export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
+  const paketler = hazirPaketler(arac);
+  if (paketler.length > 0) return Math.min(...paketler.map((p) => p.fiyat));
   return tasarimFiyati(arac, arac.enUcuz ?? arac.varsayilan);
 }
 

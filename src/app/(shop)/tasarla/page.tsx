@@ -24,9 +24,8 @@ import { cn } from "@/lib/utils";
 // saksının dilimini, kutunun kesitini, lambanın üstündeki
 // fotoğrafı müşteri belirler.
 //
-// Kartta yazan fiyat gerçek bir kurulumun fiyatı — aracın
-// açıldığı varsayılan hâlin. "…'den başlar" demiyoruz;
-// büyütürseniz artar, küçültürseniz düşer.
+// Kartta yazan "başlayan fiyat" gerçek bir kurulumun fiyatı:
+// araçtaki hazır paketlerin en ucuzunun (pricing.ts).
 //
 // Giriş bölümü ürünleri hemen gösterir: yazının yanında dört
 // ürünün kendi 3B sahnesinden alınmış kareleri, altında bütün
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
 // (ensure.ts), çoğu istek veritabanına hiç gitmez.
 export const dynamic = "force-dynamic";
 
-/** Izgaranın başında büyük duran ürün (catalog.ts, ONE_CIKANLAR) */
+/** Izgaranın başında büyük duran ürün (catalog.ts, ONE_CIKAN_SIRASI) */
 const VITRIN = VITRIN_ARACI;
 /** Girişteki dört kare: birbirinden farklı görünen ürünler */
 const KOLAJ = ["ses-dalgasi-plaketi", "foto-kutu", "neon-sahil-tabela", "foto-yapboz"];

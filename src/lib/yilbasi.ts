@@ -33,3 +33,30 @@ export const YILBASI_KOLEKSIYON_ADRESI = `/products?koleksiyon=${YILBASI.koleksi
 export function yilbasiAktif(an: Date = new Date()): boolean {
   return an >= YILBASI.baslangic && an < YILBASI.bitis;
 }
+
+/** Kargo süresi (iş günü) — teslimat politikasıyla aynı */
+const KARGO_GUNU = [1, 3] as const;
+
+/** Bugünden sonraki n'inci iş günü (hafta sonu ve 1 Ocak sayılmaz) */
+function isGunuSonra(an: Date, n: number): Date {
+  const g = new Date(an);
+  while (n > 0) {
+    g.setDate(g.getDate() + 1);
+    const tatil = g.getDay() % 6 === 0 || (g.getMonth() === 0 && g.getDate() === 1);
+    if (!tatil) n--;
+  }
+  return g;
+}
+
+/**
+ * Üretim metnindeki "3–5 iş günü" aralığından elinize ulaşacağı ilk ve
+ * son gün. Metinde aralık yoksa null.
+ */
+export function tahminiTeslim(teslim: string, an: Date = new Date()): { ilk: Date; son: Date } | null {
+  const m = /(\d+)\s*[–-]\s*(\d+)\s*iş günü/.exec(teslim);
+  if (!m) return null;
+  return {
+    ilk: isGunuSonra(an, Number(m[1]) + KARGO_GUNU[0]),
+    son: isGunuSonra(an, Number(m[2]) + KARGO_GUNU[1]),
+  };
+}

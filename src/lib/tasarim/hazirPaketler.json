@@ -1,0 +1,1109 @@
+{
+ "araba-yolu": [
+  {
+   "ad": "Tek parça",
+   "kutleG": 25.2,
+   "sureSaat": 0.98
+  },
+  {
+   "ad": "S viraj",
+   "kutleG": 49.6,
+   "sureSaat": 1.79
+  },
+  {
+   "ad": "Oval pist",
+   "kutleG": 137.9,
+   "sureSaat": 4.38
+  },
+  {
+   "ad": "Dört köşe pist",
+   "kutleG": 159.9,
+   "sureSaat": 5.73
+  },
+  {
+   "ad": "Tepe",
+   "kutleG": 83.0,
+   "sureSaat": 2.82
+  },
+  {
+   "ad": "Looping atlayışı",
+   "kutleG": 197.5,
+   "sureSaat": 5.87
+  }
+ ],
+ "avize": [
+  {
+   "ad": "Klasik",
+   "kutleG": 216,
+   "sureSaat": 15.57
+  },
+  {
+   "ad": "Başucu",
+   "kutleG": 131.5,
+   "sureSaat": 9.56
+  },
+  {
+   "ad": "Plise",
+   "kutleG": 298.7,
+   "sureSaat": 21.26
+  },
+  {
+   "ad": "Fener",
+   "kutleG": 199.8,
+   "sureSaat": 14.13
+  },
+  {
+   "ad": "Burgu",
+   "kutleG": 237.1,
+   "sureSaat": 17.04
+  }
+ ],
+ "burgulu-yilbasi-agaci": [
+  {
+   "ad": "Klasik",
+   "kutleG": 122.6,
+   "sureSaat": 3.68
+  },
+  {
+   "ad": "Işıklı",
+   "kutleG": 123.5,
+   "sureSaat": 3.69
+  },
+  {
+   "ad": "Modern",
+   "kutleG": 61.9,
+   "sureSaat": 1.98
+  },
+  {
+   "ad": "Mini",
+   "kutleG": 32.2,
+   "sureSaat": 1.15
+  }
+ ],
+ "col-kurdu-kalemlik": [
+  {
+   "ad": "Çöl kurdu",
+   "kutleG": 126.1,
+   "sureSaat": 4.02
+  },
+  {
+   "ad": "Yaşlı kurt",
+   "kutleG": 165.9,
+   "sureSaat": 5.21
+  },
+  {
+   "ad": "Yavru",
+   "kutleG": 82.8,
+   "sureSaat": 2.72
+  },
+  {
+   "ad": "Kurt saksı",
+   "kutleG": 220.1,
+   "sureSaat": 6.83
+  }
+ ],
+ "col-ufku-pano": [
+  {
+   "ad": "İki ay",
+   "kutleG": 105.0,
+   "sureSaat": 3.33
+  },
+  {
+   "ad": "Gece yürüyüşü",
+   "kutleG": 114.9,
+   "sureSaat": 3.61
+  },
+  {
+   "ad": "Baharat vadisi",
+   "kutleG": 91.0,
+   "sureSaat": 2.94
+  },
+  {
+   "ad": "Sessiz çöl",
+   "kutleG": 75.3,
+   "sureSaat": 2.42
+  }
+ ],
+ "dalgali-vazo": [
+  {
+   "ad": "Lilyum",
+   "kutleG": 196.4,
+   "sureSaat": 7.06
+  },
+  {
+   "ad": "Burgulu",
+   "kutleG": 167.0,
+   "sureSaat": 6.03
+  },
+  {
+   "ad": "Halkalı lale",
+   "kutleG": 175.1,
+   "sureSaat": 6.32
+  },
+  {
+   "ad": "Yalın sütun",
+   "kutleG": 137.6,
+   "sureSaat": 5
+  }
+ ],
+ "eklemli-ejderha": [
+  {
+   "ad": "Zümrüt ejderha",
+   "kutleG": 69.0,
+   "sureSaat": 6.64
+  },
+  {
+   "ad": "Ateş ejderhası",
+   "kutleG": 84.0,
+   "sureSaat": 7.07
+  },
+  {
+   "ad": "Gece yılanı",
+   "kutleG": 43.1,
+   "sureSaat": 3.32
+  },
+  {
+   "ad": "Bahçe kertenkelesi",
+   "kutleG": 26.5,
+   "sureSaat": 2.35
+  }
+ ],
+ "foto-duvar-panosu": [
+  {
+   "ad": "Tek pano",
+   "kutleG": 81.8,
+   "sureSaat": 2.76
+  },
+  {
+   "ad": "Üçlü pano",
+   "kutleG": 276.8,
+   "sureSaat": 8.86
+  },
+  {
+   "ad": "Kare portre",
+   "kutleG": 80.2,
+   "sureSaat": 2.72
+  },
+  {
+   "ad": "Masa panosu",
+   "kutleG": 84.5,
+   "sureSaat": 2.84
+  }
+ ],
+ "foto-kutu": [
+  {
+   "ad": "Hatıra kutusu",
+   "kutleG": 101.3,
+   "sureSaat": 3.31
+  },
+  {
+   "ad": "Takı kutusu",
+   "kutleG": 74.6,
+   "sureSaat": 2.56
+  },
+  {
+   "ad": "Uzun kutu",
+   "kutleG": 142.4,
+   "sureSaat": 4.46
+  },
+  {
+   "ad": "Klasik",
+   "kutleG": 156.3,
+   "sureSaat": 4.85
+  }
+ ],
+ "foto-yapboz": [
+  {
+   "ad": "Aile yapbozu",
+   "kutleG": 176.9,
+   "sureSaat": 5.42
+  },
+  {
+   "ad": "Şehir manzarası",
+   "kutleG": 210.2,
+   "sureSaat": 6.35
+  },
+  {
+   "ad": "Portre",
+   "kutleG": 220.6,
+   "sureSaat": 6.65
+  },
+  {
+   "ad": "Mini",
+   "kutleG": 41.9,
+   "sureSaat": 1.54
+  }
+ ],
+ "harita-kabartma": [
+  {
+   "ad": "Antrasit",
+   "kutleG": 93.4,
+   "sureSaat": 5.57
+  },
+  {
+   "ad": "Gece",
+   "kutleG": 87.8,
+   "sureSaat": 5.41
+  },
+  {
+   "ad": "Kâğıt",
+   "kutleG": 70.9,
+   "sureSaat": 4.54
+  },
+  {
+   "ad": "Ahşap",
+   "kutleG": 68.4,
+   "sureSaat": 4.49
+  }
+ ],
+ "isikli-yilbasi-feneri": [
+  {
+   "ad": "Nordik fener",
+   "kutleG": 152.5,
+   "sureSaat": 5.31
+  },
+  {
+   "ad": "Kar tanesi",
+   "kutleG": 135.1,
+   "sureSaat": 4.62
+  },
+  {
+   "ad": "Ren geyiği",
+   "kutleG": 151.2,
+   "sureSaat": 5.11
+  },
+  {
+   "ad": "Çam ormanı",
+   "kutleG": 121.9,
+   "sureSaat": 4.23
+  },
+  {
+   "ad": "Yıldızlı gece",
+   "kutleG": 134.8,
+   "sureSaat": 4.62
+  },
+  {
+   "ad": "Yıldız yağmuru",
+   "kutleG": 111.8,
+   "sureSaat": 3.93
+  },
+  {
+   "ad": "Kuzey feneri",
+   "kutleG": 146.0,
+   "sureSaat": 4.95
+  }
+ ],
+ "isimli-anahtarlik": [
+  {
+   "ad": "İsimli",
+   "kutleG": 3.7,
+   "sureSaat": 0.28
+  },
+  {
+   "ad": "Çift kalbi",
+   "kutleG": 6.4,
+   "sureSaat": 0.38
+  },
+  {
+   "ad": "Çanta etiketi",
+   "kutleG": 6.7,
+   "sureSaat": 0.39
+  },
+  {
+   "ad": "Yalnız yazı",
+   "kutleG": 2.2,
+   "sureSaat": 0.23
+  },
+  {
+   "ad": "Firma hediyesi",
+   "kutleG": 5.7,
+   "sureSaat": 0.3
+  }
+ ],
+ "isimli-sofra-karti": [
+  {
+   "ad": "Klasik",
+   "kutleG": 21.8,
+   "sureSaat": 0.98
+  },
+  {
+   "ad": "Yıldızlı",
+   "kutleG": 22.0,
+   "sureSaat": 0.98
+  },
+  {
+   "ad": "Kar tanesi",
+   "kutleG": 22.0,
+   "sureSaat": 0.98
+  },
+  {
+   "ad": "Kırmızı çan",
+   "kutleG": 21.9,
+   "sureSaat": 0.98
+  },
+  {
+   "ad": "Pembe hediye",
+   "kutleG": 28.0,
+   "sureSaat": 1.17
+  }
+ ],
+ "isimli-yilbasi-celengi": [
+  {
+   "ad": "Klasik",
+   "kutleG": 43.4,
+   "sureSaat": 1.53
+  },
+  {
+   "ad": "Altın",
+   "kutleG": 54.1,
+   "sureSaat": 1.9
+  },
+  {
+   "ad": "Karlı",
+   "kutleG": 38.8,
+   "sureSaat": 1.4
+  },
+  {
+   "ad": "Yalnız çelenk",
+   "kutleG": 24.9,
+   "sureSaat": 0.93
+  }
+ ],
+ "isimli-yilbasi-susu": [
+  {
+   "ad": "Madalyon yeşil",
+   "kutleG": 23.9,
+   "sureSaat": 0.9
+  },
+  {
+   "ad": "Madalyon kırmızı",
+   "kutleG": 23.9,
+   "sureSaat": 0.9
+  },
+  {
+   "ad": "Yıldız",
+   "kutleG": 22.3,
+   "sureSaat": 0.85
+  },
+  {
+   "ad": "Çan",
+   "kutleG": 18.2,
+   "sureSaat": 0.74
+  },
+  {
+   "ad": "Pati",
+   "kutleG": 24.6,
+   "sureSaat": 0.92
+  },
+  {
+   "ad": "Aile çelengi",
+   "kutleG": 34.7,
+   "sureSaat": 1.2
+  },
+  {
+   "ad": "İlk yılbaşım",
+   "kutleG": 17.7,
+   "sureSaat": 0.73
+  },
+  {
+   "ad": "Mutlu yıllar",
+   "kutleG": 16.4,
+   "sureSaat": 0.69
+  },
+  {
+   "ad": "Çift kalbi",
+   "kutleG": 19.5,
+   "sureSaat": 0.78
+  },
+  {
+   "ad": "Geyikli top",
+   "kutleG": 25.7,
+   "sureSaat": 0.95
+  },
+  {
+   "ad": "Hediye çanı",
+   "kutleG": 20.3,
+   "sureSaat": 0.8
+  }
+ ],
+ "kagit-kabartma-muhru": [
+  {
+   "ad": "Ex Libris",
+   "kutleG": 16.4,
+   "sureSaat": 0.56
+  },
+  {
+   "ad": "Kurumsal",
+   "kutleG": 14.6,
+   "sureSaat": 0.53
+  },
+  {
+   "ad": "Düğün",
+   "kutleG": 14.5,
+   "sureSaat": 0.52
+  },
+  {
+   "ad": "Zanaat",
+   "kutleG": 14.1,
+   "sureSaat": 0.51
+  },
+  {
+   "ad": "Şirket mührü",
+   "kutleG": 14.6,
+   "sureSaat": 0.52
+  }
+ ],
+ "kahraman-amblemi": [
+  {
+   "ad": "Şimşek",
+   "kutleG": 23.1,
+   "sureSaat": 0.96
+  },
+  {
+   "ad": "Baş harf",
+   "kutleG": 28.3,
+   "sureSaat": 1.1
+  },
+  {
+   "ad": "Kral",
+   "kutleG": 25.5,
+   "sureSaat": 1.02
+  },
+  {
+   "ad": "Gece bekçisi",
+   "kutleG": 17.8,
+   "sureSaat": 0.81
+  }
+ ],
+ "kapi-tabelasi": [
+  {
+   "ad": "Klasik",
+   "kutleG": 71.4,
+   "sureSaat": 1.84
+  },
+  {
+   "ad": "Bahçe kapısı",
+   "kutleG": 80.9,
+   "sureSaat": 2.05
+  },
+  {
+   "ad": "Yeni yuva",
+   "kutleG": 77.9,
+   "sureSaat": 1.98
+  },
+  {
+   "ad": "Yalnız numara",
+   "kutleG": 61.7,
+   "sureSaat": 1.62
+  }
+ ],
+ "kar-tanesi-susu": [
+  {
+   "ad": "Klasik",
+   "kutleG": 4.7,
+   "sureSaat": 0.28
+  },
+  {
+   "ad": "Dantel",
+   "kutleG": 6.9,
+   "sureSaat": 0.34
+  },
+  {
+   "ad": "Kristal",
+   "kutleG": 5.5,
+   "sureSaat": 0.3
+  },
+  {
+   "ad": "Yalın",
+   "kutleG": 5.1,
+   "sureSaat": 0.29
+  }
+ ],
+ "kelepce-askilik": [
+  {
+   "ad": "Modüler ray",
+   "kutleG": 194.2,
+   "sureSaat": 5.17
+  },
+  {
+   "ad": "Çift kanca",
+   "kutleG": 113.5,
+   "sureSaat": 2.92
+  },
+  {
+   "ad": "Çanta kancası",
+   "kutleG": 128.8,
+   "sureSaat": 3.27
+  },
+  {
+   "ad": "Kafes askı",
+   "kutleG": 198.3,
+   "sureSaat": 4.87
+  },
+  {
+   "ad": "Kulaklık askısı",
+   "kutleG": 90.3,
+   "sureSaat": 2.38
+  },
+  {
+   "ad": "İnce masa",
+   "kutleG": 78.9,
+   "sureSaat": 2.12
+  }
+ ],
+ "kum-dalgasi-kase": [
+  {
+   "ad": "Meyve kasesi",
+   "kutleG": 139.4,
+   "sureSaat": 4.15
+  },
+  {
+   "ad": "Anahtar tabağı",
+   "kutleG": 46.8,
+   "sureSaat": 1.56
+  },
+  {
+   "ad": "Derin kase",
+   "kutleG": 190.8,
+   "sureSaat": 5.59
+  },
+  {
+   "ad": "Kum vazosu",
+   "kutleG": 213.3,
+   "sureSaat": 6.22
+  }
+ ],
+ "kum-tepesi-pano": [
+  {
+   "ad": "Hilal tepeler",
+   "kutleG": 67.4,
+   "sureSaat": 2.46
+  },
+  {
+   "ad": "Kum denizi",
+   "kutleG": 73.8,
+   "sureSaat": 2.66
+  },
+  {
+   "ad": "Kıvrık sırtlar",
+   "kutleG": 97.4,
+   "sureSaat": 3.42
+  },
+  {
+   "ad": "Tek tepe",
+   "kutleG": 89.3,
+   "sureSaat": 3.16
+  }
+ ],
+ "kurabiye-kalibi": [
+  {
+   "ad": "Yıldız",
+   "kutleG": 8.0,
+   "sureSaat": 0.5
+  },
+  {
+   "ad": "Çam ağacı",
+   "kutleG": 9.9,
+   "sureSaat": 0.57
+  },
+  {
+   "ad": "Kurabiye adam",
+   "kutleG": 11.9,
+   "sureSaat": 0.64
+  },
+  {
+   "ad": "Kardan adam",
+   "kutleG": 8.2,
+   "sureSaat": 0.5
+  },
+  {
+   "ad": "Kalp",
+   "kutleG": 6.3,
+   "sureSaat": 0.44
+  },
+  {
+   "ad": "Kar tanesi",
+   "kutleG": 16.5,
+   "sureSaat": 0.82
+  }
+ ],
+ "labirent-kutu": [
+  {
+   "ad": "Para hediyesi",
+   "kutleG": 92.5,
+   "sureSaat": 3.48
+  },
+  {
+   "ad": "Hediye kartı",
+   "kutleG": 145.2,
+   "sureSaat": 5.43
+  },
+  {
+   "ad": "Yüzük kutusu",
+   "kutleG": 55.1,
+   "sureSaat": 2.09
+  },
+  {
+   "ad": "İki kat kilit",
+   "kutleG": 136.1,
+   "sureSaat": 5.09
+  }
+ ],
+ "lav-catlagi-zar-tepsisi": [
+  {
+   "ad": "Cehennem kapısı",
+   "kutleG": 73.8,
+   "sureSaat": 2.3
+  },
+  {
+   "ad": "Volkan ağzı",
+   "kutleG": 101.3,
+   "sureSaat": 3.07
+  },
+  {
+   "ad": "Plazma çekirdeği",
+   "kutleG": 67.2,
+   "sureSaat": 2.11
+  },
+  {
+   "ad": "Asit kuyusu",
+   "kutleG": 52.5,
+   "sureSaat": 1.7
+  }
+ ],
+ "lazer-uv-fikstur": [
+  {
+   "ad": "Kartvizit",
+   "kutleG": 97.3,
+   "sureSaat": 2.97
+  },
+  {
+   "ad": "Kalem",
+   "kutleG": 228.8,
+   "sureSaat": 7.03
+  },
+  {
+   "ad": "Madalyon",
+   "kutleG": 166.1,
+   "sureSaat": 5.27
+  },
+  {
+   "ad": "Etiket",
+   "kutleG": 162.4,
+   "sureSaat": 4.3
+  },
+  {
+   "ad": "Termos",
+   "kutleG": 381.3,
+   "sureSaat": 14.92
+  }
+ ],
+ "litofan-lamba": [
+  {
+   "ad": "Ay lambası",
+   "kutleG": 171,
+   "sureSaat": 5.93
+  },
+  {
+   "ad": "Doğum günü",
+   "kutleG": 274,
+   "sureSaat": 10.08
+  },
+  {
+   "ad": "İstanbul hatırası",
+   "kutleG": 310,
+   "sureSaat": 11.25
+  },
+  {
+   "ad": "Dağ manzarası",
+   "kutleG": 182,
+   "sureSaat": 5.62
+  },
+  {
+   "ad": "Anı küresi",
+   "kutleG": 226,
+   "sureSaat": 8.3
+  }
+ ],
+ "mama-kabi-standi": [
+  {
+   "ad": "Kedi kabı",
+   "kutleG": 187.8,
+   "sureSaat": 4.15
+  },
+  {
+   "ad": "Köpek kabı",
+   "kutleG": 327.5,
+   "sureSaat": 6.57
+  },
+  {
+   "ad": "Büyük köpek",
+   "kutleG": 505.6,
+   "sureSaat": 9.6
+  },
+  {
+   "ad": "İkili kedi",
+   "kutleG": 220.2,
+   "sureSaat": 4.77
+  },
+  {
+   "ad": "İkili köpek",
+   "kutleG": 327.3,
+   "sureSaat": 6.6
+  }
+ ],
+ "mimari-maket": [
+  {
+   "ad": "Konut bloğu",
+   "kutleG": 643.5,
+   "sureSaat": 16.6
+  },
+  {
+   "ad": "Ofis kulesi",
+   "kutleG": 189.8,
+   "sureSaat": 4.9
+  },
+  {
+   "ad": "Müze pavyonu",
+   "kutleG": 707.7,
+   "sureSaat": 18.2
+  },
+  {
+   "ad": "Rezidans",
+   "kutleG": 501.5,
+   "sureSaat": 12.9
+  },
+  {
+   "ad": "Köşe apartmanı",
+   "kutleG": 170.2,
+   "sureSaat": 4.4
+  },
+  {
+   "ad": "Kampüs",
+   "kutleG": 88.1,
+   "sureSaat": 2.3
+  }
+ ],
+ "moduler-dolap": [
+  {
+   "ad": "ODA 01",
+   "kutleG": 288.2,
+   "sureSaat": 6.32
+  },
+  {
+   "ad": "ODA 02",
+   "kutleG": 286.5,
+   "sureSaat": 6.15
+  },
+  {
+   "ad": "ODA 03",
+   "kutleG": 316.8,
+   "sureSaat": 6.68
+  },
+  {
+   "ad": "ODA 04",
+   "kutleG": 361.1,
+   "sureSaat": 7.33
+  },
+  {
+   "ad": "ODA 05",
+   "kutleG": 234.2,
+   "sureSaat": 4.97
+  },
+  {
+   "ad": "ODA 06",
+   "kutleG": 180.8,
+   "sureSaat": 3.93
+  }
+ ],
+ "neon-sahil-tabela": [
+  {
+   "ad": "Gün batımı",
+   "kutleG": 68.9,
+   "sureSaat": 2.32
+  },
+  {
+   "ad": "Neon gece",
+   "kutleG": 83.4,
+   "sureSaat": 2.73
+  },
+  {
+   "ad": "Öğlen sahili",
+   "kutleG": 66.3,
+   "sureSaat": 2.25
+  },
+  {
+   "ad": "Yalnız yazı",
+   "kutleG": 71.6,
+   "sureSaat": 2.31
+  },
+  {
+   "ad": "Pastel rüya",
+   "kutleG": 73.4,
+   "sureSaat": 2.36
+  }
+ ],
+ "nfc-qr": [
+  {
+   "ad": "Kafe menü",
+   "kutleG": 62.1,
+   "sureSaat": 1.46
+  },
+  {
+   "ad": "Otel anahtarlığı",
+   "kutleG": 14.0,
+   "sureSaat": 0.33
+  },
+  {
+   "ad": "Logolu stand",
+   "kutleG": 63.7,
+   "sureSaat": 1.5
+  },
+  {
+   "ad": "Dijital kartvizit",
+   "kutleG": 35.9,
+   "sureSaat": 0.85
+  },
+  {
+   "ad": "Sade NFC",
+   "kutleG": 10.3,
+   "sureSaat": 0.24
+  },
+  {
+   "ad": "Kalkan anahtarlık",
+   "kutleG": 21.7,
+   "sureSaat": 0.51
+  },
+  {
+   "ad": "Yorum standı",
+   "kutleG": 66.5,
+   "sureSaat": 1.57
+  },
+  {
+   "ad": "Klinik standı",
+   "kutleG": 66.5,
+   "sureSaat": 1.57
+  },
+  {
+   "ad": "Logolu kemer",
+   "kutleG": 57.6,
+   "sureSaat": 1.36
+  },
+  {
+   "ad": "Altıgen stand",
+   "kutleG": 61.6,
+   "sureSaat": 1.45
+  },
+  {
+   "ad": "Elmas fob",
+   "kutleG": 10.2,
+   "sureSaat": 0.24
+  },
+  {
+   "ad": "Hap anahtarlık",
+   "kutleG": 10.2,
+   "sureSaat": 0.24
+  }
+ ],
+ "organizator": [
+  {
+   "ad": "Çatal bıçak",
+   "kutleG": 1847.9,
+   "sureSaat": 36.76
+  },
+  {
+   "ad": "Banyo",
+   "kutleG": 1672.8,
+   "sureSaat": 33.26
+  },
+  {
+   "ad": "Masa çekmecesi",
+   "kutleG": 1257.0,
+   "sureSaat": 25.36
+  },
+  {
+   "ad": "Takı kutusu",
+   "kutleG": 624.4,
+   "sureSaat": 12.59
+  },
+  {
+   "ad": "Duvar ızgarası",
+   "kutleG": 1868.5,
+   "sureSaat": 36.91
+  }
+ ],
+ "pcb-kutu": [
+  {
+   "ad": "Mini sensör",
+   "kutleG": 39.5,
+   "sureSaat": 2.19
+  },
+  {
+   "ad": "Küçük kart",
+   "kutleG": 62.4,
+   "sureSaat": 3.47
+  },
+  {
+   "ad": "Orta kart",
+   "kutleG": 76.3,
+   "sureSaat": 4.24
+  },
+  {
+   "ad": "Ethernetli kutu",
+   "kutleG": 153.7,
+   "sureSaat": 8.54
+  },
+  {
+   "ad": "Güç kutusu",
+   "kutleG": 292.2,
+   "sureSaat": 16.23
+  }
+ ],
+ "saksi": [
+  {
+   "ad": "Küçük",
+   "kutleG": 199,
+   "sureSaat": 3.3
+  },
+  {
+   "ad": "Orta",
+   "kutleG": 509,
+   "sureSaat": 8.4
+  },
+  {
+   "ad": "Büyük",
+   "kutleG": 1191,
+   "sureSaat": 19.8
+  },
+  {
+   "ad": "Burgulu",
+   "kutleG": 629,
+   "sureSaat": 10.4
+  },
+  {
+   "ad": "Yivli",
+   "kutleG": 527,
+   "sureSaat": 8.7
+  }
+ ],
+ "ses-dalgasi-plaketi": [
+  {
+   "ad": "Seni seviyorum",
+   "kutleG": 62.5,
+   "sureSaat": 2.06
+  },
+  {
+   "ad": "İlk kelime",
+   "kutleG": 73.1,
+   "sureSaat": 2.36
+  },
+  {
+   "ad": "Ses halkası",
+   "kutleG": 44.6,
+   "sureSaat": 1.56
+  },
+  {
+   "ad": "Bizim şarkı",
+   "kutleG": 43.6,
+   "sureSaat": 1.53
+  }
+ ],
+ "surekli-takvim": [
+  {
+   "ad": "Masa takvimi",
+   "kutleG": 96.8,
+   "sureSaat": 3.21
+  },
+  {
+   "ad": "Firma adıyla",
+   "kutleG": 115.1,
+   "sureSaat": 3.75
+  },
+  {
+   "ad": "Yılın takvimi",
+   "kutleG": 75.5,
+   "sureSaat": 2.71
+  },
+  {
+   "ad": "Küçük",
+   "kutleG": 40.6,
+   "sureSaat": 1.54
+  }
+ ],
+ "uretici-damgasi": [
+  {
+   "ad": "Sabun atölyesi",
+   "kutleG": 17.1,
+   "sureSaat": 0.75
+  },
+  {
+   "ad": "Toprak seramik",
+   "kutleG": 16.1,
+   "sureSaat": 0.72
+  },
+  {
+   "ad": "Bal mumu",
+   "kutleG": 14.6,
+   "sureSaat": 0.69
+  },
+  {
+   "ad": "Bakır mühür",
+   "kutleG": 14.6,
+   "sureSaat": 0.69
+  },
+  {
+   "ad": "Zeytin sabunu",
+   "kutleG": 12.8,
+   "sureSaat": 0.6
+  },
+  {
+   "ad": "Seramik imzası",
+   "kutleG": 6.4,
+   "sureSaat": 0.45
+  }
+ ],
+ "yilbasi-hediye-kutusu": [
+  {
+   "ad": "4'lü Aile Kutusu",
+   "kutleG": 457.1,
+   "sureSaat": 13.71
+  },
+  {
+   "ad": "İkili Çift Kutusu",
+   "kutleG": 299.4,
+   "sureSaat": 9.29
+  },
+  {
+   "ad": "Kurumsal 4'lü",
+   "kutleG": 465.8,
+   "sureSaat": 13.95
+  },
+  {
+   "ad": "6'lı Aile Kutusu",
+   "kutleG": 526.3,
+   "sureSaat": 15.65
+  }
+ ],
+ "yildiz-haritasi-lamba": [
+  {
+   "ad": "Evlendiğimiz gece",
+   "kutleG": 236.2,
+   "sureSaat": 6.91
+  },
+  {
+   "ad": "Doğduğu sabah",
+   "kutleG": 183.4,
+   "sureSaat": 5.37
+  },
+  {
+   "ad": "İlk buluşma",
+   "kutleG": 296.4,
+   "sureSaat": 8.67
+  },
+  {
+   "ad": "Çocuk odası",
+   "kutleG": 223.8,
+   "sureSaat": 7.86
+  }
+ ]
+}

@@ -20,6 +20,9 @@
 // ensure.ts tarafından açılır.
 // ==========================================
 
+// Göreli yol: örnek sipariş betiği "@/" takma adını çözemiyor.
+import { YILBASI, yilbasiAktif } from "../yilbasi";
+
 export interface TasarimCiktisi {
   /** Yönetim panelindeki düğmenin adı */
   ad: string;
@@ -255,7 +258,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     aciklama:
       "Elektronik kartınız için vidalı kapaklı kutu. Kartın enini, boyunu ve gereken iç yüksekliği girin; USB, güç ve anten kesitlerini hangi duvarda istiyorsanız oraya yerleştirin. Pirinç vida yuvaları gövdeye gömülü gelir, kapak defalarca açılıp kapanabilir.",
     ayarlar: ["Kart ölçüsü ve iç yükseklik", "USB ve yan kesitler", "Havalandırma", "Vida yuvası ve malzeme"],
-    kategoriler: [],
+    kategoriler: ["teknik-parcalar", "ofis-aksesuarlari"],
     malzeme: "PETG",
     varsayilan: { kutleG: 76, sureSaat: 4.2 },
     enUcuz: { kutleG: 32.3, sureSaat: 1.79 },
@@ -269,7 +272,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kesitler yerinde", metin: "USB, güç, anten ve ağ kesitlerini istediğiniz duvara, istediğiniz konuma yerleştirirsiniz." },
       { baslik: "Defalarca açılır", metin: "Kapak pirinç vida yuvalarına vidalanır; plastik diş gibi birkaç açışta sıyırmaz." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Kompakt sensör kutusu", "Geniş denetleyici kutusu", "Güç kaynağı kutusu", "Raspberry Pi boyutunda kutu"],
+    gorseller: ["Evde: masanın üstünde", "Kompakt sensör kutusu", "Geniş denetleyici kutusu", "Güç kaynağı kutusu", "Kredi kartı boyutunda karta kutu"],
     ciktilar: [
       { ad: "Alt kutu STL", sec: "#btn-dl-base-stl", tur: "stl" },
       { ad: "Kapak STL", sec: "#btn-dl-lid-stl", tur: "stl" },
@@ -318,11 +321,11 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
   {
     id: "nfc-qr",
     ad: "NFC'li QR Kod Standı",
-    ozet: "Telefonu yaklaştırınca ya da kodu okutunca menünüz, Wi-Fi'niz ya da Instagram'ınız açılır.",
+    ozet: "Telefonu yaklaştırınca ya da kodu okutunca menünüz, Wi-Fi'niz ya da sosyal medya hesabınız açılır.",
     aciklama:
       "Telefonu yaklaştırınca ya da kodu okutunca bağlantınızı açan masa standı ve anahtarlık. Bağlantıyı ve yazıyı girin, gövde şeklini ve renk çiftini seçin; QR kod kabartma olarak, iki renkle basılır. Plaka yarıklı taban bloğuna oturur, NFC çıkartması arkadaki cebe yapışır. Kafe menüsü, otel Wi-Fi'si, sosyal medya için.",
     ayarlar: ["Bağlantı ve yazılar", "Logo (PNG, JPG, SVG)", "Stand ya da anahtarlık", "Stand tabanı: blok ya da iki ayak", "Gövde şekli ve ölçü", "Beş yıldız ve NFC simgesi", "Renk çifti"],
-    kategoriler: [],
+    kategoriler: ["masa-ofis-standlar", "ofis-aksesuarlari"],
     malzeme: "PLA",
     varsayilan: { kutleG: 62, sureSaat: 1.46 },
     enUcuz: { kutleG: 10, sureSaat: 0.24 },
@@ -354,7 +357,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     aciklama:
       "Lazer markalama ve UV baskıda ürünleri her seferinde aynı yere koymak için yuvalı tabla. Ürününüzün ölçüsünü girin ya da modelini yükleyin, satır ve sütun sayısını seçin; fikstür optik masanızın M6 delik aralığına göre üretilir. Kart, kalem, jeton ya da kendi parçanız için.",
     ayarlar: ["Ürün şekli ve ölçüsü", "Satır ve sütun", "Masa delik aralığı", "Kendi modeliniz", "Malzeme"],
-    kategoriler: [],
+    kategoriler: ["teknik-parcalar", "ofis-aksesuarlari"],
     malzeme: "PETG-CF",
     varsayilan: { kutleG: 97.3, sureSaat: 2.97 },
     enUcuz: { kutleG: 24.1, sureSaat: 0.75 },
@@ -480,7 +483,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ad: "Oyuncak Araba Pisti",
     ozet: "Virajı, rampası ve loopingi sizden: tek parça yol ya da uç uca eklenen bütün bir pist.",
     aciklama:
-      "Hot Wheels ölçüsündeki (1:64) oyuncak arabalar için yol parçası. Viraj, düz yol, rampa ya da looping seçin; virajın yarıçapını, dönüş açısını, ne kadar yükselip ineceğini, dış kenarın ne kadar yatacağını ve korkuluğunu, loopingin çapını siz belirleyin. Parçaları uç uca ekleyip çıkararak, sırasını değiştirerek kendi pistinizi kurabilir ya da oval, dört köşe, tepe ve looping atlayışı gibi hazır yollardan biriyle başlayabilirsiniz. Uçlar her parçada düz kalır: parçaları birbirine kilitleyen bağlantı parçaları da yolla birlikte basılır (isterseniz yedekleriyle) ya da geçmeli uçla parçalar doğrudan birbirine geçer. Yükselen ve yatık parçalar kendi ayaklarıyla masada durur.",
+      "Kutudan çıkan 1:64 ölçekli oyuncak arabalar için yol parçası. Viraj, düz yol, rampa ya da looping seçin; virajın yarıçapını, dönüş açısını, ne kadar yükselip ineceğini, dış kenarın ne kadar yatacağını ve korkuluğunu, loopingin çapını siz belirleyin. Parçaları uç uca ekleyip çıkararak, sırasını değiştirerek kendi pistinizi kurabilir ya da oval, dört köşe, tepe ve looping atlayışı gibi hazır yollardan biriyle başlayabilirsiniz. Uçlar her parçada düz kalır: parçaları birbirine kilitleyen bağlantı parçaları da yolla birlikte basılır (isterseniz yedekleriyle) ya da geçmeli uçla parçalar doğrudan birbirine geçer. Yükselen ve yatık parçalar kendi ayaklarıyla masada durur.",
     ayarlar: ["Hazır yol ya da tek parça", "Kendi yolun: parça ekleme, çıkarma, sıralama, geri alma (12 parçaya kadar)", "Viraj, düz, rampa ya da looping", "Yarıçap, açı, uzunluk, looping çapı", "Yükselme, iniş, yan yatış ve dış kenar korkuluğu", "Kenar yüksekliği ve bağlantı", "Bağlantı parçaları ve yedek adedi", "Renk"],
     kategoriler: ["koleksiyon-kisiye-ozel", "hediye"],
     malzeme: "PLA",
@@ -1524,9 +1527,12 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
  * benzeri yok ve aralık sezonunda (yılbaşı, yıl dönümü) en çok
  * aranan hediye türüne giriyor.
  */
-export const ONE_CIKANLAR: string[] = [
+const ONE_CIKAN_SIRASI: string[] = [
   "ses-dalgasi-plaketi",
+  "findikkiran-asker",
+  "moduler-sarkit-lamba",
   "foto-kutu",
+  "moduler-sarap-rafi",
   "isimli-yilbasi-susu",
   "foto-yapboz",
   "neon-sahil-tabela",
@@ -1535,8 +1541,41 @@ export const ONE_CIKANLAR: string[] = [
   "foto-duvar-panosu",
 ];
 
+/** Yılbaşı koleksiyonundan mı (dönem bitince öne çıkarılmaz) */
+export function yilbasiAraciMi(arac: TasarimAraci): boolean {
+  return arac.etiketler?.includes(YILBASI.koleksiyon) ?? false;
+}
+
+/** Şu an öne çıkan ürünler: yılbaşı araçları yalnızca dönem içinde */
+export function oneCikanlar(): string[] {
+  const aktif = yilbasiAktif();
+  return ONE_CIKAN_SIRASI.filter((id) => {
+    const arac = aracBul(id);
+    return arac !== null && (aktif || !yilbasiAraciMi(arac));
+  });
+}
+
+/**
+ * Ürün sayfasının altındaki öneriler: aynı koleksiyondan, sonra aynı
+ * kategoriden; eşitlikte liste sırası. Yılbaşı ürünleri dönem dışında
+ * yalnızca başka bir yılbaşı ürününün yanında önerilir.
+ */
+export function benzerAraclar(arac: TasarimAraci, adet: number): TasarimAraci[] {
+  const mevsim = yilbasiAktif() || yilbasiAraciMi(arac);
+  const puan = (a: TasarimAraci) =>
+    (a.etiketler?.filter((e) => arac.etiketler?.includes(e)).length ?? 0) * 3 +
+    (a.kategoriler[0] && arac.kategoriler.includes(a.kategoriler[0]) ? 2 : 0) +
+    (arac.kategoriler[0] && a.kategoriler.includes(arac.kategoriler[0]) ? 2 : 0);
+  return vitrinSirasi(TASARIM_ARACLARI)
+    .filter((a) => a.id !== arac.id && (mevsim || !yilbasiAraciMi(a)))
+    .map((a, i) => ({ a, i, p: puan(a) }))
+    .sort((x, y) => y.p - x.p || x.i - y.i)
+    .slice(0, adet)
+    .map(({ a }) => a);
+}
+
 /** Izgaranın başında büyük duran ürün */
-export const VITRIN_ARACI = ONE_CIKANLAR[0];
+export const VITRIN_ARACI = ONE_CIKAN_SIRASI[0];
 
 /**
  * Listeleme sırası: önce öne çıkanlar (yukarıdaki sırayla), sonra
@@ -1544,8 +1583,9 @@ export const VITRIN_ARACI = ONE_CIKANLAR[0];
  * katalog sırası korunur.
  */
 export function vitrinSirasi(araclar: TasarimAraci[]): TasarimAraci[] {
+  const one = oneCikanlar();
   const puan = (a: TasarimAraci) => {
-    const i = ONE_CIKANLAR.indexOf(a.id);
+    const i = one.indexOf(a.id);
     if (i >= 0) return i;
     return a.animasyon ? 100 : 200;
   };

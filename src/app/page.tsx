@@ -18,7 +18,7 @@ import { secondImageOf } from "@/lib/gallery";
 import { collectionFilter } from "@/lib/categoryTree";
 import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
 import { YilbasiVitrini } from "@/components/yilbasi/YilbasiVitrini";
-import { ONE_CIKANLAR, TASARIM_ARACLARI, aracBul } from "@/lib/tasarim/catalog";
+import { TASARIM_ARACLARI, aracBul, oneCikanlar } from "@/lib/tasarim/catalog";
 import { TasarimAracKartlari } from "@/components/tasarim/TasarimAracKartlari";
 import { satirGosterimi } from "@/lib/tasarim/pricing";
 
@@ -65,10 +65,14 @@ const RAIL_SELECT = {
 
 /**
  * Ana sayfadaki Kendin Tasarla vitrini: öne çıkan ürünlerin ilk altısı
- * (catalog.ts, ONE_CIKANLAR), ilki büyük kart. Katalogdan okunur,
+ * (catalog.ts, oneCikanlar), ilki büyük kart. Katalogdan okunur,
  * veritabanı gerekmez.
  */
-const TASARIM_VITRINI = ONE_CIKANLAR.slice(0, 6);
+const tasarimVitrini = () =>
+  oneCikanlar()
+    .slice(0, 6)
+    .map((id) => aracBul(id))
+    .filter((a) => a !== null);
 
 /** Son 30 günde eklenen ürün "yeni" sayılır */
 const NEW_WINDOW_DAYS = 30;
@@ -321,7 +325,7 @@ export default async function HomePage() {
       getPrintables(),
       getYilbasiRail(compareAt),
     ]);
-  const tasarimVitrini = TASARIM_VITRINI.map((id) => aracBul(id)).filter((a) => a !== null);
+  const tasarimUrunleri = tasarimVitrini();
 
   return (
     <>
@@ -336,7 +340,7 @@ export default async function HomePage() {
 
       {yilbasi.length > 0 && <YilbasiVitrini urunler={yilbasi} />}
 
-      {tasarimVitrini.length > 0 && (
+      {tasarimUrunleri.length > 0 && (
         // id: karşılamadaki "Kaydır" bağlantısı buraya iner
         <section id="vitrin" className="adjy-container adjy-section scroll-mt-24">
           <SectionHeading
@@ -349,8 +353,8 @@ export default async function HomePage() {
           </p>
           <div className="mt-8">
             <TasarimAracKartlari
-              araclar={tasarimVitrini}
-              vitrin={TASARIM_VITRINI[0]}
+              araclar={tasarimUrunleri}
+              vitrin={tasarimUrunleri[0]?.id}
               oncelikli={2}
               baslikEtiketi="h3"
             />

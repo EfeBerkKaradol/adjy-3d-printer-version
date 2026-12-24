@@ -3,7 +3,7 @@ import {
   TASARIM_ARACLARI,
   TASARIM_KATEGORISI,
   ETIKET_ADLARI,
-  ONE_CIKANLAR,
+  oneCikanlar,
   aracGorseli,
   tasarimUrunSlug,
   type TasarimAraci,
@@ -134,7 +134,7 @@ async function urunuBulVeyaAc(arac: TasarimAraci): Promise<string | null> {
         printTimeEst: Math.round(arac.varsayilan.sureSaat * 60),
         stockQty: 999,
         isActive: true,
-        featured: ONE_CIKANLAR.includes(arac.id),
+        featured: oneCikanlar().includes(arac.id),
         // Koleksiyon etiketleri (yılbaşı araçları yılbaşı koleksiyonunda)
         ...(arac.etiketler?.length
           ? {
@@ -175,6 +175,10 @@ async function urunuBulVeyaAc(arac: TasarimAraci): Promise<string | null> {
  * Satır açılırken bir kez yazılıyordu; katalogdaki ad ya da fiyat
  * değişince mağaza kartı eski hâlinde kalıyordu. Yalnızca farklı
  * olan satır yazılır; hata sayfayı düşürmez.
+ *
+ * Ortak "Kendin Tasarla" kategorisine düşmüş satır, aracın mağazada
+ * karşılığı olan bir kategorisi varsa oraya taşınır; yönetimin seçtiği
+ * başka bir kategoriye dokunulmaz.
  */
 async function katalogaEsitle(
   satirlar: {
@@ -184,24 +188,32 @@ async function katalogaEsitle(
     description: string | null;
     basePrice: unknown;
     featured: boolean;
+    categoryId: string;
+    category: { slug: string };
   }[]
 ): Promise<void> {
-  const isler = satirlar.flatMap((s) => {
+  const isler = [];
+  for (const s of satirlar) {
     const arac = TASARIM_ARACLARI.find((a) => tasarimSku(a.id) === s.sku);
-    if (!arac) return [];
+    if (!arac) continue;
     const beklenen = {
       name: arac.ad,
       description: arac.aciklama,
       basePrice: tasarimBaslangicFiyati(arac),
-      featured: ONE_CIKANLAR.includes(arac.id),
+      featured: oneCikanlar().includes(arac.id),
+      categoryId:
+        s.category.slug === TASARIM_KATEGORISI.slug && arac.kategoriler.length > 0
+          ? await aracKategorisi(arac)
+          : s.categoryId,
     };
     const farkli =
       s.name !== beklenen.name ||
       s.description !== beklenen.description ||
       Number(s.basePrice) !== beklenen.basePrice ||
-      s.featured !== beklenen.featured;
-    return farkli ? [prisma.product.update({ where: { id: s.id }, data: beklenen })] : [];
-  });
+      s.featured !== beklenen.featured ||
+      s.categoryId !== beklenen.categoryId;
+    if (farkli) isler.push(prisma.product.update({ where: { id: s.id }, data: beklenen }));
+  }
   if (isler.length === 0) return;
   await Promise.allSettled(isler);
 }
@@ -228,7 +240,7 @@ export async function tumTasarimUrunleri(): Promise<Map<string, string>> {
   try {
     const satirlar = await prisma.product.findMany({
       where: { sku: { in: aranacak.map((a) => tasarimSku(a.id)) } },
-      select: { id: true, sku: true, name: true, description: true, basePrice: true, featured: true },
+      select: { id: true, sku: true, name: true, description: true, basePrice: true, featured: true, categoryId: true, category: { select: { slug: true } } },
     });
     for (const s of satirlar) if (s.sku) mevcut.set(s.sku, s.id);
     await katalogaEsitle(satirlar);
