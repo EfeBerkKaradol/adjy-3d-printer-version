@@ -65,8 +65,8 @@ const FILM: FilmBolumu[] = [
 const GALERI = [
   { src: "/yilbasi/hero_tree_ornament_closeup.webp", baslik: "Ağaçta isimli madalyon", arac: "isimli-yilbasi-susu", alt: "Çam dalında asılı, yeşil gövdeli, altın kabartma isimli yılbaşı madalyonu" },
   { src: "/yilbasi/scene_lit_holiday_lantern.webp", baslik: "Mum ışıklı nordik fener", arac: "isikli-yilbasi-feneri", alt: "Gece masasında içten aydınlanan, geyik silüetli yılbaşı feneri ve burgulu ağaç" },
-  { src: "/yilbasi/hediye-kutusu.webp", baslik: "4'lü aile hediye kutusu", arac: "yilbasi-hediye-kutusu", alt: "Bölmeli yeşil kutuda dört isimli yılbaşı süsü ve önde isim plakası" },
-  { src: "/yilbasi/parcalar.webp", baslik: "Parçalar ve renkler", arac: "yilbasi-hediye-kutusu", alt: "Madalyon, isim plakası, LED tabanı, filament renk örnekleri ve askı halkaları" },
+  { src: "/yilbasi/hediye-kutusu.webp", baslik: "4'lü aile hediye kutusu", arac: "yilbasi-hediye-kutusu", alt: "Kapağı açık yeşil kutuda dört isimli yılbaşı süsü ve önde isim plakası" },
+  { src: "/yilbasi/parcalar.webp", baslik: "Kutudan çıkanlar", arac: "yilbasi-hediye-kutusu", alt: "Kutudan çıkarılmış dört isimli süs, isim plakası ve süslerin yuvaları görünen boş kutu" },
 ];
 
 export default function YilbasiSayfasi() {

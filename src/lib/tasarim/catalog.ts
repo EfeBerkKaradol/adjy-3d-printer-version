@@ -577,7 +577,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yuvasına oturan süsler", metin: "Her süs, krem yastıktaki kendi biçimindeki yuvaya yatar; kutu sallansa da yerinden oynamaz." },
       { baslik: "Kapaklı, plakalı kutu", metin: "Arkadan açılan menteşeli ya da geçme kapak; önde iki satırlı kabartma isim plakası." },
     ],
-    gorseller: ["Hediye kutusu: dört isimli süs, bölmeli kutuda", "Parçalar: madalyon, plaka, renk örnekleri", "İkili çift kutusu: mürdüm, altın yazı", "Altılı aile kutusu: herkese ayrı süs", "Kurumsal: kendi logonuz madalyonlarda", "Yakından: yuvasına oturan süsler"],
+    gorseller: ["Dörtlü aile kutusu: menteşeli kapak, isim plakası", "Kutudan çıkanlar: dört süs, plaka, yuvalı kutu", "İkili çift kutusu: mürdüm, altın yazı", "Altılı aile kutusu: herkese ayrı süs", "Kurumsal: kendi logonuz madalyonlarda", "Yakından: yuvasına oturan süsler"],
     animasyon: true,
     ciktilar: [
       { ad: "Kutu STL", sec: "#hk-stl-kutu", tur: "stl", nesne: "Kutu" },
