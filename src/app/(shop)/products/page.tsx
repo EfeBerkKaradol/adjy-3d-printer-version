@@ -213,7 +213,6 @@ async function listeyiOku(params: ListeParametreleri, page: number, yilbasi: boo
     name: true,
     slug: true,
     basePrice: true,
-    printTimeEst: true,
     thumbnailUrl: true,
     gallery: true,
     featured: true,

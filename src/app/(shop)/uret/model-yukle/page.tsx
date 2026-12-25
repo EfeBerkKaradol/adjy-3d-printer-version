@@ -4,7 +4,7 @@ import { PriceCalculator } from "@/components/calculator/PriceCalculator";
 export const metadata: Metadata = {
   title: "Model Yükle",
   description:
-    "3D modelini yükle, malzeme ve kalite seç; gramajı, baskı süresini ve fiyatı anında gör.",
+    "3D modelini yükle, malzeme ve kalite seç; gramajı ve fiyatı anında gör.",
   openGraph: {
     title: "Model Yükle | ADJY Shopping",
     description: "3D modelini yükle, ölçülerini belirle ve üret.",

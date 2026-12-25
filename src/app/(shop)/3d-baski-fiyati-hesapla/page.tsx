@@ -4,7 +4,7 @@ import { PriceCalculator } from "@/components/calculator/PriceCalculator";
 export const metadata: Metadata = {
   title: "3D Baskı Fiyatı Hesapla",
   description:
-    "STL dosyanızı yükleyin, malzeme ve kalite seçin; filament gramajını, baskı süresini ve fiyatı anında öğrenin.",
+    "STL dosyanızı yükleyin, malzeme ve kalite seçin; filament gramajını ve fiyatı anında öğrenin.",
   openGraph: {
     title: "3D Baskı Fiyatı Hesapla | ADJY",
     description:
@@ -24,8 +24,8 @@ export default function PriceCalculatorPage() {
         <h1 className="mb-2 text-3xl font-bold">3D Baskı Fiyatı Hesapla</h1>
         <p className="max-w-2xl text-muted-foreground">
           STL dosyanızı yükleyin; modelinizi 3D olarak inceleyin, malzeme ve
-          kalite seçeneklerine göre tahmini filament gramajını, baskı süresini
-          ve fiyatı anında görün.
+          kalite seçeneklerine göre tahmini filament gramajını ve
+          fiyatı anında görün.
         </p>
       </div>
 

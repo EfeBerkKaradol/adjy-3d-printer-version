@@ -114,13 +114,6 @@ export interface HazirPaket {
   /** Aracı bu paket seçili açar */
   adres: string;
   fiyat: number;
-  /** Baskı süresi (dk) */
-  baskiDk: number;
-}
-
-/** Saat → dakika, 5'in katı: tahmine dakikası dakikasına kesinlik yüklenmesin */
-export function baskiDakikasi(saat: number): number {
-  return Math.max(5, Math.round(saat * 12) * 5);
 }
 
 /** Aracın hazır paketleri, araçtaki sırayla (ölçümler: scripts/hazir-paketler.py) */
@@ -131,24 +124,18 @@ export function hazirPaketler(arac: TasarimAraci): HazirPaket[] {
     gorsel: surumlu(`/tasarim-araclari/_gorsel/hazir/${arac.id}-${i + 1}.webp`),
     adres: `${aracOzellestirmeAdresi(arac.id)}?hazir=${i + 1}`,
     fiyat: tasarimFiyati(arac, p),
-    baskiDk: baskiDakikasi(p.sureSaat),
   }));
 }
 
 /**
  * Kartlarda, ürün sayfasında ve arama sonuçlarında gösterilen başlangıç
- * fiyatı ve aynı kurulumun baskı süresi: en ucuz hazır paket. Araçta kurulabilecek en küçük hâl değil:
+ * fiyatı: en ucuz hazır paket. Araçta kurulabilecek en küçük hâl değil:
  * onun fiyatı (organizerde 429 ₺) açılan kurulumunkinin (5.699 ₺) çok
  * altında kalıyor, kart yanıltıyordu. Paketi ölçülmemiş araçta en ucuz
  * ya da varsayılan kurulum.
  */
-export function tasarimBaslangici(arac: TasarimAraci): { fiyat: number; baskiDk: number } {
-  const paketler = hazirPaketler(arac);
-  if (paketler.length > 0) return paketler.reduce((a, b) => (b.fiyat < a.fiyat ? b : a));
-  const olcum = arac.enUcuz ?? arac.varsayilan;
-  return { fiyat: tasarimFiyati(arac, olcum), baskiDk: baskiDakikasi(olcum.sureSaat) };
-}
-
 export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
-  return tasarimBaslangici(arac).fiyat;
+  const paketler = hazirPaketler(arac);
+  if (paketler.length > 0) return Math.min(...paketler.map((p) => p.fiyat));
+  return tasarimFiyati(arac, arac.enUcuz ?? arac.varsayilan);
 }

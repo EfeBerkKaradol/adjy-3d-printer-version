@@ -1,4 +1,3 @@
-import { formatPrintTime } from "@/lib/slicer";
 import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
@@ -26,7 +25,6 @@ import {
   Hammer,
   Layers,
   RotateCcw,
-  Clock,
   Ruler,
   Star,
   Truck,
@@ -89,7 +87,6 @@ const getProduct = cache(async (slug: string) => {
         basePrice: true,
         thumbnailUrl: true,
         gallery: true,
-        printTimeEst: true,
         materialType: true,
         materialWeight: true,
         widthMm: true,
@@ -142,7 +139,6 @@ async function getRelated(categoryId: string, parentId: string | null, excludeId
         name: true,
         slug: true,
         basePrice: true,
-        printTimeEst: true,
         thumbnailUrl: true,
         gallery: true,
         featured: true,
@@ -245,11 +241,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   const kunye = [
     olcuMetni && { ikon: Ruler, etiket: "Ölçü", deger: olcuMetni },
     product.materialType && { ikon: Layers, etiket: "Malzeme", deger: product.materialType },
-    product.printTimeEst && {
-      ikon: Clock,
-      etiket: "Baskı süresi",
-      deger: `yaklaşık ${formatPrintTime(product.printTimeEst)}`,
-    },
   ].filter((k): k is { ikon: typeof Ruler; etiket: string; deger: string } => Boolean(k));
 
   return (

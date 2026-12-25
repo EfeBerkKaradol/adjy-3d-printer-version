@@ -13,7 +13,7 @@ import {
   benzerAraclar,
   yilbasiAraciMi,
 } from "@/lib/tasarim/catalog";
-import { hazirPaketler, tasarimBaslangici, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
+import { hazirPaketler, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
@@ -24,8 +24,7 @@ import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getAbsoluteUrl } from "@/lib/url";
-import { formatPrintTime, formatTRY } from "@/lib/slicer";
-import { BaskiSuresi } from "@/components/product/BaskiSuresi";
+import { formatTRY } from "@/lib/slicer";
 
 // ==========================================
 // TASARIM ÜRÜNÜ — TANITIM SAYFASI
@@ -105,7 +104,7 @@ export default async function TasarimUrunPage({
   const arac = aracBul(id);
   if (!arac) notFound();
 
-  const { fiyat, baskiDk } = tasarimBaslangici(arac);
+  const fiyat = tasarimBaslangicFiyati(arac);
   const baseUrl = getAbsoluteUrl();
   // Yalnızca gerçekten var olan görseller: eksik bir kare galeride
   // boş kutu olarak durmasın.
@@ -212,7 +211,7 @@ export default async function TasarimUrunPage({
                 {formatTRY(fiyat)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {paketler.length > 0 ? "En uygun hazır paketin" : "En sade kurulumun"} fiyatı; ölçü ve baskı süresiyle değişir.
+                {paketler.length > 0 ? "En uygun hazır paketin" : "En sade kurulumun"} fiyatı; ölçü ve seçimlerinize göre değişir.
                 {arac.ekMaliyetAciklamasi
                   ? ` ${arac.ekMaliyetAciklamasi} fiyata dâhildir.`
                   : ""}
@@ -235,10 +234,6 @@ export default async function TasarimUrunPage({
                 <div>
                   <dt className="adjy-eyebrow">Üretim</dt>
                   <dd className="mt-1.5">Siparişe özel 3D baskı</dd>
-                </div>
-                <div>
-                  <dt className="adjy-eyebrow">Baskı süresi</dt>
-                  <dd className="mt-1.5 tabular-nums">yaklaşık {formatPrintTime(baskiDk)}</dd>
                 </div>
                 <div>
                   <dt className="adjy-eyebrow">Teslim</dt>
@@ -275,7 +270,6 @@ export default async function TasarimUrunPage({
                         <span className="flex flex-1 flex-col justify-between gap-1 border-t-2 border-dashed border-foreground/80 px-3 py-2.5">
                           <span className="text-sm font-semibold leading-tight">{p.ad}</span>
                           <span className="font-mono text-xs tabular-nums">{formatTRY(p.fiyat)}</span>
-                          <BaskiSuresi dk={p.baskiDk} />
                         </span>
                       </Link>
                     </li>
@@ -436,7 +430,6 @@ export default async function TasarimUrunPage({
                           {formatTRY(tasarimBaslangicFiyati(d))}
                         </span>
                       </p>
-                      <BaskiSuresi dk={tasarimBaslangici(d).baskiDk} className="mt-1" />
                     </div>
                   </Link>
                 </li>

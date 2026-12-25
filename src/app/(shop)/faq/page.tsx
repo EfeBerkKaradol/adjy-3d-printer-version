@@ -64,7 +64,7 @@ const FAQ: FaqEntry[] = [
   {
     question: "Siparişim ne kadar sürede hazırlanır?",
     answer:
-      "Ortalama bir sipariş 2-5 iş günü içinde üretilir. Ölçü büyüdükçe baskı süresi uzar; ürün sayfasında seçtiğiniz ölçüye göre tahmini üretim süresi gösterilir. Üretim bittikten sonra kargoya verilir.",
+      "Ortalama bir sipariş 2-5 iş günü içinde üretilir. Büyük ölçüler biraz daha uzun sürebilir. Üretim bittikten sonra kargoya verilir.",
   },
   {
     question: "Kargo ücreti ne kadar, ne zaman ücretsiz?",

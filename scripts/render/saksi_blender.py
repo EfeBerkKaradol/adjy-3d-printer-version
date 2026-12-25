@@ -878,7 +878,7 @@ def anim():
     S = {}
     bit = None
     for a in adlar:
-        s = Saksi(a, don=don0, yakin=0.2)
+        s = Saksi(a, don=don0, yakin=0.2, renk={"ic": "#f3f1ea", "dis": {"v-fitil": "#c4c7cb", "v-berberi": "#c8242b", "v-elmas": "#1f1f23", "v-dalga": "#efc02a"}[a]})
         if bit is None:
             bit = s.bitki(sapli_bitki(3, 0.18, 38, 0.0235, 0.025))
         else:

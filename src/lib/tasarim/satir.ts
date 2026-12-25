@@ -1,5 +1,5 @@
 import { aracAnimasyonu, aracBul, slugdanAracId } from "./catalog";
-import { tasarimBaslangici } from "./pricing";
+import { tasarimBaslangicFiyati } from "./pricing";
 
 /**
  * Veritabanından okunan bir ürün satırının gösterilecek fiyatı ve adı.
@@ -11,12 +11,9 @@ export function satirGosterimi(satir: {
   slug: string;
   name: string;
   basePrice: unknown;
-  printTimeEst?: number | null;
 }): {
   name: string;
   basePrice: number;
-  /** Gösterilen fiyatın kurulumunun baskı süresi (dk); döküm ürünlerde yok */
-  baskiDk: number | null;
   /** Tasarım aracının kimliği ve kart animasyonu. Kart bunları buradan
    *  alır; kataloğun tamamı (150 KB) tarayıcıya inmez. */
   tasarimId: string | null;
@@ -27,11 +24,9 @@ export function satirGosterimi(satir: {
     return {
       name: satir.name,
       basePrice: Number(satir.basePrice),
-      baskiDk: satir.printTimeEst ?? null,
       tasarimId: null,
       animasyon: null,
     };
   }
-  const { fiyat, baskiDk } = tasarimBaslangici(arac);
-  return { name: arac.ad, basePrice: fiyat, baskiDk, tasarimId: arac.id, animasyon: aracAnimasyonu(arac) };
+  return { name: arac.ad, basePrice: tasarimBaslangicFiyati(arac), tasarimId: arac.id, animasyon: aracAnimasyonu(arac) };
 }

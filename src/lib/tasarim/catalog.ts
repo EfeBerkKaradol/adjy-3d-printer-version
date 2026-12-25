@@ -209,7 +209,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Odanıza göre ölçü", metin: "Çapı 14 ile 25, yüksekliği 15 ile 25 santim arasında seçersiniz; dalga ve burgu sizin elinizde." },
       { baslik: "Duyu ve ampulü birlikte", metin: "E27 ya da E14 duya göre üretilir; duy ve ampul kutudan çıkar." },
     ],
-    gorseller: ["Evde: yemek masasının üstünde asılı", "Mimari plise", "Yalın silindir", "Kompakt, E14", "Klasik dalga, E27"],
+    gorseller: ["Evde: yemek masasının üstünde asılı", "Mimari plise, mutfakta", "Yalın silindir, başucunda", "Kompakt, E14, pencere önünde", "Klasik dalga, E27"],
     animasyon: true,
     ciktilar: [
       { ad: "Avize STL", sec: "#btn-export-stl", tur: "stl" },
@@ -313,7 +313,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sonucu önceden görürsünüz", metin: "Fotoğrafı yükleyip ışığı açar kapatırsınız; lamba nasıl görünecekse modelde öyle görünür." },
       { baslik: "Dört form, kendi ölçünüz", metin: "Silindir, panel, altıgen ya da ay küre; çevirip kilitlenen tabanla." },
     ],
-    gorseller: ["Fotoğrafınız gece ışığında","Işık kapalı ve açık hali","Altıgen form, altı yüzü çepeçevre","Kavisli panel, yatay fotoğraf için","Ay küre form","Kabartma yazı ve siyah taban","Kutudan çıkanlar: gövde, taban, duy, ampul, kablo"],
+    gorseller: ["Fotoğrafınız gece ışığında, yatak başucunda", "Işık kapalı ve açık hali", "Altıgen form, altı yüzü çepeçevre", "Kavisli panel, yatay fotoğraf için", "Ay küre form, çocuk odasında", "Kabartma yazı ve siyah taban", "Kutudan çıkanlar: gövde, taban, duy, ampul, kablo"],
     animasyon: true,
     ciktilar: [
       { ad: "Litofan gövde STL", sec: "#btn-dl-litho-stl", tur: "stl" },

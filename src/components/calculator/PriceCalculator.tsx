@@ -27,7 +27,6 @@ import {
   FileWarning,
   Loader2,
   Scale,
-  Clock,
   Ruler,
   Box,
   Layers,
@@ -53,7 +52,6 @@ import {
   analyzeMeshPositions,
   estimatePrint,
   calculatePrintPrice,
-  formatPrintTime,
   formatTRY,
   type MeshStats,
 } from "@/lib/slicer";
@@ -798,7 +796,7 @@ export function PriceCalculator() {
           <CardContent className="space-y-4">
             {result ? (
               <>
-                <div className="grid grid-cols-2 gap-3">
+                <div>
                   <div className="rounded-xl bg-muted/50 p-4 text-center">
                     <Scale className="mx-auto mb-1.5 h-5 w-5 text-muted-foreground" />
                     <p className="text-2xl font-bold tabular-nums">
@@ -808,13 +806,6 @@ export function PriceCalculator() {
                       </span>
                     </p>
                     <p className="text-xs text-muted-foreground">Filament</p>
-                  </div>
-                  <div className="rounded-xl bg-muted/50 p-4 text-center">
-                    <Clock className="mx-auto mb-1.5 h-5 w-5 text-muted-foreground" />
-                    <p className="text-2xl font-bold tabular-nums">
-                      {formatPrintTime(result.estimate.printTimeMinutes)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">Baskı Süresi</p>
                   </div>
                 </div>
 

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { WishlistButton } from "./WishlistButton";
-import { BaskiSuresi } from "./BaskiSuresi";
 import { ProductCardImage } from "./ProductCardImage";
 import { getPriceInfo, formatPrice } from "@/lib/pricing";
 import { PixelArrow, PixelMoreButton, PixelTag } from "@/components/home/PixelMoreButton";
@@ -31,8 +30,6 @@ export interface RailProduct {
   category: { name: string };
   isNew?: boolean;
   isCustomizable?: boolean;
-  /** Gösterilen fiyatın baskı süresi (dk) */
-  baskiDk?: number | null;
   /** Kendin Tasarla ürününde aracın kimliği ve kart animasyonu (satirGosterimi) */
   tasarimId?: string | null;
   animasyon?: string | null;
@@ -88,7 +85,6 @@ function RailCard({ product, priority }: { product: RailProduct; priority: boole
                 <span className="text-muted-foreground line-through">{formatPrice(price.compareAt)}</span>
               )}
             </p>
-            <BaskiSuresi dk={product.baskiDk} className="mt-1" />
           </div>
           <PixelArrow className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
         </div>

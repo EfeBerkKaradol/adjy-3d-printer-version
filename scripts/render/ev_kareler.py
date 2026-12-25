@@ -19,6 +19,7 @@ import ev_yilbasi  # noqa: E402,F401
 import ev_masa  # noqa: E402,F401
 import ev_duvar  # noqa: E402,F401
 import ev_buyuk  # noqa: E402,F401
+import ev_isik  # noqa: E402,F401
 
 
 def cek_film(klasor, n, aci=3.2, yakin=0.93):

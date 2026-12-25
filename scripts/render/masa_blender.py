@@ -489,7 +489,7 @@ def kar(a, b, t):
 
 
 N = 176
-SEMA = [("#e6d9bb", "#a3bb8e", "#c45a3a"), ("#23345a", "#c9ccd0", "#e0b23a"), ("#efe9dc", "#c45a3a", "#23345a")]
+SEMA = [("#f3f1ea", "#c4c7cb", "#c8242b"), ("#1f1f23", "#f3f1ea", "#efc02a"), ("#f3f1ea", "#2a6fd6", "#1f1f23")]
 
 
 def anim():

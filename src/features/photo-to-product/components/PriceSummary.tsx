@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatPrintTime, formatTRY } from "@/lib/slicer";
+import { formatTRY } from "@/lib/slicer";
 import type { GeneratedPricing } from "../services/pricing";
 
 // ==========================================
@@ -35,12 +35,6 @@ export function PriceSummary({
           <div className="flex justify-end gap-2">
             <dt>Tahmini ağırlık</dt>
             <dd className="tabular-nums text-foreground">{estimate.weightGrams.toFixed(0)} g</dd>
-          </div>
-          <div className="mt-1 flex justify-end gap-2">
-            <dt>Tahmini üretim</dt>
-            <dd className="tabular-nums text-foreground">
-              {formatPrintTime(estimate.printTimeMinutes)}
-            </dd>
           </div>
         </dl>
       </div>
