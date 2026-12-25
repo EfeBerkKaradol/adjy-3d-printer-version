@@ -57,6 +57,7 @@ const RAIL_SELECT = {
   name: true,
   slug: true,
   basePrice: true,
+  printTimeEst: true,
   thumbnailUrl: true,
   gallery: true,
   createdAt: true,

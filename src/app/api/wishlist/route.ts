@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
+import { satirGosterimi } from "@/lib/tasarim/pricing";
 import { toggleWishlistSchema } from "@/lib/validations/wishlist";
 
 // GET /api/wishlist — Kullanıcının favori ürünlerini listele
@@ -19,6 +20,7 @@ export async function GET() {
           name: true,
           slug: true,
           basePrice: true,
+          printTimeEst: true,
           thumbnailUrl: true,
           featured: true,
           materialType: true,
@@ -41,7 +43,7 @@ export async function GET() {
     return {
       id: w.id,
       createdAt: w.createdAt.toISOString(),
-      product: { ...product, basePrice: Number(product.basePrice), averageRating: avgRating },
+      product: { ...product, ...satirGosterimi(product), averageRating: avgRating },
     };
   });
 

@@ -1434,6 +1434,43 @@
    "sureSaat": 1.54
   }
  ],
+ "tank-maketi": [
+  {
+   "ad": "Raf Modeli",
+   "kutleG": 76.4,
+   "sureSaat": 4.2
+  },
+  {
+   "ad": "Arazi",
+   "kutleG": 110.6,
+   "sureSaat": 5.68
+  },
+  {
+   "ad": "Çöl",
+   "kutleG": 110.6,
+   "sureSaat": 5.68
+  },
+  {
+   "ad": "Kar Altında",
+   "kutleG": 111.9,
+   "sureSaat": 5.51
+  },
+  {
+   "ad": "İsimli Hediye",
+   "kutleG": 111.1,
+   "sureSaat": 5.12
+  },
+  {
+   "ad": "Cep Boyu",
+   "kutleG": 31.4,
+   "sureSaat": 2.11
+  },
+  {
+   "ad": "Büyük Boy",
+   "kutleG": 240.7,
+   "sureSaat": 11.1
+  }
+ ],
  "uretici-damgasi": [
   {
    "ad": "Sabun atölyesi",

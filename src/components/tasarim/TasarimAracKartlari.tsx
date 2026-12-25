@@ -10,10 +10,11 @@ import {
   type TasarimAraci,
 } from "@/lib/tasarim/catalog";
 import { KartVideosu } from "./KartVideosu";
-import { tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
+import { tasarimBaslangici } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import { ProductImageFallback } from "@/components/product/ProductImageFallback";
 import { PixelArrow } from "@/components/home/PixelMoreButton";
+import { BaskiSuresi } from "@/components/product/BaskiSuresi";
 import { formatTRY } from "@/lib/slicer";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +85,7 @@ export function TasarimAracKartlari({
         const gorsel = resolvePublicImage(aracGorseli(a.id));
         const ikinci = resolvePublicImage(`/tasarim-araclari/_gorsel/${a.id}-2.jpg`);
         const animasyon = aracAnimasyonu(a);
+        const { fiyat, baskiDk } = tasarimBaslangici(a);
         const oneCikan = one.includes(a.id);
         return (
           <li
@@ -157,7 +159,7 @@ export function TasarimAracKartlari({
                   </span>
                 )}
                 <span className="adjy-pixel-box absolute bottom-3 left-3 bg-background px-2 py-1 font-mono text-xs font-semibold tabular-nums">
-                  {formatTRY(tasarimBaslangicFiyati(a))}
+                  {formatTRY(fiyat)}
                 </span>
               </div>
 
@@ -189,6 +191,7 @@ export function TasarimAracKartlari({
                 >
                   {a.ozet}
                 </p>
+                <BaskiSuresi dk={baskiDk} className="mt-2" />
                 <p className="mt-4 flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
                     Kendin kur

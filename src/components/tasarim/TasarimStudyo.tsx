@@ -18,10 +18,10 @@ import {
   aracKaynagi,
   type TasarimAraci,
 } from "@/lib/tasarim/catalog";
-import { tasarimFiyati } from "@/lib/tasarim/pricing";
+import { baskiDakikasi, olcumuDogrula, tasarimFiyati } from "@/lib/tasarim/pricing";
 import { kisaOzet, secimleriTemizle, temelSecimler } from "@/lib/tasarim/order";
 import { useCartStore } from "@/store/cartStore";
-import { formatTRY } from "@/lib/slicer";
+import { formatPrintTime, formatTRY } from "@/lib/slicer";
 import { useHydrated } from "@/hooks/useClientState";
 import { aracArayuzu, aracMesajiMi, type AracPaketi } from "./kopru";
 
@@ -200,7 +200,8 @@ export function TasarimStudyo({ arac, urunId }: Props) {
     </>
   );
 
-  const fiyatNotu = `KDV dâhil${
+  const baskiDk = baskiDakikasi(olcumuDogrula(arac, paket?.olcum).sureSaat);
+  const fiyatNotu = `${formatPrintTime(baskiDk)} baskı · KDV dâhil${
     arac.ekMaliyetAciklamasi
       ? ` · ${arac.ekMaliyetAciklamasi.toLocaleLowerCase("tr-TR")} dâhil`
       : ""

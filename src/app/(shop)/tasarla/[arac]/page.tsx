@@ -13,7 +13,7 @@ import {
   benzerAraclar,
   yilbasiAraciMi,
 } from "@/lib/tasarim/catalog";
-import { hazirPaketler, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
+import { hazirPaketler, tasarimBaslangici, tasarimBaslangicFiyati } from "@/lib/tasarim/pricing";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import gorselYukleyici from "@/lib/gorselYukleyici";
 import { TasarimGalerisi } from "@/components/tasarim/TasarimGalerisi";
@@ -24,7 +24,8 @@ import { PixelLink } from "@/components/ui/pixel-link";
 import { PixelTag } from "@/components/home/PixelMoreButton";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getAbsoluteUrl } from "@/lib/url";
-import { formatTRY } from "@/lib/slicer";
+import { formatPrintTime, formatTRY } from "@/lib/slicer";
+import { BaskiSuresi } from "@/components/product/BaskiSuresi";
 
 // ==========================================
 // TASARIM ÜRÜNÜ — TANITIM SAYFASI
@@ -104,7 +105,7 @@ export default async function TasarimUrunPage({
   const arac = aracBul(id);
   if (!arac) notFound();
 
-  const fiyat = tasarimBaslangicFiyati(arac);
+  const { fiyat, baskiDk } = tasarimBaslangici(arac);
   const baseUrl = getAbsoluteUrl();
   // Yalnızca gerçekten var olan görseller: eksik bir kare galeride
   // boş kutu olarak durmasın.
@@ -190,6 +191,19 @@ export default async function TasarimUrunPage({
                 </>
               );
             })()}
+            {arac.kaynak && (
+              <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                Model:{" "}
+                <a href={arac.kaynak.adres} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                  {arac.kaynak.eser}
+                </a>
+                , {arac.kaynak.tasarimci} (
+                <a href={arac.kaynak.lisansAdres} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2 hover:text-foreground">
+                  {arac.kaynak.lisans}
+                </a>
+                ). {arac.kaynak.degisiklik}
+              </p>
+            )}
 
             {/* Fiyat gerçek bir kurulumun fiyatı: en ucuz hazır paketin */}
             <div id="siparis" className="adjy-pixel-frame mt-8 bg-muted/40 p-5 sm:p-6">
@@ -198,7 +212,7 @@ export default async function TasarimUrunPage({
                 {formatTRY(fiyat)}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {paketler.length > 0 ? "En uygun hazır paketin" : "En sade kurulumun"} fiyatı; ölçüyle değişir.
+                {paketler.length > 0 ? "En uygun hazır paketin" : "En sade kurulumun"} fiyatı; ölçü ve baskı süresiyle değişir.
                 {arac.ekMaliyetAciklamasi
                   ? ` ${arac.ekMaliyetAciklamasi} fiyata dâhildir.`
                   : ""}
@@ -222,7 +236,11 @@ export default async function TasarimUrunPage({
                   <dt className="adjy-eyebrow">Üretim</dt>
                   <dd className="mt-1.5">Siparişe özel 3D baskı</dd>
                 </div>
-                <div className="col-span-2">
+                <div>
+                  <dt className="adjy-eyebrow">Baskı süresi</dt>
+                  <dd className="mt-1.5 tabular-nums">yaklaşık {formatPrintTime(baskiDk)}</dd>
+                </div>
+                <div>
                   <dt className="adjy-eyebrow">Teslim</dt>
                   <dd className="mt-1.5 text-muted-foreground">{arac.teslim}</dd>
                 </div>
@@ -257,6 +275,7 @@ export default async function TasarimUrunPage({
                         <span className="flex flex-1 flex-col justify-between gap-1 border-t-2 border-dashed border-foreground/80 px-3 py-2.5">
                           <span className="text-sm font-semibold leading-tight">{p.ad}</span>
                           <span className="font-mono text-xs tabular-nums">{formatTRY(p.fiyat)}</span>
+                          <BaskiSuresi dk={p.baskiDk} />
                         </span>
                       </Link>
                     </li>
@@ -417,6 +436,7 @@ export default async function TasarimUrunPage({
                           {formatTRY(tasarimBaslangicFiyati(d))}
                         </span>
                       </p>
+                      <BaskiSuresi dk={tasarimBaslangici(d).baskiDk} className="mt-1" />
                     </div>
                   </Link>
                 </li>

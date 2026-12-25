@@ -227,6 +227,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       slug: true,
       description: true,
       basePrice: true,
+      printTimeEst: true,
       thumbnailUrl: true,
       gallery: true,
       featured: true,

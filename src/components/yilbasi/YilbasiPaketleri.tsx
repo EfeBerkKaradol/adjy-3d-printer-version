@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { yilbasiPaketleri } from "@/lib/tasarim/yilbasiPaketleri";
-import { formatTRY } from "@/lib/slicer";
+import { formatPrintTime, formatTRY } from "@/lib/slicer";
 
 // Hazır yılbaşı paketleri: tek tıkla araç o paket seçili açılır,
 // müşteri yalnız ismi değiştirip sepete ekler.
@@ -31,6 +31,7 @@ export function YilbasiPaketleri({ className = "" }: { className?: string }) {
                 <span className="block text-sm font-semibold leading-tight">{p.ad}</span>
                 <span className="mt-0.5 block text-xs text-[#1d1b18]/65">{p.alt}</span>
                 <span className="mt-1.5 block text-sm font-semibold tabular-nums">{formatTRY(p.fiyat)}</span>
+                <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-[#1d1b18]/65">{formatPrintTime(p.baskiDk)} baskı</span>
               </span>
             </Link>
           </li>

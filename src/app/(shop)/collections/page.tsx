@@ -80,6 +80,7 @@ async function getCollections(): Promise<Collection[]> {
               name: true,
               slug: true,
               basePrice: true,
+              printTimeEst: true,
               thumbnailUrl: true,
               gallery: true,
               featured: true,

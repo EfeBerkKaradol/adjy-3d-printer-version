@@ -32,7 +32,7 @@ ARACLAR = [
     "moduler-sarap-rafi",
     "moduler-sarkit-lamba", "alev-lamba", "ay-kureli-lamba",
     "sulamali-saksi",
-    "mantar-lamba", "soyut-heykel",
+    "mantar-lamba", "soyut-heykel", "tank-maketi",
     "masa-istasyonu", "desenli-sarkit-abajur",
     "findikkiran-asker",
     "katmanli-duvar-panosu", "serit-duvar-heykeli",

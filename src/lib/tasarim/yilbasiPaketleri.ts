@@ -27,6 +27,7 @@ export interface YilbasiPaketi {
   gorsel: string;
   adres: string;
   fiyat: number;
+  baskiDk: number;
 }
 
 export function yilbasiPaketleri(): YilbasiPaketi[] {

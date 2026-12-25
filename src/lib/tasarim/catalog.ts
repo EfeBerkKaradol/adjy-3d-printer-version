@@ -106,6 +106,12 @@ export interface TasarimAraci {
    * sayfa vitrininde görünür. Satır ilk açılırken bağlanır.
    */
   etiketler?: string[];
+  /**
+   * Model başka bir tasarımcının açık lisanslı eseriyse künyesi: ürün
+   * sayfasında gösterilir (CC lisansları ad, bağlantı ve değişiklik
+   * notu ister).
+   */
+  kaynak?: { eser: string; tasarimci: string; adres: string; lisans: string; lisansAdres: string; degisiklik: string };
 }
 
 /** Etiket ilk kez açılırken kullanılacak adlar */
@@ -1915,6 +1921,60 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     ],
     etiketler: ["koleksiyon-figur"],
     anahtarKelimeler: ["soyut heykel", "masa heykeli", "konsol heykeli", "sonsuzluk heykeli", "dekoratif heykel", "teşekkür ödülü", "yıl dönümü hediyesi", "öğretmen ödülü", "ofis dekorasyonu"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,16 mm, %8 dolgu — Raf Modeli (1:50,
+    // kaidesiz) 76 g / 4 sa 10 dk; 1:72 31 g / 2 sa 5 dk, 1:35 178 g / 8 sa 20 dk.
+    // Altı parça ayrı basılır; yalnız makineli tüfek ağaç destek ister. Maliyet
+    // ~235 TL; 549 TL onun 2,3 katı.
+    id: "tank-maketi",
+    ad: "Tank Maketi: Object 268",
+    ozet: "Ölçeğini, kaidesini, rengini ve kule numarasını seçin; adınız kaideye yazılsın.",
+    aciklama:
+      "1950'lerin prototip ağır tankı Object 268'in ayrıntılı maketi. Üç ölçekten birini seçin: 1:72 yaklaşık 13 cm, 1:50 yaklaşık 19 cm, 1:35 yaklaşık 27 cm. Kuleye dört karaktere kadar numara verin, kule makineli tüfeğini takın ya da çıkarın. Maket tek başına durur; isterseniz düz, palet izli arazi ya da taş yol kaide ekleyip önüne iki satır yazı yazdırın. Gövde, palet, kaide ve yazı ayrı renkte basılır, boya gerektirmez. Parçalar atölyede birleştirilir, maket kurulu gelir. Kule ve paletler sabittir, dönmez. Küçük parçalar içerir; 14 yaş ve üstü için sergi maketidir, oyuncak değildir.",
+    ayarlar: ["Hazır maket", "Ölçek: 1:72, 1:50, 1:35", "Kule numarası", "Kule makineli tüfeği", "Kaide: yok, düz, arazi, taş yol", "Kaidede iki satır yazı ve yazı tipi", "Gövde, palet, kaide ve yazı rengi"],
+    kategoriler: ["dekorasyon-biblo-heykel", "ev-dekorasyon", "hediye", "ofis-aksesuarlari"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 76.4, sureSaat: 4.2 },
+    // En küçük: 1:72, kaidesiz, makineli tüfeksiz
+    enUcuz: { kutleG: 30.5, sureSaat: 1.95 },
+    // En büyük: 1:35, düz kaide, iki satır yazı ve pay
+    sinir: { kutleG: [29, 290], sureSaat: [1.8, 12.5] },
+    ekMaliyet: 45,
+    ekMaliyetAciklamasi: "Birleştirme işçiliği",
+    piyasaFiyati: 549,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Boyasız, dört renk", metin: "Gövde, paletler, kaide ve yazı kendi renginde basılır. Zeytin, kum, kar beyazı ya da kendi birliğinizin rengi." },
+      { baslik: "Kaidesi hikâyesiyle", metin: "Palet izli toprak, taş yol ya da sade kaide. Önüne isim, tarih ya da kısa bir söz yazdırın." },
+      { baslik: "Kurulu gelir", metin: "Altı parça ayrı ayrı, en temiz duruşunda basılır ve atölyede birleştirilir. Kutudan çıkarıp rafa koyun." },
+    ],
+    gorseller: ["Arazi kaidesinde, konsolda", "Çöl rengi, yakından", "İsimli hediye kaidesi", "Üç ölçek: 1:72, 1:50 ve 1:35", "Kar Altında: beyaz gövde, taş yol", "Ayrı basılan parçalar"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Gövde STL", sec: "#tm-stl-ust", tur: "stl" },
+      { ad: "Karın STL", sec: "#tm-stl-karin", tur: "stl" },
+      { ad: "Sol palet takımı STL", sec: "#tm-stl-sol", tur: "stl" },
+      { ad: "Sağ palet takımı STL", sec: "#tm-stl-sag", tur: "stl" },
+      { ad: "Namlu STL", sec: "#tm-stl-namlu", tur: "stl" },
+      { ad: "Makineli tüfek STL", sec: "#tm-stl-mg", tur: "stl" },
+      { ad: "Montaj pimleri STL", sec: "#tm-stl-pim", tur: "stl" },
+      { ad: "Kaide STL", sec: "#tm-stl-kaide", tur: "stl", nesne: "Kaide" },
+      { ad: "Kaide yazısı STL", sec: "#tm-stl-harf", tur: "stl", nesne: "Kaide" },
+      RENKLI_PAKET,
+      { ad: "Maket bilgisi (CSV)", sec: "#tm-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-oyun-odasi"],
+    kaynak: {
+      eser: "Object 268",
+      tasarimci: "pongespob_paresquants",
+      adres: "https://www.thingiverse.com/thing:7404679",
+      lisans: "CC BY-SA 4.0",
+      lisansAdres: "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+      degisiklik: "Parçalara bölündü, ölçeklendi; pim yuvaları, numara ve kaide eklendi. Uyarlanan model aynı lisansla sunulur.",
+    },
+    anahtarKelimeler: ["tank maketi", "object 268", "3d baskı tank", "askeri maket", "maket tank hediye", "koleksiyon maketi", "isimli tank maketi", "1:35 tank maketi", "1:72 tank"],
   },
   {
     // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, %10 dolgu — Sıcak Dalga

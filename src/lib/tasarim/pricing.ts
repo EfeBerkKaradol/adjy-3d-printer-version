@@ -112,6 +112,13 @@ export interface HazirPaket {
   /** Aracı bu paket seçili açar */
   adres: string;
   fiyat: number;
+  /** Baskı süresi (dk) */
+  baskiDk: number;
+}
+
+/** Saat → dakika, 5'in katı: tahmine dakikası dakikasına kesinlik yüklenmesin */
+export function baskiDakikasi(saat: number): number {
+  return Math.max(5, Math.round(saat * 12) * 5);
 }
 
 /** Aracın hazır paketleri, araçtaki sırayla (ölçümler: scripts/hazir-paketler.py) */
@@ -122,20 +129,26 @@ export function hazirPaketler(arac: TasarimAraci): HazirPaket[] {
     gorsel: surumlu(`/tasarim-araclari/_gorsel/hazir/${arac.id}-${i + 1}.webp`),
     adres: `${aracOzellestirmeAdresi(arac.id)}?hazir=${i + 1}`,
     fiyat: tasarimFiyati(arac, p),
+    baskiDk: baskiDakikasi(p.sureSaat),
   }));
 }
 
 /**
  * Kartlarda, ürün sayfasında ve arama sonuçlarında gösterilen başlangıç
- * fiyatı: en ucuz hazır paket. Araçta kurulabilecek en küçük hâl değil:
+ * fiyatı ve aynı kurulumun baskı süresi: en ucuz hazır paket. Araçta kurulabilecek en küçük hâl değil:
  * onun fiyatı (organizerde 429 ₺) açılan kurulumunkinin (5.699 ₺) çok
  * altında kalıyor, kart yanıltıyordu. Paketi ölçülmemiş araçta en ucuz
  * ya da varsayılan kurulum.
  */
-export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
+export function tasarimBaslangici(arac: TasarimAraci): { fiyat: number; baskiDk: number } {
   const paketler = hazirPaketler(arac);
-  if (paketler.length > 0) return Math.min(...paketler.map((p) => p.fiyat));
-  return tasarimFiyati(arac, arac.enUcuz ?? arac.varsayilan);
+  if (paketler.length > 0) return paketler.reduce((a, b) => (b.fiyat < a.fiyat ? b : a));
+  const olcum = arac.enUcuz ?? arac.varsayilan;
+  return { fiyat: tasarimFiyati(arac, olcum), baskiDk: baskiDakikasi(olcum.sureSaat) };
+}
+
+export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
+  return tasarimBaslangici(arac).fiyat;
 }
 
 /**
@@ -144,11 +157,25 @@ export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
  * eşitlenmeden önce oluşmuş önbellekli bir sayfa (ana sayfa 5 dk)
  * eski fiyatı göstermesin. Diğer ürünlerde satır olduğu gibi.
  */
-export function satirGosterimi(satir: { slug: string; name: string; basePrice: unknown }): {
+export function satirGosterimi(satir: {
+  slug: string;
+  name: string;
+  basePrice: unknown;
+  printTimeEst?: number | null;
+}): {
   name: string;
   basePrice: number;
+  /** Gösterilen fiyatın kurulumunun baskı süresi (dk); döküm ürünlerde yok */
+  baskiDk: number | null;
 } {
   const arac = aracBul(slugdanAracId(satir.slug));
-  if (!arac) return { name: satir.name, basePrice: Number(satir.basePrice) };
-  return { name: arac.ad, basePrice: tasarimBaslangicFiyati(arac) };
+  if (!arac) {
+    return {
+      name: satir.name,
+      basePrice: Number(satir.basePrice),
+      baskiDk: satir.printTimeEst ?? null,
+    };
+  }
+  const { fiyat, baskiDk } = tasarimBaslangici(arac);
+  return { name: arac.ad, basePrice: fiyat, baskiDk };
 }

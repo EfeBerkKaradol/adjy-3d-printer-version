@@ -5882,5 +5882,56 @@
    "kutleG": 226.37,
    "sureSaat": 7.71
   }
+ },
+ "tank-maketi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "tm-kaide": "yok",
+    "tm-yazi": "",
+    "tm-yazi2": "",
+    "tm-tip": "modern",
+    "tm-olcek": "50",
+    "tm-mg": "var",
+    "tm-no": "",
+    "tm-renk-govde": "zeytin",
+    "tm-renk-palet": "antrasit",
+    "tm-renk-kaide": "kum",
+    "tm-renk-yazi": "antrasit"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Kaide",
+    "deger": "Yok"
+   },
+   {
+    "ad": "Ölçek",
+    "deger": "1:50 · 19 cm"
+   },
+   {
+    "ad": "Kule makineli tüfeği",
+    "deger": "Var"
+   },
+   {
+    "ad": "Gövde rengi",
+    "deger": "Zeytin yeşili"
+   },
+   {
+    "ad": "Palet rengi",
+    "deger": "Antrasit"
+   },
+   {
+    "ad": "Toplam ölçü",
+    "deger": "18,7 × 6,7 × 5,4 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 76.4,
+   "sureSaat": 4.2
+  }
  }
 }

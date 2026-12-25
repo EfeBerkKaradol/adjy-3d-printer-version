@@ -323,8 +323,9 @@ export function calculatePrintPrice(
 // --- Yardımcılar ---
 
 export function formatPrintTime(minutes: number): string {
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
+  const toplam = Math.round(minutes);
+  const h = Math.floor(toplam / 60);
+  const m = toplam % 60;
   if (h === 0) return `${m} dk`;
   if (m === 0) return `${h} sa`;
   return `${h} sa ${m} dk`;

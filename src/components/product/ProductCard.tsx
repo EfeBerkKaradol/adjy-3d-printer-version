@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { WishlistButton } from "./WishlistButton";
+import { BaskiSuresi } from "./BaskiSuresi";
 import { useCartStore } from "@/store/cartStore";
 import { Check, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,8 @@ export interface ProductCardProduct {
   widthMm?: number | null;
   depthMm?: number | null;
   heightMm?: number | null;
+  /** Gösterilen fiyatın baskı süresi (dk) */
+  baskiDk?: number | null;
 }
 
 interface ProductCardProps {
@@ -226,6 +229,7 @@ export function ProductCard({ product, index = 0, priority = false }: ProductCar
               {olcu}
             </p>
           )}
+          <BaskiSuresi dk={product.baskiDk} className="mt-1" />
 
           {customizable && (product.parameters?.length ?? 0) > 0 && (
             <CardSizeControls
