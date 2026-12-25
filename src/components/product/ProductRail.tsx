@@ -33,6 +33,9 @@ export interface RailProduct {
   isCustomizable?: boolean;
   /** Gösterilen fiyatın baskı süresi (dk) */
   baskiDk?: number | null;
+  /** Kendin Tasarla ürününde aracın kimliği ve kart animasyonu (satirGosterimi) */
+  tasarimId?: string | null;
+  animasyon?: string | null;
 }
 
 interface ProductRailProps {
@@ -55,13 +58,14 @@ function RailCard({ product, priority }: { product: RailProduct; priority: boole
 
   return (
     <li className="relative">
-      <Link href={`/products/${product.slug}`} className="adjy-pixel-card group flex h-full flex-col">
+      <Link href={product.tasarimId ? `/tasarla/${product.tasarimId}` : `/products/${product.slug}`} className="adjy-pixel-card group flex h-full flex-col">
         <div className="relative aspect-square overflow-hidden bg-surface-2">
           <ProductCardImage
             slug={product.slug}
             name={product.name}
             src={product.thumbnailUrl}
             hoverSrc={product.hoverImageUrl}
+            animasyon={product.animasyon}
             sizes="(max-width: 1024px) 50vw, 25vw"
             priority={priority}
           />

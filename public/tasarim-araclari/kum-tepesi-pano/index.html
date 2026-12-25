@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,13 +107,20 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="kp-renk">Renk</label>
           <select id="kp-renk" class="yb-gizli-secim">
-            <option value="kum" selected>Kum</option>
+            <option value="kum">Kum</option>
             <option value="okra">Okra</option>
             <option value="baharat">Baharat</option>
             <option value="pas">Pas</option>
             <option value="kemik">Kemik</option>
             <option value="gece">Gece mavisi</option>
             <option value="antrasit">Antrasit</option>
+            <option value="beyaz" selected>Beyaz</option>
+            <option value="gri">Gri</option>
+            <option value="siyah">Siyah</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
+            <option value="sari">Sarı</option>
           </select>
           <div class="yb-renkler" data-secim="kp-renk">
             <button type="button" data-v="kum" style="--r:#d8b98a" title="Kum"></button>
@@ -114,6 +130,13 @@
             <button type="button" data-v="kemik" style="--r:#ece3cf" title="Kemik"></button>
             <button type="button" data-v="gece" style="--r:#24324d" title="Gece mavisi"></button>
             <button type="button" data-v="antrasit" style="--r:#2f3033" title="Antrasit"></button>
+            <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="gri" style="--r:#9b9d9e" title="Gri"></button>
+            <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
       </section>

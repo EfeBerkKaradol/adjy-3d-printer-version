@@ -4,8 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "kafatasi-standi",
+    renkEk: ["Altın (ipek)"],
     // 7 temel rengin yanında bu ürüne özel kalanlar
-    renkEk: ["Krem", "Altın (ipek)"],
     ad: "Kuru Kafa Oyuncu Standı",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

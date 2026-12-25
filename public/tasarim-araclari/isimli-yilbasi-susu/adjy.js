@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "isimli-yilbasi-susu",
+    renkDar: true,
     // 7 temel rengin yanında bu ürüne özel kalanlar
     renkEk: ["Çam yeşili", "Altın"],
 

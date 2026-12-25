@@ -318,7 +318,7 @@ if KIP == "masa":
     m = Vector((0, 0, -0.165))
     bak(m + Vector((0.2, -1.42, 0.10)), m, 78, 5.6, (0, -0.1, -0.1))
 elif KIP == "gunduz":
-    L = Lamba("yelpaze", yakin=True, renk="#e9a3b4")
+    L = Lamba("yelpaze", yakin=True, renk="#6d4aa8")
     z = L.alt - 0.17
     duvar(0.5, "#e2d3bf")
     masa(z, 0.1, 0.62, "#a77a4e", "#d9b07d")

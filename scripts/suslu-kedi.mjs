@@ -1,5 +1,6 @@
 /* Süslü kedi: OverdoseCreative "Ornate Cat" STL'si → tarayıcı ağı.
    node --max-old-space-size=6000 scripts/suslu-kedi.mjs <Ornate_Cat.stl> [sadeleştirme mm]
+   Çıktı ham biçimdir; ardından: node scripts/orgu-kodla.mjs <ham> <figur/kedi.bin> kedi
    Kaynak dosya depoya girmez; satış hakkı kullanıcının OverdoseCreative ticari üyeliğine bağlıdır. */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs"; import Module from "../public/tasarim-araclari/_adjy/vendor/manifold-3.5.5/manifold.js";
 const w = await Module(); w.setup(); const { Manifold: M, Mesh } = w, [, , yol, tol = "0.05"] = process.argv, b = readFileSync(yol), nt = b.readUInt32LE(80);

@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "burgulu-yilbasi-agaci",
+    renkDar: true,
+    renkEk: ["Çam yeşili", "Altın"],
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [

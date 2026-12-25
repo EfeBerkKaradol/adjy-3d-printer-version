@@ -4,8 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "serit-duvar-heykeli",
-    // 7 temel rengin yanında bu ürüne özel kalanlar
-    renkEk: ["Ceviz", "Krem", "Altın"],
+    renkEk: ["Ceviz", "Altın"],
+    // 7 temel rengin yanında bu ürüne özel kalanlar
     ad: "Dalga Duvar Heykeli",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

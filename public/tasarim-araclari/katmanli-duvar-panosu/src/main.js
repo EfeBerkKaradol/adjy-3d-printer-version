@@ -191,12 +191,12 @@ const yaz = (bicim, doku, cap, kat, desen, don, ...renk) => ({
   "kd-bicim": bicim, "kd-doku": doku, "kd-cap": cap, "kd-kat": kat, "kd-desen": desen, "kd-don": don, ...Object.fromEntries(renk.map((r, i) => [`kd-renk-${i + 1}`, r])),
 });
 const HAZIR = {
-  dalga: yaz("dalga", "ahsap", 280, 4, 3, 0, "ceviz", "altin", "kahve", "mese"),
-  tutulma: yaz("tutulma", "firca", 300, 5, 4, 0, "siyah", "bakir", "kahve", "mese", "krem"),
-  halka: yaz("halka", "ahsap", 300, 5, 5, 0, "siyah", "ceviz", "kahve", "mese", "kum"),
-  damar: yaz("catlak", "firca", 300, 4, 2, 0, "altin", "ceviz", "antrasit", "siyah"),
-  gece: yaz("dalga", "firca", 380, 5, 8, 0, "siyah", "krem", "lacivert", "petrol", "adacayi"),
-  mini: yaz("tutulma", "duz", 200, 3, 6, 0, "kiremit", "kum", "krem"),
+  dalga: yaz("dalga", "ahsap", 280, 4, 3, 0, "ceviz", "altin", "siyah", "beyaz"),
+  tutulma: yaz("tutulma", "firca", 300, 5, 4, 0, "siyah", "altin", "gri", "beyaz", "beyaz"),
+  halka: yaz("halka", "ahsap", 300, 5, 5, 0, "siyah", "ceviz", "altin", "gri", "beyaz"),
+  damar: yaz("catlak", "firca", 300, 4, 2, 0, "altin", "siyah", "gri", "siyah"),
+  gece: yaz("dalga", "firca", 380, 5, 8, 0, "siyah", "beyaz", "mavi", "gri", "mavi"),
+  mini: yaz("tutulma", "duz", 200, 3, 6, 0, "kirmizi", "gri", "beyaz"),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -12,12 +12,8 @@ import {
   ShoppingCart,
   SlidersHorizontal,
 } from "lucide-react";
-import {
-  aracAdresi,
-  aracGorseli,
-  aracKaynagi,
-  type TasarimAraci,
-} from "@/lib/tasarim/catalog";
+import { aracAdresi, aracGorseli, aracKaynagi } from "@/lib/tasarim/aracAdresleri";
+import type { TasarimAraci } from "@/lib/tasarim/catalog";
 import { baskiDakikasi, olcumuDogrula, tasarimFiyati } from "@/lib/tasarim/pricing";
 import { kisaOzet, secimleriTemizle, temelSecimler } from "@/lib/tasarim/order";
 import { useCartStore } from "@/store/cartStore";

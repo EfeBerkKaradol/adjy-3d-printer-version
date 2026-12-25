@@ -4,7 +4,7 @@ import { cache } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { aracAdresi, slugdanAracId } from "@/lib/tasarim/catalog";
-import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { satirGosterimi } from "@/lib/tasarim/satir";
 import { prisma } from "@/lib/db";
 import {
   Accordion,

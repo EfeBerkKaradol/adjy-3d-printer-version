@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+import { toCreasedNormals } from '../../_adjy/kirisik.js';
 
 /**
  * Exact Parametric CAD & Support-Free DFM Geometry Engine (1 unit = 1.0 mm)
@@ -401,16 +401,7 @@ function finalizeCadGeometry(positions, indices) {
   manifoldGeom.computeVertexNormals();
   manifoldGeom.computeBoundingBox();
 
-  let displayGeom;
-  if (BufferGeometryUtils.toCreasedNormals) {
-    displayGeom = BufferGeometryUtils.toCreasedNormals(
-      manifoldGeom.clone(),
-      THREE.MathUtils.degToRad(30)
-    );
-  } else {
-    displayGeom = manifoldGeom.toNonIndexed();
-    displayGeom.computeVertexNormals();
-  }
+  let displayGeom = toCreasedNormals(manifoldGeom, THREE.MathUtils.degToRad(30));
   if (displayGeom.index) {
     displayGeom = displayGeom.toNonIndexed();
   }

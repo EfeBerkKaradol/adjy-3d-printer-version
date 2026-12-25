@@ -6,8 +6,8 @@
 
   window.ADJY_ARAC = {
     id: "katmanli-duvar-panosu",
-    // 7 temel rengin yanında bu ürüne özel kalanlar
-    renkEk: ["Ceviz", "Meşe", "Krem", "Altın"],
+    renkEk: ["Ceviz", "Altın"],
+    // 7 temel rengin yanında bu ürüne özel kalanlar
     ad: "Katmanlı Yuvarlak Duvar Panosu",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

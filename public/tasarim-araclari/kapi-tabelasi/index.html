@@ -12,6 +12,19 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,10 +55,10 @@
       <section class="yb-grup" id="grup-hazir">
         <h2 class="yb-baslik">Hazır tabelalar</h2>
         <div class="yb-hazirlar">
-          <button type="button" data-hazir="klasik" class="on"><b>Klasik</b><small>Lacivert, beyaz yazı</small></button>
+          <button type="button" data-hazir="klasik" class="on"><b>Klasik</b><small>Mavi, beyaz yazı</small></button>
           <button type="button" data-hazir="bahce"><b>Bahçe kapısı</b><small>Kemer, yaprak</small></button>
           <button type="button" data-hazir="yuva"><b>Yeni yuva</b><small>Ev biçimi, kalp</small></button>
-          <button type="button" data-hazir="modern"><b>Yalnız numara</b><small>Antrasit, modern</small></button>
+          <button type="button" data-hazir="modern"><b>Yalnız numara</b><small>Gri, modern</small></button>
         </div>
       </section>
 
@@ -210,7 +223,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="kt-renk-plaka">Plaka rengi</label>
           <select id="kt-renk-plaka" class="yb-gizli-secim">
-            <option value="lacivert" selected>Lacivert</option>
+            <option value="lacivert">Lacivert</option>
             <option value="antrasit">Antrasit</option>
             <option value="siyah">Siyah</option>
             <option value="yesil">Orman yeşili</option>
@@ -219,6 +232,9 @@
             <option value="gri">Taş grisi</option>
             <option value="krem">Krem</option>
             <option value="beyaz">Beyaz</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="mavi" selected>Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="kt-renk-plaka">
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
@@ -230,6 +246,9 @@
             <button type="button" data-v="gri" style="--r:#9ea3a8" title="Taş grisi"></button>
             <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">
@@ -245,6 +264,9 @@
             <option value="lacivert">Lacivert</option>
             <option value="yesil">Orman yeşili</option>
             <option value="bordo">Bordo</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="kt-renk-yazi">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
@@ -257,6 +279,9 @@
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
             <button type="button" data-v="yesil" style="--r:#1f4d36" title="Orman yeşili"></button>
             <button type="button" data-v="bordo" style="--r:#6e1f2a" title="Bordo"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
           <div class="kt-kontrast">
             <span class="kt-ornek" id="kt-ornek">12</span>

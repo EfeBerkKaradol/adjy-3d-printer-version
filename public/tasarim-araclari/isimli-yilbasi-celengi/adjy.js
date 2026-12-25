@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "isimli-yilbasi-celengi",
+    renkDar: true,
+    renkEk: ["Yeşil", "Altın"],
     ad: "İsimli Yılbaşı Çelengi",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

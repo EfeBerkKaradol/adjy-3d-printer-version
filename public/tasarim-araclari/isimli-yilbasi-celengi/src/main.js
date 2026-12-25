@@ -367,9 +367,9 @@ el("yc-csv").addEventListener("click", () => {
 // Hazır çelenkler ismi şeridin ortasına ve tam boyuna döndürür
 const YER_SIFIR = { "yc-isim-x": 0, "yc-isim-y": 0, "yc-isim-s": 100 };
 const HAZIR = {
-  klasik: { "yc-cap": 140, "yc-aski": true, "yc-serit": true, "yc-tip": "elyazisi", "yc-yaprak": 22, "yc-meyve": 6, "yc-fiyonk": "alt", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi", "yc-renk-serit": "krem", "yc-renk-yazi": "kirmizi", ...YER_SIFIR },
-  altin: { "yc-cap": 160, "yc-aski": true, "yc-serit": true, "yc-tip": "yuvarlak", "yc-yaprak": 26, "yc-meyve": 8, "yc-fiyonk": "alt", "yc-renk-yaprak": "koyuyesil", "yc-renk-meyve": "altin", "yc-renk-serit": "krem", "yc-renk-yazi": "yesil", ...YER_SIFIR },
-  kar: { "yc-cap": 130, "yc-aski": true, "yc-serit": true, "yc-tip": "modern", "yc-yaprak": 20, "yc-meyve": 5, "yc-fiyonk": "ust", "yc-renk-yaprak": "beyaz", "yc-renk-meyve": "lacivert", "yc-renk-serit": "kirmizi", "yc-renk-yazi": "beyaz", ...YER_SIFIR },
+  klasik: { "yc-cap": 140, "yc-aski": true, "yc-serit": true, "yc-tip": "elyazisi", "yc-yaprak": 22, "yc-meyve": 6, "yc-fiyonk": "alt", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi", "yc-renk-serit": "beyaz", "yc-renk-yazi": "kirmizi", ...YER_SIFIR },
+  altin: { "yc-cap": 160, "yc-aski": true, "yc-serit": true, "yc-tip": "yuvarlak", "yc-yaprak": 26, "yc-meyve": 8, "yc-fiyonk": "alt", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "altin", "yc-renk-serit": "beyaz", "yc-renk-yazi": "yesil", ...YER_SIFIR },
+  kar: { "yc-cap": 130, "yc-aski": true, "yc-serit": true, "yc-tip": "modern", "yc-yaprak": 20, "yc-meyve": 5, "yc-fiyonk": "ust", "yc-renk-yaprak": "beyaz", "yc-renk-meyve": "kirmizi", "yc-renk-serit": "kirmizi", "yc-renk-yazi": "beyaz", ...YER_SIFIR },
   sade: { "yc-cap": 120, "yc-aski": true, "yc-serit": false, "yc-yaprak": 24, "yc-meyve": 7, "yc-fiyonk": "ust", "yc-renk-yaprak": "yesil", "yc-renk-meyve": "kirmizi", ...YER_SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

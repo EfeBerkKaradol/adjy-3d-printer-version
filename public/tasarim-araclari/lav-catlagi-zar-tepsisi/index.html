@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +43,7 @@
           <button type="button" data-hazir="cehennem" class="on"><b>Cehennem kapısı</b><small>Altıgen, rün halkası</small></button>
           <button type="button" data-hazir="volkan"><b>Volkan ağzı</b><small>Daire, sık çatlak</small></button>
           <button type="button" data-hazir="plazma"><b>Plazma çekirdeği</b><small>Sekizgen, mavi</small></button>
-          <button type="button" data-hazir="asit"><b>Asit kuyusu</b><small>Yeşil, mühürsüz</small></button>
+          <button type="button" data-hazir="asit"><b>Zehir kuyusu</b><small>Mor, mühürsüz</small></button>
         </div>
       </section>
 
@@ -100,7 +109,7 @@
         <div class="param-row yb-renk-satir" id="lt-renk-tas-satir">
           <label class="yb-etiket" for="lt-renk-tas">Taş</label>
           <select id="lt-renk-tas" class="yb-gizli-secim">
-            <option value="antrasit" selected>Antrasit</option><option value="siyah">Siyah</option><option value="gri">Gri</option><option value="bordo">Bordo</option><option value="kemik">Kemik</option>
+            <option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="gri" selected>Gri</option><option value="bordo">Bordo</option><option value="kemik">Kemik</option>
           </select>
           <div class="yb-renkler" data-secim="lt-renk-tas">
             <button type="button" data-v="antrasit" style="--r:#2f3033" title="Antrasit"></button>
@@ -113,14 +122,16 @@
         <div class="param-row yb-renk-satir" id="lt-renk-lav-satir">
           <label class="yb-etiket" for="lt-renk-lav">Lav</label>
           <select id="lt-renk-lav" class="yb-gizli-secim">
-            <option value="turuncu" selected>Turuncu</option><option value="kirmizi">Kırmızı</option><option value="sari">Sarı</option><option value="yesil">Asit yeşili</option><option value="mavi">Plazma mavisi</option>
+            <option value="turuncu">Turuncu</option><option value="kirmizi" selected>Kırmızı</option><option value="sari">Sarı</option><option value="yesil">Asit yeşili</option><option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="lt-renk-lav">
             <button type="button" data-v="turuncu" style="--r:#ff6a1a" title="Turuncu"></button>
             <button type="button" data-v="kirmizi" style="--r:#d6201f" title="Kırmızı"></button>
             <button type="button" data-v="sari" style="--r:#ffc21a" title="Sarı"></button>
             <button type="button" data-v="yesil" style="--r:#63d13a" title="Asit yeşili"></button>
-            <button type="button" data-v="mavi" style="--r:#2f9bff" title="Plazma mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2f9bff" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
       </section>

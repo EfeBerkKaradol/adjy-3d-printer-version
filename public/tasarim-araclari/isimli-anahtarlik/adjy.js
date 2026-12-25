@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "isimli-anahtarlik",
+    renkDar: true,
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [

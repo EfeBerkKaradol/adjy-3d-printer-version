@@ -17,6 +17,19 @@
     }
   }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/environments/RoomEnvironment.js" />
+  <link rel="modulepreload" href="./src/geometry.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <link rel="modulepreload" href="./src/exporters.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/exporters/STLExporter.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/exporters/OBJExporter.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/exporters/GLTFExporter.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -226,10 +239,13 @@
               <option value="ABS">Teknik ABS (1.04 g/cm³)</option>
             </select>
             <div class="swatch-group" id="swatch-group">
-              <button class="swatch active" data-finish="terracotta" style="background:#C85A3A" title="Pişmiş Toprak Terracotta"></button>
-              <button class="swatch" data-finish="bone" style="background:#E5DFD3" title="Kemik Seramik Mat"></button>
-              <button class="swatch" data-finish="sage" style="background:#5E7464" title="Adaçayı Yeşili"></button>
-              <button class="swatch" data-finish="charcoal" style="background:#2B2C2F" title="Karbon Antrasit"></button>
+              <button class="swatch active" data-finish="terracotta" style="background:#C8242B" title="Kırmızı"></button>
+              <button class="swatch" data-finish="bone" style="background:#F3F1EA" title="Beyaz"></button>
+              <button class="swatch" data-finish="sage" style="background:#9B9D9E" title="Gri"></button>
+              <button class="swatch" data-finish="charcoal" style="background:#1B1B1F" title="Siyah"></button>
+              <button class="swatch" data-finish="mavi" style="background:#2A6FD6" title="Mavi"></button>
+              <button class="swatch" data-finish="mor" style="background:#6D4AA8" title="Mor"></button>
+              <button class="swatch" data-finish="sari" style="background:#F2C21A" title="Sarı"></button>
             </div>
           </div>
         </div>

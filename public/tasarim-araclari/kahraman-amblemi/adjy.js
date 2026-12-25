@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "kahraman-amblemi",
+    renkDar: true,
     ad: "Kahraman Amblemi",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { MotionProvider } from "@/components/motion-provider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -31,6 +32,8 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext"],
+  // Küçük etiketlerin yazı tipi: önden yüklenmez, ilk görselin yolunu kesmez
+  preload: false,
 });
 
 // Orbitron'un Google Fonts'ta latin-ext alt kümesi yok (yalnızca
@@ -112,6 +115,7 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
+              <MotionProvider>
               <SiteShell
                 announcement={<AnnouncementBar />}
                 header={<Header />}
@@ -120,6 +124,7 @@ export default function RootLayout({
               >
                 {children}
               </SiteShell>
+              </MotionProvider>
               <Toaster richColors position="top-right" />
               {/* useSearchParams Suspense sınırı ister; ölçüm
                   sayfanın çizilmesini bekletmemeli. */}

@@ -22,10 +22,10 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 // gök, ay, açık kum, koyu kum
 const PALET = {
-  gunbatimi: { ad: "Gün batımı", gok: 0xf2c078, ay: 0xfff3d6, acik: 0xd98a4a, koyu: 0x8a4b2d },
-  gece: { ad: "Gece", gok: 0x16203d, ay: 0xf0e9d2, acik: 0x7c8fb8, koyu: 0x3b4a78 },
-  baharat: { ad: "Baharat", gok: 0xf6e2b8, ay: 0xc9541f, acik: 0xe0a35c, koyu: 0xa65a24 },
-  kemik: { ad: "Kemik", gok: 0xd9cdb4, ay: 0xf7f3e8, acik: 0xb89f7a, koyu: 0x6e5a43 },
+  gunbatimi: { ad: "Gün batımı", gok: 0xf2c21a, ay: 0xf3f1ea, acik: 0xc8242b, koyu: 0x1b1b1f },
+  gece: { ad: "Gece", gok: 0x1b1b1f, ay: 0xf3f1ea, acik: 0x2a6fd6, koyu: 0x6d4aa8 },
+  baharat: { ad: "Kızıl ay", gok: 0xf3f1ea, ay: 0xc8242b, acik: 0xf2c21a, koyu: 0x1b1b1f },
+  kemik: { ad: "Sade", gok: 0x9b9d9e, ay: 0xf3f1ea, acik: 0xf3f1ea, koyu: 0x1b1b1f },
 };
 const CERCEVE = 3; // çerçeve genişliği (mm)
 const ARA = 1.6; // iki sırt arasında en az görünen şerit (mm)

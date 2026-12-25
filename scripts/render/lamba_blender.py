@@ -217,8 +217,8 @@ if KIP == "aksam":
     masa_z = mn.z - 0.27
     oda(masa_z, 0.85)
     dunya_ayar("#8fa0bf", 0.16)
-    alan("pencere", (-1.9, -0.9, 0.6), (0, 0.2, -0.1), 1.0, 9, "#a9bddc")
-    alan("sicak", (1.6, -1.5, 0.7), (0, 0.2, -0.2), 1.2, 6, "#ffd2a0")
+    alan("pencere", (-1.9, -0.9, 0.6), (0, 0.2, -0.1), 1.0, 9, "#cfc3cf")  # mavi ışıkta mor abajur lacivert görünüyordu
+    alan("sicak", (1.6, -1.5, 0.7), (0, 0.2, -0.2), 1.2, 10, "#ffd2a0")
     yak(1, 1.7)
     masa_isigi(masa_z)
     sc.view_settings.exposure = 0.95

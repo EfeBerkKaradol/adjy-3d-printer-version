@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "lav-catlagi-zar-tepsisi",
+    renkDar: true,
     ad: "Lav Çatlağı Zar Tepsisi",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

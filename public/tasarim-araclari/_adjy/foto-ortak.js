@@ -36,6 +36,8 @@ export const FILAMENT = [
 export const FILAMENT_HEX = Object.fromEntries(FILAMENT.map(([k, , h]) => [k, h]));
 export const FILAMENT_AD = Object.fromEntries(FILAMENT.map(([k, a]) => [k, a]));
 const NOTR = ["siyah", "antrasit", "gri", "acikgri", "beyaz"];
+/** Kendiliğinden seçilen renkler: elde bulunan filamentler ve fotoğrafın vazgeçilmezleri (ten, kahve, yeşil) */
+const STOK = ["siyah", "gri", "acikgri", "beyaz", "kahve", "ten", "kirmizi", "sari", "yesil", "mavi", "mor"];
 
 const LIN = new Float32Array(256);
 for (let i = 0; i < 256; i++) {
@@ -56,7 +58,7 @@ const F_LAB = FILAMENT.map(([k, , h]) => ({ k, lab: lab(...hexRgb(h)) }));
 
 /** Küme merkezlerine en yakın filamentler; her filament bir kez kullanılır */
 export function filamentOner(merkez, sb) {
-  const adaylar = F_LAB.filter((f) => !sb || NOTR.includes(f.k));
+  const adaylar = F_LAB.filter((f) => (sb ? NOTR : STOK).includes(f.k));
   const secilen = new Array(merkez.length).fill(null);
   const kullanilan = new Set();
   merkez

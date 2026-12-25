@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,6 +128,8 @@
           <label class="yb-etiket" for="dv-renk">Renk</label>
           <select id="dv-renk" class="yb-gizli-secim">
             <option value="beyaz" selected>Beyaz</option><option value="krem">Krem</option><option value="terakota">Pişmiş toprak</option><option value="adacayi">Adaçayı</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="lacivert">Lacivert</option><option value="turkuaz">Turkuaz</option><option value="sari">Sarı</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="kirmizi">Kırmızı</option>
+            <option value="gri">Gri</option>
+            <option value="mavi">Mavi</option>
           </select>
           <div class="yb-renkler" data-secim="dv-renk">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
@@ -133,6 +144,8 @@
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="gri" style="--r:#9b9d9e" title="Gri"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
           </div>
         </div>
         <div class="param-row" id="dv-yuzey-satir">

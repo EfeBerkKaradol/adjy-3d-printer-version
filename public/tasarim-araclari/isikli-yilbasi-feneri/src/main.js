@@ -27,7 +27,8 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   beyaz: 0xf3f1ea, krem: 0xefe3c8, kirmizi: 0xb3202a, yesil: 0x1f6b3a, lacivert: 0x1d2a52,
-  siyah: 0x25262a, altin: 0xe6cf9a, mavi: 0xbcd8ef, pembe: 0xf2c9d6, kahve: 0x6b4733, buzlu: 0xf6f3ec,
+  siyah: 0x25262a, altin: 0xe6cf9a, mavi: 0x2a6fd6, pembe: 0xf2c9d6, kahve: 0x6b4733, buzlu: 0xf6f3ec,
+  gri: 0x9b9d9e, mor: 0x6d4aa8,
 };
 const YAZI_TIPI = {
   yuvarlak: { aile: '"Baloo 2"', agirlik: 800, ad: "Yuvarlak" },
@@ -1028,14 +1029,14 @@ const HAZIR_TABAN = { "yf-govde": "klasik", "yf-isim-x": 0, "yf-isim-y": 0, "yf-
 const HAZIR = {
   // Nordik fener (ürün sahnesi): ceviz gövde, geniş kaide ve saçak, uzun
   // buzlu pano; çam – zıplayan geyik – çam; plakada küçük altın yazı
-  ceviz: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 0, "yf-ters": false, "yf-isim": "MUTLU YILLAR", "yf-alt": "2027", "yf-yazi-tipi": "modern", "yf-cap": 90, "yf-yuk": 154, "yf-siluet": true, "yf-renk-pano": "buzlu", "yf-renk-yazi": "altin", "yf-renk": "kahve",
+  ceviz: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 0, "yf-ters": false, "yf-isim": "MUTLU YILLAR", "yf-alt": "2027", "yf-yazi-tipi": "modern", "yf-cap": 90, "yf-yuk": 154, "yf-siluet": true, "yf-renk-pano": "buzlu", "yf-renk-yazi": "altin", "yf-renk": "siyah",
     "yf-govde": "nordik", "yf-isim-s": 72, "yf-alt-s": 90 },
   kar: { "yf-desen": "kar", "yf-bicim": "kemer", "yf-tohum": 8, "yf-yogun": 60, "yf-ters": false, "yf-isim": "Mutlu Yıllar", "yf-alt": "2027", "yf-yazi-tipi": "yuvarlak", "yf-cap": 84, "yf-yuk": 132, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "beyaz" },
   geyik: { "yf-desen": "geyik", "yf-bicim": "kare", "yf-tohum": 12, "yf-yogun": 55, "yf-ters": false, "yf-isim": "Yılmaz Ailesi", "yf-alt": "2027", "yf-yazi-tipi": "elyazisi", "yf-cap": 90, "yf-yuk": 136, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "kirmizi" },
   orman: { "yf-desen": "orman", "yf-bicim": "sivri", "yf-tohum": 21, "yf-yogun": 70, "yf-ters": false, "yf-isim": "", "yf-alt": "", "yf-yazi-tipi": "yuvarlak", "yf-cap": 80, "yf-yuk": 130, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "yesil" },
-  gece: { "yf-desen": "gece", "yf-bicim": "kemer", "yf-tohum": 5, "yf-yogun": 75, "yf-ters": false, "yf-isim": "", "yf-alt": "", "yf-yazi-tipi": "yuvarlak", "yf-cap": 84, "yf-yuk": 134, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "lacivert" },
+  gece: { "yf-desen": "gece", "yf-bicim": "kemer", "yf-tohum": 5, "yf-yogun": 75, "yf-ters": false, "yf-isim": "", "yf-alt": "", "yf-yazi-tipi": "yuvarlak", "yf-cap": 84, "yf-yuk": 134, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "mavi" },
   yildiz: { "yf-desen": "yildiz", "yf-bicim": "sivri", "yf-tohum": 33, "yf-yogun": 60, "yf-ters": true, "yf-isim": "Defne", "yf-alt": "İlk yılbaşım", "yf-yazi-tipi": "elyazisi", "yf-cap": 76, "yf-yuk": 124, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "altin" },
-  kuzey: { "yf-desen": "geyik", "yf-bicim": "kemer", "yf-tohum": 44, "yf-yogun": 80, "yf-ters": false, "yf-isim": "Mutlu Yıllar", "yf-alt": "", "yf-yazi-tipi": "modern", "yf-cap": 88, "yf-yuk": 135, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "siyah" },
+  kuzey: { "yf-desen": "geyik", "yf-bicim": "kemer", "yf-tohum": 44, "yf-yogun": 80, "yf-ters": false, "yf-isim": "Mutlu Yıllar", "yf-alt": "", "yf-yazi-tipi": "modern", "yf-cap": 88, "yf-yuk": 135, "yf-siluet": false, "yf-renk-pano": "ayni", "yf-renk-yazi": "ayni", "yf-renk": "gri" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

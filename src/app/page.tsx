@@ -20,7 +20,7 @@ import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
 import { YilbasiVitrini } from "@/components/yilbasi/YilbasiVitrini";
 import { TASARIM_ARACLARI, aracBul, oneCikanlar } from "@/lib/tasarim/catalog";
 import { TasarimAracKartlari } from "@/components/tasarim/TasarimAracKartlari";
-import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { satirGosterimi } from "@/lib/tasarim/satir";
 import { cokSatanlar } from "@/lib/cokSatan";
 
 // Vitrin veritabanından beslenir; statik kalırsa yeni ürünler ancak

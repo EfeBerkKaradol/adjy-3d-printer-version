@@ -107,12 +107,12 @@
    "sureSaat": 10.18
   },
   {
-   "ad": "Kahve Yaprak",
+   "ad": "Dolunay Yaprak",
    "kutleG": 242.0,
    "sureSaat": 8.42
   },
   {
-   "ad": "Kum Burgu",
+   "ad": "Kırmızı Burgu",
    "kutleG": 211.2,
    "sureSaat": 7.34
   },
@@ -178,7 +178,7 @@
    "sureSaat": 3.61
   },
   {
-   "ad": "Baharat vadisi",
+   "ad": "Kızıl vadi",
    "kutleG": 91.0,
    "sureSaat": 2.94
   },
@@ -212,7 +212,7 @@
  ],
  "desenli-kedi": [
   {
-   "ad": "Turuncu Sarman",
+   "ad": "Sarı Sarman",
    "kutleG": 156.2,
    "sureSaat": 7.61
   },
@@ -237,7 +237,7 @@
    "sureSaat": 6.89
   },
   {
-   "ad": "Orman Uykusu",
+   "ad": "Mor Uyku",
    "kutleG": 177.1,
    "sureSaat": 8.39
   },
@@ -491,12 +491,12 @@
    "sureSaat": 5.36
   },
   {
-   "ad": "Pembe-Altın Dev",
+   "ad": "Mor-Altın Dev",
    "kutleG": 3080.6,
    "sureSaat": 78.45
   },
   {
-   "ad": "Lacivert Muhafız",
+   "ad": "Mavi Muhafız",
    "kutleG": 884.1,
    "sureSaat": 26.69
   },
@@ -579,7 +579,7 @@
  ],
  "harita-kabartma": [
   {
-   "ad": "Antrasit",
+   "ad": "Gri",
    "kutleG": 93.4,
    "sureSaat": 5.57
   },
@@ -594,7 +594,7 @@
    "sureSaat": 4.54
   },
   {
-   "ad": "Ahşap",
+   "ad": "Kar",
    "kutleG": 68.4,
    "sureSaat": 4.49
   }
@@ -685,7 +685,7 @@
    "sureSaat": 0.98
   },
   {
-   "ad": "Pembe hediye",
+   "ad": "Mor hediye",
    "kutleG": 28.0,
    "sureSaat": 1.17
   }
@@ -699,12 +699,12 @@
   {
    "ad": "Altın",
    "kutleG": 54.1,
-   "sureSaat": 1.9
+   "sureSaat": 1.82
   },
   {
    "ad": "Karlı",
    "kutleG": 38.8,
-   "sureSaat": 1.4
+   "sureSaat": 1.32
   },
   {
    "ad": "Yalnız çelenk",
@@ -1017,7 +1017,7 @@
    "sureSaat": 5.59
   },
   {
-   "ad": "Kum vazosu",
+   "ad": "Dalgalı vazo",
    "kutleG": 213.3,
    "sureSaat": 6.22
   }
@@ -1115,7 +1115,7 @@
    "sureSaat": 2.11
   },
   {
-   "ad": "Asit kuyusu",
+   "ad": "Zehir kuyusu",
    "kutleG": 52.5,
    "sureSaat": 1.7
   }
@@ -1599,7 +1599,7 @@
   {
    "ad": "İlk kelime",
    "kutleG": 73.1,
-   "sureSaat": 2.36
+   "sureSaat": 2.28
   },
   {
    "ad": "Ses halkası",
@@ -1656,7 +1656,7 @@
  ],
  "sulamali-saksi": [
   {
-   "ad": "Fitilli Adaçayı",
+   "ad": "Fitilli Gri",
    "kutleG": 298,
    "sureSaat": 8.17
   },
@@ -1804,7 +1804,7 @@
    "sureSaat": 4.23
   },
   {
-   "ad": "Tunç Kupa",
+   "ad": "Siyah Kupa",
    "kutleG": 91.1,
    "sureSaat": 3.62
   },
@@ -1831,7 +1831,7 @@
    "sureSaat": 0.69
   },
   {
-   "ad": "Bakır mühür",
+   "ad": "Kırmızı mühür",
    "kutleG": 14.6,
    "sureSaat": 0.69
   },
@@ -1886,8 +1886,8 @@
   },
   {
    "ad": "Çocuk odası",
-   "kutleG": 223.8,
-   "sureSaat": 7.86
+   "kutleG": 437.6,
+   "sureSaat": 12.83
   }
  ]
 }

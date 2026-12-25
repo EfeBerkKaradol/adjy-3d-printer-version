@@ -12,6 +12,21 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -219,7 +234,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="ud-renk-bas">Damga başı</label>
           <select id="ud-renk-bas" class="yb-gizli-secim">
-            <option value="beyaz">Beyaz</option>
+            <option value="beyaz" selected>Beyaz</option>
             <option value="krem">Krem</option>
             <option value="acikgri">Açık gri</option>
             <option value="antrasit">Antrasit</option>
@@ -232,7 +247,7 @@
             <option value="turuncu">Turuncu</option>
             <option value="altin">Altın</option>
             <option value="sari">Sarı</option>
-            <option value="yesil" selected>Yeşil</option>
+            <option value="yesil">Yeşil</option>
             <option value="adacayi">Adaçayı</option>
             <option value="acikyesil">Açık yeşil</option>
             <option value="turkuaz">Turkuaz</option>
@@ -268,7 +283,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="ud-renk-kabartma">Yazı ve logo</label>
           <select id="ud-renk-kabartma" class="yb-gizli-secim">
-            <option value="ayni" selected>Başla aynı</option>
+            <option value="ayni">Başla aynı</option>
             <option value="beyaz">Beyaz</option>
             <option value="krem">Krem</option>
             <option value="acikgri">Açık gri</option>
@@ -286,7 +301,7 @@
             <option value="adacayi">Adaçayı</option>
             <option value="acikyesil">Açık yeşil</option>
             <option value="turkuaz">Turkuaz</option>
-            <option value="mavi">Mavi</option>
+            <option value="mavi" selected>Mavi</option>
             <option value="lacivert">Lacivert</option>
             <option value="mor">Mor</option>
             <option value="pembe">Pembe</option>
@@ -320,7 +335,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="ud-renk-sap">Sap</label>
           <select id="ud-renk-sap" class="yb-gizli-secim">
-            <option value="beyaz" selected>Beyaz</option>
+            <option value="beyaz">Beyaz</option>
             <option value="krem">Krem</option>
             <option value="acikgri">Açık gri</option>
             <option value="antrasit">Antrasit</option>
@@ -337,7 +352,7 @@
             <option value="adacayi">Adaçayı</option>
             <option value="acikyesil">Açık yeşil</option>
             <option value="turkuaz">Turkuaz</option>
-            <option value="mavi">Mavi</option>
+            <option value="mavi" selected>Mavi</option>
             <option value="lacivert">Lacivert</option>
             <option value="mor">Mor</option>
             <option value="pembe">Pembe</option>

@@ -29,7 +29,9 @@
 // adını çözemiyor ve fiyatı buradan alıyor.
 import { surumlu } from "../gorselSurumu";
 import { productionCost } from "../production";
-import { aracBul, aracOzellestirmeAdresi, slugdanAracId, type TasarimAraci } from "./catalog";
+// Katalog yalnız tür olarak: bu dosya tarayıcıya da iniyor
+import { aracOzellestirmeAdresi } from "./aracAdresleri";
+import type { TasarimAraci } from "./catalog";
 import HAZIR_PAKETLER from "./hazirPaketler.json";
 
 export interface TasarimOlcumu {
@@ -149,33 +151,4 @@ export function tasarimBaslangici(arac: TasarimAraci): { fiyat: number; baskiDk:
 
 export function tasarimBaslangicFiyati(arac: TasarimAraci): number {
   return tasarimBaslangici(arac).fiyat;
-}
-
-/**
- * Veritabanından okunan bir ürün satırının gösterilecek fiyatı ve adı.
- * Kendin Tasarla ürünlerinde (slug: tasarla-…) katalogdan gelir: satır
- * eşitlenmeden önce oluşmuş önbellekli bir sayfa (ana sayfa 5 dk)
- * eski fiyatı göstermesin. Diğer ürünlerde satır olduğu gibi.
- */
-export function satirGosterimi(satir: {
-  slug: string;
-  name: string;
-  basePrice: unknown;
-  printTimeEst?: number | null;
-}): {
-  name: string;
-  basePrice: number;
-  /** Gösterilen fiyatın kurulumunun baskı süresi (dk); döküm ürünlerde yok */
-  baskiDk: number | null;
-} {
-  const arac = aracBul(slugdanAracId(satir.slug));
-  if (!arac) {
-    return {
-      name: satir.name,
-      basePrice: Number(satir.basePrice),
-      baskiDk: satir.printTimeEst ?? null,
-    };
-  }
-  const { fiyat, baskiDk } = tasarimBaslangici(arac);
-  return { name: arac.ad, basePrice: fiyat, baskiDk };
 }

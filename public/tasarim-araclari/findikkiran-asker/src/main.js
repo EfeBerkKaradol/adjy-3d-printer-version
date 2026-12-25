@@ -16,7 +16,7 @@ import {
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske,
 } from "../../_adjy/arac-ortak.js";
 import { alanKonturu, alfaOku } from "../../_adjy/foto-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import { modelKur, olcumHesap, baskiDurusu, BOYLAR, SAPKALAR, SAKALLAR, NESNELER, KAIDELER, PLAKA } from "./geometri.js";
 import { HEX, AD, IPEK, BOLGELER, BOLGE_RENGI, PALETLER } from "./renkler.js";

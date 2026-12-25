@@ -7,8 +7,8 @@ import {
   aracAdresi,
   aracBul,
   aracGorseli,
+  vitrinSirasi,
 } from "@/lib/tasarim/catalog";
-import { tumTasarimUrunleri } from "@/lib/tasarim/ensure";
 import { resolvePublicImage } from "@/lib/publicAsset";
 import { TasarimAracKartlari } from "@/components/tasarim/TasarimAracKartlari";
 import { PixelLink } from "@/components/ui/pixel-link";
@@ -45,11 +45,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Ürün satırları ilk ziyarette açılır; derleme anında
-// veritabanına yazılmasın. Sayfa bu yüzden istek anında
-// çiziliyor ama ucuz: satırlar sunucu belleğinde tutulur
-// (ensure.ts), çoğu istek veritabanına hiç gitmez.
-export const dynamic = "force-dynamic";
+// Sayfa yalnız katalogdan çizilir, veritabanına gitmez: hazır HTML
+// olarak sunulur. Ürün satırlarını mağaza listesi ve özelleştirme
+// sayfası açar (ensure.ts). Saatlik tazelenme yılbaşı bandı için.
+export const revalidate = 3600;
 
 /** Izgaranın başında büyük duran ürün (catalog.ts, ONE_CIKAN_SIRASI) */
 const VITRIN = VITRIN_ARACI;
@@ -71,33 +70,23 @@ const NASIL = [
   },
 ];
 
+/** Şeritte akan adlar: bütün katalog iki kez yazılınca sayfanın yarısı şerit oluyordu */
+const SERITTEKILER = vitrinSirasi(TASARIM_ARACLARI).slice(0, 16);
+
 function AdSeridi({ gizli }: { gizli?: boolean }) {
   return (
     <div className="adjy-serit-seri" aria-hidden={gizli}>
-      {TASARIM_ARACLARI.map((a) => {
-        const g = resolvePublicImage(aracGorseli(a.id));
-        return (
-        <span key={a.id} className="adjy-serit-madde inline-flex items-center gap-2.5">
-          {g && (
-            <Image src={g} alt="" width={36} height={36} className="h-9 w-9 rounded-sm object-cover" />
-          )}
+      {SERITTEKILER.map((a) => (
+        <span key={a.id} className="adjy-serit-madde">
           {a.ad}
-          <span className="adjy-serit-ayrac" aria-hidden>
-            ·
-          </span>
+          <span className="adjy-serit-ayrac" aria-hidden />
         </span>
-        );
-      })}
+      ))}
     </div>
   );
 }
 
-export default async function TasarlaPage() {
-  // Satırları burada açmak, araçların mağaza listesinde de
-  // görünmesini sağlar — kimsenin ayrı bir betik çalıştırmayı
-  // hatırlaması gerekmez.
-  await tumTasarimUrunleri();
-
+export default function TasarlaPage() {
   const kolaj = KOLAJ.map((id) => aracBul(id))
     .filter((a) => a !== null)
     .map((a) => ({ arac: a, gorsel: resolvePublicImage(aracGorseli(a.id)) }))
@@ -157,7 +146,7 @@ export default async function TasarlaPage() {
                         src={gorsel!}
                         alt={arac.ad}
                         fill
-                        priority
+                        priority={i < 2}
                         sizes="(max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                       />
@@ -192,7 +181,7 @@ export default async function TasarlaPage() {
             Kartın üzerine gelin: aynı ürünün başka bir kurulumu görünür.
           </p>
         </div>
-        <TasarimAracKartlari araclar={TASARIM_ARACLARI} vitrin={VITRIN} baslikEtiketi="h3" />
+        <TasarimAracKartlari araclar={TASARIM_ARACLARI} vitrin={VITRIN} baslikEtiketi="h3" oncelikli={0} />
       </div>
 
       <section id="nasil" className="scroll-mt-28 bg-foreground text-background">

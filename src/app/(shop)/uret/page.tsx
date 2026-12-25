@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Camera, Upload } from "lucide-react";
 import { TASARIM_ARACLARI, vitrinSirasi } from "@/lib/tasarim/catalog";
-import { tumTasarimUrunleri } from "@/lib/tasarim/ensure";
 import { TasarimAracKartlari } from "@/components/tasarim/TasarimAracKartlari";
 import { yilbasiAktif } from "@/lib/yilbasi";
 import { YilbasiBandi } from "@/components/yilbasi/YilbasiBandi";
@@ -35,10 +34,9 @@ export const metadata: Metadata = {
 /** Üret sayfasında tek sırada gösterilen parametrik ürün sayısı */
 const GOSTERILEN_ARAC = 5;
 
-// Ürün satırları ilk ziyarette açılır (ensure.ts);
-// derleme anında veritabanına yazılmasın. Satırlar sunucu
-// belleğinde tutulduğu için çoğu istek veritabanına gitmez.
-export const dynamic = "force-dynamic";
+// Yalnız katalogdan çizilir: hazır HTML olarak sunulur
+// (bkz. tasarla/page.tsx). Saatlik tazelenme yılbaşı bandı için.
+export const revalidate = 3600;
 
 const OPTIONS = [
   {
@@ -59,11 +57,7 @@ const OPTIONS = [
   },
 ] as const;
 
-export default async function UretPage() {
-  // Araçların sepete bağlanacağı ürün satırları yoksa açılır —
-  // mağaza listesinde de görünmeleri buna bağlı.
-  await tumTasarimUrunleri();
-
+export default function UretPage() {
   return (
     <div className="adjy-container adjy-section">
       {yilbasiAktif() && <YilbasiBandi className="mb-10" />}

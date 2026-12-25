@@ -1125,11 +1125,11 @@
       if (tam.indexOf(kap.getAttribute("data-secim")) >= 0) return;
       function suz() {
         var d = Array.prototype.slice.call(kap.querySelectorAll("button"));
-        if (d.length <= TEMEL_RENK.length) return;
+        if (d.length <= TEMEL_RENK.length && !AYAR.renkDar) return;
         function bul(i) { return function (adlar) { return d.filter(function (b) { return ad(b).replace(/^(Taş grisi|Açık gri)$/, "Gri").replace("Kar beyazı", "Beyaz") === adlar[i]; })[0]; }; }
         var kalan = TEMEL_RENK.map(bul(0));
         // Araçta temel rengin kendisi yoksa en yakını; liste zaten yeterliyse eklenmez
-        for (var i = 1; i < 6 && kalan.filter(Boolean).length < 5; i++) {
+        for (var i = 1; i < 6 && kalan.filter(Boolean).length < (AYAR.renkDar ? 2 : 5); i++) {
           var yedek = TEMEL_RENK.map(bul(i));
           kalan = kalan.map(function (b, j) { return b || yedek[j]; });
         }

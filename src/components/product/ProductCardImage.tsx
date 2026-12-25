@@ -5,7 +5,6 @@ import Image from "next/image";
 import { LoadingImage } from "@/components/ui/loading-image";
 import { ProductImageFallback } from "./ProductImageFallback";
 import { KartVideosu } from "@/components/tasarim/KartVideosu";
-import { aracAnimasyonu, aracBul, slugdanAracId } from "@/lib/tasarim/catalog";
 
 // ==========================================
 // KART GÖRSELİ — İKİNCİ GÖRSEL "BASILIR"
@@ -27,11 +26,13 @@ interface Props {
   name: string;
   src: string | null;
   hoverSrc?: string | null;
+  /** Kendin Tasarla ürününün özelleştirme videosu */
+  animasyon?: string | null;
   sizes: string;
   priority?: boolean;
 }
 
-export function ProductCardImage({ slug, name, src, hoverSrc, sizes, priority }: Props) {
+export function ProductCardImage({ slug, name, src, hoverSrc, animasyon, sizes, priority }: Props) {
   const [hata, setHata] = useState(false);
   const [ikinciHata, setIkinciHata] = useState(false);
   const [ikinciIstendi, setIkinciIstendi] = useState(false);
@@ -71,8 +72,6 @@ export function ProductCardImage({ slug, name, src, hoverSrc, sizes, priority }:
 
   // Kendin Tasarla ürününün özelleştirme animasyonu varsa üzerine
   // gelince ikinci görsel yerine o oynar.
-  const arac = aracBul(slugdanAracId(slug));
-  const animasyon = arac ? aracAnimasyonu(arac) : null;
   if (animasyon) {
     return (
       <>

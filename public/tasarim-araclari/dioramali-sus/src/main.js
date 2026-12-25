@@ -21,7 +21,7 @@ function oku() {
     A: { pay: clamp(sayi("ds-pay", 0.2), 0.1, 0.4) },
     isim: el("ds-isim").value.trim().slice(0, 18), yil: el("ds-yil").value.trim().slice(0, 12), tip: YAZI_TIPI[el("ds-tip").value] ? el("ds-tip").value : "klasik",
     renk: {
-      top: renkOku("ds-renk-top"), cerceve: renkOku("ds-renk-cerceve"), panel: renkOku("ds-renk-cerceve"), yazi: renkOku("ds-renk-yazi"), gok: renkOku("ds-renk-gok"), yildiz: "krem",
+      top: renkOku("ds-renk-top"), cerceve: renkOku("ds-renk-cerceve"), panel: renkOku("ds-renk-cerceve"), yazi: renkOku("ds-renk-yazi"), gok: renkOku("ds-renk-gok"), yildiz: "beyaz",
       siluet: renkOku("ds-renk-fon"), kar: "beyaz", cam: "koyuyesil", ahsap: "ceviz", vurgu: renkOku("ds-renk-vurgu"), altin: renkOku("ds-renk-altin"),
     },
   };
@@ -59,13 +59,13 @@ const top = (cap, doku, sol, orta, sag, fon, gok, ayak, isim, yil, tip, r) => ({
   "ds-renk-top": r[0], "ds-renk-cerceve": r[1], "ds-renk-yazi": r[2], "ds-renk-gok": r[3], "ds-renk-fon": r[4], "ds-renk-vurgu": r[5], "ds-renk-altin": r[6],
 });
 const HAZIR = {
-  dagevi: top(90, "burgulu", "cam", "ev", "kardanadam", "dag", "ay", "yok", "Yılmaz Ailesi", "2027", "klasik", ["bordo", "bordo", "krem", "lacivert", "buz", "kirmizi", "altin"]),
-  koy: top(100, "dilimli", "hediye", "cam", "fener", "koy", "kar", "var", "Mutlu Yıllar", "2027", "el", ["koyuyesil", "altin", "koyuyesil", "lacivert", "mavi", "kirmizi", "altin"]),
-  orman: top(90, "yildizli", "cam", "kopru", "ev", "orman", "yildiz", "yok", "Elif & Can", "2027", "klasik", ["beyaz", "beyaz", "bordo", "mor", "adacayi", "bordo", "altin"]),
-  ilk: top(90, "dilimli", "hediye", "kardanadam", "cam", "dag", "yildiz", "yok", "Defne", "İlk yılbaşı", "el", ["pembe", "pembe", "bordo", "buz", "beyaz", "pembe", "altin"]),
-  dostlar: top(100, "duz", "kardanadam", "ev", "kardanadam", "orman", "kar", "yok", "Kardeşler", "2027", "modern", ["mavi", "mavi", "beyaz", "lacivert", "buz", "turuncu", "gumus"]),
-  sade: top(80, "burgulu", "yok", "cam", "yok", "dag", "ay", "yok", "", "2027", "klasik", ["krem", "krem", "bakir", "antrasit", "gumus", "bordo", "bakir"]),
-  buyuk: top(120, "burgulu", "kopru", "ev", "fener", "koy", "ay", "var", "Demir Ailesi", "2027", "klasik", ["lacivert", "lacivert", "altin", "mor", "buz", "kirmizi", "altin"]),
+  dagevi: top(90, "burgulu", "cam", "ev", "kardanadam", "dag", "ay", "yok", "Yılmaz Ailesi", "2027", "klasik", ["kirmizi", "kirmizi", "beyaz", "mavi", "beyaz", "kirmizi", "altin"]),
+  koy: top(100, "dilimli", "hediye", "cam", "fener", "koy", "kar", "var", "Mutlu Yıllar", "2027", "el", ["koyuyesil", "altin", "koyuyesil", "mavi", "tas", "kirmizi", "altin"]),
+  orman: top(90, "yildizli", "cam", "kopru", "ev", "orman", "yildiz", "yok", "Elif & Can", "2027", "klasik", ["tas", "tas", "beyaz", "mavi", "beyaz", "kirmizi", "altin"]),
+  ilk: top(90, "dilimli", "hediye", "kardanadam", "cam", "dag", "yildiz", "yok", "Defne", "İlk yılbaşı", "el", ["mor", "mor", "beyaz", "tas", "beyaz", "kirmizi", "altin"]),
+  dostlar: top(100, "duz", "kardanadam", "ev", "kardanadam", "orman", "kar", "yok", "Kardeşler", "2027", "modern", ["mavi", "mavi", "beyaz", "siyah", "tas", "kirmizi", "tas"]),
+  sade: top(80, "burgulu", "yok", "cam", "yok", "dag", "ay", "yok", "", "2027", "klasik", ["beyaz", "beyaz", "siyah", "siyah", "tas", "kirmizi", "altin"]),
+  buyuk: top(120, "burgulu", "kopru", "ev", "fener", "koy", "ay", "var", "Demir Ailesi", "2027", "klasik", ["siyah", "siyah", "altin", "mor", "tas", "kirmizi", "altin"]),
 };
 
 aracKur({

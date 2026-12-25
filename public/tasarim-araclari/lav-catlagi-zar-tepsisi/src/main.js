@@ -25,6 +25,7 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 const RENK = {
   antrasit: 0x2f3033, siyah: 0x1b1b1f, gri: 0x7b7d82, bordo: 0x5a1a22, kemik: 0xddd3bd,
   turuncu: 0xff6a1a, kirmizi: 0xd6201f, sari: 0xffc21a, yesil: 0x63d13a, mavi: 0x2f9bff,
+  mor: 0x6d4aa8,
 };
 const KOSE = { altigen: 6, sekizgen: 8, daire: 0 };
 // Rünler: 1 × 1,5 kutuda çizgi parçaları [x1, y1, x2, y2]
@@ -269,10 +270,10 @@ el("lt-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  cehennem: { "lt-bicim": "altigen", "lt-cap": 150, "lt-duvar": 18, "lt-dis": true, "lt-hucre": 28, "lt-genis": 2, "lt-tohum": 13, "lt-run": true, "lt-muhur": true, "lt-renk-tas": "antrasit", "lt-renk-lav": "turuncu" },
-  volkan: { "lt-bicim": "daire", "lt-cap": 160, "lt-duvar": 22, "lt-dis": false, "lt-hucre": 34, "lt-genis": 2.2, "lt-tohum": 58, "lt-run": false, "lt-muhur": false, "lt-renk-tas": "siyah", "lt-renk-lav": "kirmizi" },
+  cehennem: { "lt-bicim": "altigen", "lt-cap": 150, "lt-duvar": 18, "lt-dis": true, "lt-hucre": 28, "lt-genis": 2, "lt-tohum": 13, "lt-run": true, "lt-muhur": true, "lt-renk-tas": "gri", "lt-renk-lav": "kirmizi" },
+  volkan: { "lt-bicim": "daire", "lt-cap": 160, "lt-duvar": 22, "lt-dis": false, "lt-hucre": 34, "lt-genis": 2.2, "lt-tohum": 58, "lt-run": false, "lt-muhur": false, "lt-renk-tas": "siyah", "lt-renk-lav": "sari" },
   plazma: { "lt-bicim": "sekizgen", "lt-cap": 140, "lt-duvar": 16, "lt-dis": true, "lt-hucre": 22, "lt-genis": 1.8, "lt-tohum": 31, "lt-run": true, "lt-muhur": true, "lt-renk-tas": "gri", "lt-renk-lav": "mavi" },
-  asit: { "lt-bicim": "altigen", "lt-cap": 130, "lt-duvar": 14, "lt-dis": true, "lt-hucre": 26, "lt-genis": 1.8, "lt-tohum": 77, "lt-run": true, "lt-muhur": false, "lt-renk-tas": "siyah", "lt-renk-lav": "yesil" },
+  asit: { "lt-bicim": "altigen", "lt-cap": 130, "lt-duvar": 14, "lt-dis": true, "lt-hucre": 26, "lt-genis": 1.8, "lt-tohum": 77, "lt-run": true, "lt-muhur": false, "lt-renk-tas": "siyah", "lt-renk-lav": "mor" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

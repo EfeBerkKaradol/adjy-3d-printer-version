@@ -12,7 +12,6 @@ import { PixelArrow, PixelTag } from "@/components/home/PixelMoreButton";
 import { getPriceInfo, formatPrice } from "@/lib/pricing";
 import { formatCmValue } from "@/lib/units";
 import { CardSizeControls, type KartParametre } from "./CardSizeControls";
-import { aracAdresi, slugdanAracId } from "@/lib/tasarim/catalog";
 
 // ==========================================
 // ÜRÜN KARTI — PİKSEL ÇERÇEVE
@@ -54,6 +53,9 @@ export interface ProductCardProduct {
   heightMm?: number | null;
   /** Gösterilen fiyatın baskı süresi (dk) */
   baskiDk?: number | null;
+  /** Kendin Tasarla ürününde aracın kimliği ve kart animasyonu (satirGosterimi) */
+  tasarimId?: string | null;
+  animasyon?: string | null;
 }
 
 interface ProductCardProps {
@@ -69,8 +71,8 @@ export function ProductCard({ product, index = 0, priority = false }: ProductCar
 
   // Tasarım aracıyla kurulan ürün: kartta eklenecek hazır bir
   // hâli yok, kart doğrudan araca açılır.
-  const tasarimAraci = slugdanAracId(product.slug);
-  const adres = tasarimAraci ? aracAdresi(tasarimAraci) : `/products/${product.slug}`;
+  const tasarimAraci = product.tasarimId ?? null;
+  const adres = tasarimAraci ? `/tasarla/${tasarimAraci}` : `/products/${product.slug}`;
 
   // Ayarlanabilir olan yalnızca Kendin Üret ürünleri. Hazır ürünün
   // kayıtlı ölçü parametresi olsa da kartta kaydırıcı açılmaz,
@@ -142,6 +144,7 @@ export function ProductCard({ product, index = 0, priority = false }: ProductCar
             name={product.name}
             src={product.thumbnailUrl}
             hoverSrc={product.hoverImageUrl}
+            animasyon={product.animasyon}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={priority}
           />

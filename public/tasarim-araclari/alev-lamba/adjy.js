@@ -4,8 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "alev-lamba",
+    renkDar: true,
     // 7 temel rengin yanında bu ürüne özel kalanlar
-    renkEk: ["Krem", "Pudra pembe", "Buz mavi"],
     ad: "Alev Masa Lambası",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

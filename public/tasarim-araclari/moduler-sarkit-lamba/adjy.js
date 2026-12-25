@@ -19,6 +19,7 @@
 
   window.ADJY_ARAC = {
     id: "moduler-sarkit-lamba",
+    renkDar: true,
     ad: "Modüler Sarkıt Lamba",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

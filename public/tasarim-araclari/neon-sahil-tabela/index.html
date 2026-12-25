@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
@@ -32,11 +41,11 @@
       <section class="yb-grup" id="grup-hazir">
         <h2 class="yb-baslik">Hazır tabelalar</h2>
         <div class="yb-hazirlar">
-          <button type="button" data-hazir="gunbatimi" class="on"><b>Gün batımı</b><small>Turuncu güneş, pembe yazı</small></button>
-          <button type="button" data-hazir="gece"><b>Neon gece</b><small>Mor, turkuaz, pembe</small></button>
-          <button type="button" data-hazir="sahil"><b>Öğlen sahili</b><small>Beyaz zemin, mercan</small></button>
+          <button type="button" data-hazir="gunbatimi" class="on"><b>Gün batımı</b><small>Sarı güneş, kırmızı yazı</small></button>
+          <button type="button" data-hazir="gece"><b>Neon gece</b><small>Mor güneş, mavi palmiye</small></button>
+          <button type="button" data-hazir="sahil"><b>Öğlen sahili</b><small>Beyaz zemin, kırmızı yazı</small></button>
           <button type="button" data-hazir="sade"><b>Yalnız yazı</b><small>Çerçeve ve palmiye</small></button>
-          <button type="button" data-hazir="pastel"><b>Pastel rüya</b><small>Mor, pembe güneş</small></button>
+          <button type="button" data-hazir="pastel"><b>Pastel rüya</b><small>Mor, sarı güneş</small></button>
         </div>
       </section>
 
@@ -159,7 +168,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="ns-renk-zemin">Zemin</label>
           <select id="ns-renk-zemin" class="yb-gizli-secim">
-            <option value="gece" selected>Gece mavisi</option><option value="siyah">Siyah</option><option value="mor">Mor</option><option value="beyaz">Beyaz</option>
+            <option value="gece">Gece mavisi</option><option value="siyah" selected>Siyah</option><option value="mor">Mor</option><option value="beyaz">Beyaz</option>
           </select>
           <div class="yb-renkler" data-secim="ns-renk-zemin">
             <button type="button" data-v="gece" style="--r:#161a2e" title="Gece mavisi"></button>
@@ -171,7 +180,8 @@
         <div class="param-row yb-renk-satir" id="ns-renk-gunes-satir">
           <label class="yb-etiket" for="ns-renk-gunes">Güneş</label>
           <select id="ns-renk-gunes" class="yb-gizli-secim">
-            <option value="turuncu" selected>Turuncu</option><option value="sari">Sarı</option><option value="mercan">Mercan</option><option value="mor">Mor</option><option value="pembe">Pembe</option>
+            <option value="turuncu">Turuncu</option><option value="sari" selected>Sarı</option><option value="mercan">Mercan</option><option value="mor">Mor</option><option value="pembe">Pembe</option>
+            <option value="kirmizi">Kırmızı</option>
           </select>
           <div class="yb-renkler" data-secim="ns-renk-gunes">
             <button type="button" data-v="turuncu" style="--r:#ff7a2f" title="Turuncu"></button>
@@ -179,24 +189,31 @@
             <button type="button" data-v="mercan" style="--r:#ff5e62" title="Mercan"></button>
             <button type="button" data-v="mor" style="--r:#4a2a7a" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ff4fa3" title="Pembe"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="ns-renk-palmiye-satir">
           <label class="yb-etiket" for="ns-renk-palmiye">Palmiye</label>
           <select id="ns-renk-palmiye" class="yb-gizli-secim">
-            <option value="siyah">Siyah</option><option value="turkuaz" selected>Turkuaz</option><option value="gece">Gece mavisi</option><option value="beyaz">Beyaz</option>
+            <option value="siyah">Siyah</option><option value="turkuaz">Turkuaz</option><option value="gece">Gece mavisi</option><option value="beyaz">Beyaz</option>
+            <option value="mavi" selected>Mavi</option>
+            <option value="kirmizi">Kırmızı</option>
           </select>
           <div class="yb-renkler" data-secim="ns-renk-palmiye">
             <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
             <button type="button" data-v="turkuaz" style="--r:#21c8c2" title="Turkuaz"></button>
             <button type="button" data-v="gece" style="--r:#161a2e" title="Gece mavisi"></button>
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="ns-renk-yazi">Yazı</label>
           <select id="ns-renk-yazi" class="yb-gizli-secim">
-            <option value="pembe" selected>Pembe</option><option value="turkuaz">Turkuaz</option><option value="mercan">Mercan</option><option value="sari">Sarı</option><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option>
+            <option value="pembe">Pembe</option><option value="turkuaz">Turkuaz</option><option value="mercan">Mercan</option><option value="sari">Sarı</option><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option>
+            <option value="mavi">Mavi</option>
+            <option value="kirmizi" selected>Kırmızı</option>
           </select>
           <div class="yb-renkler" data-secim="ns-renk-yazi">
             <button type="button" data-v="pembe" style="--r:#ff4fa3" title="Pembe"></button>
@@ -205,12 +222,16 @@
             <button type="button" data-v="sari" style="--r:#ffd23f" title="Sarı"></button>
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="ns-renk-logo-satir" hidden>
           <label class="yb-etiket" for="ns-renk-logo">Logo</label>
           <select id="ns-renk-logo" class="yb-gizli-secim">
             <option value="sari" selected>Sarı</option><option value="turkuaz">Turkuaz</option><option value="pembe">Pembe</option><option value="mercan">Mercan</option><option value="turuncu">Turuncu</option><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option>
+            <option value="mavi">Mavi</option>
+            <option value="kirmizi">Kırmızı</option>
           </select>
           <div class="yb-renkler" data-secim="ns-renk-logo">
             <button type="button" data-v="sari" style="--r:#ffd23f" title="Sarı"></button>
@@ -220,6 +241,8 @@
             <button type="button" data-v="turuncu" style="--r:#ff7a2f" title="Turuncu"></button>
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
           </div>
         </div>
       </section>

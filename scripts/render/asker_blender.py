@@ -166,7 +166,7 @@ def celenk(merkez, R, dallar):
              @ Matrix.Rotation(-(f + math.pi / 2 + rnd.uniform(-0.6, 0.6)), 4, "Y") @ Matrix.Rotation(rnd.uniform(-0.35, 0.35), 4, "Z") @ Matrix.Scale(0.62, 4))
         kopya("dal", rnd.choice(dallar), M)
     kir = kure_agi("celenkTop", 0.02, mat_duz("celenkTop", "#c89a3c", 0.18, Metallic=0.75))
-    pem = kure_agi("celenkTop2", 0.017, mat_duz("celenkTop2", "#d98aa6", 0.2, Metallic=0.4))
+    pem = kure_agi("celenkTop2", 0.017, mat_duz("celenkTop2", "#8a63c0", 0.2, Metallic=0.4))
     for i in range(18):
         f = math.tau * (i + 0.3) / 18
         kopya("top", kir if i % 2 else pem, Matrix.Translation(merkez + Vector((R * math.cos(f), -0.05, R * math.sin(f)))))
@@ -187,7 +187,7 @@ def koltuk(k, don):
     for sx in (-1, 1):
         for sy in (-1, 1):
             silindir("ayak", 0.014, 0.18, k + R @ Vector((sx * 0.27, sy * 0.27, 0)), ayak, r2=0.022)
-    o = kutu("kirlent", (0.38, 0.12, 0.38), k + R @ Vector((0.03, 0.14, 0.66)), don, mat_duz("kirlent", "#d59ab0", 0.9), 0.05)
+    o = kutu("kirlent", (0.38, 0.12, 0.38), k + R @ Vector((0.03, 0.14, 0.66)), don, mat_duz("kirlent", "#8468ad", 0.9), 0.05)
     o.modifiers["pah"].segments = 8
     o.rotation_euler = (math.radians(-14), math.radians(6), don)
 

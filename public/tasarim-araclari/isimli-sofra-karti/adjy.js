@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "isimli-sofra-karti",
+    renkDar: true,
     // 7 temel rengin yanında bu ürüne özel kalanlar
     renkEk: ["Çam yeşili", "Altın"],
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },

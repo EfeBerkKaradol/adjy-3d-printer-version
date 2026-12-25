@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "neon-sahil-tabela",
+    renkDar: true,
     ad: "Neon Sahil İsimlik",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

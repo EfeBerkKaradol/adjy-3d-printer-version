@@ -21,8 +21,9 @@ import {
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
-  beyaz: 0xf4f3ee, mavi: 0x8fc3ea, gumus: 0xb9bcc2, altin: 0xd2a347,
+  beyaz: 0xf4f3ee, mavi: 0x2a6fd6, gumus: 0xb9bcc2, altin: 0xd2a347,
   kirmizi: 0xc4202b, lacivert: 0x1d2a52, yesil: 0x1f6b3a,
+  mor: 0x6d4aa8,
 };
 
 /** Desen numarasından tekrar üretilebilir sayı dizisi (mulberry32) */

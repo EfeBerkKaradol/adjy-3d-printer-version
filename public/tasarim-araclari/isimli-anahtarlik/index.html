@@ -12,6 +12,19 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +44,7 @@
       <section class="yb-grup" id="grup-hazir">
         <h2 class="yb-baslik">Hazır anahtarlıklar</h2>
         <div class="yb-hazirlar">
-          <button type="button" data-hazir="isim" class="on"><b>İsimli</b><small>Klasik, lacivert</small></button>
+          <button type="button" data-hazir="isim" class="on"><b>İsimli</b><small>Klasik, mavi</small></button>
           <button type="button" data-hazir="kalp"><b>Çift kalbi</b><small>İki isim, el yazısı</small></button>
           <button type="button" data-hazir="canta"><b>Çanta etiketi</b><small>NFC yuvalı</small></button>
           <button type="button" data-hazir="yazi"><b>Yalnız yazı</b><small>Harfler anahtarlık</small></button>
@@ -169,14 +182,14 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="an-renk-govde">Gövde rengi</label>
           <select id="an-renk-govde" class="yb-gizli-secim">
-            <option value="lacivert" selected>Lacivert</option>
+            <option value="lacivert">Lacivert</option>
             <option value="siyah">Siyah</option>
             <option value="beyaz">Beyaz</option>
             <option value="kirmizi">Kırmızı</option>
             <option value="turuncu">Turuncu</option>
             <option value="sari">Sarı</option>
             <option value="yesil">Yeşil</option>
-            <option value="mavi">Gök mavisi</option>
+            <option value="mavi" selected>Mavi</option>
             <option value="mor">Mor</option>
             <option value="pembe">Pembe</option>
             <option value="gumus">Gümüş</option>
@@ -189,7 +202,7 @@
             <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
             <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
             <button type="button" data-v="yesil" style="--r:#1f6b3a" title="Yeşil"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Gök mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6b4fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
@@ -204,7 +217,7 @@
             <option value="sari">Sarı</option>
             <option value="kirmizi">Kırmızı</option>
             <option value="turuncu">Turuncu</option>
-            <option value="mavi">Gök mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="pembe">Pembe</option>
             <option value="gumus">Gümüş</option>
           </select>
@@ -215,7 +228,7 @@
             <button type="button" data-v="sari" style="--r:#e8c547" title="Sarı"></button>
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
             <button type="button" data-v="turuncu" style="--r:#e0742b" title="Turuncu"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Gök mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
           </div>

@@ -5,6 +5,7 @@
    önizlemedir (kaba ağ); üretimde atölye asıl STL'yi bilgisayarından seçer
    (bkz. scripts/suslu-kedi.mjs). Birim mm, Z yukarı, ön −Y, tam boy 200,6 mm.
    ========================================================================== */
+import { orguAc, orguBoyu } from "../../_adjy/orgu.js";
 import { TAU, RAD, copKur, onbellek, agdanKati, harfKati } from "../../_adjy/kati-ortak.js";
 export const KAIDELER = ["oval", "kare", "yok"];
 export const SINIR = { boy: [120, 200] };
@@ -12,9 +13,8 @@ export const YAZI = { h: 8 };
 const TAM = 200.649, GOM = 1.2, HK = 10;
 
 export function figurOku(buf) {
-  const [n, t] = new Uint32Array(buf, 0, 2), k = new Float32Array(buf, 8, 6), q = new Uint16Array(buf, 32, n * 3), kose = new Float32Array(n * 3);
-  for (let i = 0; i < kose.length; i++) kose[i] = k[i % 3] + (q[i] / 65535) * k[3 + (i % 3)];
-  return { ad: "onizleme", kose, uc: new Uint32Array(buf, 32 + n * 6 + (n & 1 ? 2 : 0), t * 3) };
+  const [n, t] = new Uint32Array(buf, 0, 2), k = [...new Float32Array(buf, 8, 6)];
+  return { ad: "onizleme", ...orguAc(new Uint8Array(buf, 32, orguBoyu(n, t * 3)), n, t * 3, k.slice(0, 3), k.slice(3)) };
 }
 /** Asıl STL (ikili) → aynı biçim; modele göre ortalanır */
 export function stlOku(buf, ad) {

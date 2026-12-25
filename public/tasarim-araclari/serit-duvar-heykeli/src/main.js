@@ -195,11 +195,11 @@ const yaz = (adet, boy, kivrim, burgu, gen, yon, ...renk) => ({
 });
 const HAZIR = {
   ikili: yaz(2, 600, 80, 1, 46, "dikey", "altin", "siyah"),
-  tek: yaz(1, 800, 100, 1, 60, "dikey", "bakir"),
-  uclu: yaz(3, 700, 90, 2, 46, "dikey", "petrol", "krem", "altin"),
-  sakin: yaz(2, 600, 100, 0, 52, "dikey", "kum", "ceviz"),
-  yatay: yaz(2, 750, 80, 1, 50, "yatay", "lacivert", "kum"),
-  mini: yaz(2, 400, 60, 1, 36, "dikey", "adacayi", "krem"),
+  tek: yaz(1, 800, 100, 1, 60, "dikey", "kirmizi"),
+  uclu: yaz(3, 700, 90, 2, 46, "dikey", "mavi", "beyaz", "altin"),
+  sakin: yaz(2, 600, 100, 0, 52, "dikey", "beyaz", "ceviz"),
+  yatay: yaz(2, 750, 80, 1, 50, "yatay", "mavi", "beyaz"),
+  mini: yaz(2, 400, 60, 1, 36, "dikey", "gri", "beyaz"),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

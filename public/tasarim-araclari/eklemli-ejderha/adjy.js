@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "eklemli-ejderha",
+    renkDar: true,
     // 7 temel rengin yanında bu ürüne özel kalanlar
     renkEk: ["Zümrüt", "Altın"],
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },

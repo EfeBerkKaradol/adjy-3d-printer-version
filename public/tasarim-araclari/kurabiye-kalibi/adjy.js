@@ -20,8 +20,8 @@
       { ad: "Çam ağacı", alt: "Yeşil · 9 cm", alanlar: { "kk-sekil": "agac", "kk-boy": 90, "kk-aski": false, "kk-renk": "yesil" } },
       { ad: "Kurabiye adam", alt: "Altın · 10 cm", alanlar: { "kk-sekil": "kurabiye", "kk-boy": 100, "kk-aski": false, "kk-renk": "altin" } },
       { ad: "Kardan adam", alt: "Beyaz · 9 cm", alanlar: { "kk-sekil": "kardan", "kk-boy": 90, "kk-aski": true, "kk-renk": "beyaz" } },
-      { ad: "Kalp", alt: "Pembe · 7 cm", alanlar: { "kk-sekil": "kalp", "kk-boy": 70, "kk-aski": false, "kk-renk": "pembe" } },
-      { ad: "Kar tanesi", alt: "Buz mavisi · 8 cm", alanlar: { "kk-sekil": "kar", "kk-boy": 80, "kk-aski": true, "kk-renk": "mavi" } },
+      { ad: "Kalp", alt: "Mor · 7 cm", alanlar: { "kk-sekil": "kalp", "kk-boy": 70, "kk-aski": false, "kk-renk": "mor" } },
+      { ad: "Kar tanesi", alt: "Mavi · 8 cm", alanlar: { "kk-sekil": "kar", "kk-boy": 80, "kk-aski": true, "kk-renk": "mavi" } },
     ],
 
     // Kesme derinliği ve tutma kenarı kalıbın dayanımı için sabit

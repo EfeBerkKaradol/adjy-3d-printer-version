@@ -14,7 +14,7 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, stl, indir, csv, dosyaAdi,
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske, konturlar, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { SINIR, MEK, etiketMetinleri } from "./geometri.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
@@ -24,6 +24,7 @@ const RENK = {
   siyah: ["#222326", "Siyah"], lacivert: ["#1d2a52", "Lacivert"], yesil: ["#1f4d36", "Orman yeşili"], adacayi: ["#9fbfa8", "Adaçayı yeşili"],
   bordo: ["#6e1f2a", "Bordo"], toprak: ["#b4643f", "Pişmiş toprak"], altin: ["#c9a24a", "Altın sarısı"], bakir: ["#a8602f", "Bakır"],
   kirmizi: ["#b3262c", "Kırmızı"],
+  mavi: ["#2a6fd6", "Mavi"], mor: ["#6d4aa8", "Mor"],
 };
 const hex = (ad) => (RENK[ad] || RENK.krem)[0];
 const YAZI_TIPI = {
@@ -529,10 +530,10 @@ el("tk-csv").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- HAZIR TAKVİMLER
 const HAZIR = {
-  masa: { "tk-bicim": "daire", "tk-cap": 160, "tk-aci": 68, "tk-hafta": true, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Kuzey Tasarım", "tk-satir2": "2027", "tk-alt": "", "tk-yazi-tipi": "modern", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "krem", "tk-renk-yazi": "lacivert" },
-  kurumsal: { "tk-bicim": "dik", "tk-cap": 170, "tk-hafta": true, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Kuzey Lojistik", "tk-satir2": "", "tk-alt": "Mutlu Yıllar", "tk-yazi-tipi": "modern", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "antrasit", "tk-renk-yazi": "beyaz" },
+  masa: { "tk-bicim": "daire", "tk-cap": 160, "tk-aci": 68, "tk-hafta": true, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Kuzey Tasarım", "tk-satir2": "2027", "tk-alt": "", "tk-yazi-tipi": "modern", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "beyaz", "tk-renk-yazi": "mavi" },
+  kurumsal: { "tk-bicim": "dik", "tk-cap": 170, "tk-hafta": true, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Kuzey Lojistik", "tk-satir2": "", "tk-alt": "Mutlu Yıllar", "tk-yazi-tipi": "modern", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "siyah", "tk-renk-yazi": "beyaz" },
   yil: { "tk-bicim": "daire", "tk-cap": 140, "tk-aci": 64, "tk-hafta": false, "tk-adstil": "tam", "tk-dil": "tr", "tk-madalyon": "yil", "tk-yil": "2027", "tk-alt": "", "tk-yazi-tipi": "klasik", "tk-yazistil": "gomme", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "siyah", "tk-renk-yazi": "altin" },
-  mini: { "tk-bicim": "daire", "tk-cap": 100, "tk-aci": 72, "tk-hafta": false, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Elif", "tk-satir2": "", "tk-alt": "", "tk-yazi-tipi": "yuvarlak", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "adacayi", "tk-renk-yazi": "beyaz" },
+  mini: { "tk-bicim": "daire", "tk-cap": 100, "tk-aci": 72, "tk-hafta": false, "tk-adstil": "kisa", "tk-dil": "tr", "tk-madalyon": "yazi", "tk-satir1": "Elif", "tk-satir2": "", "tk-alt": "", "tk-yazi-tipi": "yuvarlak", "tk-yazistil": "kabarik", "tk-tirtik": true, "tk-tik": true, "tk-renk-govde": "kirmizi", "tk-renk-yazi": "beyaz" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

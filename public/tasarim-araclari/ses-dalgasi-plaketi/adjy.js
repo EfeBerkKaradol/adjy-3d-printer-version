@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "ses-dalgasi-plaketi",
+    renkDar: true,
     ad: "Ses Dalgası Plaketi",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

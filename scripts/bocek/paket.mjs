@@ -1,3 +1,4 @@
+// Çıktısı ham biçimdir; siteye koymadan önce scripts/orgu-kodla.mjs ile küçültülür.
 // parca/*.bin → tarayıcı paketi: [uint32 başlık boyu][JSON][uint16 köşe, uint32/uint16 uç]
 import { readFileSync, writeFileSync, existsSync } from "node:fs"; import Module from "../../public/tasarim-araclari/_adjy/vendor/manifold-3.5.5/manifold.js";
 const w = await Module(); w.setup(); const { Manifold: M, Mesh } = w, [, , girdi, cikti, ...sec] = process.argv;

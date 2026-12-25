@@ -12,6 +12,19 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
@@ -33,15 +46,15 @@
         <h2 class="yb-baslik">Hazır süsler</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="madalyon"><b>Madalyon yeşil</b><small>Kar tanesi, altın</small></button>
-          <button type="button" data-hazir="madalyonK"><b>Madalyon kırmızı</b><small>Krem kabartma</small></button>
-          <button type="button" data-hazir="kutup"><b>Yıldız</b><small>Lacivert, krem</small></button>
+          <button type="button" data-hazir="madalyonK"><b>Madalyon kırmızı</b><small>Beyaz kabartma</small></button>
+          <button type="button" data-hazir="kutup"><b>Yıldız</b><small>Mavi, beyaz</small></button>
           <button type="button" data-hazir="can"><b>Çan</b><small>Kırmızı, altın</small></button>
           <button type="button" data-hazir="pati"><b>Pati</b><small>Evcil dostunuza</small></button>
           <button type="button" data-hazir="aile"><b>Aile çelengi</b><small>Uzun isimlere</small></button>
-          <button type="button" data-hazir="bebek"><b>İlk yılbaşım</b><small>Yıldız, pembe</small></button>
+          <button type="button" data-hazir="bebek"><b>İlk yılbaşım</b><small>Yıldız, mor yazı</small></button>
           <button type="button" data-hazir="cam"><b>Mutlu yıllar</b><small>Yıldızlı çam</small></button>
           <button type="button" data-hazir="ask"><b>Çift kalbi</b><small>İki isim</small></button>
-          <button type="button" data-hazir="geyik"><b>Geyikli top</b><small>Lacivert, gümüş</small></button>
+          <button type="button" data-hazir="geyik"><b>Geyikli top</b><small>Mavi, beyaz</small></button>
           <button type="button" data-hazir="hediye"><b>Hediye çanı</b><small>Yeşil, altın</small></button>
         </div>
       </section>
@@ -76,6 +89,8 @@
           <label class="yb-etiket" for="yb-kutu-renk">Kutu rengi</label>
           <select id="yb-kutu-renk" class="yb-gizli-secim">
             <option value="yesil" selected>Çam yeşili</option><option value="kirmizi">Kırmızı</option><option value="lacivert">Lacivert</option><option value="murdum">Mürdüm</option><option value="kahve">Ceviz</option><option value="beyaz">Beyaz</option><option value="siyah">Siyah</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yb-kutu-renk">
             <button type="button" data-v="yesil" style="--r:#1f6b3a" title="Çam yeşili"></button>
@@ -85,6 +100,8 @@
             <button type="button" data-v="kahve" style="--r:#9a6542" title="Ceviz"></button>
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-set-yalniz" hidden>
@@ -271,17 +288,18 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="yb-renk-govde">Gövde rengi</label>
           <select id="yb-renk-govde" class="yb-gizli-secim">
-            <option value="kirmizi" selected>Kırmızı</option>
-            <option value="yesil">Çam yeşili</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="yesil" selected>Çam yeşili</option>
             <option value="beyaz">Beyaz</option>
             <option value="altin">Altın</option>
             <option value="gumus">Gümüş</option>
             <option value="lacivert">Lacivert</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="pembe">Pembe</option>
             <option value="siyah">Siyah</option>
             <option value="murdum">Mürdüm</option>
             <option value="kahve">Ceviz</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yb-renk-govde">
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
@@ -290,24 +308,27 @@
             <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Buz mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
             <button type="button" data-v="murdum" style="--r:#6b2445" title="Mürdüm"></button>
             <button type="button" data-v="kahve" style="--r:#9a6542" title="Ceviz"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="yb-renk-yazi">Yazı rengi</label>
           <select id="yb-renk-yazi" class="yb-gizli-secim">
-            <option value="beyaz" selected>Beyaz</option>
-            <option value="altin">Altın</option>
+            <option value="beyaz">Beyaz</option>
+            <option value="altin" selected>Altın</option>
             <option value="krem">Krem</option>
             <option value="kirmizi">Kırmızı</option>
             <option value="yesil">Çam yeşili</option>
             <option value="gumus">Gümüş</option>
             <option value="pembe">Pembe</option>
             <option value="siyah">Siyah</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yb-renk-yazi">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
@@ -318,6 +339,8 @@
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
       </section>

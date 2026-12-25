@@ -25,11 +25,12 @@ import {
 export { THREE, el, clamp, sayi, sureYaz };
 
 export const RENK = {
-  zumrut: ["Zümrüt", "#1f6b45"], yesil: ["Yosun yeşili", "#66803f"], turkuaz: ["Turkuaz", "#1f8f8a"], mavi: ["Buz mavisi", "#7fb2cf"], lacivert: ["Lacivert", "#22305c"], mor: ["Mor", "#5b3f8f"],
+  zumrut: ["Zümrüt", "#1f6b45"], yesil: ["Yosun yeşili", "#66803f"], turkuaz: ["Turkuaz", "#1f8f8a"], mavi: ["Mavi", "#2a6fd6"], lacivert: ["Lacivert", "#22305c"], mor: ["Mor", "#5b3f8f"],
   bordo: ["Bordo", "#7a1c22"], kirmizi: ["Kırmızı", "#b3262e"], bakir: ["Bakır", "#a85c32"], altin: ["Altın", "#c99a3c"], kahve: ["Kahve", "#5b3d2b"], kemik: ["Kemik", "#e6dabb"],
   beyaz: ["Beyaz", "#efede6"], acikgri: ["Taş grisi", "#a3a19b"], antrasit: ["Antrasit", "#45484d"], siyah: ["Siyah", "#1d1d20"],
+  sari: ["Sarı", "#f2c21a"],
 };
-export const GOZ_RENK = { kehribar: ["Kehribar", "#f2a01e"], kizil: ["Kızıl", "#e0402a"], yesil: ["Zehir yeşili", "#9fd637"], buz: ["Buz", "#8fd6ee"], mor: ["Menekşe", "#b38bea"] };
+export const GOZ_RENK = { kehribar: ["Sarı", "#f2c21a"], kizil: ["Kırmızı", "#c8242b"], yesil: ["Yeşil", "#9fd637"], buz: ["Mavi", "#2a6fd6"], mor: ["Mor", "#6d4aa8"] };
 export const f1 = (v, n = 1) => v.toFixed(n).replace(".", ",");
 export const sec = (id, liste) => (liste.includes(el(id).value) ? el(id).value : liste[0]);
 export const TIPLER = {

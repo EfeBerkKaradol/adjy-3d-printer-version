@@ -12,7 +12,7 @@
   --bg:#101318; --panel:#151920; --panel2:#1b2028; --raise:#222832;
   --line:rgba(214,222,232,.08); --line2:rgba(214,222,232,.16); --line3:rgba(214,222,232,.28);
   --ink:#e1e5ea; --mute:#8e98a6; --dim:#5f6a79;
-  --graph:#333c4a; --steel:#526071; --key:#ff5500; --dowel:#f59e0b; --kor:#00d48a;
+  --graph:#4a4d52; --steel:#6f7378; --key:#ff5500; --dowel:#f59e0b; --kor:#00d48a;
   --paper:#eeece6; --pink:#1e232b;
   --mono:"JetBrains Mono","Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace;
   --disp:"Bahnschrift","DIN Alternate","DIN 2014","Arial Narrow",sans-serif;
@@ -386,7 +386,7 @@ const damp = (c, t, l, dt) => c + (t - c) * (1 - Math.exp(-l * dt));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nrmAng = x => { while (x > Math.PI) x -= 2 * Math.PI; while (x <= -Math.PI) x += 2 * Math.PI; return x; };
 
-const COLORS = { graphite: '#333c4a', steel: '#526071', key: '#ff5500', dowel: '#f59e0b', kor: '#00d48a' };
+const COLORS = { graphite: '#8f9294', steel: '#b4b7ba', key: '#ff5500', dowel: '#f59e0b', kor: '#00d48a' };
 const PLA = 1.24;                 // g/cm³
 const FLOW = 12;                  // mm³/s effective volumetric flow (0.4 nozzle, 0.2 layer)
 const printMin = vol => vol / FLOW / 60 + 2;

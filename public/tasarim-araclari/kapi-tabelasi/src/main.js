@@ -21,6 +21,7 @@ const RENK = {
   lacivert: ["#1d2a52", "Lacivert"], antrasit: ["#3a3d42", "Antrasit"], siyah: ["#222326", "Siyah"],
   yesil: ["#1f4d36", "Orman yeşili"], bordo: ["#6e1f2a", "Bordo"], bakir: ["#a8602f", "Bakır"],
   gri: ["#9ea3a8", "Taş grisi"], krem: ["#e9e0c9", "Krem"], beyaz: ["#f3f1ea", "Beyaz"], altin: ["#c9a24a", "Altın sarısı"],
+  kirmizi: ["#c8242b", "Kırmızı"], mavi: ["#2a6fd6", "Mavi"], mor: ["#6d4aa8", "Mor"],
 };
 const hex = (ad) => (RENK[ad] || RENK.beyaz)[0];
 const YAZI_TIPI = {
@@ -393,10 +394,10 @@ el("kt-csv").addEventListener("click", () => {
 // ---------------------------------------------------------------- HAZIR TABELALAR
 const SIFIR = { "kt-num-x": 0, "kt-num-y": 0, "kt-num-s": 100, "kt-yazi-x": 0, "kt-yazi-y": 0, "kt-yazi-s": 100 };
 const HAZIR = {
-  klasik: { "kt-bicim": "dikdortgen", "kt-gen": 180, "kt-boy": 120, "kt-numara": "12", "kt-satir1": "Yılmaz Ailesi", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "klasik", "kt-simge": "yok", "kt-cerceve": true, "kt-renk-plaka": "lacivert", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
-  bahce: { "kt-bicim": "kemer", "kt-gen": 200, "kt-boy": 140, "kt-numara": "7B", "kt-satir1": "Hoş geldiniz", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "yaprak", "kt-cerceve": true, "kt-renk-plaka": "yesil", "kt-renk-yazi": "krem", "kt-montaj": "vida", ...SIFIR },
-  yuva: { "kt-bicim": "ev", "kt-gen": 180, "kt-boy": 170, "kt-numara": "4", "kt-satir1": "Şahin", "kt-satir2": "Yeni yuvamız", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "kalp", "kt-cerceve": true, "kt-renk-plaka": "krem", "kt-renk-yazi": "bordo", "kt-montaj": "anahtar", ...SIFIR },
-  modern: { "kt-bicim": "rakam", "kt-gen": 200, "kt-boy": 110, "kt-numara": "27", "kt-yazi-tipi": "modern", "kt-simge": "yok", "kt-renk-plaka": "antrasit", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
+  klasik: { "kt-bicim": "dikdortgen", "kt-gen": 180, "kt-boy": 120, "kt-numara": "12", "kt-satir1": "Yılmaz Ailesi", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "klasik", "kt-simge": "yok", "kt-cerceve": true, "kt-renk-plaka": "mavi", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
+  bahce: { "kt-bicim": "kemer", "kt-gen": 200, "kt-boy": 140, "kt-numara": "7B", "kt-satir1": "Hoş geldiniz", "kt-satir2": "", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "yaprak", "kt-cerceve": true, "kt-renk-plaka": "kirmizi", "kt-renk-yazi": "beyaz", "kt-montaj": "vida", ...SIFIR },
+  yuva: { "kt-bicim": "ev", "kt-gen": 180, "kt-boy": 170, "kt-numara": "4", "kt-satir1": "Şahin", "kt-satir2": "Yeni yuvamız", "kt-hiza": "orta", "kt-yazi-tipi": "yuvarlak", "kt-simge": "kalp", "kt-cerceve": true, "kt-renk-plaka": "beyaz", "kt-renk-yazi": "kirmizi", "kt-montaj": "anahtar", ...SIFIR },
+  modern: { "kt-bicim": "rakam", "kt-gen": 200, "kt-boy": 110, "kt-numara": "27", "kt-yazi-tipi": "modern", "kt-simge": "yok", "kt-renk-plaka": "gri", "kt-renk-yazi": "siyah", "kt-montaj": "vida", ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

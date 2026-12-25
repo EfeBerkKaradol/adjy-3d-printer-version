@@ -7,8 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
+import * as m from "framer-motion/m";
 import {
-  motion,
   useMotionValue,
   useSpring,
   useTransform,
@@ -108,18 +108,18 @@ export function DockItem({ children, className, max = AZAMI }: DockItemProps) {
   // değerleri bağlanmaz: yapı sunucu çıktısıyla aynı kalır ve tercih
   // sonradan öğrenilince içerik (menüler, düğmeler) yeniden kurulmaz.
   return (
-    <motion.div
+    <m.div
       style={reduce ? undefined : { marginLeft: margin, marginRight: margin }}
       className={cn("relative shrink-0", className)}
     >
-      <motion.div
+      <m.div
         ref={ref}
         style={reduce ? undefined : { scale, y }}
         className={cn("origin-center", !reduce && "will-change-transform")}
       >
         {children}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 

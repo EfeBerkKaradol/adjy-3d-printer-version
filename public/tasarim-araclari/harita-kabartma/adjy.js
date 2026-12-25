@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "harita-kabartma",
+    renkDar: true,
+    renkEk: ["Yeşil"],
     ad: "Adres Kabartma Harita",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

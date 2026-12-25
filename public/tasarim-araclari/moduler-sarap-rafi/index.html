@@ -12,6 +12,22 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/environments/RoomEnvironment.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
@@ -140,7 +156,8 @@
         <h2 class="yb-baslik">Renk</h2>
         <div class="param-row yb-renk-satir" id="sr-renk-1-satir">
           <label class="yb-etiket" for="sr-renk-1">En alttaki modül</label>
-          <select id="sr-renk-1" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak" selected>Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-1" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-1">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -158,11 +175,13 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div><button type="button" class="sr-hepsi" id="sr-hepsi">Bütün modüller bu renkte</button>
         </div>
         <div class="param-row yb-renk-satir" id="sr-renk-2-satir">
           <label class="yb-etiket" for="sr-renk-2">2. modül</label>
-          <select id="sr-renk-2" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem" selected>Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-2" class="yb-gizli-secim"><option value="beyaz" selected>Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-2">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -180,11 +199,13 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sr-renk-3-satir">
           <label class="yb-etiket" for="sr-renk-3">3. modül</label>
-          <select id="sr-renk-3" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem" selected>Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-3" class="yb-gizli-secim"><option value="beyaz" selected>Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-3">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -202,11 +223,13 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sr-renk-4-satir">
           <label class="yb-etiket" for="sr-renk-4">4. modül</label>
-          <select id="sr-renk-4" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem" selected>Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-4" class="yb-gizli-secim"><option value="beyaz" selected>Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-4">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -224,11 +247,13 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sr-renk-5-satir">
           <label class="yb-etiket" for="sr-renk-5">5. modül</label>
-          <select id="sr-renk-5" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem" selected>Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-5" class="yb-gizli-secim"><option value="beyaz" selected>Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-5">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -246,11 +271,13 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sr-renk-yazi-satir">
           <label class="yb-etiket" for="sr-renk-yazi">Yazı</label>
-          <select id="sr-renk-yazi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option></select>
+          <select id="sr-renk-yazi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="acikgri">Açık gri</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="bordo">Bordo</option><option value="kirmizi">Kırmızı</option><option value="toprak">Pişmiş toprak</option><option value="kahve">Kahverengi</option><option value="altin">Altın</option><option value="yesil">Yeşil</option><option value="adacayi">Adaçayı</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="pembe">Pembe</option>  <option value="sari">Sarı</option>
+          </select>
           <div class="yb-renkler" data-secim="sr-renk-yazi">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
             <button type="button" data-v="krem" style="--r:#e6d9bb" title="Krem"></button>
@@ -268,6 +295,7 @@
             <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>
+            <button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı"></button>
           </div>
         </div>
       </section>

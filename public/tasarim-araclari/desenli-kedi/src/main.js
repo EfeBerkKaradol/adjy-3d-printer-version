@@ -204,13 +204,13 @@ const paket = (desen, yog, boy, kulak, goz, kuyruk, led, rg, rb, rt, rk, yazi = 
   yazi: { "dk-yazi": yazi }, tip: { "dk-tip": tip },
 });
 hazirBagla({
-  sarman: paket("yaprak", "orta", 180, "dik", "acik", "one", "yok", "turuncu", "turuncu", "lacivert", "krem"),
+  sarman: paket("yaprak", "orta", 180, "dik", "acik", "one", "yok", "sari", "sari", "mavi", "beyaz"),
   fener: paket("organik", "orta", 200, "dik", "acik", "yukari", "var", "siyah", "siyah", "altin", "siyah"),
-  pamuk: paket("petek", "orta", 180, "dik", "uykulu", "yana", "yok", "beyaz", "beyaz", "tozpembe", "tozpembe", "Pamuk", "el", "beyaz"),
+  pamuk: paket("petek", "orta", 180, "dik", "uykulu", "yana", "yok", "beyaz", "beyaz", "mor", "mor", "Pamuk", "el", "beyaz"),
   altin: paket("sarmal", "orta", 200, "dik", "acik", "one", "yok", "altin", "altin", "siyah", "siyah"),
-  siyam: paket("organik", "sik", 180, "yana", "acik", "one", "yok", "krem", "kahve", "bordo", "kahve"),
-  orman: paket("yaprak", "sik", 190, "bukuk", "uykulu", "one", "var", "adacayi", "adacayi", "koyuyesil", "koyuyesil"),
-  duman: paket("sarmal", "sik", 180, "dik", "acik", "yukari", "yok", "antrasit", "antrasit", "kirmizi", "antrasit", "Duman", "modern", "beyaz"),
+  siyam: paket("organik", "sik", 180, "yana", "acik", "one", "yok", "beyaz", "siyah", "kirmizi", "siyah"),
+  orman: paket("yaprak", "sik", 190, "bukuk", "uykulu", "one", "var", "mor", "mor", "beyaz", "beyaz"),
+  duman: paket("sarmal", "sik", 180, "dik", "acik", "yukari", "yok", "gri", "gri", "kirmizi", "siyah", "Duman", "modern", "beyaz"),
 }, alanlariYaz, () => { mesgul(); S_.elleOynandi = false; S_.yenile?.(); });
 
 // ---------------------------------------------------------------- BAĞLA

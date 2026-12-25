@@ -24,6 +24,7 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 const RENK = {
   gece: 0x161a2e, siyah: 0x1b1b1f, mor: 0x4a2a7a, beyaz: 0xf3f1ea, turuncu: 0xff7a2f,
   sari: 0xffd23f, mercan: 0xff5e62, pembe: 0xff4fa3, turkuaz: 0x21c8c2,
+  mavi: 0x2a6fd6, kirmizi: 0xc8242b,
 };
 const YAZI_TIPI = {
   elyazisi: { aile: '"Pacifico"', agirlik: 400 },
@@ -532,11 +533,11 @@ el("ns-csv").addEventListener("click", () => {
 
 const SIFIR = { "ns-isim-x": 0, "ns-isim-y": 0, "ns-isim-s": 100, "ns-alt-x": 0, "ns-alt-y": 0, "ns-alt-s": 100, "ns-gunes-x": 0, "ns-gunes-y": 0, "ns-gunes-s": 100, "ns-logo-x": 0, "ns-logo-y": 0, "ns-logo-s": 100 };
 const HAZIR = {
-  gunbatimi: { "ns-isim": "Kaan", "ns-alt": "OYUN ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 5, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "gece", "ns-renk-gunes": "turuncu", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
-  gece: { "ns-isim": "Deniz", "ns-alt": "GECE KULÜBÜ", "ns-gen": 180, "ns-yuk": 90, "ns-tip": "retro", "ns-gunes": true, "ns-serit": 6, "ns-palmiye": "sag", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "mor", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "pembe", ...SIFIR },
-  sahil: { "ns-isim": "Ece", "ns-alt": "YAZ ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 4, "ns-palmiye": "sol", "ns-cerceve": false, "ns-renk-zemin": "beyaz", "ns-renk-gunes": "sari", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "mercan", ...SIFIR },
-  sade: { "ns-isim": "Mert", "ns-alt": "", "ns-gen": 180, "ns-yuk": 70, "ns-tip": "blok", "ns-gunes": false, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-palmiye": "turkuaz", "ns-renk-yazi": "sari", ...SIFIR },
-  pastel: { "ns-isim": "Defne", "ns-alt": "PRENSES ODASI", "ns-gen": 160, "ns-yuk": 90, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 3, "ns-palmiye": "yok", "ns-cerceve": true, "ns-renk-zemin": "mor", "ns-renk-gunes": "pembe", "ns-renk-palmiye": "beyaz", "ns-renk-yazi": "beyaz", ...SIFIR, "ns-gunes-y": 8 },
+  gunbatimi: { "ns-isim": "Kaan", "ns-alt": "OYUN ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 5, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "sari", "ns-renk-palmiye": "mavi", "ns-renk-yazi": "kirmizi", ...SIFIR },
+  gece: { "ns-isim": "Deniz", "ns-alt": "GECE KULÜBÜ", "ns-gen": 180, "ns-yuk": 90, "ns-tip": "retro", "ns-gunes": true, "ns-serit": 6, "ns-palmiye": "sag", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-gunes": "mor", "ns-renk-palmiye": "mavi", "ns-renk-yazi": "beyaz", ...SIFIR },
+  sahil: { "ns-isim": "Ece", "ns-alt": "YAZ ODASI", "ns-gen": 160, "ns-yuk": 80, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 4, "ns-palmiye": "sol", "ns-cerceve": false, "ns-renk-zemin": "beyaz", "ns-renk-gunes": "sari", "ns-renk-palmiye": "mavi", "ns-renk-yazi": "kirmizi", ...SIFIR },
+  sade: { "ns-isim": "Mert", "ns-alt": "", "ns-gen": 180, "ns-yuk": 70, "ns-tip": "blok", "ns-gunes": false, "ns-palmiye": "iki", "ns-cerceve": true, "ns-renk-zemin": "siyah", "ns-renk-palmiye": "mavi", "ns-renk-yazi": "sari", ...SIFIR },
+  pastel: { "ns-isim": "Defne", "ns-alt": "PRENSES ODASI", "ns-gen": 160, "ns-yuk": 90, "ns-tip": "elyazisi", "ns-gunes": true, "ns-serit": 3, "ns-palmiye": "yok", "ns-cerceve": true, "ns-renk-zemin": "mor", "ns-renk-gunes": "sari", "ns-renk-palmiye": "beyaz", "ns-renk-yazi": "beyaz", ...SIFIR, "ns-gunes-y": 8 },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -58,11 +58,11 @@ const S_ = await lambaArac({
   csv: (s) => [["Ayak", AYAK_AD[s.P.S.ayak]], ["Kol", s.P.S.kol], ["Ay_capi_mm", s.olcu.D.toFixed(1)], ["Boy_mm", s.olcu.boy.toFixed(1)], ["Kaide_capi_mm", (2 * s.olcu.kaideR).toFixed(1)], ["Kaide_yazisi", document.getElementById("ak-yazi").value.trim()]],
   hazir: {
     siyah: yaz("sarmal", "2", 130, 285, "beyaz", "siyah"),
-    halka: yaz("halka", "2", 140, 320, "krem", "antrasit"),
+    halka: yaz("halka", "2", 140, 320, "beyaz", "acikgri"),
     lotus: yaz("yaprak", "4", 145, 280, "beyaz", "beyaz"),
-    ceviz: yaz("yaprak", "3", 130, 265, "sari", "kahve"),
-    bugday: yaz("sarmal", "3", 120, 275, "krem", "kum"),
-    mini: yaz("halka", "2", 110, 255, "mavi", "lacivert"),
+    ceviz: yaz("yaprak", "3", 130, 265, "sari", "siyah"),
+    bugday: yaz("sarmal", "3", 120, 275, "beyaz", "kirmizi"),
+    mini: yaz("halka", "2", 110, 255, "mavi", "mavi"),
   },
   ilk: "siyah",
 });

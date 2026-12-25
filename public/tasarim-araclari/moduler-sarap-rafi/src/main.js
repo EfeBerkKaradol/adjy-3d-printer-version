@@ -13,7 +13,7 @@ import {
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske,
 } from "../../_adjy/arac-ortak.js";
 import { alanKonturu, alfaOku, FILAMENT_HEX, FILAMENT_AD } from "../../_adjy/foto-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import {
@@ -438,11 +438,11 @@ const ORNEK_YAZI = "ELİF & MERT";
 const TEMEL = { "sr-sise": "bordo", "sr-dizilim": "petek", "sr-doku": "oluklu", "sr-derinlik": 90, "sr-kulp": true };
 const renkler = (...l) => Object.fromEntries(l.map((r, i) => [`sr-renk-${i + 1}`, r]));
 const HAZIR = {
-  uclu: { ...TEMEL, "sr-adet": 3, ...renkler("toprak", "krem"), "sr-renk-yazi": "siyah" },
-  altili: { ...TEMEL, "sr-adet": 6, ...renkler("adacayi", "adacayi", "krem"), "sr-renk-yazi": "siyah" },
-  dokuzlu: { ...TEMEL, "sr-adet": 9, "sr-dizilim": "kule", "sr-doku": "dalgali", "sr-derinlik": 95, ...renkler("bordo", "kirmizi", "toprak", "altin", "krem"), "sr-renk-yazi": "krem" },
-  sampanya: { ...TEMEL, "sr-sise": "sampanya", "sr-adet": 2, "sr-doku": "elmas", ...renkler("altin"), "sr-renk-yazi": "siyah" },
-  isimli: { ...TEMEL, "sr-adet": 4, ...renkler("krem", "krem"), "sr-renk-yazi": "bordo", yazi: ORNEK_YAZI },
+  uclu: { ...TEMEL, "sr-adet": 3, ...renkler("siyah", "beyaz"), "sr-renk-yazi": "siyah" },
+  altili: { ...TEMEL, "sr-adet": 6, ...renkler("mavi", "mavi", "beyaz"), "sr-renk-yazi": "siyah" },
+  dokuzlu: { ...TEMEL, "sr-adet": 9, "sr-dizilim": "kule", "sr-doku": "dalgali", "sr-derinlik": 95, ...renkler("siyah", "kirmizi", "beyaz", "kirmizi", "beyaz"), "sr-renk-yazi": "beyaz" },
+  sampanya: { ...TEMEL, "sr-sise": "sampanya", "sr-adet": 2, "sr-doku": "elmas", ...renkler("kirmizi"), "sr-renk-yazi": "siyah" },
+  isimli: { ...TEMEL, "sr-adet": 4, ...renkler("beyaz", "beyaz"), "sr-renk-yazi": "kirmizi", yazi: ORNEK_YAZI },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

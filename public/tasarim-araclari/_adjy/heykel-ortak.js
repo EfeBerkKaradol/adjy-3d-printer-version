@@ -8,6 +8,7 @@ export const RENK = {
   gumus: ["Gümüş (ipek)", "#9ea4ac"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"], kahve: ["Kahverengi", "#5b3a26"], bordo: ["Bordo", "#8a1c34"],
   kirmizi: ["Kırmızı", "#c8242b"], turuncu: ["Turuncu", "#ee7a1f"], sari: ["Sarı", "#f2c21a"], tozpembe: ["Toz pembe", "#eba3bd"], mor: ["Mor", "#6d4aa8"], adacayi: ["Adaçayı", "#a3bb8e"],
   koyuyesil: ["Koyu yeşil", "#1f5a3c"], lacivert: ["Lacivert", "#1f2f5c"], mavi: ["Mavi", "#2a6fd6"],
+  gri: ["Gri", "#9b9d9e"],
 };
 export const IPEK = new Set(["altin", "bakir", "gumus"]);
 export const f1 = (v, n = 1) => v.toFixed(n).replace(".", ",");

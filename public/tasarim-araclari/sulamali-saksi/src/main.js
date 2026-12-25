@@ -375,10 +375,10 @@ const paket = (desen, cap, boy, ayak, dis, ic, rAyak) => ({
   "sl-desen": desen, "sl-cap": cap, "sl-boy": boy, "sl-ayak": ayak, "sl-renk-dis": dis, "sl-renk-ic": ic, "sl-renk-ayak": rAyak,
 });
 const HAZIR = {
-  adacayi: paket("fitil", 145, 130, "yok", "adacayi", "beyaz", "ahsap"),
-  berberi: paket("berberi", 155, 150, "yok", "toprak", "krem", "ahsap"),
-  ayakli: paket("fitil", 180, 160, "yuksek", "krem", "krem", "ahsap"),
-  elmas: paket("elmas", 145, 135, "yok", "antrasit", "beyaz", "siyah"),
+  adacayi: paket("fitil", 145, 130, "yok", "acikgri", "beyaz", "ahsap"),
+  berberi: paket("berberi", 155, 150, "yok", "kirmizi", "beyaz", "ahsap"),
+  ayakli: paket("fitil", 180, 160, "yuksek", "beyaz", "beyaz", "ahsap"),
+  elmas: paket("elmas", 145, 135, "yok", "siyah", "beyaz", "siyah"),
   iskandinav: paket("duz", 140, 130, "alcak", "beyaz", "beyaz", "ahsap"),
   feslegen: paket("dalga", 115, 110, "yok", "sari", "beyaz", "beyaz"),
 };

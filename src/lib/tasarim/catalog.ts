@@ -23,6 +23,7 @@
 // Göreli yol: örnek sipariş betiği "@/" takma adını çözemiyor.
 import { KOLEKSIYONLAR } from "../koleksiyonlar";
 import { surumlu } from "../gorselSurumu";
+import { aracGorseli } from "./aracAdresleri";
 import { YILBASI, yilbasiAktif } from "../yilbasi";
 
 export interface TasarimCiktisi {
@@ -2570,30 +2571,7 @@ export function aracBul(id: string | null | undefined): TasarimAraci | null {
   return TASARIM_ARACLARI.find((a) => a.id === id) ?? null;
 }
 
-/** Ürünün tanıtım sayfası */
-export function aracAdresi(id: string): string {
-  return `/tasarla/${id}`;
-}
-
-/** Tasarım aracının açıldığı sayfa — ürün sayfasından gidilir */
-export function aracOzellestirmeAdresi(id: string): string {
-  return `/tasarla/${id}/ozellestir`;
-}
-
-/** Aracın müşteri yüzü (çerçevenin kaynağı) */
-export function aracKaynagi(id: string): string {
-  return `/tasarim-araclari/${id}/index.html`;
-}
-
-/** Aracın atölye yüzü — yalnızca yönetici oturumuyla sunulur */
-export function aracUretimKaynagi(id: string): string {
-  return `/admin/uretim-araci/${id}/index.html`;
-}
-
-/** Ürün kartlarında ve sepette kullanılan hazır görsel */
-export function aracGorseli(id: string): string {
-  return `/tasarim-araclari/_gorsel/${id}.jpg`;
-}
+export { aracAdresi, aracGorseli, aracKaynagi, aracOzellestirmeAdresi, aracUretimKaynagi } from "./aracAdresleri";
 
 /**
  * Ürün sayfasındaki görseller, altyazılarıyla. İlki kart görseliyle

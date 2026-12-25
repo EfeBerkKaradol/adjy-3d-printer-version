@@ -12,6 +12,16 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +43,7 @@
         <h2 class="yb-baslik">Hazır plaketler</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="sevgi" class="on"><b>Seni seviyorum</b><small>Çubuk dalga, masa ayağı</small></button>
-          <button type="button" data-hazir="bebek"><b>İlk kelime</b><small>Dolu dalga, turkuaz</small></button>
+          <button type="button" data-hazir="bebek"><b>İlk kelime</b><small>Dolu dalga, mavi</small></button>
           <button type="button" data-hazir="halka"><b>Ses halkası</b><small>Kare, duvar</small></button>
           <button type="button" data-hazir="sarki"><b>Bizim şarkı</b><small>Uzun, 90 çubuk</small></button>
         </div>
@@ -143,6 +153,8 @@
           <label class="yb-etiket" for="sd-renk-zemin">Zemin rengi</label>
           <select id="sd-renk-zemin" class="yb-gizli-secim">
             <option value="siyah" selected>Siyah</option><option value="antrasit">Antrasit</option><option value="beyaz">Beyaz</option><option value="lacivert">Lacivert</option><option value="kahve">Kahverengi</option><option value="acikgri">Açık gri</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="sd-renk-zemin">
             <button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah"></button>
@@ -151,6 +163,8 @@
             <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert"></button>
             <button type="button" data-v="kahve" style="--r:#5b3a26" title="Kahverengi"></button>
             <button type="button" data-v="acikgri" style="--r:#c4c7cb" title="Açık gri"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sd-renk-dalga-satir">
@@ -172,7 +186,7 @@
         <div class="param-row yb-renk-satir" id="sd-renk-yazi-satir">
           <label class="yb-etiket" for="sd-renk-yazi">Yazı rengi</label>
           <select id="sd-renk-yazi" class="yb-gizli-secim">
-            <option value="pembe" selected>Pembe</option><option value="beyaz">Beyaz</option><option value="sari">Sarı</option><option value="turkuaz">Turkuaz</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="lacivert">Lacivert</option><option value="siyah">Siyah</option>
+            <option value="pembe">Pembe</option><option value="beyaz">Beyaz</option><option value="sari">Sarı</option><option value="turkuaz">Turkuaz</option><option value="kirmizi" selected>Kırmızı</option><option value="mavi">Mavi</option><option value="lacivert">Lacivert</option><option value="siyah">Siyah</option>
           </select>
           <div class="yb-renkler" data-secim="sd-renk-yazi">
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe"></button>

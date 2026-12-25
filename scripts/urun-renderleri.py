@@ -2,13 +2,17 @@
 """Tasarım araçlarının ürün görsellerini gerçek ışın izlemeyle (Blender Cycles) üretir.
 
 Her kare için araç tarayıcıda açılır, hazır ayar ve alanlar uygulanır, sahnedeki ağlar
-(dünya koordinatı, renk, malzeme) alınır ve scripts/render/studyo_blender.py ile çizilir.
+(dünya koordinatı, renk, malzeme) alınır ve scripts/render/ev_kareler.py ile ev sahnesinde
+çizilir (sahnesi olmayan araç: studyo_blender.py).
 Görsel, müşterinin kuracağı modelin kendisidir: ayrı bir "tanıtım modeli" yoktur.
 
 Dev sunucusu 5000 portunda açıkken:
     python scripts/urun-renderleri.py public/tasarim-araclari/_gorsel
     python scripts/urun-renderleri.py <klasör> --yalniz foto-yapboz,saksi
     python scripts/urun-renderleri.py <klasör> --yalniz foto-yapboz --ilk     (yalnız ilk kare)
+    python scripts/urun-renderleri.py <klasör> --yalniz foto-yapboz --animasyon --sahneler <dökümler>
+                                                  (video; dökümler yoksa önce araçtan alınır;
+                                                  --yalniz-ciz: görselleri de hazır dökümden çizer)
 
 Gerekenler: Playwright (kurulu Edge), Blender 4.x (BLENDER ortam değişkeni ya da varsayılan yol).
 Kare tanımları: scripts/yilbasi-kareleri.py (ARACLAR) + bu dosyadaki ESKI araçlar.
@@ -22,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -34,6 +39,33 @@ ADRES = "http://localhost:5000/tasarim-araclari/{arac}/index.html"
 _spec = importlib.util.spec_from_file_location("kareler", KOK / "yilbasi-kareleri.py")
 _k = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_k)
+
+# Ev sahnesi yazılmış kareler: { ürün: [kare adı…] } (render/ev_*.py içindeki @kare adları)
+EV = {}
+for _f in sorted((KOK / "render").glob("ev_*.py")):
+    for _ad in re.findall(r'^@kare\("([a-z0-9-]+)"\)', _f.read_text(encoding="utf-8"), re.M):
+        EV.setdefault(re.sub(r"-\d+$", "", _ad), []).append(_ad)
+
+
+def blender(betik: str, *arg):
+    """Blender'ı çalıştırır. BLENDER_KILIT verilirse ekran kartı paylaşılıyordur: önce o kilit alınır."""
+    kilit = None
+    if os.environ.get("BLENDER_KILIT"):
+        import msvcrt
+        kilit = open(os.environ["BLENDER_KILIT"], "a+b")
+        while True:
+            try:
+                kilit.seek(0)
+                msvcrt.locking(kilit.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                time.sleep(3)
+    try:
+        return subprocess.run([BLENDER, "-b", "-P", str(KOK / "render" / betik), "--", *map(str, arg)],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+    finally:
+        if kilit:
+            kilit.close()
 
 # Kendi sahnesini kuran eski araçlar: (dosya, adımlar, bekleme sn[, seçenek])
 # adım: ("sec", seçici, değer) | ("tikla", seçici) | ("alan", {id: değer}) | ("js", kod)
@@ -48,22 +80,19 @@ def _tikla(arac, kalip, degerler, bekle=2.5, ek=None):
 
 ESKI = {
     "saksi": _tikla("saksi", '[data-preset="{}"]', ["M", "SPIRAL", "PLEATED", "L"],
-                    ek=[{}, {"boya": "#9caf88"}, {"boya": "#e8e0cf"}, {"boya": "#3a3d42"}]),
+                    ek=[{}, {"boya": "#9b9d9e"}, {"boya": "#f3f1ea"}, {"boya": "#1b1b1f"}]),
     # Sarkıt: zemine oturmuş gibi durmasın diye havada çizilir
     "avize": _hazir("avize", "#preset-selector", ["klasik_e27", "mimari_plise", "minimal_silindir", "kompakt_e14"], ek=[{"havada": 0.45}] * 4),
     "kelepce-askilik": _hazir("kelepce-askilik", "#preset-selector", ["cift_j_istasyon", "derin_canta_j", "aero_truss_agir", "standart_studyo"]),
     "pcb-kutu": _hazir("pcb-kutu", "#preset-select", ["rpi_iot", "esp32_sensor", "stm32_plc", "power_psu"]),
-    # Taban ve kabartma QR iki ayrı filament, zıt renk çiftleri (aracın hazır renk çiftlerinden)
-    "nfc-qr": [
-        ("nfc-qr.jpg", [("tikla", '[data-preset="cafe_arch"]')], 2.5, {}),
-        ("nfc-qr-2.jpg", [("tikla", '[data-preset="hotel_medallion"]')], 2.5, {}),
-        ("nfc-qr-3.jpg", [("tikla", '[data-preset="corner_keychain"]')], 2.5, {}),
-        ("nfc-qr-4.jpg", [("tikla", '[data-preset="altigen_stand"]')], 2.5, {}),
-        ("nfc-qr-5.jpg", [("tikla", '[data-preset="landscape_split"]'), ("tikla", '#color-pair-swatches [data-base="#F2EFE9"]')], 2.5, {}),
-        ("nfc-qr-6.jpg", [("tikla", '[data-preset="octagon_ind"]'), ("tikla", '#color-pair-swatches [data-base="#142238"]')], 2.5, {}),
-    ],
+    # -9a … -9e anahtarlık koleksiyonunun, -10b yalnız logolu anahtarlığın sahneleridir
+    "nfc-qr": [(f"nfc-qr{ek}.jpg", [("tikla", f'[data-preset="{hazir}"]')] + ([("tikla", f'#color-pair-swatches [data-base="{renk}"]')] if renk else []), 2.5, {})
+               for ek, hazir, renk in (("-7", "kafe_menu", ""), ("-2", "otel_anahtarlik", ""), ("-3", "elmas_fob", ""), ("-4", "altigen_stand", ""),
+                                       ("-5", "kartvizit", "#F2EFE9"), ("-6", "kalkan_anahtarlik", ""), ("-8", "klinik_standi", ""), ("-9a", "hap_anahtarlik", "#BF2830"),
+                                       ("-9b", "sade_nfc", ""), ("-9c", "elmas_fob", "#F2EFE9"), ("-10", "logolu_kemer", ""), ("-10b", "sade_nfc", "#6B4A9B"), ("-12", "yorum_standi", ""))],
     "lazer-uv-fikstur": _hazir("lazer-uv-fikstur", "#presetSelect", ["metal_card", "laser_pen", "round_token", "uv_flask"]),
-    "mimari-maket": _hazir("mimari-maket", "#preset-select", ["konut_200", "kule_500", "pavyon_50", "karma_100"], bekle=4),
+    # Katlar bitişik (araç ekranda aralıklı açar)
+    "mimari-maket": [(d, a + [("alan", {"explode-range": 0})], b, e) for d, a, b, e in _hazir("mimari-maket", "#preset-select", ["konut_200", "kule_500", "pavyon_50", "karma_100"], bekle=4)],
     "moduler-dolap": _tikla("moduler-dolap", '[data-room="{}"]', ["ODA_01_Mutfak", "ODA_02_Salon_Sehpa", "ODA_03_Yatak_Gardirop", "ODA_05_Calisma_Kitaplik"], bekle=3.5),
     "araba-yolu": [
         ("araba-yolu.jpg", [("tikla", '[data-yol="looping"]')], 3, {}),
@@ -80,11 +109,14 @@ ESKI = {
         ("organizator-4.jpg", [("tikla", '[data-sys="2"]')], 3.5, {}),
         ("organizator-5.jpg", [("js", "P.W = 336; P.D = 294; DIRTY = true;")], 3.5, {}),
     ],
+    # Damga ve bastığı izin ağı (araçtaki "Basılınca böyle görünür") ayrı sahnelerdir
+    "uretici-damgasi": [(f"uretici-damgasi-{ad}{ek}.jpg", [("js", f"document.querySelectorAll('.adjy-hazir')[{i}].click()"), ("tikla", dugme)], 3, {})
+                        for ad, i in (("sabun", 0), ("seramik", 1), ("mum", 2), ("muhur", 3)) for ek, dugme in (("", "#ud-gor-damga"), ("-iz", "#ud-gor-iz"))],
 }
 
 # Organizatör ekranda kilit takozlarını (turuncu) ve dolgu şeritlerini (yeşil) ayırt
 # etmek için boyar; basılan parça gövdeyle aynı filamenttir
-ORG_RENK = {"#f59e0b": "#333c4a", "#ff5500": "#333c4a", "#00d48a": "#333c4a"}
+ORG_RENK = {"#f59e0b": "#8f9294", "#ff5500": "#8f9294", "#00d48a": "#8f9294"}
 
 # Ortam fotoğrafı: her ürünün İLK görseli (<arac>.jpg). Ürün bir ev ortamında durur
 # (bkz. render/ortam.py). "kare": hangi stüdyo karesinin kurulumu kullanılacak (0 = ilk).
@@ -311,8 +343,7 @@ def animasyon(sayfa, arac, tur, tanim, hedef: Path, gecici: Path):
         Path(is_["sahne"]).write_text(json.dumps(v), encoding="utf-8")
     isYolu = klasor / "isler.json"
     isYolu.write_text(json.dumps(isler), encoding="utf-8")
-    r = subprocess.run([BLENDER, "-b", "-P", str(KOK / "render" / "studyo_blender.py"), "--", str(isYolu)],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = blender("studyo_blender.py", isYolu)
     hata = [s for s in (r.stdout + r.stderr).splitlines() if s.startswith("HATA")]
     # Klasörde önceki denemeden kalan kare olabilir: yalnız bu çizimde yazılanlar sayılır
     cizilen = [i for i in isler if Path(i["cikti"]).exists() and Path(i["cikti"]).stat().st_mtime >= isYolu.stat().st_mtime]
@@ -328,9 +359,44 @@ def animasyon(sayfa, arac, tur, tanim, hedef: Path, gecici: Path):
         return
     mp4 = hedef / f"{arac}.mp4"
     f = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(ANIM["kareHizi"]), "-i", str(dizi / "kare_%03d.jpg"),
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "25", "-preset", "slow", "-movflags", "+faststart", "-an", str(mp4)],
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow", "-movflags", "+faststart", "-an", str(mp4)],
                        capture_output=True, text=True)
     print("ANIMASYON", arac, len(hepsi), "kare", mp4.stat().st_size // 1024 if mp4.exists() else 0, "KB", f.stderr[:200])
+
+
+# Ev sahneli araçların videosu: aynı ürünün en çok beş kurulumu, her biri kendi sahnesinde
+# ağır kamerayla; sahneler birbirine karışarak geçer, sonuncu ilkine bağlanır (kesintisiz döngü)
+FILM = {"kare": 40, "gecis": 9, "kareHizi": 24, "boy": 640, "ornek": int(os.environ.get("ADJY_ORNEK", 40))}
+FILM_KARE = {"nfc-qr": ["nfc-qr", "nfc-qr-4", "nfc-qr-8", "nfc-qr-9", "nfc-qr-10"], "araba-yolu": ["araba-yolu", "araba-yolu-2", "araba-yolu-4", "araba-yolu-5", "araba-yolu-7"]}
+
+
+def film(arac: str, sahneler: Path, hedef: Path, gecici: Path):
+    from PIL import Image
+    sec = FILM_KARE.get(arac, EV[arac][:5])
+    n, g, klasor = FILM["kare"], FILM["gecis"], gecici / f"{arac}-film"
+    # İlk karenin adı ürünle aynı: "-1" yalnız onu çizer
+    r = blender("ev_kareler.py", sahneler, klasor, ",".join(f"{k}-1" if k == arac else k for k in sec), FILM["boy"], FILM["ornek"], n)
+    hata = [s for s in (r.stdout + r.stderr).splitlines() if s.startswith("HATA")]
+    if hata or any(len(list((klasor / k).glob("*.jpg"))) < n for k in sec):
+        print("FİLM EKSİK", arac, hata[:2], flush=True)
+        return
+    dizi = klasor / "video"
+    dizi.mkdir(exist_ok=True)
+    ac = lambda k, i: Image.open(klasor / k / f"{i:03d}.jpg").convert("RGB")
+    no = 0
+    for i, k in enumerate(sec):
+        for f in range(g, n):  # ilk g kare öncekinin sonuna karıştı
+            kare = ac(k, f)
+            if f >= n - g:
+                t = (f - (n - g) + 1) / (g + 1)
+                kare = Image.blend(kare, ac(sec[(i + 1) % len(sec)], f - (n - g)), t * t * (3 - 2 * t))
+            kare.save(dizi / f"kare_{no:03d}.png")
+            no += 1
+    mp4 = hedef / f"{arac}.mp4"
+    f = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FILM["kareHizi"]), "-i", str(dizi / "kare_%03d.png"), "-frames:v", str(no),
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow", "-movflags", "+faststart", "-an", str(mp4)],
+                       capture_output=True, text=True)
+    print("FİLM", arac, no, "kare", mp4.stat().st_size // 1024 if mp4.exists() else 0, "KB", f.stderr[:200], flush=True)
 
 
 def ilk_adi(arac: str, dosya: str, n: int) -> str:
@@ -505,7 +571,8 @@ def main() -> None:
     ortamKipi = "--ortam" in sys.argv  # yalnız ortam fotoğrafları (<arac>.jpg)
     # --sahneler <klasör>: alınan sahneler orada kalır (ışık ayarını yeniden denemek için)
     gecici = Path(sys.argv[sys.argv.index("--sahneler") + 1]).resolve() if "--sahneler" in sys.argv else Path(tempfile.mkdtemp(prefix="adjy-render-"))
-    isler = []
+    filmKipi, yalnizCiz = "--animasyon" in sys.argv, "--yalniz-ciz" in sys.argv
+    isler, evler = [], []
     with sync_playwright() as p:
         tarayici = p.chromium.launch(channel="msedge", headless=True)
         sayfa = tarayici.new_page(viewport={"width": 1400, "height": 1000})
@@ -513,7 +580,11 @@ def main() -> None:
         for arac, tur, tanim in hepsi:
             if yalniz and arac not in yalniz:
                 continue
-            if "--animasyon" in sys.argv:
+            ev = arac in EV
+            if ev and (filmKipi or yalnizCiz) and any((k / "sahne.json").exists() for k in gecici.glob(f"{arac}-*")):
+                evler.append(arac)  # dökümü hazır: araç yeniden açılmaz
+                continue
+            if filmKipi and not ev:
                 try:
                     animasyon(sayfa, arac, tur, tanim, hedef, gecici)
                 except Exception as e:
@@ -522,41 +593,52 @@ def main() -> None:
             try:
                 kareler = tanim[1] if tur == "yb" else tanim
                 kaynak = []
-                if ortamKipi:
+                if ortamKipi and not ev:
                     # (dosya, ortam ayarı, sahne) üçlüleri: ilk görsel + varsa ek ortam fotoğrafları
                     for hedefAdi, ayar in [(f"{arac}.jpg", dict(ORTAM.get(arac, {})))] + [(d, dict(e)) for d, e in EK_ORTAM.get(arac, [])]:
                         secili = [kareler[ayar.pop("kare", 0)]]
                         al = yb_kareleri(sayfa, arac, tanim[0], secili, False) if tur == "yb" else eski_kareleri(sayfa, arac, secili, False)
                         kaynak += [(hedefAdi, ayar, veri) for _d, veri in al]
                 else:
-                    al = yb_kareleri(sayfa, arac, tanim[0], kareler, ilk) if tur == "yb" else eski_kareleri(sayfa, arac, kareler, ilk)
+                    # Ev sahnesinin ilk karesi başka kurulumu kullanabilir: hepsi dökülür
+                    al = yb_kareleri(sayfa, arac, tanim[0], kareler, ilk and not ev) if tur == "yb" else eski_kareleri(sayfa, arac, kareler, ilk and not ev)
                     kaynak = [(d, None, veri) for d, veri in al]
                 for dosya, ayar, veri in kaynak:
                     if not veri or not veri["aglar"]:
                         print("SAHNE YOK", arac, dosya)
                         continue
-                    if ortamKipi:
+                    if ayar is not None:
                         veri.update({"ortam": "masa", "tohum": sum(map(ord, arac)), **ayar})
                     else:
                         dosya = ilk_adi(arac, dosya, len(kareler))
                     birim = 1.0
-                    yol = sahne_yaz(veri, gecici / (Path(dosya).stem + ("-ortam" if ortamKipi else "")), birim)
-                    isler.append({"sahne": str(yol), "cikti": str(hedef / dosya)})
+                    yol = sahne_yaz(veri, gecici / (Path(dosya).stem + ("-ortam" if ayar is not None else "")), birim)
+                    if not ev:
+                        isler.append({"sahne": str(yol), "cikti": str(hedef / dosya)})
                     print("alındı", dosya, len(veri["aglar"]), "ağ", sum(a["ucgen"] for a in veri["aglar"]), "üçgen", flush=True)
                     if "--kuru" in sys.argv:  # yalnız sahneyi dök, çizme
                         print("   up", veri["up"], "bakış", [round(x, 2) for x in veri["bakis"]])
                         for a in sorted(veri["aglar"], key=lambda a: -a["ucgen"])[:8]:
                             k = a["kutu"]
                             print(f'   {a["ad"][:26]:26} {a["ucgen"]:7} üçgen {a["renk"]} {a["tur"]:22} saydam {a["saydam"]:.2f} boy {k[3]-k[0]:.0f}×{k[4]-k[1]:.0f}×{k[5]-k[2]:.0f}')
+                if ev:
+                    evler.append(arac)
             except Exception as e:
                 print("HATA", arac, str(e)[:200])
         tarayici.close()
-    if not isler or "--kuru" in sys.argv:
+    if "--kuru" in sys.argv:
+        return
+    for arac in evler:
+        if filmKipi:
+            film(arac, gecici, hedef, gecici)
+            continue
+        r = blender("ev_kareler.py", gecici, hedef, f"{arac}-1" if ilk or ortamKipi else arac)
+        print("\n".join(x for x in (r.stdout + r.stderr).splitlines() if x.startswith(("OLCU", "HATA"))), flush=True)
+    if not isler:
         return
     isYolu = gecici / "isler.json"
     isYolu.write_text(json.dumps(isler), encoding="utf-8")
-    r = subprocess.run([BLENDER, "-b", "-P", str(KOK / "render" / "studyo_blender.py"), "--", str(isYolu)],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = blender("studyo_blender.py", isYolu)
     for satir in (r.stdout + r.stderr).splitlines():
         if satir.startswith(("CIZILDI", "SURE", "HATA", "Traceback", "  File", "Error")) or "Error" in satir:
             print(satir)

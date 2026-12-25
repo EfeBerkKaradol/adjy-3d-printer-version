@@ -12,6 +12,22 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="modulepreload" href="./src/renkler.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
@@ -57,10 +73,10 @@
         <h2 class="yb-baslik">Hazır askerler</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="klasik"><b>Klasik Kırmızı</b><small>Kalpaklı, asalı</small></button>
-          <button type="button" data-hazir="pembe"><b>Pembe-Altın Dev</b><small>89 cm, taçlı</small></button>
-          <button type="button" data-hazir="lacivert"><b>Lacivert Muhafız</b><small>Tüylü miğfer, kılıç</small></button>
+          <button type="button" data-hazir="pembe"><b>Mor-Altın Dev</b><small>89 cm, taçlı</small></button>
+          <button type="button" data-hazir="lacivert"><b>Mavi Muhafız</b><small>Tüylü miğfer, kılıç</small></button>
           <button type="button" data-hazir="isimli"><b>İsimli Yılbaşı Askeri</b><small>Fenerli, isim ve yıl</small></button>
-          <button type="button" data-hazir="kar"><b>Kar Beyazı</b><small>Beyaz ve gümüş</small></button>
+          <button type="button" data-hazir="kar"><b>Kar Beyazı</b><small>Beyaz ve gri</small></button>
         </div>
       </section>
 
@@ -82,13 +98,13 @@
         <h2 class="yb-baslik">Renk</h2>
         <div class="param-row">
           <label class="yb-etiket" for="fa-palet">Renk takımı</label>
-          <select id="fa-palet" class="yb-gizli-secim"><option value="klasik" selected>Klasik Kırmızı</option><option value="pembe">Pembe-Altın</option><option value="lacivert">Lacivert Muhafız</option><option value="yesil">Orman Yeşili</option><option value="beyaz">Beyaz-Gümüş</option><option value="ozel">Kendi renklerim</option></select>
+          <select id="fa-palet" class="yb-gizli-secim"><option value="klasik" selected>Klasik Kırmızı</option><option value="pembe">Mor-Altın</option><option value="lacivert">Mavi Muhafız</option><option value="yesil">Siyah-Altın</option><option value="beyaz">Beyaz-Gri</option><option value="ozel">Kendi renklerim</option></select>
           <div class="fa-paletler" data-secim="fa-palet">
-            <button type="button" data-v="klasik"><i class="fa-palet" style="background:conic-gradient(#c8242b 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#1f5a3c 75% 100%)"></i>Klasik Kırmızı</button>
-            <button type="button" data-v="pembe"><i class="fa-palet" style="background:conic-gradient(#eba3bd 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#f3f1ea 75% 100%)"></i>Pembe-Altın</button>
-            <button type="button" data-v="lacivert"><i class="fa-palet" style="background:conic-gradient(#1f2f5c 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#1f2f5c 75% 100%)"></i>Lacivert Muhafız</button>
-            <button type="button" data-v="yesil"><i class="fa-palet" style="background:conic-gradient(#1f5a3c 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#5b3a26 75% 100%)"></i>Orman Yeşili</button>
-            <button type="button" data-v="beyaz"><i class="fa-palet" style="background:conic-gradient(#f3f1ea 0% 25%,#9ea4ac 25% 50%,#c4c7cb 50% 75%,#f3f1ea 75% 100%)"></i>Beyaz-Gümüş</button>
+            <button type="button" data-v="klasik"><i class="fa-palet" style="background:conic-gradient(#c8242b 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#1b1b1f 75% 100%)"></i>Klasik Kırmızı</button>
+            <button type="button" data-v="pembe"><i class="fa-palet" style="background:conic-gradient(#6a3fa0 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#f3f1ea 75% 100%)"></i>Mor-Altın</button>
+            <button type="button" data-v="lacivert"><i class="fa-palet" style="background:conic-gradient(#2a6fd6 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#c8242b 75% 100%)"></i>Mavi Muhafız</button>
+            <button type="button" data-v="yesil"><i class="fa-palet" style="background:conic-gradient(#1b1b1f 0% 25%,#c9a03c 25% 50%,#f3f1ea 50% 75%,#1b1b1f 75% 100%)"></i>Siyah-Altın</button>
+            <button type="button" data-v="beyaz"><i class="fa-palet" style="background:conic-gradient(#f3f1ea 0% 25%,#c4c7cb 25% 50%,#2a6fd6 50% 75%,#f3f1ea 75% 100%)"></i>Beyaz-Gri</button>
           </div>
         </div>
         <div class="param-row" id="fa-tek-tek">
@@ -112,7 +128,7 @@
           <select id="fa-renk-sus" class="yb-gizli-secim" aria-label="Süsler"><option value="beyaz">Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin" selected>Altın (ipek)</option><option value="kirmizi">Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil">Koyu yeşil</option><option value="yesil">Yeşil</option></select>
           <select id="fa-renk-sapka" class="yb-gizli-secim" aria-label="Şapka"><option value="beyaz">Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin">Altın (ipek)</option><option value="kirmizi">Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil">Koyu yeşil</option><option value="yesil">Yeşil</option></select>
           <select id="fa-renk-sac" class="yb-gizli-secim" aria-label="Saç ve sakal"><option value="beyaz" selected>Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin">Altın (ipek)</option><option value="kirmizi">Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil">Koyu yeşil</option><option value="yesil">Yeşil</option></select>
-          <select id="fa-renk-kaide" class="yb-gizli-secim" aria-label="Kaide"><option value="beyaz">Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin">Altın (ipek)</option><option value="kirmizi">Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil" selected>Koyu yeşil</option><option value="yesil">Yeşil</option></select>
+          <select id="fa-renk-kaide" class="yb-gizli-secim" aria-label="Kaide"><option value="beyaz">Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin">Altın (ipek)</option><option value="kirmizi" selected>Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil">Koyu yeşil</option><option value="yesil">Yeşil</option></select>
           <select id="fa-renk-yazi" class="yb-gizli-secim" aria-label="Kaide yazısı"><option value="beyaz">Beyaz</option><option value="acikgri">Açık gri</option><option value="gumus">Gümüş (ipek)</option><option value="antrasit">Antrasit</option><option value="siyah" selected>Siyah</option><option value="kahve">Kahverengi</option><option value="bakir">Bakır (ipek)</option><option value="altin">Altın (ipek)</option><option value="kirmizi">Kırmızı</option><option value="gul">Gül</option><option value="tozpembe">Toz pembe</option><option value="pembe">Pembe</option><option value="mor">Mor</option><option value="lacivert">Lacivert</option><option value="mavi">Mavi</option><option value="acikmavi">Açık mavi</option><option value="koyuyesil">Koyu yeşil</option><option value="yesil">Yeşil</option></select>
           <div class="yb-renkler" id="fa-tekerlek" data-secim="fa-renk-ceket">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button>
@@ -125,7 +141,7 @@
             <button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button>
             <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı" aria-label="Kırmızı"></button>
             <button type="button" data-v="gul" style="--r:#dc7478" title="Gül" aria-label="Gül"></button>
-            <button type="button" data-v="tozpembe" style="--r:#eba3bd" title="Toz pembe" aria-label="Toz pembe"></button>
+            <button type="button" data-v="tozpembe" style="--r:#6a3fa0" title="Toz pembe" aria-label="Toz pembe"></button>
             <button type="button" data-v="pembe" style="--r:#ef6fa5" title="Pembe" aria-label="Pembe"></button>
             <button type="button" data-v="mor" style="--r:#6a3fa0" title="Mor" aria-label="Mor"></button>
             <button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button>

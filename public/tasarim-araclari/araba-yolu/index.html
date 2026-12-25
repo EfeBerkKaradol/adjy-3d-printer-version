@@ -13,6 +13,13 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/environments/RoomEnvironment.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -213,20 +220,22 @@
         <div class="param-row">
           <label class="hw-etiket" for="hw-renk">Renk</label>
           <select id="hw-renk" class="hw-gizli-secim">
-            <option value="turuncu" selected>Turuncu</option>
             <option value="mavi">Mavi</option>
-            <option value="kirmizi">Kırmızı</option>
+            <option value="kirmizi" selected>Kırmızı</option>
             <option value="sari">Sarı</option>
             <option value="siyah">Siyah</option>
             <option value="beyaz">Beyaz</option>
+            <option value="gri">Gri</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="hw-renkler" data-secim="hw-renk">
-            <button type="button" data-v="turuncu" style="--r:#ff6a13" title="Turuncu"></button>
             <button type="button" data-v="mavi" style="--r:#1f6fd1" title="Mavi"></button>
             <button type="button" data-v="kirmizi" style="--r:#d42b2b" title="Kırmızı"></button>
             <button type="button" data-v="sari" style="--r:#f4c20d" title="Sarı"></button>
             <button type="button" data-v="siyah" style="--r:#26272b" title="Siyah"></button>
             <button type="button" data-v="beyaz" style="--r:#f2f1ec" title="Beyaz"></button>
+            <button type="button" data-v="gri" style="--r:#9b9d9e" title="Gri"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
       </section>

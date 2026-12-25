@@ -24,9 +24,9 @@ export const BOLGE_RENGI = {
   eldiven: ["s", "#f3f1ea"], goz: ["s", "#f3f1ea"], bebek: ["s", "#1b1b1f"], yanak: ["s", "#dc7478"], isik: ["s", "#f6c927"], celik: ["s", "#9ea4ac"],
 };
 export const PALETLER = {
-  klasik: { ad: "Klasik Kırmızı", ceket: "kirmizi", yelek: "beyaz", pantolon: "beyaz", cizme: "siyah", sus: "altin", sapka: "siyah", sac: "beyaz", kaide: "koyuyesil", yazi: "siyah" },
-  pembe: { ad: "Pembe-Altın", ceket: "tozpembe", yelek: "beyaz", pantolon: "beyaz", cizme: "altin", sus: "altin", sapka: "tozpembe", sac: "beyaz", kaide: "beyaz", yazi: "beyaz" },
-  lacivert: { ad: "Lacivert Muhafız", ceket: "lacivert", yelek: "kirmizi", pantolon: "beyaz", cizme: "siyah", sus: "altin", sapka: "lacivert", sac: "kahve", kaide: "lacivert", yazi: "lacivert" },
-  yesil: { ad: "Orman Yeşili", ceket: "koyuyesil", yelek: "beyaz", pantolon: "beyaz", cizme: "kahve", sus: "altin", sapka: "koyuyesil", sac: "beyaz", kaide: "kahve", yazi: "siyah" },
-  beyaz: { ad: "Beyaz-Gümüş", ceket: "beyaz", yelek: "acikmavi", pantolon: "acikgri", cizme: "gumus", sus: "gumus", sapka: "beyaz", sac: "beyaz", kaide: "beyaz", yazi: "lacivert" },
+  klasik: { ad: "Klasik Kırmızı", ceket: "kirmizi", yelek: "beyaz", pantolon: "beyaz", cizme: "siyah", sus: "altin", sapka: "siyah", sac: "beyaz", kaide: "kirmizi", yazi: "siyah" },
+  pembe: { ad: "Mor-Altın", ceket: "mor", yelek: "beyaz", pantolon: "beyaz", cizme: "altin", sus: "altin", sapka: "mor", sac: "beyaz", kaide: "beyaz", yazi: "mor" },
+  lacivert: { ad: "Mavi Muhafız", ceket: "mavi", yelek: "kirmizi", pantolon: "beyaz", cizme: "siyah", sus: "altin", sapka: "mavi", sac: "siyah", kaide: "mavi", yazi: "siyah" },
+  yesil: { ad: "Siyah-Altın", ceket: "siyah", yelek: "beyaz", pantolon: "beyaz", cizme: "siyah", sus: "altin", sapka: "siyah", sac: "beyaz", kaide: "siyah", yazi: "siyah" },
+  beyaz: { ad: "Beyaz-Gri", ceket: "beyaz", yelek: "mavi", pantolon: "acikgri", cizme: "acikgri", sus: "acikgri", sapka: "beyaz", sac: "beyaz", kaide: "beyaz", yazi: "mavi" },
 };

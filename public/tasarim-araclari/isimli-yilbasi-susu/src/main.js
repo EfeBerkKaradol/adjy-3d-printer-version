@@ -26,8 +26,9 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   kirmizi: 0xc4202b, yesil: 0x1f6b3a, beyaz: 0xf3f1ea, altin: 0xd2a347, gumus: 0xb9bcc2,
-  lacivert: 0x1d2a52, siyah: 0x25262a, pembe: 0xe58fb0, mavi: 0x5d9bd8,
+  lacivert: 0x1d2a52, siyah: 0x25262a, pembe: 0xe58fb0, mavi: 0x2a6fd6,
   murdum: 0x6b2445, krem: 0xefe1c4, kahve: 0x9a6542,
+  mor: 0x6d4aa8,
 };
 const YAZI_TIPI = {
   yuvarlak: { aile: '"Baloo 2"', agirlik: 800, ad: "Yuvarlak" },
@@ -1164,7 +1165,7 @@ function kur() {
 
 const RENK_AD = {
   kirmizi: "kırmızı", yesil: "yeşil", beyaz: "beyaz", altin: "altın", gumus: "gümüş", lacivert: "lacivert",
-  siyah: "siyah", pembe: "pembe", mavi: "buz mavisi", murdum: "mürdüm", krem: "krem", kahve: "kahve",
+  siyah: "siyah", pembe: "pembe", mavi: "mavi", mor: "mor", murdum: "mürdüm", krem: "krem", kahve: "kahve",
 };
 
 function olcuYazi() {
@@ -1345,26 +1346,26 @@ const SETP = (ogeler, ek) => ({
 const MADALYON = { ...TEK, "yb-sekil": "madalyon", "yb-motif": "kar", "yb-isim": "ELİF & MERT", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 80, "yb-kenar": true, "yb-aski": "halka" };
 const HAZIR = {
   madalyon: { ...MADALYON, "yb-renk-govde": "yesil", "yb-renk-yazi": "altin" },
-  madalyonK: { ...MADALYON, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "krem" },
-  kutup: { ...TEK, "yb-sekil": "yildiz8", "yb-motif": "yok", "yb-isim": "AİLEMİZ", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 95, "yb-renk-govde": "lacivert", "yb-renk-yazi": "krem", "yb-kenar": true, "yb-aski": "halka" },
+  madalyonK: { ...MADALYON, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "beyaz" },
+  kutup: { ...TEK, "yb-sekil": "yildiz8", "yb-motif": "yok", "yb-isim": "AİLEMİZ", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 95, "yb-renk-govde": "mavi", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
   can: { ...TEK, "yb-sekil": "can", "yb-motif": "yok", "yb-isim": "DEFNE", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 85, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "altin", "yb-kenar": true, "yb-aski": "halka" },
-  pati: { ...TEK, "yb-sekil": "rozet", "yb-motif": "pati", "yb-isim": "PATİ • 2027", "yb-yil": "", "yb-yazi-tipi": "modern", "yb-boyut": 85, "yb-renk-govde": "kahve", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
+  pati: { ...TEK, "yb-sekil": "rozet", "yb-motif": "pati", "yb-isim": "PATİ • 2027", "yb-yil": "", "yb-yazi-tipi": "modern", "yb-boyut": 85, "yb-renk-govde": "siyah", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
   aile4: SETP([
     OGE("madalyon", "ELİF & MERT", "2027", "kar", "yesil", "altin"),
-    OGE("yildiz8", "AİLEMİZ", "2027", "yok", "lacivert", "krem"),
+    OGE("yildiz8", "AİLEMİZ", "2027", "yok", "mavi", "beyaz"),
     OGE("can", "DEFNE", "2027", "yok", "kirmizi", "altin"),
-    OGE("rozet", "PATİ • 2027", "", "pati", "kahve", "beyaz"),
+    OGE("rozet", "PATİ • 2027", "", "pati", "siyah", "beyaz"),
   ]),
   cift2: SETP([
-    OGE("madalyon", "ELİF", "2027", "kar", "murdum", "altin"),
-    OGE("madalyon", "MERT", "2027", "kar", "murdum", "altin"),
-  ], { "yb-kutu-renk": "murdum", "yb-boyut": 90 }),
-  kurumsal4: SETP([0, 1, 2, 3].map(() => OGE("madalyon", "FİRMA ADI", "2027", "logo", "lacivert", "krem")), { "yb-kutu-renk": "lacivert" }),
+    OGE("madalyon", "ELİF", "2027", "kar", "mor", "altin"),
+    OGE("madalyon", "MERT", "2027", "kar", "mor", "altin"),
+  ], { "yb-kutu-renk": "mor", "yb-boyut": 90 }),
+  kurumsal4: SETP([0, 1, 2, 3].map(() => OGE("madalyon", "FİRMA ADI", "2027", "logo", "mavi", "beyaz")), { "yb-kutu-renk": "mavi" }),
   aile: { ...TEK, "yb-sekil": "kemer", "yb-motif": "kar", "yb-isim": "Yılmaz Ailesi", "yb-yil": "2027", "yb-yazi-tipi": "elyazisi", "yb-boyut": 95, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "altin", "yb-kenar": true, "yb-aski": "halka" },
-  bebek: { ...TEK, "yb-sekil": "yildiz", "yb-motif": "yok", "yb-isim": "Defne", "yb-yil": "İlk yılbaşım", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 90, "yb-renk-govde": "beyaz", "yb-renk-yazi": "pembe", "yb-kenar": true, "yb-aski": "halka" },
+  bebek: { ...TEK, "yb-sekil": "yildiz", "yb-motif": "yok", "yb-isim": "Defne", "yb-yil": "İlk yılbaşım", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 90, "yb-renk-govde": "beyaz", "yb-renk-yazi": "mor", "yb-kenar": true, "yb-aski": "halka" },
   cam: { ...TEK, "yb-sekil": "agac", "yb-motif": "yildiz", "yb-isim": "Mutlu Yıllar", "yb-yil": "2027", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 85, "yb-renk-govde": "yesil", "yb-renk-yazi": "altin", "yb-kenar": false, "yb-aski": "halka" },
   ask: { ...TEK, "yb-sekil": "kalp", "yb-motif": "yok", "yb-isim": "Ece & Can", "yb-yil": "2027", "yb-yazi-tipi": "elyazisi", "yb-boyut": 80, "yb-renk-govde": "kirmizi", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
-  geyik: { ...TEK, "yb-sekil": "top", "yb-motif": "geyik", "yb-isim": "Kuzey", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 80, "yb-renk-govde": "lacivert", "yb-renk-yazi": "gumus", "yb-kenar": true, "yb-aski": "halka" },
+  geyik: { ...TEK, "yb-sekil": "top", "yb-motif": "geyik", "yb-isim": "Kuzey", "yb-yil": "2027", "yb-yazi-tipi": "modern", "yb-boyut": 80, "yb-renk-govde": "mavi", "yb-renk-yazi": "beyaz", "yb-kenar": true, "yb-aski": "halka" },
   hediye: { ...TEK, "yb-sekil": "can", "yb-motif": "hediye", "yb-isim": "Mutlu Yıllar", "yb-yil": "2027", "yb-yazi-tipi": "yuvarlak", "yb-boyut": 90, "yb-renk-govde": "yesil", "yb-renk-yazi": "altin", "yb-kenar": true, "yb-aski": "halka" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

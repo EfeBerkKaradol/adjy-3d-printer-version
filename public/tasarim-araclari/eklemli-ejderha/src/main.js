@@ -17,17 +17,17 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, maske, konturlar, stl, indir, csv,
   formBagla, alanlariYaz, tabloYaz, sureYaz, yaziTipleriniBekle, PLA,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
-  zumrut: 0x1f6b45, yesil: 0x6fae4f, turkuaz: 0x2aa7a0, mavi: 0x4f8fd0, lacivert: 0x1d2a52, mor: 0x5b3f8f,
+  zumrut: 0x1f6b45, yesil: 0x6fae4f, turkuaz: 0x2aa7a0, mavi: 0x2a6fd6, lacivert: 0x1d2a52, mor: 0x5b3f8f,
   kirmizi: 0xb3262e, turuncu: 0xe0742b, sari: 0xe8c547, pembe: 0xe58fb0, beyaz: 0xf3f1ea, gumus: 0xb9bcc2,
   antrasit: 0x3a3c40, siyah: 0x1d1d1f, altin: 0xd2a347, bakir: 0xb8693a, krem: 0xefe6cf,
 };
 const RENK_AD = {
-  zumrut: "Zümrüt", yesil: "Çimen yeşili", turkuaz: "Turkuaz", mavi: "Gök mavisi", lacivert: "Lacivert", mor: "Mor",
+  zumrut: "Zümrüt", yesil: "Çimen yeşili", turkuaz: "Turkuaz", mavi: "Mavi", lacivert: "Lacivert", mor: "Mor",
   kirmizi: "Kırmızı", turuncu: "Turuncu", sari: "Sarı", pembe: "Pembe", beyaz: "Beyaz", gumus: "Gümüş",
   antrasit: "Antrasit", siyah: "Siyah", altin: "Altın", bakir: "Bakır", krem: "Krem",
 };
@@ -444,10 +444,10 @@ el("ej-csv").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- HAZIR MODELLER
 const HAZIR = {
-  zumrut: { "ej-tur": "ejderha", "ej-bogum": 16, "ej-olcek": 100, "ej-diken": "sivri", "ej-doku": "pul", "ej-goz": "yarik", "ej-isim": "Defne", "ej-renk-duzen": "uc", "ej-renk-govde": "zumrut", "ej-renk-sirt": "altin", "ej-renk-vurgu": "krem" },
+  zumrut: { "ej-tur": "ejderha", "ej-bogum": 16, "ej-olcek": 100, "ej-diken": "sivri", "ej-doku": "pul", "ej-goz": "yarik", "ej-isim": "Defne", "ej-renk-duzen": "uc", "ej-renk-govde": "zumrut", "ej-renk-sirt": "altin", "ej-renk-vurgu": "beyaz" },
   ates: { "ej-tur": "ejderha", "ej-bogum": 20, "ej-olcek": 110, "ej-diken": "yuzgec", "ej-doku": "zirh", "ej-goz": "badem", "ej-isim": "Çağan", "ej-renk-duzen": "uc", "ej-renk-govde": "kirmizi", "ej-renk-sirt": "siyah", "ej-renk-vurgu": "altin" },
-  yilan: { "ej-tur": "yilan", "ej-bogum": 22, "ej-olcek": 100, "ej-diken": "yok", "ej-doku": "pul", "ej-goz": "yuvarlak", "ej-isim": "Şimşek", "ej-renk-duzen": "iki", "ej-renk-govde": "mor", "ej-renk-sirt": "gumus", "ej-renk-vurgu": "krem" },
-  kertenkele: { "ej-tur": "kertenkele", "ej-bogum": 14, "ej-olcek": 100, "ej-diken": "yaprak", "ej-doku": "pul", "ej-goz": "uykulu", "ej-isim": "İpek", "ej-renk-duzen": "iki", "ej-renk-govde": "turkuaz", "ej-renk-sirt": "sari", "ej-renk-vurgu": "krem" },
+  yilan: { "ej-tur": "yilan", "ej-bogum": 22, "ej-olcek": 100, "ej-diken": "yok", "ej-doku": "pul", "ej-goz": "yuvarlak", "ej-isim": "Şimşek", "ej-renk-duzen": "iki", "ej-renk-govde": "mor", "ej-renk-sirt": "beyaz", "ej-renk-vurgu": "beyaz" },
+  kertenkele: { "ej-tur": "kertenkele", "ej-bogum": 14, "ej-olcek": 100, "ej-diken": "yaprak", "ej-doku": "pul", "ej-goz": "uykulu", "ej-isim": "İpek", "ej-renk-duzen": "iki", "ej-renk-govde": "mavi", "ej-renk-sirt": "sari", "ej-renk-vurgu": "beyaz" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

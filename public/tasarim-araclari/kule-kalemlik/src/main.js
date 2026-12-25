@@ -19,7 +19,7 @@ function oku() {
     yazi: el("kk-yazi").value.trim().slice(0, 16), tip: YAZI_TIPI[el("kk-tip").value] ? el("kk-tip").value : "klasik",
     renk: {
       tas: renkOku("kk-renk-tas"), zemin: renkOku("kk-renk-zemin"), yesil: renkOku("kk-renk-zemin"), ahsap: renkOku("kk-renk-ahsap"), tabela: renkOku("kk-renk-ahsap"),
-      vurgu: renkOku("kk-renk-vurgu"), vurgu2: renkOku("kk-renk-vurgu2"), krem: "krem", yazi: "krem",
+      vurgu: renkOku("kk-renk-vurgu"), vurgu2: renkOku("kk-renk-vurgu2"), krem: "beyaz", yazi: "beyaz",
     },
   };
 }
@@ -53,13 +53,13 @@ const kule = (bicim, tas, tac, cap, boy, bolme, esya, yazi, tip, r) => ({
   "kk-renk-tas": r[0], "kk-renk-zemin": r[1], "kk-renk-ahsap": r[2], "kk-renk-vurgu": r[3], "kk-renk-vurgu2": r[4],
 });
 const HAZIR = {
-  bilge: kule("yuvarlak", "kesme", "mazgal", 88, 118, "yok", ["kitap", "fener", "iksir", "sarmasik", "yok"], "Kalemler", "klasik", ["tas", "yosun", "ceviz", "kirmizi", "hardal"]),
-  orman: kule("yuvarlak", "moloz", "yikik", 84, 128, "yok", ["mantar", "sarmasik", "kedi", "yok", "yok"], "", "klasik", ["kum", "koyuyesil", "kahve", "kirmizi", "turuncu"]),
-  kale: kule("burclu", "tugla", "mazgal", 92, 125, "yok", ["fici", "sarmasik", "merdiven", "yok", "yok"], "Kale", "daktilo", ["antrasit", "adacayi", "ceviz", "bordo", "altin"]),
-  simya: kule("sekizgen", "kesme", "duz", 88, 112, "uc", ["iksir", "kitap", "fener", "yok", "yok"], "Atölye", "daktilo", ["beyaz", "tas", "kahve", "lacivert", "buz"]),
-  kedili: kule("yuvarlak", "tugla", "duz", 86, 108, "iki", ["kedi", "kitap", "yok", "yok", "yok"], "Çalışma Odası", "el", ["toprak", "adacayi", "ceviz", "adacayi", "siyah"]),
-  yalin: kule("sekizgen", "moloz", "mazgal", 78, 105, "yok", ["yok", "yok", "yok", "yok", "yok"], "", "klasik", ["tas", "tas", "ceviz", "kirmizi", "hardal"]),
-  buyuk: kule("yuvarlak", "kesme", "mazgal", 108, 140, "uc", ["kitap", "iksir", "merdiven", "sarmasik", "fici"], "Resim Kulesi", "klasik", ["kum", "yosun", "kahve", "mor", "hardal"]),
+  bilge: kule("yuvarlak", "kesme", "mazgal", 88, 118, "yok", ["kitap", "fener", "iksir", "sarmasik", "yok"], "Kalemler", "klasik", ["tas", "yosun", "ceviz", "kirmizi", "sari"]),
+  orman: kule("yuvarlak", "moloz", "yikik", 84, 128, "yok", ["mantar", "sarmasik", "kedi", "yok", "yok"], "", "klasik", ["beyaz", "yosun", "ceviz", "kirmizi", "sari"]),
+  kale: kule("burclu", "tugla", "mazgal", 92, 125, "yok", ["fici", "sarmasik", "merdiven", "yok", "yok"], "Kale", "daktilo", ["siyah", "tas", "ceviz", "kirmizi", "sari"]),
+  simya: kule("sekizgen", "kesme", "duz", 88, 112, "uc", ["iksir", "kitap", "fener", "yok", "yok"], "Atölye", "daktilo", ["beyaz", "tas", "siyah", "mavi", "mor"]),
+  kedili: kule("yuvarlak", "tugla", "duz", 86, 108, "iki", ["kedi", "kitap", "yok", "yok", "yok"], "Çalışma Odası", "el", ["kirmizi", "tas", "ceviz", "beyaz", "siyah"]),
+  yalin: kule("sekizgen", "moloz", "mazgal", 78, 105, "yok", ["yok", "yok", "yok", "yok", "yok"], "", "klasik", ["tas", "tas", "ceviz", "kirmizi", "sari"]),
+  buyuk: kule("yuvarlak", "kesme", "mazgal", 108, 140, "uc", ["kitap", "iksir", "merdiven", "sarmasik", "fici"], "Resim Kulesi", "klasik", ["beyaz", "yosun", "ceviz", "mor", "sari"]),
 };
 
 aracKur({

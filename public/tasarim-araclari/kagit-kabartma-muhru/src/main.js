@@ -17,7 +17,7 @@ import {
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske,
 } from "../../_adjy/arac-ortak.js";
 import { alanKonturu, alfaOku, FILAMENT_HEX, FILAMENT_AD } from "../../_adjy/foto-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import { modelKur, olcumHesap, ayarlariDuzenle, tasarimAlani, cemberBilgisi, yerlesim, KAGITLAR, KENAR_ACI } from "./geometri.js";
 
@@ -836,7 +836,7 @@ const HAZIR = {
     ...TEMEL, "km-en": 46, "km-boy": 62, "km-cerceve": "cift", "km-kagit": "ince", "km-yazi-tipi": "klasik",
     "km-simge": "kitap", "km-simge-boy": 20, "km-simge-y": 8,
     "km-satir1": "EX LIBRIS", "km-s1-boy": 4.8, "km-s1-y": -8, "km-satir2": "ELİF YILMAZ", "km-s2-boy": 3.4, "km-s2-y": -14.5,
-    "km-kapak-yazi": "EX LIBRIS", "km-renk-alt": "lacivert", "km-renk-ust": "lacivert",
+    "km-kapak-yazi": "EX LIBRIS", "km-renk-alt": "mavi", "km-renk-ust": "mavi",
   },
   kurumsal: {
     ...TEMEL, "km-en": 50, "km-boy": 50, "km-cerceve": "tek", "km-kagit": "ince", "km-yazi-tipi": "modern",
@@ -848,19 +848,19 @@ const HAZIR = {
     ...TEMEL, "km-en": 50, "km-boy": 50, "km-cerceve": "yok", "km-kagit": "davetiye", "km-yazi-tipi": "susli",
     "km-simge": "defne", "km-simge-boy": 44, "km-simge-y": 0,
     "km-satir1": "E&M", "km-s1-boy": 8, "km-s1-y": 2, "km-satir2": "12.06.2027", "km-s2-boy": 3, "km-s2-y": -8,
-    "km-kapak-yazi": "ELİF & MERT", "km-kapak-boy": 4.2, "km-renk-alt": "altin", "km-renk-ust": "altin",
+    "km-kapak-yazi": "ELİF & MERT", "km-kapak-boy": 4.2, "km-renk-alt": "beyaz", "km-renk-ust": "beyaz",
   },
   zanaat: {
     ...TEMEL, "km-en": 60, "km-boy": 40, "km-cerceve": "tek", "km-kagit": "kalin", "km-yazi-tipi": "daktilo",
     "km-simge": "yaprak", "km-simge-boy": 15, "km-simge-x": -18.5, "km-simge-y": 0,
     "km-satir1": "ATÖLYE K.", "km-s1-boy": 5.6, "km-s1-x": 6, "km-s1-y": 3.2, "km-satir2": "EL YAPIMI · 2027", "km-s2-boy": 3, "km-s2-x": 6, "km-s2-y": -5,
-    "km-kapak-yazi": "ATÖLYE K.", "km-renk-alt": "toprak", "km-renk-ust": "toprak",
+    "km-kapak-yazi": "ATÖLYE K.", "km-renk-alt": "kirmizi", "km-renk-ust": "kirmizi",
   },
   daire: {
     ...TEMEL, "km-en": 50, "km-boy": 50, "km-cerceve": "cift-daire", "km-cember": true, "km-kagit": "ince", "km-yazi-tipi": "klasik",
     "km-simge": "yildiz", "km-simge-boy": 15, "km-simge-y": 0,
     "km-satir1": "ADJY TASARIM ATÖLYESİ", "km-s1-boy": 4, "km-s1-y": 0, "km-satir2": "İSTANBUL", "km-s2-boy": 3, "km-s2-y": 0,
-    "km-kapak-yazi": "ADJY", "km-renk-alt": "antrasit", "km-renk-ust": "antrasit",
+    "km-kapak-yazi": "ADJY", "km-renk-alt": "acikgri", "km-renk-ust": "acikgri",
   },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

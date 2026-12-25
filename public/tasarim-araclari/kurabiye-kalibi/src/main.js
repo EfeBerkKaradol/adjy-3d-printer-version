@@ -21,7 +21,8 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   kirmizi: 0xc4202b, yesil: 0x1f6b3a, beyaz: 0xf3f1ea, altin: 0xd2a347,
-  gumus: 0xb9bcc2, pembe: 0xe58fb0, mavi: 0x5d9bd8, siyah: 0x25262a,
+  gumus: 0xb9bcc2, pembe: 0xe58fb0, mavi: 0x2a6fd6, siyah: 0x25262a,
+  mor: 0x6d4aa8,
 };
 const UST_INCE = 3; // bıçağın incelen son kısmı (mm)
 

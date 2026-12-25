@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { toCreasedNormals } from '../../_adjy/kirisik.js';
 
 /**
  * Material library (density in g/cm³, XY tensile yield strength in MPa, Z-layer ratio, default cost TL/kg)

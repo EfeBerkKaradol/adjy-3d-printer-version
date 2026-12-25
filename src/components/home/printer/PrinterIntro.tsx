@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import * as m from "framer-motion/m";
+import { useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { PixelPrinter, type PrinterTick } from "./PixelPrinter";
 import type { PrintItem } from "./catalog";
@@ -157,7 +158,7 @@ export function PrinterIntro({ items }: Props) {
     >
       <div className="adjy-container relative grid gap-8 pb-16 pt-6 sm:pt-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-end lg:gap-10 lg:pb-20 lg:pt-10">
         {/* ---------- sol alt: kısa yazı ---------- */}
-        <motion.div
+        <m.div
           style={reduce ? undefined : { y: textY, opacity: textOpacity }}
           className="relative z-10 max-w-md lg:self-end lg:pb-4"
         >
@@ -188,7 +189,7 @@ export function PrinterIntro({ items }: Props) {
               aria-hidden
             />
           </Link>
-        </motion.div>
+        </m.div>
 
         {/* ---------- sağ alt: yazıcı ve altında küçük durum satırı ---------- */}
         <div className="relative flex w-full min-w-0 flex-col items-center justify-self-center lg:w-auto lg:justify-self-end lg:self-end">
@@ -245,14 +246,14 @@ export function PrinterIntro({ items }: Props) {
       </div>
 
       {/* Aşağı kaydır ipucu */}
-      <motion.a
+      <m.a
         href="#vitrin"
         style={reduce ? undefined : { opacity: hintOpacity }}
         className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground lg:flex"
       >
         Kaydır
         <ChevronDown className="h-4 w-4 motion-safe:animate-bounce" aria-hidden />
-      </motion.a>
+      </m.a>
     </section>
   );
 }

@@ -12,6 +12,23 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/gok.js" />
+  <link rel="modulepreload" href="./src/gok-veri.js" />
+  <link rel="modulepreload" href="./src/sehirler.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -299,12 +316,15 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="yh-renk-kubbe">Kubbe rengi</label>
           <select id="yh-renk-kubbe" class="yb-gizli-secim">
-            <option value="gece" selected>Gece mavisi</option>
-            <option value="siyah">Siyah</option>
+            <option value="gece">Gece mavisi</option>
+            <option value="siyah" selected>Siyah</option>
             <option value="antrasit">Antrasit</option>
             <option value="bordo">Bordo</option>
             <option value="yesil">Orman yeşili</option>
             <option value="beyaz">Beyaz</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yh-renk-kubbe">
             <button type="button" data-v="gece" style="--r:#1b2440" title="Gece mavisi"></button>
@@ -313,19 +333,25 @@
             <button type="button" data-v="bordo" style="--r:#5e1f2a" title="Bordo"></button>
             <button type="button" data-v="yesil" style="--r:#1f3d30" title="Orman yeşili"></button>
             <button type="button" data-v="beyaz" style="--r:#f1efe8" title="Beyaz"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
           <p class="yb-not" id="yh-kubbe-not"></p>
         </div>
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="yh-renk-kaide">Kaide rengi</label>
           <select id="yh-renk-kaide" class="yb-gizli-secim">
-            <option value="ceviz" selected>Ceviz</option>
-            <option value="siyah">Siyah</option>
+            <option value="ceviz">Ceviz</option>
+            <option value="siyah" selected>Siyah</option>
             <option value="antrasit">Antrasit</option>
             <option value="gri">Taş grisi</option>
             <option value="krem">Krem</option>
             <option value="beyaz">Beyaz</option>
             <option value="gece">Gece mavisi</option>
+            <option value="kirmizi">Kırmızı</option>
+            <option value="mavi">Mavi</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yh-renk-kaide">
             <button type="button" data-v="ceviz" style="--r:#5a3d2b" title="Ceviz"></button>
@@ -335,6 +361,9 @@
             <button type="button" data-v="krem" style="--r:#e9e0c9" title="Krem"></button>
             <button type="button" data-v="beyaz" style="--r:#f1efe8" title="Beyaz"></button>
             <button type="button" data-v="gece" style="--r:#1b2440" title="Gece mavisi"></button>
+            <button type="button" data-v="kirmizi" style="--r:#c8242b" title="Kırmızı"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">

@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,8 +41,8 @@
         <h2 class="yb-baslik">Hazır çelenkler</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="klasik" class="on"><b>Klasik</b><small>Yeşil, kırmızı fiyonk</small></button>
-          <button type="button" data-hazir="altin"><b>Altın</b><small>Koyu yeşil, altın</small></button>
-          <button type="button" data-hazir="kar"><b>Karlı</b><small>Beyaz yaprak, lacivert</small></button>
+          <button type="button" data-hazir="altin"><b>Altın</b><small>Yeşil, altın</small></button>
+          <button type="button" data-hazir="kar"><b>Karlı</b><small>Beyaz yaprak, kırmızı</small></button>
           <button type="button" data-hazir="sade"><b>Yalnız çelenk</b><small>Şeritsiz, fiyonk üstte</small></button>
         </div>
       </section>
@@ -134,7 +143,7 @@
         <div class="param-row yb-renk-satir" id="yc-renk-serit-satir">
           <label class="yb-etiket" for="yc-renk-serit">Şerit</label>
           <select id="yc-renk-serit" class="yb-gizli-secim">
-            <option value="krem" selected>Krem</option><option value="beyaz">Beyaz</option><option value="kirmizi">Kırmızı</option><option value="altin">Altın</option>
+            <option value="krem">Krem</option><option value="beyaz" selected>Beyaz</option><option value="kirmizi">Kırmızı</option><option value="altin">Altın</option>
           </select>
           <div class="yb-renkler" data-secim="yc-renk-serit">
             <button type="button" data-v="krem" style="--r:#ece4cd" title="Krem"></button>

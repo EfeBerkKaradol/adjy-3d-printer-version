@@ -22,15 +22,16 @@ BOY = 1100
 # arac: (hazır-ayar değişkeni, [(dosya, hazır, {alan: değer}, yakınlaştırma)])
 ARACLAR = {
     "isimli-yilbasi-susu": ("__ADJY_YB", [
-        ("isimli-yilbasi-susu.jpg", "aile", {}, 2),
+        ("isimli-yilbasi-susu-5.jpg", "aile", {}, 2),
         ("isimli-yilbasi-susu-2.jpg", "bebek", {}, 2),
         ("isimli-yilbasi-susu-3.jpg", "cam", {}, 2),
         ("isimli-yilbasi-susu-4.jpg", "ask", {}, 2),
+        ("isimli-yilbasi-susu-6.jpg", "madalyonK", {}, 2),
     ]),
     "kar-tanesi-susu": ("__ADJY_KT", [
         ("kar-tanesi-susu.jpg", "klasik", {}, 2),
-        ("kar-tanesi-susu-2.jpg", "dantel", {"kt-renk": "gumus"}, 2),
-        ("kar-tanesi-susu-3.jpg", "kristal", {"kt-renk": "altin"}, 2),
+        ("kar-tanesi-susu-2.jpg", "dantel", {"kt-renk": "mor"}, 2),
+        ("kar-tanesi-susu-3.jpg", "kristal", {"kt-renk": "kirmizi"}, 2),
         ("kar-tanesi-susu-4.jpg", "yalin", {"kt-renk": "mavi"}, 2),
     ]),
     "burgulu-yilbasi-agaci": ("__ADJY_AG", [
@@ -41,25 +42,25 @@ ARACLAR = {
     ]),
     "kum-tepesi-pano": ("__ADJY_KP", [
         ("kum-tepesi-pano.jpg", "hilal", {}, 2),
-        ("kum-tepesi-pano-2.jpg", "deniz", {"kp-renk": "okra"}, 2),
-        ("kum-tepesi-pano-3.jpg", "kivrik", {"kp-renk": "pas"}, 2),
-        ("kum-tepesi-pano-4.jpg", "yalniz", {"kp-renk": "kemik"}, 2),
+        ("kum-tepesi-pano-2.jpg", "deniz", {"kp-renk": "mavi"}, 2),
+        ("kum-tepesi-pano-3.jpg", "kivrik", {"kp-renk": "kirmizi"}, 2),
+        ("kum-tepesi-pano-4.jpg", "yalniz", {"kp-renk": "gri"}, 2),
     ]),
     "col-kurdu-kalemlik": ("__ADJY_CK", [
         ("col-kurdu-kalemlik.jpg", "klasik", {}, 1),
-        ("col-kurdu-kalemlik-2.jpg", "yasli", {"ck-renk": "pas"}, 1),
-        ("col-kurdu-kalemlik-3.jpg", "yavru", {"ck-renk": "kum"}, 1),
-        ("col-kurdu-kalemlik-4.jpg", "saksi", {"ck-renk": "antrasit"}, 1),
+        ("col-kurdu-kalemlik-2.jpg", "yasli", {"ck-renk": "siyah"}, 1),
+        ("col-kurdu-kalemlik-3.jpg", "yavru", {"ck-renk": "sari"}, 1),
+        ("col-kurdu-kalemlik-4.jpg", "saksi", {"ck-renk": "beyaz"}, 1),
     ]),
     "kum-dalgasi-kase": ("__ADJY_KD", [
         ("kum-dalgasi-kase.jpg", "meyve", {}, 1),
-        ("kum-dalgasi-kase-2.jpg", "anahtar", {"kd-renk": "kemik"}, 1),
-        ("kum-dalgasi-kase-3.jpg", "derin", {"kd-renk": "okra"}, 1),
-        ("kum-dalgasi-kase-4.jpg", "vazo", {"kd-renk": "pas"}, 1),
+        ("kum-dalgasi-kase-2.jpg", "anahtar", {"kd-renk": "siyah"}, 1),
+        ("kum-dalgasi-kase-3.jpg", "derin", {"kd-renk": "kirmizi"}, 1),
+        ("kum-dalgasi-kase-4.jpg", "vazo", {"kd-renk": "gri"}, 1),
     ]),
     "kurabiye-kalibi": ("__ADJY_KK", [
         ("kurabiye-kalibi.jpg", None, {"kk-sekil": "yildiz", "kk-renk": "kirmizi"}, 0),
-        ("kurabiye-kalibi-2.jpg", None, {"kk-sekil": "kurabiye", "kk-renk": "yesil"}, 0),
+        ("kurabiye-kalibi-2.jpg", None, {"kk-sekil": "kurabiye", "kk-renk": "mor"}, 0),
         ("kurabiye-kalibi-3.jpg", None, {"kk-sekil": "kardan", "kk-renk": "beyaz"}, 0),
         ("kurabiye-kalibi-4.jpg", None, {"kk-sekil": "kar", "kk-renk": "mavi"}, 0),
     ]),
@@ -70,10 +71,11 @@ ARACLAR = {
         ("isimli-sofra-karti-4.jpg", "can", {"sk-isim": "Deniz"}, 2),
     ]),
     "isikli-yilbasi-feneri": ("__ADJY_YF", [
-        ("isikli-yilbasi-feneri.jpg", "orman", {}, 1, ["#yf-isik"]),
+        ("isikli-yilbasi-feneri-5.jpg", "orman", {}, 1, ["#yf-isik"]),
         ("isikli-yilbasi-feneri-2.jpg", "kar", {}, 1, ["#yf-isik"]),
         ("isikli-yilbasi-feneri-3.jpg", "gece", {}, 1, ["#yf-isik"]),
         ("isikli-yilbasi-feneri-4.jpg", "geyik", {}, 1, ["#yf-isik"]),
+        ("isikli-yilbasi-feneri-1.jpg", "ceviz", {}, 1, ["#yf-isik"]),
     ]),
     "neon-sahil-tabela": ("__ADJY_NS", [
         ("neon-sahil-tabela.jpg", "gunbatimi", {}, 2),
@@ -107,22 +109,22 @@ ARACLAR = {
     ]),
     # Fotoğraf araçları: hazır ayar biçimi kurar; örnek fotoğraf ve filamentler alanlardan
     "foto-yapboz": ("__ADJY_FY", [
-        ("foto-yapboz.jpg", "aile", {}, 2),
-        ("foto-yapboz-2.jpg", "yuz", {"fy-ornek": "portre", "fy-renk-1": "siyah", "fy-renk-2": "antrasit", "fy-renk-3": "gri", "fy-renk-4": "beyaz", "fy-govde": "1", "fy-renk-cerceve": "1", "fy-renk-yazi": "4", "fy-zoom": 1.5}, 2),
-        ("foto-yapboz-3.jpg", "manzara", {"fy-ornek": "sehir", "fy-renk-1": "siyah", "fy-renk-2": "antrasit", "fy-renk-3": "gri", "fy-renk-4": "beyaz", "fy-govde": "1", "fy-renk-cerceve": "1", "fy-renk-yazi": "4", "fy-yazi": "İstanbul"}, 2),
-        ("foto-yapboz-4.jpg", "mini", {"fy-ornek": "cicek", "fy-renk-1": "yesil", "fy-renk-2": "pembe", "fy-renk-3": "beyaz", "fy-govde": "1"}, 2),
+        ("foto-yapboz.jpg", "aile", {"fy-renk-2": "sari"}, 2),
+        ("foto-yapboz-2.jpg", "yuz", {"fy-ornek": "portre", "fy-renk-sayi": "3", "fy-renk-1": "siyah", "fy-renk-2": "gri", "fy-renk-3": "beyaz", "fy-govde": "1", "fy-renk-cerceve": "1", "fy-renk-yazi": "3", "fy-zoom": 1.5}, 2),
+        ("foto-yapboz-3.jpg", "manzara", {"fy-ornek": "sehir", "fy-renk-sayi": "3", "fy-renk-1": "siyah", "fy-renk-2": "gri", "fy-renk-3": "beyaz", "fy-govde": "1", "fy-renk-cerceve": "1", "fy-renk-yazi": "3", "fy-yazi": "İstanbul"}, 2),
+        ("foto-yapboz-4.jpg", "mini", {"fy-ornek": "cicek", "fy-renk-1": "mavi", "fy-renk-2": "kirmizi", "fy-renk-3": "beyaz", "fy-govde": "1"}, 2),
     ]),
     "foto-duvar-panosu": ("__ADJY_FP", [
-        ("foto-duvar-panosu.jpg", "tek", {"fp-ornek": "balon", "fp-renk-1": "kirmizi", "fp-renk-2": "yesil", "fp-renk-3": "acikmavi", "fp-renk-4": "beyaz", "fp-govde": "3", "fp-renk-kenarlik": "4"}, 2),
+        ("foto-duvar-panosu.jpg", "tek", {"fp-ornek": "balon", "fp-renk-1": "kirmizi", "fp-renk-2": "sari", "fp-renk-3": "mavi", "fp-renk-4": "beyaz", "fp-govde": "3", "fp-renk-kenarlik": "4"}, 2),
         ("foto-duvar-panosu-2.jpg", "triptik", {}, 2),
-        ("foto-duvar-panosu-3.jpg", "kare", {"fp-ornek": "portre", "fp-renk-1": "siyah", "fp-renk-2": "antrasit", "fp-renk-3": "gri", "fp-renk-4": "beyaz", "fp-govde": "1", "fp-renk-kenarlik": "4", "fp-zoom": 1.5}, 2),
-        ("foto-duvar-panosu-4.jpg", "masa", {"fp-ornek": "cicek", "fp-renk-1": "yesil", "fp-renk-2": "pembe", "fp-renk-3": "sari", "fp-renk-4": "beyaz", "fp-govde": "1", "fp-renk-kenarlik": "4"}, 2),
+        ("foto-duvar-panosu-3.jpg", "kare", {"fp-ornek": "portre", "fp-renk-sayi": "3", "fp-renk-1": "siyah", "fp-renk-2": "gri", "fp-renk-3": "beyaz", "fp-govde": "1", "fp-renk-kenarlik": "3", "fp-zoom": 1.5}, 2),
+        ("foto-duvar-panosu-4.jpg", "masa", {"fp-ornek": "cicek", "fp-renk-1": "mavi", "fp-renk-2": "kirmizi", "fp-renk-3": "sari", "fp-renk-4": "beyaz", "fp-govde": "1", "fp-renk-kenarlik": "4"}, 2),
     ]),
     "foto-kutu": ("__ADJY_FK", [
-        ("foto-kutu.jpg", "hatira", {}, 1),
-        ("foto-kutu-2.jpg", "taki", {"fk-ornek": "balon", "fk-renk-1": "kirmizi", "fk-renk-2": "yesil", "fk-renk-3": "acikmavi", "fk-renk-4": "beyaz", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-acik": True}, 1),
-        ("foto-kutu-3.jpg", "kalem", {"fk-ornek": "gunbatimi", "fk-renk-1": "lacivert", "fk-renk-2": "mor", "fk-renk-3": "turuncu", "fk-renk-4": "sari", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-acik": True}, 1),
-        ("foto-kutu-4.jpg", "klasik", {"fk-ornek": "portre", "fk-renk-1": "siyah", "fk-renk-2": "antrasit", "fk-renk-3": "gri", "fk-renk-4": "beyaz", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-zoom": 1.4}, 1),
+        ("foto-kutu.jpg", "hatira", {"fk-renk-1": "mavi", "fk-renk-2": "kirmizi"}, 1),
+        ("foto-kutu-2.jpg", "taki", {"fk-ornek": "balon", "fk-renk-1": "kirmizi", "fk-renk-2": "sari", "fk-renk-3": "mavi", "fk-renk-4": "beyaz", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-acik": True}, 1),
+        ("foto-kutu-3.jpg", "kalem", {"fk-ornek": "gunbatimi", "fk-renk-1": "siyah", "fk-renk-2": "mor", "fk-renk-3": "kirmizi", "fk-renk-4": "sari", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-acik": True}, 1),
+        ("foto-kutu-4.jpg", "klasik", {"fk-ornek": "portre", "fk-renk-sayi": "3", "fk-renk-1": "siyah", "fk-renk-2": "gri", "fk-renk-3": "beyaz", "fk-renk-kapak": "1", "fk-renk-kutu": "1", "fk-zoom": 1.4}, 1),
     ]),
     "dalgali-vazo": ("__ADJY_DV", [
         ("dalgali-vazo.jpg", "lilyum", {}, 1),
@@ -140,14 +142,14 @@ ARACLAR = {
     "isimli-anahtarlik": ("__ADJY_AN", [
         ("isimli-anahtarlik.jpg", "isim", {}, 3),
         ("isimli-anahtarlik-2.jpg", "kalp", {}, 3),
-        ("isimli-anahtarlik-3.jpg", "canta", {"an-renk-govde": "turuncu"}, 3),
+        ("isimli-anahtarlik-3.jpg", "canta", {"an-renk-govde": "sari"}, 3),
         ("isimli-anahtarlik-4.jpg", "yazi", {}, 3),
     ]),
     "mama-kabi-standi": ("__ADJY_MK", [
         ("mama-kabi-standi.jpg", None, {}, 1),
-        ("mama-kabi-standi-2.jpg", None, {"mk-kap-sayi": 2, "mk-govde": 95, "mk-dudak": 105, "mk-renk-govde": "adacayi", "mk-renk-yazi": "beyaz", "mk-simge": "kemik"}, 1),
-        ("mama-kabi-standi-3.jpg", None, {"mk-yazi-turu": "oyma", "mk-renk-govde": "antrasit", "mk-renk-yazi": "hardal", "mk-isim": "Zeytin"}, 1),
-        ("mama-kabi-standi-4.jpg", None, {"mk-renk-govde": "pembe", "mk-renk-yazi": "beyaz", "mk-simge": "balik", "mk-isim": "Tarçın"}, 1, ['[data-boy="kucuk"]']),
+        ("mama-kabi-standi-2.jpg", None, {"mk-kap-sayi": 2, "mk-govde": 95, "mk-dudak": 105, "mk-renk-govde": "gri", "mk-renk-yazi": "siyah", "mk-simge": "kemik"}, 1),
+        ("mama-kabi-standi-3.jpg", None, {"mk-yazi-turu": "oyma", "mk-renk-govde": "siyah", "mk-renk-yazi": "sari", "mk-isim": "Zeytin"}, 1),
+        ("mama-kabi-standi-4.jpg", None, {"mk-renk-govde": "mor", "mk-renk-yazi": "beyaz", "mk-simge": "balik", "mk-isim": "Tarçın"}, 1, ['[data-boy="kucuk"]']),
     ]),
     "kapi-tabelasi": ("__ADJY_KT", [
         ("kapi-tabelasi.jpg", "klasik", {"kt-kapi": "yok"}, 2),

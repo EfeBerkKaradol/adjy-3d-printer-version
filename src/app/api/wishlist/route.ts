@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
-import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { satirGosterimi } from "@/lib/tasarim/satir";
 import { toggleWishlistSchema } from "@/lib/validations/wishlist";
 
 // GET /api/wishlist — Kullanıcının favori ürünlerini listele

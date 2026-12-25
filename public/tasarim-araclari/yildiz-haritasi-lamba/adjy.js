@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "yildiz-haritasi-lamba",
+    renkDar: true,
     ad: "Yıldız Haritası Gece Lambası",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

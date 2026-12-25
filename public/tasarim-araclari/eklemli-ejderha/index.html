@@ -12,6 +12,16 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/kirisik.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,7 +161,7 @@
             <option value="zumrut" selected>Zümrüt</option>
             <option value="yesil">Çimen yeşili</option>
             <option value="turkuaz">Turkuaz</option>
-            <option value="mavi">Gök mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="lacivert">Lacivert</option>
             <option value="mor">Mor</option>
             <option value="kirmizi">Kırmızı</option>
@@ -167,7 +177,7 @@
             <button type="button" data-v="zumrut" style="--r:#1f6b45" title="Zümrüt"></button>
             <button type="button" data-v="yesil" style="--r:#6fae4f" title="Çimen yeşili"></button>
             <button type="button" data-v="turkuaz" style="--r:#2aa7a0" title="Turkuaz"></button>
-            <button type="button" data-v="mavi" style="--r:#4f8fd0" title="Gök mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
             <button type="button" data-v="mor" style="--r:#5b3f8f" title="Mor"></button>
             <button type="button" data-v="kirmizi" style="--r:#b3262e" title="Kırmızı"></button>
@@ -214,8 +224,8 @@
         <div class="param-row yb-renk-satir" id="ej-renk-vurgu-satir">
           <label class="yb-etiket" for="ej-renk-vurgu">İsim ve gözler</label>
           <select id="ej-renk-vurgu" class="yb-gizli-secim">
-            <option value="krem" selected>Krem</option>
-            <option value="beyaz">Beyaz</option>
+            <option value="krem">Krem</option>
+            <option value="beyaz" selected>Beyaz</option>
             <option value="siyah">Siyah</option>
             <option value="altin">Altın</option>
             <option value="kirmizi">Kırmızı</option>

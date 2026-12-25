@@ -32,6 +32,8 @@ const RENK = {
   sari: 0xf4c20d,
   siyah: 0x2b2c31,
   beyaz: 0xf2f1ec,
+  gri: 0x9b9d9e,
+  mor: 0x6d4aa8,
 };
 
 const el = (id) => document.getElementById(id);
@@ -497,7 +499,7 @@ izgara.material.transparent = true;
 izgara.material.opacity = 0.35;
 sahne.add(izgara);
 
-const malzeme = new THREE.MeshStandardMaterial({ color: RENK.turuncu, roughness: 0.55, metalness: 0.0, flatShading: false });
+const malzeme = new THREE.MeshStandardMaterial({ color: RENK.kirmizi, roughness: 0.55, metalness: 0.0, flatShading: false });
 const kenarMalzeme = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22 });
 const yolGrup = new THREE.Group();
 sahne.add(yolGrup);
@@ -910,7 +912,7 @@ function kur() {
     ONBELLEK.delete(a);
   }
 
-  malzeme.color.setHex(RENK[O.renk] ?? RENK.turuncu);
+  malzeme.color.setHex(RENK[O.renk] ?? RENK.kirmizi);
   arabaBoya(O.renk);
   const kutu = new THREE.Box3().setFromObject(yolGrup);
   const boy = kutu.getSize(new THREE.Vector3());
@@ -1319,7 +1321,7 @@ const HAZIR = {
 // Hazır yol: bütün yolu değiştirir. Kapalı pistler kendi üstüne kapanır.
 const YOLLAR = {
   bos: { duvar: 7, parcalar: [p({ tip: "duz", uzunluk: 150 })] },
-  tek: { duvar: 7, renk: "turuncu", parcalar: [p({ tip: "viraj", yaricap: 120, aci: 90 })] },
+  tek: { duvar: 7, renk: "kirmizi", parcalar: [p({ tip: "viraj", yaricap: 120, aci: 90 })] },
   s: {
     duvar: 7,
     renk: "mavi",
@@ -1351,7 +1353,7 @@ const YOLLAR = {
   },
   looping: {
     duvar: 11,
-    renk: "turuncu",
+    renk: "kirmizi",
     parcalar: [
       p({ tip: "rampa", uzunluk: 240, yukselme: 60, inis: "in" }),
       p({ tip: "duz", uzunluk: 150 }),

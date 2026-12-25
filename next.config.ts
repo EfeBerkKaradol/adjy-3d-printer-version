@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 
@@ -17,9 +17,28 @@ function gorselSurumu(): string {
   return h.digest("hex").slice(0, 8);
 }
 
+// Tasarım araçlarının kod dosyaları (HTML, JS, CSS, ağ verisi) adlarında
+// sürüm taşımıyor. Araç, içerikten hesaplanan sürümlü bir klasörden açılır
+// (/tasarim-araclari/s/<sürüm>/…, aşağıdaki rewrites): dosyalar bir yıl
+// önbellekte kalır, tek dosya değişince adresin tamamı değişir. Önceden
+// 80'e yakın dosya her açılışta sunucuya "değişti mi" diye soruluyordu.
+function aracSurumu(): string {
+  const kok = path.join(process.cwd(), "public", "tasarim-araclari");
+  const h = createHash("sha1");
+  for (const d of (readdirSync(kok, { recursive: true }) as string[]).map((d) => d.split(path.sep).join("/")).sort()) {
+    if (d.startsWith("_gorsel/") && !d.startsWith("_gorsel/hazir/")) continue;
+    if (statSync(path.join(kok, d)).isFile()) h.update(d).update(readFileSync(path.join(kok, d)));
+  }
+  return h.digest("hex").slice(0, 10);
+}
+
 const nextConfig: NextConfig = {
   output: "standalone",
-  env: { GORSEL_SURUMU: gorselSurumu() },
+  env: {
+    GORSEL_SURUMU: gorselSurumu(),
+    // Geliştirmede boş: dosyalar kendi adresinden, her açılışta tazelenerek gelir
+    ARAC_SURUMU: process.env.NODE_ENV === "production" ? aracSurumu() : "",
+  },
   reactCompiler: true,
   // Alçı kalıp STL'leri public dışında; yönetici rotasıyla birlikte paketlensin
   outputFileTracingIncludes: { "/api/admin/kaliplar/[slug]/[dosya]": ["./ozel/kaliplar/**/*"] },
@@ -142,6 +161,8 @@ const nextConfig: NextConfig = {
         source: "/admin/uretim-araci/:path*",
         destination: "/tasarim-araclari/:path*",
       },
+      // Sürümlü araç klasörü (bkz. aracSurumu)
+      { source: "/tasarim-araclari/s/:surum/:path*", destination: "/tasarim-araclari/:path*" },
     ];
   },
 
@@ -188,6 +209,11 @@ const nextConfig: NextConfig = {
         ? [
             {
               source: "/tasarim-araclari/_adjy/vendor/:path*",
+              headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+            },
+            // Sürümlü araç klasörü: içerik değişince adres de değişir
+            {
+              source: "/tasarim-araclari/s/:surum/:path*",
               headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
             },
             // Ürün kareleri: sürümlü adres (?v=) hiç değişmez. Sürümsüz istenen

@@ -8,6 +8,7 @@
   // Model kutusu: ön yüz y ≈ 0, kaide altta, şapka üstte; nesne sağda (x ≈ 0,9)
   window.ADJY_ARAC = {
     id: "findikkiran-asker",
+    renkEk: ["Altın (ipek)"],
     ad: "Fındıkkıran Asker",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

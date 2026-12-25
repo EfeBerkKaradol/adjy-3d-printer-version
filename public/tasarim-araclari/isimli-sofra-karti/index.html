@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,7 +44,7 @@
           <button type="button" data-hazir="yildizli"><b>Yıldızlı</b><small>Altın, modern</small></button>
           <button type="button" data-hazir="kar"><b>Kar tanesi</b><small>Beyaz, yuvarlak</small></button>
           <button type="button" data-hazir="can"><b>Kırmızı çan</b><small>El yazısı</small></button>
-          <button type="button" data-hazir="hediye"><b>Pembe hediye</b><small>Büyük kart</small></button>
+          <button type="button" data-hazir="hediye"><b>Mor hediye</b><small>Büyük kart</small></button>
         </div>
       </section>
 
@@ -133,8 +142,9 @@
             <option value="altin">Altın</option>
             <option value="gumus">Gümüş</option>
             <option value="pembe">Pembe</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="siyah">Siyah</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="sk-renk-kart">
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
@@ -143,8 +153,9 @@
             <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Buz mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">
@@ -156,8 +167,9 @@
             <option value="altin" selected>Altın</option>
             <option value="gumus">Gümüş</option>
             <option value="pembe">Pembe</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="siyah">Siyah</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="sk-renk-yazi">
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
@@ -166,8 +178,9 @@
             <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Buz mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="sk-renk-ayak-satir">
@@ -179,8 +192,9 @@
             <option value="altin" selected>Altın</option>
             <option value="gumus">Gümüş</option>
             <option value="pembe">Pembe</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="siyah">Siyah</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="sk-renk-ayak">
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
@@ -189,8 +203,9 @@
             <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="pembe" style="--r:#e58fb0" title="Pembe"></button>
-            <button type="button" data-v="mavi" style="--r:#5d9bd8" title="Buz mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
       </section>

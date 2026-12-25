@@ -26,27 +26,27 @@
     hazirlar: [
       {
         ad: "Sabun atölyesi", alt: "Dikdörtgen, iki renk",
-        alanlar: { "ud-malzeme": "sabun", "ud-bicim": "dikdortgen", "ud-olcu": 58, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "lotus", "ud-satir1": "Zeytin Atölye", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "krem", "ud-renk-kabartma": "toprak", "ud-renk-sap": "toprak", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        alanlar: { "ud-malzeme": "sabun", "ud-bicim": "dikdortgen", "ud-olcu": 58, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "lotus", "ud-satir1": "Zeytin Atölye", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "beyaz", "ud-renk-kabartma": "mavi", "ud-renk-sap": "mavi", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
       {
         ad: "Toprak seramik", alt: "Altın yazılı",
-        alanlar: { "ud-malzeme": "seramik", "ud-bicim": "daire", "ud-olcu": 50, "ud-kenar": "kalin", "ud-duzen": "logo-alt", "ud-logo": "vazo", "ud-satir1": "Toprak Seramik", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "siyah", "ud-renk-kabartma": "altin", "ud-renk-sap": "kahve", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        alanlar: { "ud-malzeme": "seramik", "ud-bicim": "daire", "ud-olcu": 50, "ud-kenar": "kalin", "ud-duzen": "logo-alt", "ud-logo": "vazo", "ud-satir1": "Toprak Seramik", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "siyah", "ud-renk-kabartma": "beyaz", "ud-renk-sap": "acikgri", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
       {
         ad: "Bal mumu", alt: "Sekizgen, adaçayı",
-        alanlar: { "ud-malzeme": "mum", "ud-bicim": "sekizgen", "ud-olcu": 44, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "filiz", "ud-satir1": "Bal Mumu", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "krem", "ud-renk-kabartma": "adacayi", "ud-renk-sap": "adacayi", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        alanlar: { "ud-malzeme": "mum", "ud-bicim": "sekizgen", "ud-olcu": 44, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "filiz", "ud-satir1": "Bal Mumu", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "sari", "ud-renk-kabartma": "siyah", "ud-renk-sap": "siyah", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
       {
-        ad: "Bakır mühür", alt: "Sekizgen, beyaz yazı",
-        alanlar: { "ud-malzeme": "mum", "ud-bicim": "sekizgen", "ud-olcu": 44, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "filiz", "ud-satir1": "Kovan", "ud-satir2": "Doğal mum", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "bakir", "ud-renk-kabartma": "beyaz", "ud-renk-sap": "beyaz", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        ad: "Kırmızı mühür", alt: "Sekizgen, beyaz yazı",
+        alanlar: { "ud-malzeme": "mum", "ud-bicim": "sekizgen", "ud-olcu": 44, "ud-kenar": "cift", "ud-duzen": "logo-alt", "ud-logo": "filiz", "ud-satir1": "Kovan", "ud-satir2": "Doğal mum", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": true, "ud-renk-bas": "kirmizi", "ud-renk-kabartma": "beyaz", "ud-renk-sap": "beyaz", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
       {
         ad: "Zeytin sabunu", alt: "Çevre yazılı, 40 mm",
-        alanlar: { "ud-malzeme": "sabun", "ud-bicim": "daire", "ud-olcu": 40, "ud-kenar": "tek", "ud-duzen": "logo-cevre", "ud-logo": "zeytin", "ud-satir1": "Zeytin Evi", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": false, "ud-renk-bas": "yesil", "ud-renk-kabartma": "ayni", "ud-renk-sap": "beyaz", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        alanlar: { "ud-malzeme": "sabun", "ud-bicim": "daire", "ud-olcu": 40, "ud-kenar": "tek", "ud-duzen": "logo-cevre", "ud-logo": "zeytin", "ud-satir1": "Zeytin Evi", "ud-satir2": "El yapımı", "ud-yazi-tipi": "modern", "ud-buyuk": true, "ud-kalin": false, "ud-renk-bas": "mor", "ud-renk-kabartma": "ayni", "ud-renk-sap": "beyaz", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
       {
         ad: "Seramik imzası", alt: "Baş harfler, 25 mm",
-        alanlar: { "ud-malzeme": "seramik", "ud-bicim": "daire", "ud-olcu": 25, "ud-kenar": "tek", "ud-duzen": "yazi", "ud-logo": "yaprak", "ud-satir1": "Şk", "ud-satir2": "", "ud-yazi-tipi": "klasik", "ud-buyuk": true, "ud-kalin": false, "ud-renk-bas": "toprak", "ud-renk-kabartma": "ayni", "ud-renk-sap": "antrasit", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
+        alanlar: { "ud-malzeme": "seramik", "ud-bicim": "daire", "ud-olcu": 25, "ud-kenar": "tek", "ud-duzen": "yazi", "ud-logo": "yaprak", "ud-satir1": "Şk", "ud-satir2": "", "ud-yazi-tipi": "klasik", "ud-buyuk": true, "ud-kalin": false, "ud-renk-bas": "acikgri", "ud-renk-kabartma": "ayni", "ud-renk-sap": "siyah", "ud-logo-x": 0, "ud-logo-y": 0, "ud-logo-s": 100, "ud-yazi-x": 0, "ud-yazi-y": 0, "ud-yazi-s": 100 },
       },
     ],
 

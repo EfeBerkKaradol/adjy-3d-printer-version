@@ -13,7 +13,7 @@ import {
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske,
 } from "../../_adjy/arac-ortak.js";
 import { alanKonturu, alfaOku, FILAMENT_HEX, FILAMENT_AD } from "../../_adjy/foto-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import {
   D, H, YOGUNLUK, MODULLER, MODUL_ADLARI, VURGULU, VURGU_AD, ISIMLIK, BASKI, DURUS, VURGU_DURUS,
@@ -421,13 +421,13 @@ const paket = (liste, taban, modul, vurgu, yazi = "", tip = "modern") => ({
   yazi, tip,
 });
 const HAZIR = {
-  calisma: paket(["kulaklik", "telefon", "kalemlik"], "krem", "adacayi", "toprak"),
-  oyuncu: paket(["kulaklik", "kolcift"], "siyah", "antrasit", "turuncu", "OYUNCU 1", "dar"),
-  yalin: paket(["telefon", "kalemlik"], "beyaz", "beyaz", "altin"),
-  giris: paket(["tepsi", "telefon"], "kahve", "krem", "toprak"),
-  kulaklik: paket(["kulaklik"], "antrasit", "acikgri", "turuncu"),
-  tablet: paket(["tablet", "kalemlik"], "lacivert", "acikgri", "sari"),
-  tam: paket(["kalemlik", "telefon", "tepsi", "kulaklik"], "krem", "toprak", "lacivert", "ELİF"),
+  calisma: paket(["kulaklik", "telefon", "kalemlik"], "beyaz", "acikgri", "kirmizi"),
+  oyuncu: paket(["kulaklik", "kolcift"], "siyah", "acikgri", "kirmizi", "OYUNCU 1", "dar"),
+  yalin: paket(["telefon", "kalemlik"], "beyaz", "beyaz", "siyah"),
+  giris: paket(["tepsi", "telefon"], "siyah", "beyaz", "sari"),
+  kulaklik: paket(["kulaklik"], "siyah", "acikgri", "mavi"),
+  tablet: paket(["tablet", "kalemlik"], "mavi", "acikgri", "sari"),
+  tam: paket(["kalemlik", "telefon", "tepsi", "kulaklik"], "beyaz", "mavi", "siyah", "ELİF"),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

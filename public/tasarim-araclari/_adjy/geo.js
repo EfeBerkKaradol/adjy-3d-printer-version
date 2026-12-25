@@ -36,6 +36,7 @@ export function geoHazir() {
 
 const nokta = (p) => (Array.isArray(p) ? p : [p.x, p.y]);
 
+const KABUK_SAY = location.pathname.startsWith("/admin/") || /[?&](denetim|tam)\b/.test(location.search);
 export const G = {
   get hazir() {
     return !!wasm;
@@ -143,7 +144,8 @@ export const G = {
     }
     const durum = m.status();
     let kabuk = null;
-    if (m.decompose) {
+    // Kabuk sayımı en pahalı adım ve yalnız atölyede okunur
+    if (KABUK_SAY && m.decompose) {
       const parcalar = m.decompose();
       kabuk = parcalar.length;
       parcalar.forEach((x) => x.delete && x.delete());

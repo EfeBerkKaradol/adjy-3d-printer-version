@@ -18,13 +18,15 @@ import { DUY, AMPUL, VARSAYILAN, SINIR, BICIMLER, YUZEYLER, GOVDELER, lambaKur, 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const SAPKA_RENK = {
-  beyaz: ["Beyaz", "#f5f2ea"], krem: ["Krem", "#eddfc0"], sari: ["Açık sarı", "#f6d986"], seftali: ["Şeftali", "#f3bb98"],
-  pembe: ["Pudra pembe", "#efb3bd"], lavanta: ["Lavanta", "#c9bfe3"], mavi: ["Buz mavi", "#b4d3e4"], nane: ["Nane", "#bfdcc6"],
+  beyaz: ["Beyaz", "#f5f2ea"], krem: ["Krem", "#eddfc0"], sari: ["Sarı", "#f2c21a"], seftali: ["Şeftali", "#f3bb98"],
+  pembe: ["Pudra pembe", "#efb3bd"], lavanta: ["Lavanta", "#c9bfe3"], mavi: ["Mavi", "#2a6fd6"], nane: ["Nane", "#bfdcc6"],
+  kirmizi: ["Kırmızı", "#c8242b"], mor: ["Mor", "#6d4aa8"],
 };
 const RENK = {
   beyaz: ["Beyaz", "#f3f1ea"], krem: ["Krem", "#e6d9bb"], kum: ["Kum", "#c8a283"], kahve: ["Kahve", "#6b4630"], toprak: ["Pişmiş toprak", "#c45a3a"],
   sari: ["Sarı", "#f2c21a"], turuncu: ["Turuncu", "#ee7a1f"], kirmizi: ["Kırmızı", "#c8242b"], pembe: ["Pembe", "#ef6fa5"], adacayi: ["Adaçayı", "#a3bb8e"],
   yesil: ["Yeşil", "#2f8f46"], mavi: ["Mavi", "#2a6fd6"], lacivert: ["Lacivert", "#1f2f5c"], acikgri: ["Açık gri", "#c4c7cb"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"],
+  mor: ["Mor", "#6d4aa8"],
 };
 const BICIM_AD = { sivri: "Sivri", kubbe: "Kubbe", yassi: "Yassı", can: "Çan" };
 const YUZEY_AD = { duz: "Düz", plise: "Plise", dalga: "Dalga", benek: "Benek" };
@@ -371,12 +373,12 @@ const yaz = (bicim, yuzey, dilim, etek, cap, boy, govde, rs, rg, rk) => ({
   "mn-renk-sapka": rs, "mn-renk-govde": rg, "mn-renk-kaide": rk,
 });
 const HAZIR = {
-  sivri: yaz("sivri", "plise", 32, "duz", 220, 300, "konik", "beyaz", "kum", "krem"),
-  kubbe: yaz("kubbe", "duz", 32, "duz", 200, 290, "bombe", "krem", "adacayi", "adacayi"),
-  yassi: yaz("yassi", "dalga", 28, "duz", 235, 260, "konik", "seftali", "beyaz", "toprak"),
-  fistolu: yaz("can", "duz", 32, "fistolu", 210, 310, "bogum", "pembe", "beyaz", "kum"),
-  benekli: yaz("kubbe", "benek", 32, "duz", 205, 270, "bombe", "beyaz", "krem", "adacayi"),
-  mini: yaz("kubbe", "dalga", 20, "duz", 140, 200, "konik", "sari", "antrasit", "antrasit"),
+  sivri: yaz("sivri", "plise", 32, "duz", 220, 300, "konik", "beyaz", "acikgri", "beyaz"),
+  kubbe: yaz("kubbe", "duz", 32, "duz", 200, 290, "bombe", "sari", "beyaz", "beyaz"),
+  yassi: yaz("yassi", "dalga", 28, "duz", 235, 260, "konik", "mavi", "beyaz", "mavi"),
+  fistolu: yaz("can", "duz", 32, "fistolu", 210, 310, "bogum", "mor", "beyaz", "mor"),
+  benekli: yaz("kubbe", "benek", 32, "duz", 205, 270, "bombe", "kirmizi", "beyaz", "beyaz"),
+  mini: yaz("kubbe", "dalga", 20, "duz", 140, 200, "konik", "beyaz", "siyah", "siyah"),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -10,8 +10,12 @@ klasörüdür (####.png), diğerlerinde tek .png dosyası.
 """
 import json, math, os, sys
 
+sys.dont_write_bytecode = True
 import bpy
 from mathutils import Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortam import mat_ahsap  # noqa: E402
 
 arg = sys.argv[sys.argv.index("--") + 1:]
 KLASOR, PAKET, KIP, CIKTI = arg[0], arg[1], arg[2], arg[3]
@@ -40,32 +44,21 @@ sc = bpy.context.scene
 sc.unit_settings.scale_length = 1.0
 
 
-def malzeme(ad, renk, puruz=0.5, kagit=False, ahsap=False):
+def malzeme(ad, renk, puruz=0.5, kagit=False):
     m = bpy.data.materials.new(ad)
     m.use_nodes = True
     nt = m.node_tree
     p = nt.nodes["Principled BSDF"]
     p.inputs["Base Color"].default_value = srgb(renk)
     p.inputs["Roughness"].default_value = puruz
-    if kagit or ahsap:
+    if kagit:
         tc = nt.nodes.new("ShaderNodeTexCoord")
-        if ahsap:
-            w = nt.nodes.new("ShaderNodeTexWave")
-            w.inputs["Scale"].default_value = 45.0
-            w.inputs["Distortion"].default_value = 1.2
-            w.inputs["Detail"].default_value = 3.0
-            nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
-            cr = nt.nodes.new("ShaderNodeValToRGB")
-            cr.color_ramp.elements[0].color = srgb("#5c3d28")
-            cr.color_ramp.elements[1].color = srgb("#6f4b32")
-            nt.links.new(w.outputs["Fac"], cr.inputs["Fac"])
-            nt.links.new(cr.outputs["Color"], p.inputs["Base Color"])
         n = nt.nodes.new("ShaderNodeTexNoise")
-        n.inputs["Scale"].default_value = 900.0 if kagit else 120.0
+        n.inputs["Scale"].default_value = 900.0
         n.inputs["Detail"].default_value = 8.0
         nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
         b = nt.nodes.new("ShaderNodeBump")
-        b.inputs["Strength"].default_value = 0.08 if kagit else 0.05
+        b.inputs["Strength"].default_value = 0.08
         b.inputs["Distance"].default_value = 0.0002
         nt.links.new(n.outputs["Fac"], b.inputs["Height"])
         nt.links.new(b.outputs["Normal"], p.inputs["Normal"])
@@ -140,7 +133,7 @@ duz.data.materials.append(m_kagit)
 # Masa
 bpy.ops.mesh.primitive_plane_add(size=2.0, location=(0, 0, -0.0002))
 masa = bpy.context.active_object
-masa.data.materials.append(malzeme("masa", "#6b4a33", 0.55, ahsap=True))
+masa.data.materials.append(mat_ahsap("masa", "#4a2f1e", "#7d5438", 0.5, derz=0, cila=0.2))
 
 # Dünya: yumuşak sıcak ortam
 dunya = bpy.data.worlds.new("dunya")
@@ -208,7 +201,9 @@ except Exception:
     pass
 sc.view_settings.view_transform = "Standard"
 sc.view_settings.look = "Medium High Contrast"
-sc.view_settings.exposure = -0.6
+# Beyaz mühür ve krem kâğıt patlamasın: kabartma gölgesi okunur kalır
+ACIK = min(srgb(RENK.get("alt", "#2d2f36"))[:3]) > 0.5
+sc.view_settings.exposure = {"kagit": -1.1, "anim": -1.0}.get(KIP, -1.15 if ACIK else -0.6)
 sc.render.resolution_x = BOY
 sc.render.resolution_y = BOY
 sc.render.image_settings.file_format = "PNG"
@@ -276,8 +271,10 @@ kagit.hide_render = False
 kagit.keyframe_insert("hide_render", frame=66)
 k0 = kagit.location.copy()
 kare(kagit, "location", 106, k0)
-kare(kagit, "location", 120, k0 + Vector((0, -1.25 * D, 0)))  # plakadan kayar
-kare(kagit, "location", 128, k0 + Vector((0, -1.25 * D, -kagit_yer.z + 0.0001)))  # masaya iner
+KALK = 4 * MM  # kabartmanın içinden geçmesin: önce kalkar, sonra kayar
+kare(kagit, "location", 111, k0 + Vector((0, 0, KALK)))
+kare(kagit, "location", 122, k0 + Vector((0, -1.25 * D, KALK)))
+kare(kagit, "location", 130, k0 + Vector((0, -1.25 * D, -kagit_yer.z + 0.0001)))  # masaya iner
 # Kamera: genel plan → kâğıda yakın plan
 g1 = genel + Vector((1.0 * R, -2.7 * R, 2.6 * R))
 kare(kam, "location", 1, g1)

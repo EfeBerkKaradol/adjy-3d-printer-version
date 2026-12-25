@@ -29,8 +29,9 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   kirmizi: 0xc4202b, yesil: 0x1f6b3a, beyaz: 0xf3f1ea, altin: 0xd2a347, gumus: 0xb9bcc2,
-  lacivert: 0x1d2a52, siyah: 0x25262a, pembe: 0xe58fb0, mavi: 0x5d9bd8,
+  lacivert: 0x1d2a52, siyah: 0x25262a, pembe: 0xe58fb0, mavi: 0x2a6fd6,
   murdum: 0x6b2445, krem: 0xefe1c4, kahve: 0x9a6542,
+  mor: 0x6d4aa8,
 };
 const YAZI_TIPI = {
   yuvarlak: { aile: '"Baloo 2"', agirlik: 800, ad: "Yuvarlak" },
@@ -1366,7 +1367,7 @@ function cakisma(acilar = [0, 5, 10, 20, 30, 45, 60, 75, 90, 100]) {
 
 const RENK_AD = {
   kirmizi: "kırmızı", yesil: "yeşil", beyaz: "beyaz", altin: "altın", gumus: "gümüş", lacivert: "lacivert",
-  siyah: "siyah", pembe: "pembe", mavi: "buz mavisi", murdum: "mürdüm", krem: "krem", kahve: "ceviz",
+  siyah: "siyah", pembe: "pembe", mavi: "mavi", mor: "mor", murdum: "mürdüm", krem: "krem", kahve: "ceviz",
 };
 
 function olcuYazi() {
@@ -1523,31 +1524,31 @@ const OGE = (sekil, isim, yil, motif, renkGovde, renkYazi) => ({ sekil, isim, yi
 const PAKET = (ogeler, ek) => ({
   "hk-adet": ogeler.length, "hk-aktif": 0, "hk-veri": JSON.stringify(ogeler),
   "hk-yazi-tipi": "modern", "hk-boyut": 80, "hk-kapak": "mentese",
-  "hk-kutu-renk": "yesil", "hk-yastik-renk": "krem", "hk-plaka-renk": "yesil", "hk-plaka-yazi-renk": "altin",
+  "hk-kutu-renk": "yesil", "hk-yastik-renk": "beyaz", "hk-plaka-renk": "yesil", "hk-plaka-yazi-renk": "altin",
   "hk-plaka-1": "YENİ YIL HEDİYESİ", "hk-plaka-2": "• 2027 •", ...ek,
 });
 const HAZIR = {
   aile4: PAKET([
     OGE("madalyon", "ELİF & MERT", "2027", "kar", "yesil", "altin"),
-    OGE("yildiz8", "AİLEMİZ", "2027", "yok", "lacivert", "krem"),
+    OGE("yildiz8", "AİLEMİZ", "2027", "yok", "mavi", "beyaz"),
     OGE("can", "DEFNE", "2027", "yok", "kirmizi", "altin"),
-    OGE("rozet", "PATİ • 2027", "", "pati", "kahve", "beyaz"),
+    OGE("rozet", "PATİ • 2027", "", "pati", "siyah", "beyaz"),
   ]),
   cift2: PAKET([
-    OGE("madalyon", "ELİF", "2027", "kar", "murdum", "altin"),
-    OGE("madalyon", "MERT", "2027", "kar", "murdum", "altin"),
-  ], { "hk-boyut": 90, "hk-kutu-renk": "murdum", "hk-plaka-renk": "murdum", "hk-plaka-1": "ELİF & MERT", "hk-plaka-2": "İLK YILBAŞIMIZ" }),
-  kurumsal4: PAKET([0, 1, 2, 3].map(() => OGE("madalyon", "FİRMA ADI", "2027", "logo", "lacivert", "krem")), {
-    "hk-kutu-renk": "lacivert", "hk-yastik-renk": "beyaz", "hk-plaka-renk": "lacivert", "hk-plaka-yazi-renk": "gumus",
+    OGE("madalyon", "ELİF", "2027", "kar", "mor", "altin"),
+    OGE("madalyon", "MERT", "2027", "kar", "mor", "altin"),
+  ], { "hk-boyut": 90, "hk-kutu-renk": "mor", "hk-plaka-renk": "mor", "hk-plaka-1": "ELİF & MERT", "hk-plaka-2": "İLK YILBAŞIMIZ" }),
+  kurumsal4: PAKET([0, 1, 2, 3].map(() => OGE("madalyon", "FİRMA ADI", "2027", "logo", "mavi", "beyaz")), {
+    "hk-kutu-renk": "mavi", "hk-yastik-renk": "beyaz", "hk-plaka-renk": "mavi", "hk-plaka-yazi-renk": "beyaz",
     "hk-plaka-1": "FİRMA ADI", "hk-plaka-2": "İYİ YILLAR 2027",
   }),
   aile6: PAKET([
     OGE("madalyon", "ANNE", "2027", "yok", "yesil", "altin"),
-    OGE("top", "BABA", "2027", "geyik", "lacivert", "gumus"),
+    OGE("top", "BABA", "2027", "geyik", "mavi", "beyaz"),
     OGE("top", "ELİF", "2027", "yildiz", "beyaz", "kirmizi"),
     OGE("can", "MERT", "2027", "yok", "kirmizi", "altin"),
-    OGE("kalp", "DEFNE", "2027", "yok", "pembe", "beyaz"),
-    OGE("rozet", "PAMUK", "", "pati", "kahve", "beyaz"),
+    OGE("kalp", "DEFNE", "2027", "yok", "mor", "beyaz"),
+    OGE("rozet", "PAMUK", "", "pati", "siyah", "beyaz"),
   ], { "hk-boyut": 65, "hk-kutu-renk": "kirmizi", "hk-plaka-renk": "kirmizi", "hk-plaka-1": "YILMAZ AİLESİ", "hk-plaka-2": "• 2027 •" }),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

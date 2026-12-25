@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { ArrowRight } from "lucide-react";
 import { SHOP_FALLBACK, type NavMenu, type NavMenuGroup } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -105,7 +106,7 @@ export function NavDropdown({ open, shopGroups, onEnter, onLeave, onNavigate }: 
   return (
     <AnimatePresence>
       {open && vw > 0 && (
-        <motion.div
+        <m.div
           key="panel"
           // Üstteki boşluk görünmez bir köprü: imleç başlıktan
           // panele inerken menü kapanmaz
@@ -127,7 +128,7 @@ export function NavDropdown({ open, shopGroups, onEnter, onLeave, onNavigate }: 
             className="adjy-glass adjy-glass-menu overflow-hidden rounded-[22px]"
           >
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
+              <m.div
                 key={open.key}
                 initial={{ opacity: 0, x: reduce ? 0 : 8 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -139,10 +140,10 @@ export function NavDropdown({ open, shopGroups, onEnter, onLeave, onNavigate }: 
                   shopGroups={shopGroups}
                   onNavigate={onNavigate}
                 />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "kar-tanesi-susu",
+    renkDar: true,
+    renkEk: ["Altın"],
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     adimlar: [

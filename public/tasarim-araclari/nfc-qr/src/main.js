@@ -94,8 +94,8 @@ const PRESETS = {
     QR_Olcek_Yuzde: 84,
     Yazi_Boyut_Yuzde: 104,
     Taban_En_Boy_mm: 84,
-    baseHex: '#142238',
-    embossHex: '#E8C266'
+    baseHex: '#17181C',
+    embossHex: '#CFA54E'
   },
   logolu_stand: {
     ...PAKET_TABAN,
@@ -139,8 +139,8 @@ const PRESETS = {
     QR_Olcek_Yuzde: 88,
     Yazi_Boyut_Yuzde: 108,
     Taban_En_Boy_mm: 86,
-    baseHex: '#18191D',
-    embossHex: '#E04F33'
+    baseHex: '#BF2830',
+    embossHex: '#F4F1EA'
   },
   sade_nfc: {
     ...PAKET_TABAN,
@@ -160,8 +160,8 @@ const PRESETS = {
     Yazi_Boyut_Yuzde: 100,
     Logo_Olcek_Yuzde: 92,
     Taban_En_Boy_mm: 62,
-    baseHex: '#162B24',
-    embossHex: '#F3EFE6'
+    baseHex: '#2A6FD6',
+    embossHex: '#F4F1EA'
   },
   kalkan_anahtarlik: {
     ...PAKET_TABAN,
@@ -180,8 +180,8 @@ const PRESETS = {
     QR_Olcek_Yuzde: 88,
     Yazi_Boyut_Yuzde: 100,
     Taban_En_Boy_mm: 72,
-    baseHex: '#18191D',
-    embossHex: '#E8C266'
+    baseHex: '#17181C',
+    embossHex: '#CFA54E'
   },
   // Renderlardaki ürün tipleri (yeni/assets/renders)
   yorum_standi: {
@@ -229,8 +229,8 @@ const PRESETS = {
     QR_Olcek_Yuzde: 88,
     Yazi_Boyut_Yuzde: 100,
     Taban_En_Boy_mm: 90,
-    baseHex: '#F4F1EA',
-    embossHex: '#C0603A'
+    baseHex: '#F2EFE9',
+    embossHex: '#141518'
   },
   logolu_kemer: {
     ...PAKET_TABAN,
@@ -251,8 +251,8 @@ const PRESETS = {
     Yazi_Boyut_Yuzde: 100,
     Logo_Olcek_Yuzde: 70,
     Taban_En_Boy_mm: 85,
-    baseHex: '#4E6A55',
-    embossHex: '#E2C36E'
+    baseHex: '#6B4A9B',
+    embossHex: '#F4F1EA'
   },
   altigen_stand: {
     ...PAKET_TABAN,
@@ -273,7 +273,7 @@ const PRESETS = {
     QR_Olcek_Yuzde: 88,
     Yazi_Boyut_Yuzde: 100,
     Taban_En_Boy_mm: 92,
-    baseHex: '#142238',
+    baseHex: '#2A6FD6',
     embossHex: '#F4F1EA'
   },
   elmas_fob: {
@@ -294,8 +294,8 @@ const PRESETS = {
     QR_Olcek_Yuzde: 90,
     Yazi_Boyut_Yuzde: 100,
     Taban_En_Boy_mm: 88,
-    baseHex: '#5A3A22',
-    embossHex: '#F1E6CF'
+    baseHex: '#9B9D9E',
+    embossHex: '#141518'
   },
   hap_anahtarlik: {
     ...PAKET_TABAN,

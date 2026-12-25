@@ -91,7 +91,7 @@ window.ADJY_ARAC = {
   // Hazır saksı tam bir ürün: boyla birlikte rengi de gelir
   hazir: function (o) {
     if (o.uretim) return;
-    var RENK = { S: "bone", M: "terracotta", L: "sage", SPIRAL: "charcoal", PLEATED: "bone" };
+    var RENK = { S: "bone", M: "terracotta", L: "sage", SPIRAL: "charcoal", PLEATED: "mavi" };
     Array.prototype.forEach.call(document.querySelectorAll(".preset-row .preset-btn"), function (b) {
       b.addEventListener("click", function () {
         var r = document.querySelector('#swatch-group [data-finish="' + RENK[b.getAttribute("data-preset")] + '"]');

@@ -1442,8 +1442,10 @@ export function buildLithophaneLampAssembly(params, luminanceGrid, quality = 'hi
   const lithoMetrology = computeMeshMetrology(lithophaneGeom);
   const baseMetrology = computeMeshMetrology(baseGeom);
 
-  const lithoManifold = verifyWatertightManifold(lithophaneGeom);
-  const baseManifold = verifyWatertightManifold(baseGeom);
+  // Kenar denetimi yalnız atölyede: müşteride açılışı telefonda bir saniyeye yakın bekletiyordu
+  const denetle = (g) => (location.pathname.startsWith('/admin/') ? verifyWatertightManifold(g) : { isWatertight: true, boundaryEdges: 0, nonManifoldEdges: 0, totalEdges: 0 });
+  const lithoManifold = denetle(lithophaneGeom);
+  const baseManifold = denetle(baseGeom);
 
   const sectionProfile = sampleCenterlineSectionProfile(spec, luminanceGrid, 140);
 

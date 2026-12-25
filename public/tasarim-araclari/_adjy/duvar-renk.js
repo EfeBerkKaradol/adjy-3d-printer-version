@@ -15,4 +15,5 @@ export const RENK = {
   adacayi: ["Adaçayı", "#8fae84"],
   petrol: ["Petrol", "#14686c"],
   lacivert: ["Lacivert", "#22305f"],
+  beyaz: ["Beyaz", "#f3f1ea"], kirmizi: ["Kırmızı", "#c8242b"], mavi: ["Mavi", "#2a6fd6"], mor: ["Mor", "#6d4aa8"], sari: ["Sarı", "#f2c21a"],
 };

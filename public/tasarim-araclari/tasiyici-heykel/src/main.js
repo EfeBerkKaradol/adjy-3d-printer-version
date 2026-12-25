@@ -44,13 +44,13 @@ const heykel = (yuk, poz, kol, yuzey, desen, cap, boy, kaide, y1, y2, tip, r) =>
   "th-renk-figur": r[0], "th-renk-yuk": r[1], "th-renk-kaide": r[2], "th-renk-yazi": r[3],
 });
 const HAZIR = {
-  hasat: heykel("kase", "ayakta", "iki", "yumusak", "yivli", 110, 100, "yuvarlak", "Bereket", "", "klasik", ["krem", "toprak", "krem", "toprak"]),
-  bahce: heykel("saksi", "diz", "iki", "yumusak", "burgulu", 100, 100, "yuvarlak", "Annemin Bahçesi", "", "el", ["beyaz", "adacayi", "beyaz", "yosun"]),
-  nobetci: heykel("telefon", "diz", "iki", "fasetli", "duz", 100, 100, "sekizgen", "Şarjda", "Rahatsız etmeyin", "modern", ["antrasit", "altin", "antrasit", "altin"]),
-  nilufer: heykel("kase", "diz", "tek", "yumusak", "dalgali", 120, 90, "yuvarlak", "", "", "klasik", ["krem", "pembe", "krem", "pembe"]),
-  tas: heykel("saksi", "ayakta", "tek", "fasetli", "fasetli", 90, 100, "kare", "", "", "modern", ["tas", "tas", "antrasit", "tas"]),
-  tunc: heykel("kase", "ayakta", "iki", "fasetli", "fasetli", 100, 90, "sekizgen", "Emeğe Saygı", "2027", "modern", ["bakir", "bakir", "siyah", "bakir"]),
-  masa: heykel("telefon", "ayakta", "tek", "yumusak", "duz", 100, 80, "yuvarlak", "Deniz", "", "klasik", ["beyaz", "lacivert", "lacivert", "beyaz"]),
+  hasat: heykel("kase", "ayakta", "iki", "yumusak", "yivli", 110, 100, "yuvarlak", "Bereket", "", "klasik", ["beyaz", "kirmizi", "beyaz", "kirmizi"]),
+  bahce: heykel("saksi", "diz", "iki", "yumusak", "burgulu", 100, 100, "yuvarlak", "Annemin Bahçesi", "", "el", ["tas", "mavi", "tas", "mavi"]),
+  nobetci: heykel("telefon", "diz", "iki", "fasetli", "duz", 100, 100, "sekizgen", "Şarjda", "Rahatsız etmeyin", "modern", ["siyah", "sari", "siyah", "sari"]),
+  nilufer: heykel("kase", "diz", "tek", "yumusak", "dalgali", 120, 90, "yuvarlak", "", "", "klasik", ["beyaz", "mor", "beyaz", "mor"]),
+  tas: heykel("saksi", "ayakta", "tek", "fasetli", "fasetli", 90, 100, "kare", "", "", "modern", ["tas", "tas", "siyah", "tas"]),
+  tunc: heykel("kase", "ayakta", "iki", "fasetli", "fasetli", 100, 90, "sekizgen", "Emeğe Saygı", "2027", "modern", ["siyah", "kirmizi", "siyah", "kirmizi"]),
+  masa: heykel("telefon", "ayakta", "tek", "yumusak", "duz", 100, 80, "yuvarlak", "Deniz", "", "klasik", ["beyaz", "mavi", "mavi", "beyaz"]),
 };
 
 // Figür ağları: hepsi baştan istenir, seçimde beklenmez

@@ -16,7 +16,7 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv, dosyaAdi,
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske, konturlar, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { kaideOlcu, kubbeBicim, olcumHesap, YOGUNLUK } from "./geometri.js";
 import { yon } from "./gok.js";
 import { sehirBul, DILIMLER } from "./sehirler.js";
@@ -29,6 +29,7 @@ const RENK = {
   bordo: ["#5e1f2a", "Bordo"], yesil: ["#1f3d30", "Orman yeşili"], beyaz: ["#f1efe8", "Beyaz"],
   ceviz: ["#5a3d2b", "Ceviz"], gri: ["#9ea3a8", "Taş grisi"], krem: ["#e9e0c9", "Krem"],
   altin: ["#c9a24a", "Altın sarısı"], gumus: ["#b8bcc2", "Gümüş"], bakir: ["#a8602f", "Bakır"],
+  kirmizi: ["#c8242b", "Kırmızı"], mavi: ["#2a6fd6", "Mavi"], mor: ["#6d4aa8", "Mor"],
 };
 const hex = (ad) => (RENK[ad] || RENK.gece)[0];
 const YAZI_TIPI = {
@@ -584,10 +585,10 @@ document.addEventListener("change", (e) => {
 
 // ---------------------------------------------------------------- HAZIR LAMBALAR
 const HAZIR = {
-  evlilik: { "yh-tarih": "2018-08-25", "yh-saat": "21:40", "yh-yer": "izmir", "yh-satir1": "Ayşe & Kerem", "yh-satir2-tur": "tarih", "yh-yogunluk": "yogun", "yh-cizgi": "oluk", "yh-yazi-tipi": "modern", "yh-cap": 140, "yh-renk-kubbe": "gece", "yh-renk-kaide": "ceviz", "yh-renk-yazi": "altin" },
-  dogum: { "yh-tarih": "2024-03-14", "yh-saat": "04:10", "yh-yer": "istanbul", "yh-satir1": "Deniz", "yh-satir2-tur": "tarih", "yh-yogunluk": "dengeli", "yh-cizgi": "oluk", "yh-yazi-tipi": "klasik", "yh-cap": 120, "yh-renk-kubbe": "siyah", "yh-renk-kaide": "krem", "yh-renk-yazi": "gece" },
-  ilk: { "yh-tarih": "2021-02-14", "yh-saat": "20:00", "yh-yer": "ankara", "yh-satir1": "Seni ilk gördüğüm gece", "yh-satir2-tur": "tarih", "yh-yogunluk": "yogun", "yh-cizgi": "oluk", "yh-yazi-tipi": "klasik", "yh-cap": 160, "yh-renk-kubbe": "bordo", "yh-renk-kaide": "siyah", "yh-renk-yazi": "bakir" },
-  cocuk: { "yh-tarih": "2020-06-21", "yh-saat": "22:30", "yh-yer": "trabzon", "yh-satir1": "Elif'in gökyüzü", "yh-satir2-tur": "yok", "yh-yogunluk": "sade", "yh-cizgi": "oluk", "yh-yazi-tipi": "modern", "yh-cap": 200, "yh-renk-kubbe": "gece", "yh-renk-kaide": "beyaz", "yh-renk-yazi": "gece" },
+  evlilik: { "yh-tarih": "2018-08-25", "yh-saat": "21:40", "yh-yer": "izmir", "yh-satir1": "Ayşe & Kerem", "yh-satir2-tur": "tarih", "yh-yogunluk": "yogun", "yh-cizgi": "oluk", "yh-yazi-tipi": "modern", "yh-cap": 140, "yh-renk-kubbe": "siyah", "yh-renk-kaide": "siyah", "yh-renk-yazi": "altin" },
+  dogum: { "yh-tarih": "2024-03-14", "yh-saat": "04:10", "yh-yer": "istanbul", "yh-satir1": "Deniz", "yh-satir2-tur": "tarih", "yh-yogunluk": "dengeli", "yh-cizgi": "oluk", "yh-yazi-tipi": "klasik", "yh-cap": 120, "yh-renk-kubbe": "siyah", "yh-renk-kaide": "beyaz", "yh-renk-yazi": "siyah" },
+  ilk: { "yh-tarih": "2021-02-14", "yh-saat": "20:00", "yh-yer": "ankara", "yh-satir1": "Seni ilk gördüğüm gece", "yh-satir2-tur": "tarih", "yh-yogunluk": "yogun", "yh-cizgi": "oluk", "yh-yazi-tipi": "klasik", "yh-cap": 160, "yh-renk-kubbe": "kirmizi", "yh-renk-kaide": "siyah", "yh-renk-yazi": "beyaz" },
+  cocuk: { "yh-tarih": "2020-06-21", "yh-saat": "22:30", "yh-yer": "trabzon", "yh-satir1": "Elif'in gökyüzü", "yh-satir2-tur": "yok", "yh-yogunluk": "sade", "yh-cizgi": "oluk", "yh-yazi-tipi": "modern", "yh-cap": 200, "yh-renk-kubbe": "mavi", "yh-renk-kaide": "beyaz", "yh-renk-yazi": "siyah" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -31,6 +31,7 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 const RENK = {
   beyaz: 0xf3f1ea, krem: 0xe8e0cf, terakota: 0xc85a3a, adacayi: 0x9caf88, antrasit: 0x3a3d42, siyah: 0x1b1b1f,
   lacivert: 0x1f2f5c, turkuaz: 0x21b5b0, sari: 0xf6c927, pembe: 0xef6fa5, mor: 0x6a3fa0, kirmizi: 0xc8242b,
+  gri: 0x9b9d9e, mavi: 0x2a6fd6,
 };
 
 // Profil eğrileri: [t (0 taban … 1 ağız), yarıçap / en geniş yarıçap]
@@ -276,9 +277,9 @@ el("dv-csv").addEventListener("click", () => {
 
 const HAZIR = {
   lilyum: { "dv-bicim": "lilyum", "dv-boy": 240, "dv-cap": 160, "dv-yon": "dikey", "dv-sayi": 24, "dv-derin": 3.8, "dv-yer": "tumu", "dv-renk": "beyaz", "dv-yuzey": "puruzsuz" },
-  burgu: { "dv-bicim": "lilyum", "dv-boy": 220, "dv-cap": 150, "dv-yon": "saga", "dv-burgu": 140, "dv-sayi": 16, "dv-derin": 5, "dv-yer": "tumu", "dv-renk": "terakota", "dv-yuzey": "hafif" },
-  halka: { "dv-bicim": "lale", "dv-boy": 200, "dv-cap": 130, "dv-yon": "yatay", "dv-sayi": 28, "dv-derin": 2.8, "dv-yer": "tumu", "dv-renk": "adacayi", "dv-yuzey": "puruzsuz" },
-  yalin: { "dv-bicim": "sutun", "dv-boy": 180, "dv-cap": 110, "dv-yon": "dikey", "dv-sayi": 32, "dv-derin": 3, "dv-yer": "karin", "dv-renk": "antrasit", "dv-yuzey": "belirgin" },
+  burgu: { "dv-bicim": "lilyum", "dv-boy": 220, "dv-cap": 150, "dv-yon": "saga", "dv-burgu": 140, "dv-sayi": 16, "dv-derin": 5, "dv-yer": "tumu", "dv-renk": "kirmizi", "dv-yuzey": "hafif" },
+  halka: { "dv-bicim": "lale", "dv-boy": 200, "dv-cap": 130, "dv-yon": "yatay", "dv-sayi": 28, "dv-derin": 2.8, "dv-yer": "tumu", "dv-renk": "mavi", "dv-yuzey": "puruzsuz" },
+  yalin: { "dv-bicim": "sutun", "dv-boy": 180, "dv-cap": 110, "dv-yon": "dikey", "dv-sayi": 32, "dv-derin": 3, "dv-yer": "karin", "dv-renk": "siyah", "dv-yuzey": "belirgin" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

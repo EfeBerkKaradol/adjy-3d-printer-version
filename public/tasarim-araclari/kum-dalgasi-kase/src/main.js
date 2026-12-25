@@ -22,6 +22,7 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 const RENK = {
   kum: 0xd8b98a, okra: 0xc9965a, baharat: 0xc77b2a, pas: 0xa4532f,
   kemik: 0xece3cf, gece: 0x24324d, antrasit: 0x2f3033,
+  beyaz: 0xf3f1ea, gri: 0x9b9d9e, siyah: 0x1b1b1f, kirmizi: 0xc8242b, mavi: 0x2a6fd6, mor: 0x6d4aa8, sari: 0xf2c21a,
 };
 // Dış yüzeyin aşağı bakma eğimi ≤ 0.95 (≈ 43,5°)
 const EGIM = 0.95;
@@ -207,10 +208,10 @@ el("kd-csv").addEventListener("click", () => {
 });
 
 const HAZIR = {
-  meyve: { "kd-profil": "kase", "kd-cap": 170, "kd-yuk": 65, "kd-taban-oran": 60, "kd-dalga": 22, "kd-derin": 2.6, "kd-burgu": 55, "kd-kayma": 65, "kd-dalgali-agiz": false, "kd-renk": "kum" },
-  anahtar: { "kd-profil": "kase", "kd-cap": 110, "kd-yuk": 30, "kd-taban-oran": 72, "kd-dalga": 16, "kd-derin": 1.8, "kd-burgu": 30, "kd-kayma": 60, "kd-dalgali-agiz": true, "kd-renk": "antrasit" },
-  derin: { "kd-profil": "silindir", "kd-cap": 130, "kd-yuk": 90, "kd-taban-oran": 90, "kd-dalga": 28, "kd-derin": 3, "kd-burgu": 90, "kd-kayma": 70, "kd-dalgali-agiz": false, "kd-renk": "pas" },
-  vazo: { "kd-profil": "lale", "kd-cap": 110, "kd-yuk": 170, "kd-taban-oran": 55, "kd-dalga": 14, "kd-derin": 4, "kd-burgu": 160, "kd-kayma": 65, "kd-dalgali-agiz": true, "kd-renk": "kemik" },
+  meyve: { "kd-profil": "kase", "kd-cap": 170, "kd-yuk": 65, "kd-taban-oran": 60, "kd-dalga": 22, "kd-derin": 2.6, "kd-burgu": 55, "kd-kayma": 65, "kd-dalgali-agiz": false, "kd-renk": "beyaz" },
+  anahtar: { "kd-profil": "kase", "kd-cap": 110, "kd-yuk": 30, "kd-taban-oran": 72, "kd-dalga": 16, "kd-derin": 1.8, "kd-burgu": 30, "kd-kayma": 60, "kd-dalgali-agiz": true, "kd-renk": "siyah" },
+  derin: { "kd-profil": "silindir", "kd-cap": 130, "kd-yuk": 90, "kd-taban-oran": 90, "kd-dalga": 28, "kd-derin": 3, "kd-burgu": 90, "kd-kayma": 70, "kd-dalgali-agiz": false, "kd-renk": "kirmizi" },
+  vazo: { "kd-profil": "lale", "kd-cap": 110, "kd-yuk": 170, "kd-taban-oran": 55, "kd-dalga": 14, "kd-derin": 4, "kd-burgu": 160, "kd-kayma": 65, "kd-dalgali-agiz": true, "kd-renk": "gri" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

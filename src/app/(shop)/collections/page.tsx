@@ -10,7 +10,7 @@ import { loadCategoryTree, loadCollectionTags } from "@/lib/categoryTree";
 import { ArrowRight } from "lucide-react";
 import { MATERIAL_FAMILIES, familyFor } from "@/lib/materialFamily";
 import { secondImageOf } from "@/lib/gallery";
-import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { satirGosterimi } from "@/lib/tasarim/satir";
 
 // Kategoriler ve ürün sayıları yarım saatte bir tazelenir
 export const revalidate = 1800;

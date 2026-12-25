@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,9 +41,9 @@
         <h2 class="yb-baslik">Hazır manzaralar</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="ikiay" class="on"><b>İki ay</b><small>Kemer, gün batımı</small></button>
-          <button type="button" data-hazir="gece"><b>Gece yürüyüşü</b><small>Gezgin, lacivert gök</small></button>
-          <button type="button" data-hazir="baharat"><b>Baharat vadisi</b><small>Daire, turuncu ay</small></button>
-          <button type="button" data-hazir="sessiz"><b>Sessiz çöl</b><small>Kemik tonları, aysız</small></button>
+          <button type="button" data-hazir="gece"><b>Gece yürüyüşü</b><small>Gezgin, siyah gök</small></button>
+          <button type="button" data-hazir="baharat"><b>Kızıl vadi</b><small>Daire, kırmızı ay</small></button>
+          <button type="button" data-hazir="sessiz"><b>Sessiz çöl</b><small>Gri ve siyah, aysız</small></button>
         </div>
       </section>
 
@@ -121,14 +130,14 @@
           <select id="cu-palet" class="yb-gizli-secim">
             <option value="gunbatimi" selected>Gün batımı</option>
             <option value="gece">Gece</option>
-            <option value="baharat">Baharat</option>
-            <option value="kemik">Kemik</option>
+            <option value="baharat">Kızıl ay</option>
+            <option value="kemik">Sade</option>
           </select>
           <div class="yb-seg yb-seg-coklu" data-secim="cu-palet">
             <button type="button" data-v="gunbatimi">Gün batımı</button>
             <button type="button" data-v="gece">Gece</button>
-            <button type="button" data-v="baharat">Baharat</button>
-            <button type="button" data-v="kemik">Kemik</button>
+            <button type="button" data-v="baharat">Kızıl ay</button>
+            <button type="button" data-v="kemik">Sade</button>
           </div>
           <p class="yb-not">Dört filament: gök, ay, açık kum, koyu kum.</p>
         </div>

@@ -34,10 +34,13 @@ const PARAM_KEYS = [
 ];
 
 const FINISH_PALETTES = {
-  terracotta: { planter: 0xc85a3a, tray: 0x2b2b2e, roughP: 0.62, roughT: 0.52 },
-  bone: { planter: 0xe5dfd3, tray: 0x353432, roughP: 0.58, roughT: 0.50 },
-  sage: { planter: 0x5e7464, tray: 0xd8d2c5, roughP: 0.48, roughT: 0.56 },
-  charcoal: { planter: 0x2b2c2f, tray: 0xc85a3a, roughP: 0.50, roughT: 0.58 },
+  terracotta: { planter: 0xc8242b, tray: 0x2b2b2e, roughP: 0.62, roughT: 0.52 },
+  bone: { planter: 0xf3f1ea, tray: 0x353432, roughP: 0.58, roughT: 0.50 },
+  sage: { planter: 0x9b9d9e, tray: 0x2b2b2e, roughP: 0.48, roughT: 0.56 },
+  charcoal: { planter: 0x1b1b1f, tray: 0x9b9d9e, roughP: 0.50, roughT: 0.58 },
+  mavi: { planter: 0x2a6fd6, tray: 0x2b2b2e, roughP: 0.55, roughT: 0.52 },
+  mor: { planter: 0x6d4aa8, tray: 0x2b2b2e, roughP: 0.55, roughT: 0.52 },
+  sari: { planter: 0xf2c21a, tray: 0x2b2b2e, roughP: 0.55, roughT: 0.52 },
 };
 
 const state = {
@@ -353,7 +356,8 @@ function rebuildAll() {
   currentPlanter = buildPlanterGeometry(state.params);
   currentTray = buildDripTrayGeometry(state.params);
   currentReport = computeFullAssemblyReport(currentPlanter, currentTray, state.materialKey);
-  currentSmlReports = computeSMLFamilyReports(state.params, state.materialKey);
+  // S/M/L karşılaştırması yalnız atölye panelinde; müşteride üç saksı daha kurdurup açılışı bekletmesin
+  currentSmlReports = location.pathname.startsWith('/admin/') ? computeSMLFamilyReports(state.params, state.materialKey) : [];
 
   // Create Planter mesh + crisp CAD feature edges
   const pMats = createPartMaterials(true);

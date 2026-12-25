@@ -41,12 +41,12 @@ await lambaArac({
   ],
   csv: (s) => [["Bicim", BICIM_AD[s.P.S.bicim]], ["Dilim", s.olcu.n], ["Burgu_yuzde", s.P.S.burgu], ["Genislik_mm", s.olcu.en.toFixed(1)], ["Kaide_capi_mm", (2 * s.olcu.kaideR).toFixed(1)]],
   hazir: {
-    mese: yaz("alev", "1", 60, 245, 116, "beyaz", "kahve"),
-    kor: yaz("alev", "0", 45, 250, 110, "turuncu", "antrasit"),
-    damla: yaz("damla", "1", 30, 225, 135, "krem", "kum"),
+    mese: yaz("alev", "1", 60, 245, 116, "beyaz", "acikgri"),
+    kor: yaz("alev", "0", 45, 250, 110, "kirmizi", "siyah"),
+    damla: yaz("damla", "1", 30, 225, 135, "beyaz", "mavi"),
     girdap: yaz("sarmal", "1", 60, 245, 118, "beyaz", "beyaz"),
-    bal: yaz("damla", "2", 85, 215, 125, "sari", "kahve"),
-    mercan: yaz("sarmal", "0", 100, 225, 112, "seftali", "toprak"),
+    bal: yaz("damla", "2", 85, 215, 125, "sari", "siyah"),
+    mercan: yaz("sarmal", "0", 100, 225, 112, "beyaz", "kirmizi"),
   },
   ilk: "mese",
 });

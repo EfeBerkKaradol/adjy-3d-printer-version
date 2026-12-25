@@ -18,7 +18,8 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   kirmizi: 0xc4202b, yesil: 0x1f6b3a, beyaz: 0xf3f1ea, altin: 0xd2a347,
-  gumus: 0xb9bcc2, pembe: 0xe58fb0, mavi: 0x5d9bd8, siyah: 0x25262a,
+  gumus: 0xb9bcc2, pembe: 0xe58fb0, mavi: 0x2a6fd6, siyah: 0x25262a,
+  mor: 0x6d4aa8,
 };
 const YAZI_TIPI = {
   yuvarlak: { aile: '"Baloo 2"', agirlik: 800 },
@@ -369,7 +370,7 @@ const HAZIR = {
   yildizli: { ...TAM, "sk-isim": "Mehmet", "sk-motif": "yildiz", "sk-yazi-tipi": "modern", "sk-renk-kart": "siyah", "sk-renk-yazi": "altin", "sk-renk-ayak": "siyah", "sk-alt": "2027" },
   kar: { ...TAM, "sk-isim": "Elif", "sk-motif": "kar", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "beyaz", "sk-renk-yazi": "mavi", "sk-renk-ayak": "beyaz", "sk-alt": "Hoş geldin" },
   can: { ...TAM, "sk-isim": "Can", "sk-motif": "can", "sk-yazi-tipi": "elyazisi", "sk-renk-kart": "kirmizi", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "Mutlu Yıllar" },
-  hediye: { ...TAM, "sk-gen": 110, "sk-yuk": 48, "sk-isim": "Zeynep", "sk-motif": "hediye", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "pembe", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "İyi ki varsın" },
+  hediye: { ...TAM, "sk-gen": 110, "sk-yuk": 48, "sk-isim": "Zeynep", "sk-motif": "hediye", "sk-yazi-tipi": "yuvarlak", "sk-renk-kart": "mor", "sk-renk-yazi": "beyaz", "sk-renk-ayak": "beyaz", "sk-alt": "İyi ki varsın" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

@@ -20,6 +20,7 @@ const RENK = {
   beyaz: ["Beyaz", "#f3f1ea"], krem: ["Krem", "#e6d9bb"], sari: ["Sarı", "#f2c21a"], turuncu: ["Turuncu", "#ee7a1f"], kirmizi: ["Kırmızı", "#c8242b"],
   toprak: ["Pişmiş toprak", "#c45a3a"], pembe: ["Pembe", "#ef6fa5"], adacayi: ["Adaçayı", "#a3bb8e"], yesil: ["Yeşil", "#2f8f46"], mavi: ["Mavi", "#2a6fd6"],
   lacivert: ["Lacivert", "#1f2f5c"], acikgri: ["Açık gri", "#c4c7cb"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"], bakir: ["Bakır", "#b5845c"],
+  mor: ["Mor", "#6d4aa8"],
 };
 const hex = (ad) => (RENK[ad] || RENK.beyaz)[1];
 const BICIM_AD = { koni: "Koni", can: "Çan", kase: "Kâse", tabak: "Tabak", disk: "Disk", silindir: "Silindir" };
@@ -442,13 +443,13 @@ const katYaz = (no, bicim, yon, cap, boy, desen, delik, renk) => ({
 });
 const HAZIR = {
   koni: { "ms-kat": 1, ...katYaz(1, "koni", "asagi", 190, 125, "baklava", "9", "beyaz"), "ms-kablo": "siyah" },
-  can: { "ms-kat": 2, ...katYaz(1, "can", "asagi", 132, 118, "damla", "9", "krem"), ...katYaz(2, "tabak", "asagi", 205, 30, "yarik", "9", "adacayi"), "ms-kablo": "beyaz" },
+  can: { "ms-kat": 2, ...katYaz(1, "can", "asagi", 132, 118, "damla", "9", "beyaz"), ...katYaz(2, "tabak", "asagi", 205, 30, "yarik", "9", "mavi"), "ms-kablo": "beyaz" },
   gunbatimi: {
-    "ms-kat": 3, ...katYaz(1, "koni", "asagi", 122, 132, "yarik", "9", "sari"), ...katYaz(2, "koni", "asagi", 164, 88, "yarik", "9", "turuncu"),
-    ...katYaz(3, "koni", "asagi", 206, 50, "yarik", "9", "kirmizi"), "ms-kablo": "siyah",
+    "ms-kat": 3, ...katYaz(1, "koni", "asagi", 122, 132, "yarik", "9", "sari"), ...katYaz(2, "koni", "asagi", 164, 88, "yarik", "9", "kirmizi"),
+    ...katYaz(3, "koni", "asagi", 206, 50, "yarik", "9", "mor"), "ms-kablo": "siyah",
   },
-  disk: { "ms-kat": 1, ...katYaz(1, "disk", "asagi", 208, 16, "yarik", "9", "antrasit"), "ms-kablo": "siyah" },
-  nordik: { "ms-kat": 2, ...katYaz(1, "kase", "asagi", 196, 92, "baklava", "9", "beyaz"), ...katYaz(2, "koni", "yukari", 118, 44, "baklava", "7", "toprak"), "ms-kablo": "bakir" },
+  disk: { "ms-kat": 1, ...katYaz(1, "disk", "asagi", 208, 16, "yarik", "9", "siyah"), "ms-kablo": "siyah" },
+  nordik: { "ms-kat": 2, ...katYaz(1, "kase", "asagi", 196, 92, "baklava", "9", "beyaz"), ...katYaz(2, "koni", "yukari", 118, 44, "baklava", "7", "kirmizi"), "ms-kablo": "kirmizi" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

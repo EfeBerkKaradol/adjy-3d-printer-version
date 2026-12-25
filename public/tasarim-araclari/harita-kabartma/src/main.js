@@ -538,10 +538,10 @@ el("hk-csv").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- HAZIR RENKLER
 const HAZIR = {
-  antrasit: { "hk-bicim": "kare", "hk-kenar": 150, "hk-isaret": "kalp", "hk-renk-taban": "antrasit", "hk-renk-bina": "krem", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
-  gece: { "hk-bicim": "daire", "hk-kenar": 160, "hk-isaret": "yildiz", "hk-renk-taban": "lacivert", "hk-renk-bina": "beyaz", "hk-renk-su": "turkuaz", "hk-renk-isaret": "altin" },
-  kagit: { "hk-bicim": "kare", "hk-kenar": 130, "hk-isaret": "igne", "hk-renk-taban": "beyaz", "hk-renk-bina": "antrasit", "hk-renk-su": "acikmavi", "hk-renk-isaret": "kirmizi" },
-  ahsap: { "hk-bicim": "daire", "hk-kenar": 140, "hk-isaret": "kalp", "hk-renk-taban": "ahsap", "hk-renk-bina": "krem", "hk-renk-su": "turkuaz", "hk-renk-isaret": "kirmizi" },
+  antrasit: { "hk-bicim": "kare", "hk-kenar": 150, "hk-isaret": "kalp", "hk-renk-taban": "gri", "hk-renk-bina": "beyaz", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
+  gece: { "hk-bicim": "daire", "hk-kenar": 160, "hk-isaret": "yildiz", "hk-renk-taban": "siyah", "hk-renk-bina": "beyaz", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
+  kagit: { "hk-bicim": "kare", "hk-kenar": 130, "hk-isaret": "igne", "hk-renk-taban": "beyaz", "hk-renk-bina": "siyah", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
+  ahsap: { "hk-bicim": "daire", "hk-kenar": 140, "hk-isaret": "kalp", "hk-renk-taban": "beyaz", "hk-renk-bina": "gri", "hk-renk-su": "mavi", "hk-renk-isaret": "kirmizi" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

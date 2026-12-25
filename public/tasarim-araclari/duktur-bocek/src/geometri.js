@@ -6,6 +6,7 @@
    figür k ile büyür, kaide ve balon büyümez. Birim mm, Z yukarı, ön −Y.
    Her parça ayrı basılır, yapıştırılır; kabuklar takılma yönünde denendi.
    ========================================================================== */
+import { orguAc, orguBoyu } from "../../_adjy/orgu.js";
 import { TAU, RAD, copKur, onbellek, agdanKati, cubuk, prizma, birlestir, harfKati, kutu } from "../../_adjy/kati-ortak.js";
 
 export const KISILER = ["duktur", "diva", "ikili"];
@@ -17,13 +18,11 @@ export const SINIR = { boy: [90, 150], ikili: 130 };
 export const YAZI = { kaide: 6.6, balon: 5.4, balonEn: 44 };
 const Z0 = 4.02, GOM = 1, HK = 8, BT = 3, DIREK = 4.2;
 
-/** .bin → { parca: { ad: { kose, uc } }, anten, yatak } (biçim: scripts/bocek/paket.mjs) */
+/** .bin → { parca: { ad: { kose, uc } }, anten, yatak } (biçim: scripts/bocek/paket.mjs → scripts/orgu-kodla.mjs) */
 export function figurOku(buf) {
   const h = new Uint32Array(buf, 0, 1)[0], B = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, h))), t0 = 4 + h, parca = {};
   for (const [ad, p] of Object.entries(B.parca)) {
-    const q = new Uint16Array(buf, t0 + p.o, p.nv * 3), kose = new Float32Array(p.nv * 3), b = t0 + p.o + Math.ceil((p.nv * 6) / 4) * 4;
-    for (let i = 0; i < kose.length; i++) kose[i] = p.mn[i % 3] + (q[i] / 65535) * p.d[i % 3];
-    parca[ad] = { kose, uc: p.kisa ? Uint32Array.from(new Uint16Array(buf, b, p.nt)) : new Uint32Array(buf, b, p.nt) };
+    parca[ad] = orguAc(new Uint8Array(buf, t0 + p.o, orguBoyu(p.nv, p.nt)), p.nv, p.nt, p.mn, p.d);
   }
   return { ...B, parca };
 }

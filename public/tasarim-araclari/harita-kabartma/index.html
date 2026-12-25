@@ -12,6 +12,21 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="./src/geometri.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="modulepreload" href="./src/osm.js" />
+  <link rel="modulepreload" href="./src/ornek-veri.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -172,16 +187,16 @@
         <h2 class="yb-baslik">Renkler</h2>
         <div class="param-row">
           <div class="yb-hazirlar">
-            <button type="button" data-hazir="antrasit" class="on"><b>Antrasit</b><small>Kare · 15 cm</small></button>
+            <button type="button" data-hazir="antrasit" class="on"><b>Gri</b><small>Kare · 15 cm</small></button>
             <button type="button" data-hazir="gece"><b>Gece</b><small>Yuvarlak · 16 cm</small></button>
             <button type="button" data-hazir="kagit"><b>Kâğıt</b><small>Kare · 13 cm</small></button>
-            <button type="button" data-hazir="ahsap"><b>Ahşap</b><small>Yuvarlak · 14 cm</small></button>
+            <button type="button" data-hazir="ahsap"><b>Kar</b><small>Yuvarlak · 14 cm</small></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="hk-renk-taban">Zemin, çerçeve ve yollar</label>
           <select id="hk-renk-taban" class="yb-gizli-secim">
-            <option value="antrasit" selected>Antrasit</option><option value="siyah">Siyah</option><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="lacivert">Lacivert</option><option value="ahsap">Ahşap</option><option value="gri">Gri</option>
+            <option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="beyaz">Beyaz</option><option value="krem">Krem</option><option value="lacivert">Lacivert</option><option value="ahsap">Ahşap</option><option value="gri" selected>Gri</option>
           </select>
           <div class="yb-renkler" data-secim="hk-renk-taban">
             <button type="button" data-v="antrasit" style="--r:#3a3c40" title="Antrasit"></button>
@@ -196,7 +211,7 @@
         <div class="param-row yb-renk-satir">
           <label class="yb-etiket" for="hk-renk-bina">Binalar</label>
           <select id="hk-renk-bina" class="yb-gizli-secim">
-            <option value="krem" selected>Krem</option><option value="beyaz">Beyaz</option><option value="gri">Gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="altin">Altın</option><option value="pembe">Pembe</option>
+            <option value="krem">Krem</option><option value="beyaz" selected>Beyaz</option><option value="gri">Gri</option><option value="antrasit">Antrasit</option><option value="siyah">Siyah</option><option value="altin">Altın</option><option value="pembe">Pembe</option>
           </select>
           <div class="yb-renkler" data-secim="hk-renk-bina">
             <button type="button" data-v="krem" style="--r:#e9dfc8" title="Krem"></button>

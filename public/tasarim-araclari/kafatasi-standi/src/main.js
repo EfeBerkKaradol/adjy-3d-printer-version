@@ -25,7 +25,7 @@ function oku() {
     bicim: secim("kk-bicim", ["yalin", "faset", "suslu"]), acik: secim("kk-cene", ["kapali", "acik"]) === "acik" ? 1 : 0,
     boy: clamp(sayi("kk-boy", 214), 200, 230), kol: secim("kk-kol", ["var", "yok"]) === "var", tur: secim("kk-kaide", ["oval", "kose"]),
     yazi: el("kk-yazi").value.trim().slice(0, 14), tip: YAZI_TIPI[el("kk-tip").value] ? el("kk-tip").value : "modern",
-    renk: { kafa: renkSec("kk-renk-kafa", "krem"), kaide: renkSec("kk-renk-kaide", "siyah"), yuva: renkSec("kk-renk-yuva", "siyah"), yazi: renkSec("kk-renk-yazi", "krem") },
+    renk: { kafa: renkSec("kk-renk-kafa", "beyaz"), kaide: renkSec("kk-renk-kaide", "siyah"), yuva: renkSec("kk-renk-yuva", "siyah"), yazi: renkSec("kk-renk-yazi", "beyaz") },
   };
 }
 const parcaRengi = (P, k) => P.renk[{ kafa: "kafa", kaide: "kaide", yuva: "yuva", plaket: "kaide", harf: "yazi" }[k]];
@@ -207,13 +207,13 @@ const paket = (bicim, cene, boy, kol, kaide, rk, rd, ry, yazi = "", tip = "moder
   yazi: { "kk-yazi": yazi }, tip: { "kk-tip": tip },
 });
 hazirBagla({
-  klasik: paket("yalin", "kapali", 214, "var", "oval", "krem", "siyah", "siyah"),
-  fasetli: paket("faset", "acik", 226, "var", "kose", "kirmizi", "siyah", "antrasit"),
-  cicek: paket("suslu", "kapali", 216, "var", "oval", "beyaz", "koyuyesil", "koyuyesil"),
+  klasik: paket("yalin", "kapali", 214, "var", "oval", "beyaz", "siyah", "siyah"),
+  fasetli: paket("faset", "acik", 226, "var", "kose", "kirmizi", "siyah", "gri"),
+  cicek: paket("suslu", "kapali", 216, "var", "oval", "beyaz", "mavi", "mavi"),
   altin: paket("suslu", "acik", 226, "yok", "kose", "altin", "siyah", "siyah", "Kaptan", "klasik"),
-  gece: paket("yalin", "acik", 226, "var", "kose", "antrasit", "siyah", "kirmizi", "GECE", "modern", "kirmizi"),
-  sade: paket("yalin", "kapali", 206, "yok", "oval", "beyaz", "antrasit", "antrasit"),
-  mor: paket("faset", "kapali", 212, "var", "kose", "mor", "siyah", "turuncu", "Atlas", "modern", "turuncu"),
+  gece: paket("yalin", "acik", 226, "var", "kose", "gri", "siyah", "kirmizi", "GECE", "modern", "kirmizi"),
+  sade: paket("yalin", "kapali", 206, "yok", "oval", "beyaz", "gri", "gri"),
+  mor: paket("faset", "kapali", 212, "var", "kose", "mor", "siyah", "sari", "Atlas", "modern", "sari"),
 }, alanlariYaz, () => { mesgul(); S_.elleOynandi = false; S_.yenile?.(); });
 
 // ---------------------------------------------------------------- BAĞLA

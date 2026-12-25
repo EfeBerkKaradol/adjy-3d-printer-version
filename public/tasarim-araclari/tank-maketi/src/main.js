@@ -5,7 +5,7 @@ import {
   THREE, el, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv, dosyaAdi,
   maske, konturlar, maskedenKati, formBagla, alanlariYaz, tabloYaz, sureYaz,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import { OLCEK, NO_ALAN, tankYukle, tankKur, kaideKur, kaideOlcu } from "./geometri.js";
 
@@ -16,6 +16,7 @@ const RENK = {
   gumus: ["Gümüş (ipek)", "#9ea4ac"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"], kahve: ["Kahverengi", "#5b3a26"], bordo: ["Bordo", "#8a1c34"],
   kirmizi: ["Kırmızı", "#c8242b"], turuncu: ["Turuncu", "#ee7a1f"], tozpembe: ["Toz pembe", "#eba3bd"], adacayi: ["Adaçayı", "#a3bb8e"],
   zeytin: ["Zeytin yeşili", "#5a6238"], haki: ["Haki", "#8d8457"], koyuyesil: ["Koyu yeşil", "#1f5a3c"], lacivert: ["Lacivert", "#1f2f5c"], mavi: ["Mavi", "#2a6fd6"],
+  gri: ["Gri", "#9b9d9e"], mor: ["Mor", "#6d4aa8"],
 };
 const IPEK = new Set(["altin", "bakir", "gumus"]);
 const YAZI_TIPI = { modern: { aile: '"TM Poppins"', ad: "Modern" }, daktilo: { aile: '"TM Zilla"', ad: "Daktilo" }, klasik: { aile: '"TM Cormorant"', ad: "Klasik" } };
@@ -285,17 +286,17 @@ function blenderPaketi() {
 }
 
 // ---------------------------------------------------------------- HAZIR MAKETLER
-const paket = (olcek, no, kaide, rg, rp, rk = "kum", yazi = ["", ""], ry = "antrasit", mg = "var") => ({
+const paket = (olcek, no, kaide, rg, rp, rk = "kum", yazi = ["", ""], ry = "siyah", mg = "var") => ({
   alan: { "tm-olcek": olcek, "tm-mg": mg, "tm-kaide": kaide, "tm-renk-govde": rg, "tm-renk-palet": rp, "tm-renk-kaide": rk, "tm-renk-yazi": ry }, no, yazi,
 });
 const HAZIR = {
-  raf: paket("50", "", "yok", "zeytin", "antrasit"),
-  arazi: paket("50", "268", "arazi", "zeytin", "antrasit", "kahve"),
-  col: paket("50", "14", "arazi", "krem", "kahve", "kum"),
-  kis: paket("50", "07", "tas", "beyaz", "antrasit", "gumus"),
-  hediye: paket("50", "34", "duz", "haki", "siyah", "siyah", ["Kaptan Emre", "İyi ki doğdun · 2027"], "altin"),
-  cep: paket("72", "", "yok", "antrasit", "siyah"),
-  buyuk: paket("35", "268", "arazi", "koyuyesil", "antrasit", "kahve"),
+  raf: paket("50", "", "yok", "zeytin", "siyah"),
+  arazi: paket("50", "268", "arazi", "zeytin", "siyah", "kum"),
+  col: paket("50", "14", "arazi", "kum", "siyah", "gri"),
+  kis: paket("50", "07", "tas", "beyaz", "siyah", "gri"),
+  hediye: paket("50", "34", "duz", "gri", "siyah", "siyah", ["Kaptan Emre", "İyi ki doğdun · 2027"], "beyaz"),
+  cep: paket("72", "", "yok", "gri", "siyah"),
+  buyuk: paket("35", "268", "arazi", "zeytin", "siyah", "kum"),
 };
 const ORNEK_YAZI = new Set(Object.values(HAZIR).flatMap((h) => h.yazi).filter(Boolean)), ORNEK_NO = new Set(Object.values(HAZIR).map((h) => h.no));
 document.querySelectorAll("[data-hazir]").forEach((b) => {

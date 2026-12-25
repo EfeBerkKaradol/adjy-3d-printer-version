@@ -9,7 +9,7 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv, dosyaAdi,
   maske, konturlar, formBagla, alanlariYaz, tabloYaz, sureYaz,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import { BICIMLER, YUZEYLER, KAIDELER, ADET, SINIR, VARSAYILAN, DIS, heykelKur, harfKur, plaketYeri, copSil } from "./geometri.js";
 
@@ -20,6 +20,7 @@ const RENK = {
   gumus: ["Gümüş (ipek)", "#9ea4ac"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"], kahve: ["Kahverengi", "#5b3a26"], bordo: ["Bordo", "#8a1c34"],
   kirmizi: ["Kırmızı", "#c8242b"], turuncu: ["Turuncu", "#ee7a1f"], tozpembe: ["Toz pembe", "#eba3bd"], adacayi: ["Adaçayı", "#a3bb8e"],
   koyuyesil: ["Koyu yeşil", "#1f5a3c"], lacivert: ["Lacivert", "#1f2f5c"], mavi: ["Mavi", "#2a6fd6"],
+  gri: ["Gri", "#9b9d9e"], mor: ["Mor", "#6d4aa8"],
 };
 const IPEK = new Set(["altin", "bakir", "gumus"]);
 const YAZI_TIPI = {
@@ -296,14 +297,14 @@ const paket = (bicim, adet, burgu, yuzey, boy, kaide, rh, rk, yazi = ["", ""], t
   yazi, tip,
 });
 const HAZIR = {
-  halka: paket("sonsuz", 1, 60, "nervur", 210, "blok", "bakir", "siyah"),
-  alev: paket("alev", 3, 60, "duz", 220, "basamak", "kahve", "krem"),
+  halka: paket("sonsuz", 1, 60, "nervur", 210, "blok", "kirmizi", "siyah"),
+  alev: paket("alev", 3, 60, "duz", 220, "basamak", "siyah", "beyaz"),
   burgu: paket("burgu", 2, 65, "duz", 215, "yuvarlak", "altin", "siyah"),
   kivrim: paket("kivrim", 2, 80, "nervur", 220, "blok", "beyaz", "beyaz"),
   odul: paket("burgu", 3, 55, "duz", 200, "basamak", "altin", "siyah", ["TEŞEKKÜRLER", "Yılın Öğretmeni 2026"], "klasik"),
-  cift: paket("sonsuz", 2, 70, "duz", 200, "blok", "beyaz", "bordo", ["Elif & Can", "14 . 02 . 2020"], "el"),
-  faset: paket("alev", 2, 50, "faset", 200, "altigen", "antrasit", "gumus"),
-  konsol: paket("burgu", 2, 80, "nervur", 320, "blok", "adacayi", "krem"),
+  cift: paket("sonsuz", 2, 70, "duz", 200, "blok", "beyaz", "kirmizi", ["Elif & Can", "14 . 02 . 2020"], "el"),
+  faset: paket("alev", 2, 50, "faset", 200, "altigen", "gri", "siyah"),
+  konsol: paket("burgu", 2, 80, "nervur", 320, "blok", "mavi", "beyaz"),
 };
 const ORNEKLER = new Set(Object.values(HAZIR).flatMap((h) => h.yazi).filter(Boolean));
 document.querySelectorAll("[data-hazir]").forEach((b) => {

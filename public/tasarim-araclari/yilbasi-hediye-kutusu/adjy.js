@@ -15,6 +15,7 @@
 
   window.ADJY_ARAC = {
     id: "yilbasi-hediye-kutusu",
+    renkDar: true,
     // 7 temel rengin yanında bu ürüne özel kalanlar
     renkEk: ["Çam yeşili", "Altın"],
 

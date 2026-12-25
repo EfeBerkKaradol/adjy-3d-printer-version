@@ -11,18 +11,19 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv,
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske, konturlar, yaziSigdir, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 import { geoHazir, G } from "../../_adjy/geo.js";
 import { modelKur, olculer, duzenle, sinirlar, birak, S as SABIT } from "./geometri.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
-  beyaz: 0xf2f0ea, krem: 0xe9dfc8, adacayi: 0xa9b89a, pembe: 0xe8a9b5, mavi: 0x8fb4d6,
+  beyaz: 0xf2f0ea, krem: 0xe9dfc8, adacayi: 0xa9b89a, pembe: 0xe8a9b5, mavi: 0x2a6fd6,
   hardal: 0xd9a441, kiremit: 0xc0623f, antrasit: 0x3a3c40, siyah: 0x1d1d1f,
+  gri: 0x9b9d9e, kirmizi: 0xc8242b, mor: 0x6d4aa8, sari: 0xf2c21a,
 };
 const RENK_AD = {
-  beyaz: "Beyaz", krem: "Krem", adacayi: "Adaçayı yeşili", pembe: "Pudra pembe", mavi: "Gök mavisi",
+  beyaz: "Beyaz", krem: "Krem", adacayi: "Adaçayı yeşili", pembe: "Pudra pembe", mavi: "Mavi", gri: "Gri", kirmizi: "Kırmızı", mor: "Mor", sari: "Sarı",
   hardal: "Hardal", kiremit: "Kiremit", antrasit: "Antrasit", siyah: "Siyah",
 };
 const YAZI_TIPI = {

@@ -12,6 +12,19 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <link rel="modulepreload" href="../_adjy/foto-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/geo.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/manifold-3.5.5/manifold.js" />
+  <link rel="preload" as="fetch" crossorigin href="../_adjy/vendor/manifold-3.5.5/manifold.wasm" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="icon" href="data:," />
@@ -32,13 +45,13 @@
       <section class="yb-grup" id="grup-hazir">
         <h2 class="yb-baslik">Hazır fenerler</h2>
         <div class="yb-hazirlar">
-          <button type="button" data-hazir="ceviz"><b>Nordik fener</b><small>Ceviz, buzlu pano</small></button>
+          <button type="button" data-hazir="ceviz"><b>Nordik fener</b><small>Siyah, buzlu pano</small></button>
           <button type="button" data-hazir="kar"><b>Kar tanesi</b><small>Beyaz, isimli</small></button>
           <button type="button" data-hazir="geyik"><b>Ren geyiği</b><small>Kırmızı, aile adı</small></button>
           <button type="button" data-hazir="orman"><b>Çam ormanı</b><small>Yeşil</small></button>
-          <button type="button" data-hazir="gece"><b>Yıldızlı gece</b><small>Lacivert</small></button>
-          <button type="button" data-hazir="yildiz"><b>Yıldız yağmuru</b><small>Şampanya, bebek</small></button>
-          <button type="button" data-hazir="kuzey"><b>Kuzey feneri</b><small>Siyah, geyikli</small></button>
+          <button type="button" data-hazir="gece"><b>Yıldızlı gece</b><small>Mavi</small></button>
+          <button type="button" data-hazir="yildiz"><b>Yıldız yağmuru</b><small>Altın, bebek</small></button>
+          <button type="button" data-hazir="kuzey"><b>Kuzey feneri</b><small>Gri, geyikli</small></button>
         </div>
       </section>
 
@@ -162,10 +175,12 @@
             <option value="yesil">Çam yeşili</option>
             <option value="lacivert">Lacivert</option>
             <option value="siyah">Siyah</option>
-            <option value="altin">Şampanya</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="altin">Altın</option>
+            <option value="mavi">Mavi</option>
             <option value="pembe">Açık pembe</option>
             <option value="kahve">Ceviz</option>
+            <option value="gri">Gri</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="yf-renk">
             <button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz"></button>
@@ -174,10 +189,12 @@
             <button type="button" data-v="yesil" style="--r:#1f6b3a" title="Çam yeşili"></button>
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>
-            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Şampanya"></button>
-            <button type="button" data-v="mavi" style="--r:#bcd8ef" title="Buz mavisi"></button>
+            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Altın"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="pembe" style="--r:#f2c9d6" title="Açık pembe"></button>
             <button type="button" data-v="kahve" style="--r:#6b4733" title="Ceviz"></button>
+            <button type="button" data-v="gri" style="--r:#9b9d9e" title="Gri"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="satir-renk-pano">
@@ -188,7 +205,7 @@
             <option value="krem">Krem</option>
             <option value="mavi">Buz mavisi</option>
             <option value="pembe">Açık pembe</option>
-            <option value="altin">Şampanya</option>
+            <option value="altin">Altın</option>
           </select>
           <div class="yb-renkler" data-secim="yf-renk-pano">
             <button type="button" data-v="ayni" style="--r:conic-gradient(#b3202a 0 25%,#1f6b3a 0 50%,#1d2a52 0 75%,#6b4733 0)" title="Gövdeyle aynı"></button>
@@ -196,21 +213,21 @@
             <button type="button" data-v="krem" style="--r:#efe3c8" title="Krem"></button>
             <button type="button" data-v="mavi" style="--r:#bcd8ef" title="Buz mavisi"></button>
             <button type="button" data-v="pembe" style="--r:#f2c9d6" title="Açık pembe"></button>
-            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Şampanya"></button>
+            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Altın"></button>
           </div>
         </div>
         <div class="param-row yb-renk-satir" id="satir-renk-yazi" hidden>
           <label class="yb-etiket" for="yf-renk-yazi">Yazı rengi</label>
           <select id="yf-renk-yazi" class="yb-gizli-secim">
             <option value="ayni" selected>Gövdeyle aynı</option>
-            <option value="altin">Şampanya</option>
+            <option value="altin">Altın</option>
             <option value="buzlu">Buzlu beyaz</option>
             <option value="kirmizi">Kırmızı</option>
             <option value="siyah">Siyah</option>
           </select>
           <div class="yb-renkler" data-secim="yf-renk-yazi">
             <button type="button" data-v="ayni" style="--r:conic-gradient(#b3202a 0 25%,#1f6b3a 0 50%,#1d2a52 0 75%,#6b4733 0)" title="Gövdeyle aynı"></button>
-            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Şampanya"></button>
+            <button type="button" data-v="altin" style="--r:#e6cf9a" title="Altın"></button>
             <button type="button" data-v="buzlu" style="--r:#f6f3ec" title="Buzlu beyaz"></button>
             <button type="button" data-v="kirmizi" style="--r:#b3202a" title="Kırmızı"></button>
             <button type="button" data-v="siyah" style="--r:#25262a" title="Siyah"></button>

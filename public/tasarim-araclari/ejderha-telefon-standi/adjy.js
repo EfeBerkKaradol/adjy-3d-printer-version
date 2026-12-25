@@ -4,8 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "ejderha-telefon-standi",
-    // 7 temel rengin yanında bu ürüne özel kalanlar
     renkEk: ["Zümrüt", "Altın"],
+    // 7 temel rengin yanında bu ürüne özel kalanlar
     ad: "Ejderha Telefon Standı",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

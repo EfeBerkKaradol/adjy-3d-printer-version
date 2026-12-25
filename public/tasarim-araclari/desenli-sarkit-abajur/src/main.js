@@ -20,6 +20,7 @@ const RENK = {
   beyaz: ["Beyaz", "#f3f1ea"], krem: ["Krem", "#e6d9bb"], sari: ["Sarı", "#f2c21a"], turuncu: ["Turuncu", "#ee7a1f"], kirmizi: ["Kırmızı", "#c8242b"],
   toprak: ["Pişmiş toprak", "#c45a3a"], pembe: ["Pembe", "#ef6fa5"], adacayi: ["Adaçayı", "#a3bb8e"], yesil: ["Yeşil", "#2f8f46"], mavi: ["Mavi", "#2a6fd6"],
   lacivert: ["Lacivert", "#1f2f5c"], acikgri: ["Açık gri", "#c4c7cb"], antrasit: ["Antrasit", "#4a4d52"], siyah: ["Siyah", "#1b1b1f"], bakir: ["Bakır", "#b5845c"],
+  mor: ["Mor", "#6d4aa8"],
 };
 const hex = (ad) => (RENK[ad] || RENK.beyaz)[1];
 const FORM_AD = { koni: "Koni", kubbe: "Kubbe", can: "Çan", fener: "Fener" };
@@ -343,14 +344,14 @@ const h = (form, desen, cap, boy, sik, derin, burgu, renk, kablo) => ({
 });
 const HAZIR = {
   elmas: h("koni", "elmas", 230, 175, 45, 60, 0, "beyaz", "siyah"),
-  teras: h("kubbe", "teras", 230, 170, 30, 55, 0, "toprak", "siyah"),
-  burgu: h("koni", "burgu", 220, 200, 35, 70, 60, "adacayi", "beyaz"),
-  lamel: h("can", "lamel", 234, 180, 50, 60, 0, "beyaz", "bakir"),
-  sevron: h("kubbe", "sevron", 230, 175, 40, 60, 0, "krem", "siyah"),
-  yelpaze: h("can", "yelpaze", 232, 170, 50, 60, 0, "pembe", "beyaz"),
-  hasir: h("fener", "orgu", 210, 215, 50, 60, 0, "bakir", "siyah"),
-  kozalak: h("fener", "pul", 205, 215, 40, 70, 0, "krem", "bakir"),
-  lale: h("fener", "yelpaze", 196, 190, 0, 85, 35, "turuncu", "siyah"),
+  teras: h("kubbe", "teras", 230, 170, 30, 55, 0, "acikgri", "siyah"),
+  burgu: h("koni", "burgu", 220, 200, 35, 70, 60, "mavi", "beyaz"),
+  lamel: h("can", "lamel", 234, 180, 50, 60, 0, "beyaz", "kirmizi"),
+  sevron: h("kubbe", "sevron", 230, 175, 40, 60, 0, "siyah", "siyah"),
+  yelpaze: h("can", "yelpaze", 232, 170, 50, 60, 0, "mor", "beyaz"),
+  hasir: h("fener", "orgu", 210, 215, 50, 60, 0, "beyaz", "siyah"),
+  kozalak: h("fener", "pul", 205, 215, 40, 70, 0, "acikgri", "siyah"),
+  lale: h("fener", "yelpaze", 196, 190, 0, 85, 35, "kirmizi", "siyah"),
   kovan: h("fener", "teras", 220, 185, 65, 80, 0, "sari", "siyah"),
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import {
   useFilterState,
@@ -113,7 +114,7 @@ export function FilterDropdown({
       {/* Buzlu açılır panel */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="filtre-paneli"
             id="magaza-filtreleri"
             role="region"
@@ -128,7 +129,7 @@ export function FilterDropdown({
                 : { type: "spring", stiffness: 380, damping: 34, mass: 0.8, opacity: { duration: 0.16 } }
             }
           >
-            <motion.div
+            <m.div
               className="adjy-glass adjy-glass-menu overflow-hidden rounded-[22px]"
               initial={{ clipPath: reduce ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)" }}
               animate={{ clipPath: "inset(0 0 0% 0)" }}
@@ -264,8 +265,8 @@ export function FilterDropdown({
                   <span className="tabular-nums">{resultCount}</span> ürünü göster
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

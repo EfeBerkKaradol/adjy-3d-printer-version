@@ -356,7 +356,7 @@ el("ka-csv").addEventListener("click", () => {
 const SIFIR = { "ka-simge-x": 0, "ka-simge-y": 0, "ka-simge-s": 100 };
 const HAZIR = {
   simsek: { "ka-sekil": "daire", "ka-simge": "yildirim", "ka-patlama": true, "ka-dis": 14, "ka-nokta": true, "ka-bordur": 4, "ka-renk-zemin": "kirmizi", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
-  harf: { "ka-sekil": "kalkan", "ka-simge": "harf", "ka-tip": "cizgi", "ka-patlama": true, "ka-dis": 12, "ka-nokta": true, "ka-bordur": 4.5, "ka-renk-zemin": "lacivert", "ka-renk-ikinci": "gumus", "ka-renk-simge": "kirmizi", ...SIFIR },
+  harf: { "ka-sekil": "kalkan", "ka-simge": "harf", "ka-tip": "cizgi", "ka-patlama": true, "ka-dis": 12, "ka-nokta": true, "ka-bordur": 4.5, "ka-renk-zemin": "mavi", "ka-renk-ikinci": "beyaz", "ka-renk-simge": "kirmizi", ...SIFIR },
   kral: { "ka-sekil": "altigen", "ka-simge": "tac", "ka-patlama": true, "ka-dis": 18, "ka-nokta": false, "ka-bordur": 5, "ka-renk-zemin": "mor", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
   gece: { "ka-sekil": "elmas", "ka-simge": "harf", "ka-tip": "blok", "ka-patlama": false, "ka-nokta": true, "ka-bordur": 3.5, "ka-renk-zemin": "siyah", "ka-renk-ikinci": "sari", "ka-renk-simge": "beyaz", ...SIFIR },
 };

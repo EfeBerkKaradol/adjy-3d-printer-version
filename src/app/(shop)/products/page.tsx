@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { unstable_cache } from "next/cache";
+import { after } from "next/server";
 import { prisma } from "@/lib/db";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { secondImageOf } from "@/lib/gallery";
@@ -22,7 +23,7 @@ import type { FilterCategory } from "@/components/product/ProductFilters";
 import { tasarimUrunleriniHazirla } from "@/lib/tasarim/ensure";
 import { TASARIM_KATEGORISI, oneCikanlar } from "@/lib/tasarim/catalog";
 import { cokSatanlar } from "@/lib/cokSatan";
-import { satirGosterimi } from "@/lib/tasarim/pricing";
+import { satirGosterimi } from "@/lib/tasarim/satir";
 import { MAGAZA_LISTELERI_ETIKETI, MAGAZA_LISTELERI_SURESI } from "./onbellek";
 import { koleksiyonBul } from "@/lib/koleksiyonlar";
 import { YILBASI, yilbasiAktif } from "@/lib/yilbasi";
@@ -166,10 +167,10 @@ function oneAl<T extends { id: string; slug: string }>(liste: T[], satanlar: str
   return [...liste].sort((a, b) => puan(a) - puan(b));
 }
 
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const params = await searchParams;
-  const page = Math.max(1, Number(params.page) || 1);
+type ListeParametreleri = Awaited<ProductsPageProps["searchParams"]>;
 
+/** Bir filtre bileşiminin ürünleri, sayısı ve filtre çubuğunun listeleri */
+async function listeyiOku(params: ListeParametreleri, page: number, yilbasi: boolean) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const where: any = { isActive: true };
 
@@ -202,7 +203,164 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     ];
   }
 
-  let products: Awaited<ReturnType<typeof loadProducts>>["products"] = [];
+  // Filtreden bağımsız listeler ve sayım, ürün sorgularını
+  // beklemeden hemen başlar. Önceden dört tur art arda gidiliyordu:
+  // malzemeler → sıra → sayfa → sayım ve listeler.
+  const malzemeler = malzemeTurleri();
+
+  const urunSecimi = {
+    id: true,
+    name: true,
+    slug: true,
+    basePrice: true,
+    printTimeEst: true,
+    thumbnailUrl: true,
+    gallery: true,
+    featured: true,
+    widthMm: true,
+    depthMm: true,
+    heightMm: true,
+    // Ölçü kaydırıcıları kartın altında çalışıyor
+    parameters: {
+      orderBy: { sortOrder: "asc" },
+      select: {
+        name: true,
+        displayName: true,
+        minValue: true,
+        maxValue: true,
+        defaultValue: true,
+        step: true,
+        unit: true,
+        affectsPrice: true,
+        priceFormula: true,
+      },
+    },
+    category: { select: { id: true, name: true, slug: true } },
+    _count: { select: { reviews: true, parameters: true } },
+    // Yılbaşı etiketi için yalnızca koleksiyon etiketine bakılır
+    tags: {
+      where: { tag: { slug: YILBASI.koleksiyon } },
+      select: { tagId: true },
+    },
+  } as const;
+
+  // Bu sayfanın ürünleri ve toplam sayı
+  async function sayfayiOku() {
+    // Aile filtresi için önce hangi malzemeler var, onu bilmek
+    // gerekiyor: "seramik" seçimi, o aileye giren bütün malzeme
+    // adlarına çevrilerek sorguya giriyor.
+    if (selectedMaterial) {
+      const values = materialFilterValues(selectedMaterial, await malzemeler);
+      where.materialType = values.length === 1 ? { equals: values[0], mode: "insensitive" } : { in: values };
+    }
+
+    // Varsayılan sıralama: önce bütün listenin sırası (yalnız kimlik
+    // ve slug) kurulur, tasarım ürünleri araya dağıtılır, sonra bu
+    // sayfanın ürünleri okunur. Diğer sıralamalarda doğrudan sayfa.
+    const varsayilanSira = !params.sort || params.sort === "popular";
+    if (!varsayilanSira) {
+      const [rows, count] = await Promise.all([
+        prisma.product.findMany({
+          where,
+          orderBy: buildOrderBy(params.sort),
+          skip: (page - 1) * PAGE_SIZE,
+          take: PAGE_SIZE,
+          select: urunSecimi,
+        }),
+        prisma.product.count({ where }),
+      ]);
+      return { rows, count };
+    }
+
+    const [ham, satanlar] = await Promise.all([
+      prisma.product.findMany({
+        where,
+        orderBy: buildOrderBy(params.sort),
+        select: { id: true, slug: true },
+      }),
+      cokSatanlar(),
+    ]);
+    const sira = oneAl(ham, satanlar);
+    const sayfaKimlikleri = aralaraDagit(sira)
+      .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+      .map((p) => p.id);
+    const rows = await prisma.product.findMany({
+      where: { id: { in: sayfaKimlikleri } },
+      select: urunSecimi,
+    });
+    // Kimlik listesiyle okunan sayfa, dağıtılmış sıraya geri dizilir
+    const yer = new Map(sayfaKimlikleri.map((id, i) => [id, i]));
+    rows.sort((a, b) => (yer.get(a.id) ?? 0) - (yer.get(b.id) ?? 0));
+    // Sıra listesi aynı filtreyle okundu: uzunluğu toplam sayıdır,
+    // ayrıca saydırmaya gerek yok.
+    return { rows, count: sira.length };
+  }
+
+  const [{ rows, count }, materialTypes, configurableCount, tree, collectionTags] =
+    await Promise.all([
+      sayfayiOku(),
+      malzemeler,
+      prisma.product.count({
+        where: { isActive: true, ...PARAMETRIK },
+      }),
+      kategoriAgaci(),
+      koleksiyonEtiketleri(),
+    ]);
+
+  return {
+    products: rows.map(({ gallery, tags, ...p }) => ({
+      ...p,
+      // Ölçü kaydırıcısı yalnız ayarlanabilir üründe açılır
+      parameters: p.slug.startsWith("tasarla-") ? p.parameters : [],
+      isYilbasi: yilbasi && tags.length > 0,
+      // Kendin Tasarla ürününde ad ve fiyat katalogdan
+      ...satirGosterimi(p),
+      hoverImageUrl: secondImageOf(p.thumbnailUrl, gallery),
+    })),
+    count,
+    materialTypes,
+    collections: collectionTags,
+    categories: tree
+      .filter((c) => c.productCount > 0)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        productCount: c.slug === TASARIM_KATEGORISI.slug ? configurableCount : c.productCount,
+        children: c.children.filter((k) => k.productCount > 0),
+      })),
+  };
+}
+
+// Hazır liste: aynı filtreyle gelen ziyaretçi veritabanını beklemez.
+// Süresi dolan liste bir kez daha hemen sunulur, yenisi arkada okunur.
+// Önceden her açılış dört sorgu bekliyor, uyanan sunucuda 7 saniyeyi
+// buluyordu. Yönetimde ürün değişince etiketle hemen düşer.
+// Yayın kimliği anahtarda: katalogdaki ad ve fiyat koddan gelir, yeni
+// yayında eski liste sunulmasın.
+const hazirListe = unstable_cache(
+  listeyiOku,
+  ["magaza-listesi", process.env.VERCEL_GIT_COMMIT_SHA ?? "", process.env.GORSEL_SURUMU ?? ""],
+  LISTE_ONBELLEGI
+);
+
+/** Arama ve fiyat aralığı sınırsız çeşitli: onlar saklanmaz */
+function listeyiGetir(params: ListeParametreleri, page: number, yilbasi: boolean) {
+  if (params.search || params.minPrice || params.maxPrice) return listeyiOku(params, page, yilbasi);
+  const { category, koleksiyon, featured, customizable, inStock, material, sort } = params;
+  return hazirListe({ category, koleksiyon, featured, customizable, inStock, material, sort }, page, yilbasi);
+}
+
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const params = await searchParams;
+  const page = Math.max(1, Number(params.page) || 1);
+
+  // Kendin Tasarla ürünlerinin satırları yoksa açılır, katalogda değişen
+  // ad ve fiyat eşitlenir. Sunucu başına bir kez, yanıt gönderildikten
+  // sonra: ziyaretçi bunu beklemez.
+  after(tasarimUrunleriniHazirla);
+
+  let products: Awaited<ReturnType<typeof listeyiOku>>["products"] = [];
   let totalCount = 0;
   let categories: FilterCategory[] = [];
   let collections: CollectionTag[] = [];
@@ -211,141 +369,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   const yilbasi = yilbasiAktif();
 
-  async function loadProducts() {
-    // Kendin Tasarla ürünlerinin satırları yoksa açılır ki mağazada
-    // her zaman görünsünler (sunucu başına bir kez çalışır).
-    await tasarimUrunleriniHazirla();
-
-    // Filtreden bağımsız listeler ve sayım, ürün sorgularını
-    // beklemeden hemen başlar. Önceden dört tur art arda gidiliyordu:
-    // malzemeler → sıra → sayfa → sayım ve listeler.
-    const malzemeler = malzemeTurleri();
-
-    const urunSecimi = {
-      id: true,
-      name: true,
-      slug: true,
-      description: true,
-      basePrice: true,
-      printTimeEst: true,
-      thumbnailUrl: true,
-      gallery: true,
-      featured: true,
-      widthMm: true,
-      depthMm: true,
-      heightMm: true,
-      // Ölçü kaydırıcıları kartın altında çalışıyor
-      parameters: {
-        orderBy: { sortOrder: "asc" },
-        select: {
-          name: true,
-          displayName: true,
-          minValue: true,
-          maxValue: true,
-          defaultValue: true,
-          step: true,
-          unit: true,
-          affectsPrice: true,
-          priceFormula: true,
-        },
-      },
-      category: { select: { id: true, name: true, slug: true } },
-      _count: { select: { reviews: true, parameters: true } },
-      // Yılbaşı etiketi için yalnızca koleksiyon etiketine bakılır
-      tags: {
-        where: { tag: { slug: YILBASI.koleksiyon } },
-        select: { tagId: true },
-      },
-    } as const;
-
-    // Bu sayfanın ürünleri ve toplam sayı
-    async function sayfayiOku() {
-      // Aile filtresi için önce hangi malzemeler var, onu bilmek
-      // gerekiyor: "seramik" seçimi, o aileye giren bütün malzeme
-      // adlarına çevrilerek sorguya giriyor.
-      if (selectedMaterial) {
-        const values = materialFilterValues(selectedMaterial, await malzemeler);
-        where.materialType = values.length === 1 ? { equals: values[0], mode: "insensitive" } : { in: values };
-      }
-
-      // Varsayılan sıralama: önce bütün listenin sırası (yalnız kimlik
-      // ve slug) kurulur, tasarım ürünleri araya dağıtılır, sonra bu
-      // sayfanın ürünleri okunur. Diğer sıralamalarda doğrudan sayfa.
-      const varsayilanSira = !params.sort || params.sort === "popular";
-      if (!varsayilanSira) {
-        const [rows, count] = await Promise.all([
-          prisma.product.findMany({
-            where,
-            orderBy: buildOrderBy(params.sort),
-            skip: (page - 1) * PAGE_SIZE,
-            take: PAGE_SIZE,
-            select: urunSecimi,
-          }),
-          prisma.product.count({ where }),
-        ]);
-        return { rows, count };
-      }
-
-      const [ham, satanlar] = await Promise.all([
-        prisma.product.findMany({
-          where,
-          orderBy: buildOrderBy(params.sort),
-          select: { id: true, slug: true },
-        }),
-        cokSatanlar(),
-      ]);
-      const sira = oneAl(ham, satanlar);
-      const sayfaKimlikleri = aralaraDagit(sira)
-        .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
-        .map((p) => p.id);
-      const rows = await prisma.product.findMany({
-        where: { id: { in: sayfaKimlikleri } },
-        select: urunSecimi,
-      });
-      // Kimlik listesiyle okunan sayfa, dağıtılmış sıraya geri dizilir
-      const yer = new Map(sayfaKimlikleri.map((id, i) => [id, i]));
-      rows.sort((a, b) => (yer.get(a.id) ?? 0) - (yer.get(b.id) ?? 0));
-      // Sıra listesi aynı filtreyle okundu: uzunluğu toplam sayıdır,
-      // ayrıca saydırmaya gerek yok.
-      return { rows, count: sira.length };
-    }
-
-    const [{ rows, count }, materialTypes, configurableCount, tree, collectionTags] =
-      await Promise.all([
-        sayfayiOku(),
-        malzemeler,
-        prisma.product.count({
-          where: { isActive: true, ...PARAMETRIK },
-        }),
-        kategoriAgaci(),
-        koleksiyonEtiketleri(),
-      ]);
-
-    return {
-      products: rows.map(({ gallery, tags, ...p }) => ({
-        ...p,
-        isYilbasi: yilbasi && tags.length > 0,
-        // Kendin Tasarla ürününde ad ve fiyat katalogdan
-        ...satirGosterimi(p),
-        hoverImageUrl: secondImageOf(p.thumbnailUrl, gallery),
-      })),
-      count,
-      materialTypes,
-      collections: collectionTags,
-      categories: tree
-        .filter((c) => c.productCount > 0)
-        .map((c) => ({
-          id: c.id,
-          name: c.name,
-          slug: c.slug,
-          productCount: c.slug === TASARIM_KATEGORISI.slug ? configurableCount : c.productCount,
-          children: c.children.filter((k) => k.productCount > 0),
-        })),
-    };
-  }
-
   try {
-    const data = await loadProducts();
+    const data = await listeyiGetir(params, page, yilbasi);
     products = data.products;
     totalCount = data.count;
     materialChoices = materialOptions(data.materialTypes);

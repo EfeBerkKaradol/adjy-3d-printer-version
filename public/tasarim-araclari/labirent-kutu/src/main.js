@@ -15,15 +15,16 @@ import {
   THREE, el, sayi, clamp, VITRIN, sahneKur, malzeme, ag, stl, indir, csv, dosyaAdi,
   formBagla, alanlariYaz, tabloYaz, sureYaz, maske, konturlar, yaziTipleriniBekle,
 } from "../../_adjy/arac-ortak.js";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { toCreasedNormals } from "../../_adjy/kirisik.js";
 
 if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   beyaz: ["#f2f0ea", "Beyaz"], krem: ["#e9dfc8", "Krem"], adacayi: ["#a9b89a", "Adaçayı yeşili"],
-  orman: ["#2f4a3a", "Orman yeşili"], pembe: ["#e8a9b5", "Pudra pembe"], mavi: ["#8fb4d6", "Gök mavisi"],
+  orman: ["#2f4a3a", "Orman yeşili"], pembe: ["#e8a9b5", "Pudra pembe"], mavi: ["#2a6fd6", "Mavi"],
   lacivert: ["#1f2b4d", "Lacivert"], hardal: ["#d9a441", "Hardal"], bakir: ["#a8602f", "Bakır"],
   bordo: ["#6e1f2a", "Bordo"], antrasit: ["#3a3c40", "Antrasit"], siyah: ["#1d1d1f", "Siyah"],
+  gri: ["#9b9d9e", "Gri"], kirmizi: ["#c8242b", "Kırmızı"], mor: ["#6d4aa8", "Mor"], sari: ["#f2c21a", "Sarı"],
 };
 const hex = (ad) => (RENK[ad] || RENK.krem)[0];
 const YAZI_TIPI = {
@@ -487,10 +488,10 @@ el("lk-csv").addEventListener("click", () => {
 // ---------------------------------------------------------------- HAZIR KUTULAR
 const OLCU = { yuzuk: { cap: 40, yuk: 40 }, para: { cap: 40, yuk: 82 }, kart: { cap: 57, yuk: 88 } };
 const HAZIR = {
-  para: { "lk-zorluk": "kolay", "lk-katman": "1", "lk-cap": 40, "lk-yuk": 82, "lk-isim": "İyi ki doğdun", "lk-not": "", "lk-yazi-tipi": "yuvarlak", "lk-doku": "dalga", "lk-renk-govde": "orman", "lk-renk-kapak": "krem", "lk-renk-yazi": "bakir", "lk-tohum": "4821" },
-  kart: { "lk-zorluk": "orta", "lk-katman": "1", "lk-cap": 57, "lk-yuk": 88, "lk-isim": "Elif", "lk-not": "Mutlu yıllar", "lk-yazi-tipi": "elyazisi", "lk-doku": "tirtil", "lk-renk-govde": "lacivert", "lk-renk-kapak": "beyaz", "lk-renk-yazi": "hardal", "lk-tohum": "2026" },
-  yuzuk: { "lk-zorluk": "orta", "lk-katman": "1", "lk-cap": 40, "lk-yuk": 40, "lk-isim": "Evet mi?", "lk-not": "", "lk-yazi-tipi": "elyazisi", "lk-doku": "duz", "lk-renk-govde": "bordo", "lk-renk-kapak": "pembe", "lk-renk-yazi": "beyaz", "lk-tohum": "1402" },
-  usta: { "lk-zorluk": "zor", "lk-katman": "2", "lk-cap": 45, "lk-yuk": 60, "lk-isim": "Sabır", "lk-not": "Açabilirsen senin", "lk-yazi-tipi": "modern", "lk-doku": "dalga", "lk-renk-govde": "antrasit", "lk-renk-kapak": "hardal", "lk-renk-yazi": "siyah", "lk-tohum": "31337" },
+  para: { "lk-zorluk": "kolay", "lk-katman": "1", "lk-cap": 40, "lk-yuk": 82, "lk-isim": "İyi ki doğdun", "lk-not": "", "lk-yazi-tipi": "yuvarlak", "lk-doku": "dalga", "lk-renk-govde": "mavi", "lk-renk-kapak": "siyah", "lk-renk-yazi": "beyaz", "lk-tohum": "4821" },
+  kart: { "lk-zorluk": "orta", "lk-katman": "1", "lk-cap": 57, "lk-yuk": 88, "lk-isim": "Elif", "lk-not": "Mutlu yıllar", "lk-yazi-tipi": "elyazisi", "lk-doku": "tirtil", "lk-renk-govde": "siyah", "lk-renk-kapak": "gri", "lk-renk-yazi": "sari", "lk-tohum": "2026" },
+  yuzuk: { "lk-zorluk": "orta", "lk-katman": "1", "lk-cap": 40, "lk-yuk": 40, "lk-isim": "Evet mi?", "lk-not": "", "lk-yazi-tipi": "elyazisi", "lk-doku": "duz", "lk-renk-govde": "kirmizi", "lk-renk-kapak": "mor", "lk-renk-yazi": "beyaz", "lk-tohum": "1402" },
+  usta: { "lk-zorluk": "zor", "lk-katman": "2", "lk-cap": 45, "lk-yuk": 60, "lk-isim": "Sabır", "lk-not": "Açabilirsen senin", "lk-yazi-tipi": "modern", "lk-doku": "dalga", "lk-renk-govde": "gri", "lk-renk-kapak": "sari", "lk-renk-yazi": "siyah", "lk-tohum": "31337" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

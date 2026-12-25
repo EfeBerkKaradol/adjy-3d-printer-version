@@ -4,6 +4,7 @@
 
   window.ADJY_ARAC = {
     id: "desenli-sarkit-abajur",
+    renkDar: true,
     ad: "Desenli Sarkıt Abajur",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

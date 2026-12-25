@@ -12,6 +12,15 @@
       }
     }
   </script>
+  <!-- onyukleme: scripts/arac-onyukleme.mjs -->
+  <link rel="modulepreload" href="./src/main.js" />
+  <link rel="modulepreload" href="../_adjy/arac-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/yilbasi-ortak.js" />
+  <link rel="modulepreload" href="../_adjy/three.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/build/three.module.min.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/controls/OrbitControls.js" />
+  <link rel="modulepreload" href="../_adjy/vendor/three-0.170.0/examples/jsm/utils/BufferGeometryUtils.js" />
+  <!-- /onyukleme -->
   <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +41,7 @@
         <h2 class="yb-baslik">Desen</h2>
         <div class="yb-hazirlar">
           <button type="button" data-hazir="klasik" class="on"><b>Klasik</b><small>Beyaz · 8 cm</small></button>
-          <button type="button" data-hazir="dantel"><b>Dantel</b><small>Buz mavisi · 9 cm</small></button>
+          <button type="button" data-hazir="dantel"><b>Dantel</b><small>Mavi · 9 cm</small></button>
           <button type="button" data-hazir="kristal"><b>Kristal</b><small>Altın · 7,5 cm</small></button>
           <button type="button" data-hazir="yalin"><b>Yalın</b><small>Kırmızı · 8,5 cm</small></button>
         </div>
@@ -133,21 +142,23 @@
           <label class="yb-etiket" for="kt-renk">Renk</label>
           <select id="kt-renk" class="yb-gizli-secim">
             <option value="beyaz" selected>Kar beyazı</option>
-            <option value="mavi">Buz mavisi</option>
+            <option value="mavi">Mavi</option>
             <option value="gumus">Gümüş</option>
             <option value="altin">Altın</option>
             <option value="kirmizi">Kırmızı</option>
             <option value="lacivert">Lacivert</option>
             <option value="yesil">Çam yeşili</option>
+            <option value="mor">Mor</option>
           </select>
           <div class="yb-renkler" data-secim="kt-renk">
             <button type="button" data-v="beyaz" style="--r:#f4f3ee" title="Kar beyazı"></button>
-            <button type="button" data-v="mavi" style="--r:#8fc3ea" title="Buz mavisi"></button>
+            <button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi"></button>
             <button type="button" data-v="gumus" style="--r:#b9bcc2" title="Gümüş"></button>
             <button type="button" data-v="altin" style="--r:#d2a347" title="Altın"></button>
             <button type="button" data-v="kirmizi" style="--r:#c4202b" title="Kırmızı"></button>
             <button type="button" data-v="lacivert" style="--r:#1d2a52" title="Lacivert"></button>
             <button type="button" data-v="yesil" style="--r:#1f6b3a" title="Çam yeşili"></button>
+            <button type="button" data-v="mor" style="--r:#6d4aa8" title="Mor"></button>
           </div>
         </div>
       </section>

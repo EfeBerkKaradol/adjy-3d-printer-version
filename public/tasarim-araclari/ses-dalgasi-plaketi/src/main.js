@@ -503,10 +503,10 @@ document.querySelectorAll("[data-ornek-ses]").forEach((b) => {
 
 const SIFIR = { "sd-dlg-x": 0, "sd-dlg-y": 0, "sd-dlg-s": 100, "sd-yz-x": 0, "sd-yz-y": 0, "sd-yz-s": 100 };
 const HAZIR = {
-  sevgi: { "sd-bicim": "cubuk", "sd-cubuk": 60, "sd-tip": "elyazisi", "sd-gen": 160, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "siyah", "sd-renk-dalga": "beyaz", "sd-renk-yazi": "pembe" , ...SIFIR },
-  bebek: { "sd-bicim": "dalga", "sd-tip": "retro", "sd-gen": 180, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "beyaz", "sd-renk-dalga": "turkuaz", "sd-renk-yazi": "lacivert" , ...SIFIR },
-  halka: { "sd-bicim": "halka", "sd-cubuk": 72, "sd-tip": "retro", "sd-gen": 120, "sd-yuk": 120, "sd-durus": "delik", "sd-renk-zemin": "lacivert", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
-  sarki: { "sd-bicim": "cubuk", "sd-cubuk": 90, "sd-tip": "blok", "sd-gen": 220, "sd-yuk": 60, "sd-durus": "delik", "sd-renk-zemin": "antrasit", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
+  sevgi: { "sd-bicim": "cubuk", "sd-cubuk": 60, "sd-tip": "elyazisi", "sd-gen": 160, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "siyah", "sd-renk-dalga": "beyaz", "sd-renk-yazi": "kirmizi" , ...SIFIR },
+  bebek: { "sd-bicim": "dalga", "sd-tip": "retro", "sd-gen": 180, "sd-yuk": 70, "sd-durus": "ayak", "sd-renk-zemin": "beyaz", "sd-renk-dalga": "mavi", "sd-renk-yazi": "mavi" , ...SIFIR },
+  halka: { "sd-bicim": "halka", "sd-cubuk": 72, "sd-tip": "retro", "sd-gen": 120, "sd-yuk": 120, "sd-durus": "delik", "sd-renk-zemin": "mavi", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
+  sarki: { "sd-bicim": "cubuk", "sd-cubuk": 90, "sd-tip": "blok", "sd-gen": 220, "sd-yuk": 60, "sd-durus": "delik", "sd-renk-zemin": "siyah", "sd-renk-dalga": "sari", "sd-renk-yazi": "beyaz" , ...SIFIR },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {
   b.addEventListener("click", () => {

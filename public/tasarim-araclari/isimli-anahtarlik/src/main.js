@@ -22,7 +22,7 @@ if (VITRIN) document.documentElement.classList.add("yb-vitrin");
 
 const RENK = {
   lacivert: 0x1d2a52, siyah: 0x25262a, beyaz: 0xf3f1ea, kirmizi: 0xc4202b, turuncu: 0xe0742b, sari: 0xe8c547,
-  yesil: 0x1f6b3a, mavi: 0x5d9bd8, mor: 0x6b4fa0, pembe: 0xe58fb0, gumus: 0xb9bcc2, altin: 0xd2a347,
+  yesil: 0x1f6b3a, mavi: 0x2a6fd6, mor: 0x6b4fa0, pembe: 0xe58fb0, gumus: 0xb9bcc2, altin: 0xd2a347,
 };
 const YAZI_TIPI = {
   yuvarlak: { aile: '"Baloo 2"', agirlik: 800, ad: "Yuvarlak" },
@@ -305,10 +305,10 @@ el("an-csv").addEventListener("click", () => {
 // ---------------------------------------------------------------- HAZIR ANAHTARLIKLAR
 const SIFIR = { "an-isim-x": 0, "an-isim-y": 0, "an-isim-s": 100, "an-alt-x": 0, "an-alt-y": 0, "an-alt-s": 100 };
 const HAZIR = {
-  isim: { "an-bicim": "dikdortgen", "an-satir1": "Defne", "an-satir2": "", "an-yazi-tipi": "yuvarlak", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "lacivert", "an-renk-yazi": "beyaz" },
+  isim: { "an-bicim": "dikdortgen", "an-satir1": "Defne", "an-satir2": "", "an-yazi-tipi": "yuvarlak", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "mavi", "an-renk-yazi": "beyaz" },
   kalp: { "an-bicim": "kalp", "an-satir1": "Ece & Can", "an-satir2": "14.02.2027", "an-yazi-tipi": "elyazisi", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "kirmizi", "an-renk-yazi": "beyaz" },
-  canta: { "an-bicim": "etiket", "an-satir1": "Selin Aydın", "an-satir2": "İstanbul", "an-yazi-tipi": "modern", "an-yazi-tur": "kabartma", "an-nfc": "25", "an-uzunluk": 75, "an-renk-govde": "turuncu", "an-renk-yazi": "siyah" },
-  yazi: { "an-bicim": "yazi", "an-satir1": "Gökçe", "an-satir2": "", "an-yazi-tipi": "elyazisi", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "pembe", "an-renk-yazi": "beyaz" },
+  canta: { "an-bicim": "etiket", "an-satir1": "Selin Aydın", "an-satir2": "İstanbul", "an-yazi-tipi": "modern", "an-yazi-tur": "kabartma", "an-nfc": "25", "an-uzunluk": 75, "an-renk-govde": "sari", "an-renk-yazi": "siyah" },
+  yazi: { "an-bicim": "yazi", "an-satir1": "Gökçe", "an-satir2": "", "an-yazi-tipi": "elyazisi", "an-yazi-tur": "kabartma", "an-nfc": "0", "an-uzunluk": 60, "an-renk-govde": "mor", "an-renk-yazi": "beyaz" },
   firma: { "an-bicim": "dikdortgen", "an-satir1": "Kuzey Yapı", "an-satir2": "Hoş geldiniz", "an-yazi-tipi": "modern", "an-yazi-tur": "oyma", "an-nfc": "0", "an-uzunluk": 70, "an-renk-govde": "siyah", "an-renk-yazi": "beyaz" },
 };
 document.querySelectorAll("[data-hazir]").forEach((b) => {

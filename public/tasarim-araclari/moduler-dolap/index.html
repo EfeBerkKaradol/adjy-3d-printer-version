@@ -30,7 +30,7 @@
       --p02-color: #D5D0C5;
       --p03-color: #C49A6C;
       --p04-color: #8C6347;
-      --p05-color: #4BA3C7;
+      --p05-color: #2A6FD6;
       --ease-cad: cubic-bezier(0.22, 1, 0.36, 1);
       --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', 'Consolas', monospace;
@@ -3337,7 +3337,7 @@
         fullName: 'PARCA_05_Tamamlayici_Tefris_ve_Ozel_STL',
         shortTitle: 'Tamamlayıcı Tefriş & Özel STL',
         filamentGroup: 'Teknik Çelik Mavi PLA',
-        hex: '#4BA3C7'
+        hex: '#2A6FD6'
       }
     };
 
@@ -3534,14 +3534,14 @@
         clipShadows: true
       }),
       PARCA_05: new THREE.MeshStandardMaterial({
-        color: 0x4BA3C7,
+        color: 0x2A6FD6,
         roughness: 0.58,
         metalness: 0.12,
         clippingPlanes: [clipPlane],
         clipShadows: true
       }),
       pinAccent: new THREE.MeshStandardMaterial({
-        color: 0xff5500,
+        color: 0xc8242b,
         roughness: 0.42,
         metalness: 0.12,
         clippingPlanes: [clipPlane],
@@ -5614,7 +5614,7 @@
         const mw = Math.max(8, mo.effW * planScale);
         const md = Math.max(8, mo.effD * planScale);
         const isSel = mo.id === state.selectedModuleId;
-        const strokeCol = isSel ? '#00d48a' : (mo.category === 'sehpa' ? '#E09F67' : mo.category === 'tefris' ? '#4BA3C7' : '#C49A6C');
+        const strokeCol = isSel ? '#00d48a' : (mo.category === 'sehpa' ? '#E09F67' : mo.category === 'tefris' ? '#2A6FD6' : '#C49A6C');
         const fillCol = mo.yElev > 20 ? 'rgba(196,154,108,0.12)' : 'rgba(196,154,108,0.24)';
         const dashAttr = mo.yElev > 20 ? 'stroke-dasharray="4,2"' : '';
 
