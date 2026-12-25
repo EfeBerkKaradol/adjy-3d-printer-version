@@ -24,7 +24,7 @@ function oku() {
     S, A: { pay: clamp(sayi("db-pay", 0.2), 0.1, 0.4) }, tip: YAZI_TIPI[el("db-tip").value] ? el("db-tip").value : "modern",
     isim: yaz("isim", 10), no: yaz("no", 3), gogus: S.kiyafet === "forma" ? yaz("gogus", 10) : "", y1: yaz("y1", 18), b1: yaz("b1", 18), b2: yaz("b2", 20), b3: S.kisi === "ikili" ? yaz("b3", 18) : "",
     renk: {
-      govde: r("govde"), kabuk: r("kabuk"), goz: "beyaz", bebek: "siyah", yuz: "beyaz", dudak: "kirmizi", boa: r("boa"), tac: "sari", onluk: "beyaz", stetoskop: "siyah", ayna: "tas",
+      govde: r("govde"), kabuk: r("kabuk"), goz: "beyaz", bebek: "siyah", yuz: r("govde"), dudak: "kirmizi", boa: r("boa"), tac: "sari", onluk: "beyaz", stetoskop: "siyah", ayna: "tas",
       forma1: f1r, forma2: f2r, isimlik: onluk ? "beyaz" : f1r, isimyazi: onluk ? "kirmizi" : f2r, kaide: r("kaide"), kaideyazi: r("yazi"), kayis: r("kayis"), balon: "beyaz", balonyazi: "siyah",
     },
   };

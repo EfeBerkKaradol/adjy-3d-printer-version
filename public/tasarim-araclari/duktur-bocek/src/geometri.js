@@ -53,7 +53,7 @@ const matris = (U, d, p) => { const n = [U[1] * d[2] - U[2] * d[1], U[2] * d[0] 
 const ONE = [-90, 0, 0], ARKAYA = [90, 0, 0], TERS = [180, 0, 0];
 const TAKIM = {
   duktur: { govde: ["govde", [0, 0, 0]], kanat: ["kabuk", [0, 26, -8], TERS], kapuson: ["kabuk", [0, 14, 26]], goz: ["goz", [0, -16, 6], ONE], bebek: ["bebek", [0, -26, 6], ONE] },
-  diva: { govde: ["govde", [0, 0, 0]], kanat: ["kabuk", [0, 28, -6]], kapuson: ["kabuk", [0, 10, 44]], bas: ["yuz", [0, 0, 26]], dudak: ["dudak", [0, -16, 26], ONE], boaOn: ["boa", [0, -26, 0], ONE], boaArka: ["boa", [0, 14, 8], ARKAYA] },
+  diva: { govde: ["govde", [0, 0, 0]], kanat: ["kabuk", [0, 28, -6]], kapuson: ["kabuk", [0, 10, 44]], bas: ["yuz", [0, 0, 26]], goz: ["goz", [0, -12, 26], ONE], bebek: ["bebek", [0, -20, 26], ONE], dudak: ["dudak", [0, -16, 26], ONE], boaOn: ["boa", [0, -26, 0], ONE], boaArka: ["boa", [0, 14, 8], ARKAYA] },
 };
 /** Formayı iki renge böler; dikey çizgiler yan yatık baskıda katman sınırına gelir */
 function forma(G, m, desen) {
