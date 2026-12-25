@@ -176,7 +176,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dokuyu siz kurarsınız", metin: "Dilim sayısı ve burgu açısı gövdenin karakterini belirler: düz yivli de olur, sarmal da." },
       { baslik: "Kilitlenen alt tabak", metin: "Alt tabak gövdeye çevrilerek oturur ve fazla suyu tutar; saksıyı taşırken düşmez." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Sarmal doku, adaçayı yeşili", "Yivli doku, kemik rengi", "Büyük boy, antrasit", "Orta boy, pişmiş toprak"],
+    gorseller: ["Evde: masanın üstünde, kırmızı", "Sarmal doku, gri", "Sık yivli doku, beyaz", "Büyük boy, siyah", "Orta boy, kırmızı"],
     animasyon: true,
     ciktilar: [
       { ad: "Saksı STL", sec: "#btn-stl-planter", tur: "stl" },
@@ -241,7 +241,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Takılıp çıkarılan modüller", metin: "Kulaklık kancası, telefon standı, ayarlı cep ve kablo tarağı raylara yandan sürülür; modül ekler, çıkarır, sırasını değiştirirsiniz." },
       { baslik: "Masa kenarınıza göre", metin: "Yan panel masa kenarından sarkar, masa üstü ray tablanın üstünde kalır; ikisini birlikte ya da ayrı kullanırsınız." },
     ],
-    gorseller: ["Evde: çalışma masasının kenarında, kulaklıkla", "Derin kancalı model", "Kafes gövdeli model", "Stüdyo modeli", "Üst beşik ve alt kanca"],
+    gorseller: ["Evde: çalışma masasının kenarında, kulaklıkla", "Derin kancalı model, çanta askısıyla", "Kafes gövdeli model", "Stüdyo modeli", "Üst beşik ve alt kanca"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#btn-stl-body", tur: "stl" },
@@ -277,7 +277,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kesitler yerinde", metin: "USB, güç, anten ve ağ kesitlerini istediğiniz duvara, istediğiniz konuma yerleştirirsiniz." },
       { baslik: "Defalarca açılır", metin: "Kapak pirinç vida yuvalarına vidalanır; plastik diş gibi birkaç açışta sıyırmaz." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Kompakt sensör kutusu", "Geniş denetleyici kutusu", "Güç kaynağı kutusu", "Kredi kartı boyutunda karta kutu"],
+    gorseller: ["Evde: çalışma masasında, kapağı kapalı", "Kompakt sensör kutusu", "Geniş denetleyici kutusu", "Güç kaynağı kutusu", "Kredi kartı boyutunda karta kutu"],
     animasyon: true,
     ciktilar: [
       { ad: "Alt kutu STL", sec: "#btn-dl-base-stl", tur: "stl" },
@@ -347,7 +347,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Logonuz kabartma", metin: "Logonuzu yükleyin; QR ile, yazıyla ya da tek başına basılır." },
       { baslik: "Stand ya da anahtarlık", metin: "Masa standı; otel, kalkan ya da altıgen anahtarlık." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Otel madalyonu, lacivert ve altın", "Anahtarlık, zümrüt ve krem", "Altıgen stand, lacivert ve beyaz", "Yatay kart, beyaz ve siyah", "Sekizgen plaka, lacivert ve altın", "Kafe masası standı, siyah ve kemik beyazı", "Klinik resepsiyonu: beyaz plaka, ahşap taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık", "İçinde: NFC etiket yuvası", "Renk seçenekleri, taban bloklu"],
+    gorseller: ["Kafede: masanın üstünde, menü standı", "Otel madalyonu, altın ve siyah", "Anahtarlık, gri ve siyah", "Altıgen stand, mavi ve beyaz", "Yatay kart, beyaz ve siyah", "Kalkan üye kartı, altın ve siyah", "Kafe masası standı, siyah ve altın", "Klinik resepsiyonu: beyaz plaka, beyaz taban", "Anahtarlık koleksiyonu", "Yalnız logo: kemer stand ve anahtarlık, mor", "Anahtarlıklar ve içine konan NFC etiketleri", "Renk seçenekleri, taban bloklu"],
     animasyon: true,
     ciktilar: [
       { ad: "Tekil üretim STL", sec: "#btn-dl-stl-unit", tur: "stl" },
@@ -378,7 +378,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Ürününüze göre yuva", metin: "Kart, kalem, jeton için ölçü girersiniz; şekli farklıysa modelini yükler, yuvayı ondan çıkarırsınız." },
       { baslik: "Masanıza oturur", metin: "Tabla M6 delikli optik masaların 25 ve 50 mm aralığına göre delinir; vidalayıp çalışmaya başlarsınız." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Kalem fikstürü", "Jeton fikstürü", "Matara fikstürü", "Kart fikstürü, 2×3"],
+    gorseller: ["Atölyede: tezgâhın üstünde, kart fikstürü", "Kalem fikstürü, altı yuvalı", "Jeton fikstürü, dokuz yuvalı", "Matara fikstürü, iki yuvalı", "Kart fikstürü, ahşap kartlarla"],
     animasyon: true,
     ciktilar: [
       { ad: "Fikstür STL", sec: "#btnExportSTL", tur: "stl" },
@@ -410,7 +410,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Ölçek sizden", metin: "1:50'den 1:500'e ölçeği seçersiniz; bina ölçüsünü metre olarak girersiniz, maket ona göre küçülür." },
       { baslik: "Kendi modeliniz de olur", metin: "Revit, Rhino ya da SketchUp'tan çıkardığınız modeli yüklersiniz; aynı şekilde katlara bölünür." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Ofis kulesi, 1:500", "Pavyon, 1:100", "Karma kullanım, 1:200", "Konut bloğu, 1:200"],
+    gorseller: ["Mimarın masasında: konut bloğu", "Ofis kulesi, 1:500", "Pavyon, 1:100", "Karma kullanım, 1:200", "Konut bloğu, 1:200"],
     animasyon: true,
     ciktilar: [
       { ad: "Tüm katlar, ayrı ayrı (STL)", sec: "#btn-download-all-stl", tur: "stl" },
@@ -443,7 +443,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Modül modül", metin: "Dolap, tezgâh ve sehpaları tek tek ekler, ölçülerini ayarlar, odaya yerleştirirsiniz." },
       { baslik: "Her parça ayrı", metin: "Dolaplar odadan ayrı basılır ve yerine oturur; yerlerini değiştirip başka bir dizilimi deneyebilirsiniz." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Salon ve sehpa", "Yatak odası ve gardırop", "Çalışma odası ve kitaplık", "Mutfak"],
+    gorseller: ["Evde: masanın üstünde, mutfak maketi", "Salon ve sehpa", "Yatak odası ve gardırop", "Çalışma odası ve kitaplık", "Mutfak"],
     animasyon: true,
     ciktilar: [
       { ad: "Tam set STL", sec: "#btnExportAllSTL", tur: "stl" },
@@ -513,7 +513,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Virajdan fırlamaz", metin: "Dış kenar yarış pistlerindeki gibi yatar, kenarlar yükseltilebilir; hızlı giren araba yolda kalır." },
       { baslik: "Uçlar her zaman oturur", metin: "Parça ne kadar yükselse ya da yatsa da uçları düzdür: diğer parçalara takılır, yükselen ucu kendi ayaklarıyla durur." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Oval pist: 4 parça, kendi üstüne kapanır", "Eğimli viraj, 90°", "Sarmal: dönerek yükselen viraj", "Tepe: çıkış, düz yol, iniş", "Korkuluklu viraj: dış kenar ortada yükselir", "Looping atlayışı: iniş, düz yol ve Ø200 mm looping"],
+    gorseller: ["Evde: çocuk odasında, halının üstünde", "Oval pist: 4 parça, kendi üstüne kapanır", "Eğimli viraj, 90°", "Sarmal: dönerek yükselen viraj", "Tepe: çıkış, düz yol, iniş, siyah", "Korkuluklu viraj: dış kenar ortada yükselir", "Looping atlayışı: iniş, düz yol ve Ø200 mm looping"],
     animasyon: true,
     ciktilar: [
       { ad: "Yol parçaları STL (çok parçada ZIP)", sec: "#hw-stl", tur: "stl" },
@@ -589,7 +589,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sahneyi siz kurun", metin: "Üç yerin her birine altı öğeden birini koyun, fonu ve göğü seçin. İki kardan adam, tek çam, köprülü orman: hepsi olur." },
       { baslik: "İsim ve yıl önünde", metin: "Aile adı, iki isim ya da bebeğin ilk yılbaşı; yazı panele kendiliğinden sığar, Türkçe harfler olduğu gibi basılır." },
     ],
-    gorseller: ["Dağ Evi, ağaçta asılı", "Köy Meydanı, masa ayağıyla", "Dağ Evi yakından: ev, çam ve kardan adam", "İlk Yılbaşı, pembe", "Orman Köprüsü, Kardan Adamlar ve Sade Çam", "Dağ Evi'nin parçaları"],
+    gorseller: ["Dağ Evi, ağaçta asılı", "Köy Meydanı, masa ayağıyla", "Dağ Evi yakından: ev, çam ve kardan adam", "İlk Yılbaşı, mor", "Orman Köprüsü, Kardan Adamlar ve Sade Çam", "Dağ Evi'nin parçaları"],
     animasyon: true,
     ciktilar: [
       { ad: "Topun arkası STL", sec: "#ds-stl-top", tur: "stl" },
@@ -631,7 +631,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yuvasına oturan süsler", metin: "Her süs, krem yastıktaki kendi biçimindeki yuvaya yatar; kutu sallansa da yerinden oynamaz." },
       { baslik: "Kapaklı, plakalı kutu", metin: "Arkadan açılan menteşeli ya da geçme kapak; önde iki satırlı kabartma isim plakası." },
     ],
-    gorseller: ["Dörtlü aile kutusu: menteşeli kapak, isim plakası", "Kutudan çıkanlar: dört süs, plaka, yuvalı kutu", "İkili çift kutusu: mürdüm, altın yazı", "Altılı aile kutusu: herkese ayrı süs", "Kurumsal: kendi logonuz madalyonlarda", "Yakından: yuvasına oturan süsler"],
+    gorseller: ["Dörtlü aile kutusu: menteşeli kapak, isim plakası", "Kutudan çıkanlar: dört süs, plaka, yuvalı kutu", "İkili çift kutusu: mor, altın yazı", "Altılı aile kutusu: herkese ayrı süs", "Kurumsal: kendi logonuz madalyonlarda", "Yakından: yuvasına oturan süsler"],
     animasyon: true,
     ciktilar: [
       { ad: "Kutu STL", sec: "#hk-stl-kutu", tur: "stl", nesne: "Kutu" },
@@ -667,7 +667,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İnce ama sağlam", metin: "Kollar en az 1,6 mm kalınlıkta basılır; iç halka kolları ortada birbirine bağlar, ağaçtan düşse kırılmaz." },
       { baslik: "Ağaçtan cama", metin: "6–9 cm ağaç süsü, 12 cm ve üstü cam, kapı ve hediye paketi süsü olarak." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Dantel: iç halkalı, dört dal", "Kristal: yıldız göbek", "Yalın: uzun kollar, buz mavisi", "Klasik: üç dal, kristal uçlar"],
+    gorseller: ["Evde: hediye paketinin önünde, beyaz", "Dantel: iç halkalı, dört dal, mor", "Kristal: yıldız göbek, kırmızı", "Yalın: uzun kollar, mavi", "Klasik: üç dal, kristal uçlar"],
     animasyon: true,
     ciktilar: [
       { ad: "Kar tanesi STL", sec: "#kt-stl", tur: "stl" },
@@ -735,7 +735,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Boya değil, renkli parça", metin: "Ceket, düğme, apolet, bıyık ve göz ayrı renkte basılır. Altın ve gümüş ipek parlaklığında." },
       { baslik: "İsmi kaidesinde", metin: "Plakaya isim, yıl ya da karşılama yazısı; Türkçe harfler olduğu gibi. Yazıyı sürükleyerek yerleştirirsiniz." },
     ],
-    gorseller: ["Masa boyu, yılbaşı ağacının yanında", "Yüzü, apoletleri ve düğmeleri yakından", "Pembe-Altın Dev, kapının yanında", "Beş renk takımı yan yana", "Büyük boyun pimle birleşen parçaları", "Kaidede isim ve yıl"],
+    gorseller: ["Masa boyu, yılbaşı ağacının yanında", "Yüzü, apoletleri ve düğmeleri yakından", "Mor-Altın Dev, kapının yanında", "Beş renk takımı yan yana", "Büyük boyun pimle birleşen parçaları", "Kaidede isim ve yıl"],
     animasyon: true,
     ciktilar: [
       { ad: "Kaide STL", sec: "#fa-stl-kaide", tur: "stl" },
@@ -775,7 +775,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Gerçek kum tepesi gibi", metin: "Rüzgâr yüzü yumuşak yükselir, kayma yüzü dik iner; ince dalgacıklar rüzgâra dik uzanır." },
       { baslik: "Işıkla değişir", metin: "Yandan vuran güneşte tepeler uzun gölgeler bırakır; gün boyu başka görünür." },
     ],
-    gorseller: ["Evde: duvarda", "Kum denizi: sık, paralel sırtlar", "Kıvrık sırtlar, pas rengi", "Tek tepe, kemik rengi", "Hilal tepeler, kum rengi"],
+    gorseller: ["Evde: duvarda, beyaz", "Kum denizi: sık, paralel sırtlar, mavi", "Kıvrık sırtlar, kırmızı", "Tek tepe, çerçevesiz, gri", "Hilal tepeler, beyaz"],
     animasyon: true,
     ciktilar: [
       { ad: "Pano STL", sec: "#kp-stl", tur: "stl" },
@@ -805,7 +805,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dişler kalemi tutar", metin: "Ağzın dişleri içe doğru eğilir: kalemler, fırçalar ve makaslar dik durur, dışarı devrilmez." },
       { baslik: "Desteksiz, tek parça", metin: "Boğumların altı 45°'yi aşmaz, dişler 40°'den fazla eğilmez; kurt destek izi olmadan basılır." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Yaşlı kurt: derin boğumlar", "Yavru: kısa, küçük dişler", "Kurt saksı: geniş gövde", "Çöl kurdu: açık ağız, 18 diş"],
+    gorseller: ["Evde: çalışma masasında, gri", "Yaşlı kurt: derin boğumlar, siyah", "Yavru: kısa, küçük dişler, sarı", "Kurt saksı: geniş gövde, beyaz", "Çöl kurdu: açık ağız, 18 diş"],
     animasyon: true,
     ciktilar: [
       { ad: "Kalemlik STL", sec: "#ck-stl", tur: "stl" },
@@ -835,7 +835,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kaseden vazoya", metin: "Profil, ağız çapı ve yükseklikle aynı araçtan meyve kasesi, anahtar tabağı ya da yüksek bir vazo çıkar." },
       { baslik: "Desteksiz açılır", metin: "Duvarın açılması 45°'yi geçmeyecek şekilde sınırlanır; istenen ağız çapı sığmazsa araç söyler." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Anahtar tabağı, dalgalı ağız", "Derin kase, okra", "Kum vazosu: yüksek, burgulu", "Meyve kasesi, kum rengi"],
+    gorseller: ["Evde: masanın üstünde, meyvelerle", "Anahtar tabağı, dalgalı ağız, siyah", "Derin kase, kırmızı", "Kum vazosu: yüksek, burgulu, gri", "Meyve kasesi, beyaz"],
     animasyon: true,
     ciktilar: [
       { ad: "Kase STL", sec: "#kd-stl", tur: "stl" },
@@ -866,7 +866,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Keskin, temiz kenar", metin: "Bıçağın son 3 mm'si incelir; hamur yırtılmadan, kenarları düzgün kesilir." },
       { baslik: "Parmağı korur", metin: "Geniş tutma kenarı bastırırken avucunuza oturur; deliğiyle kalıplar bir ipe dizilip asılır." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Kurabiye adam, yeşil", "Kardan adam, beyaz", "Kar tanesi, buz mavisi", "Yıldız, kırmızı"],
+    gorseller: ["Mutfakta: açılmış hamurun üstünde", "Kurabiye adam, mor", "Kardan adam, beyaz", "Kar tanesi, mavi", "Yıldız, kırmızı"],
     animasyon: true,
     ciktilar: [
       { ad: "Kalıp STL", sec: "#kk-stl", tur: "stl" },
@@ -896,7 +896,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Üç renk", metin: "Kart, kabartma yazı ve ayak ayrı renkte: çam yeşiline altın, kırmızıya beyaz." },
       { baslik: "Sofradan sonra hatıra", metin: "Kart ayağından çıkar; misafiriniz evine götürür, ağaca ya da rafa koyar." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Yıldızlı: siyah ve altın", "Kar tanesi: beyaz ve buz mavisi", "Kırmızı çan", "Klasik: çam, el yazısı, altın"],
+    gorseller: ["Yılbaşı sofrasında: tabağın üstünde", "Yıldızlı: siyah ve altın", "Kar tanesi: beyaz ve mavi", "Kırmızı çan", "Klasik: çam, el yazısı, altın"],
     animasyon: true,
     ciktilar: [
       { ad: "Kart STL", sec: "#sk-stl-kart", tur: "stl", nesne: "Kart" },
@@ -929,7 +929,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Işık pencereden süzülür", metin: "Kar tanesi, geyik ya da çam kesiklerinden ışık geçer." },
       { baslik: "İsim plakası", metin: "Ön panoda kabartma isim; Türkçe harfler olduğu gibi." },
     ],
-    gorseller: ["Masada: geyikli fener, ışık yanınca", "Kar tanesi penceresi", "Yıldızlı gece, hilal ay", "Geyik, kırmızı fener", "Çam ormanı, yeşil fener"],
+    gorseller: ["Masada: geyikli fener, ışık yanınca", "Kar tanesi penceresi, beyaz", "Yıldızlı gece, hilal ay, mavi", "Geyik, kırmızı fener", "Çam ormanı, yeşil fener"],
     animasyon: true,
     ciktilar: [
       { ad: "Fener parçaları STL (tek tabla)", sec: "#yf-stl", tur: "stl" },
@@ -960,7 +960,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yazı kendini sığdırır", metin: "Adınızı yazdıkça harfler tabelaya göre büyür ya da küçülür; Türkçe harfler olduğu gibi basılır." },
       { baslik: "Masada da duvarda da", metin: "Eğik yarıklı ayağına oturur, 12° geriye yaslanır; isterseniz iki vida deliğiyle duvara asılır." },
     ],
-    gorseller: ["Evde: duvarda", "Neon gece: mor güneş, turkuaz palmiye", "Öğlen sahili: beyaz zemin, duvar delikli", "Yalnız yazı: çerçeve ve palmiyeler", "Gün batımı: turuncu güneş, pembe yazı"],
+    gorseller: ["Evde: duvarda, beyaz zemin", "Neon gece: mor güneş, mavi palmiye", "Öğlen sahili: beyaz zemin, duvar delikli", "Yalnız yazı: çerçeve ve palmiyeler", "Gün batımı: sarı güneş, kırmızı yazı"],
     animasyon: true,
     ciktilar: [
       { ad: "Zemin STL", sec: "#ns-stl-zemin", tur: "stl", nesne: "Tabela" },
@@ -995,7 +995,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Çizgi roman baskısı gibi", metin: "Düzensiz dişli patlama, aşağı doğru büyüyen noktalar ve renklerin arasında kalan kontur; kâğıttaki mürekkep hissi." },
       { baslik: "Üç renk, üç kat", metin: "Bordür, patlama ve simge ayrı yükseklikte kabarır; ışıkta gölgesiyle, elde dokusuyla seçilir." },
     ],
-    gorseller: ["Evde: duvarda", "Baş harf: kalkan, lacivert ve gümüş", "Kral: altıgen, taç", "Gece bekçisi: elmas, siyah ve sarı", "Şimşek: daire, kırmızı ve sarı"],
+    gorseller: ["Evde: duvarda, şimşek", "Baş harf: kalkan, mavi ve beyaz", "Kral: altıgen, taç, mor ve sarı", "Gece bekçisi: elmas, siyah ve sarı", "Şimşek: daire, kırmızı ve sarı"],
     animasyon: true,
     ciktilar: [
       { ad: "Zemin STL", sec: "#ka-stl-zemin", tur: "stl", nesne: "Amblem" },
@@ -1027,7 +1027,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Her tepsi başka", metin: "Doksan dokuz desen: çatlak ağı ve rünler numaraya göre kurulur, beğendiğinizi saklarsınız." },
       { baslik: "Zarlar içeride kalır", metin: "Duvar düz yükselir, zemin düzdür; zarlar yuvarlanır, masadan düşmez. Anahtar ve bozukluk tepsisi olarak da durur." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Volkan ağzı: daire, sık çatlak", "Plazma çekirdeği: sekizgen, mavi", "Asit kuyusu: yeşil, mühürsüz", "Cehennem kapısı: altıgen, rün halkası"],
+    gorseller: ["Evde: masanın üstünde, gri altıgen", "Volkan ağzı: daire, sık çatlak", "Plazma çekirdeği: sekizgen, mavi", "Gece kuyusu: altıgen, siyah, mor çatlak", "Cehennem kapısı: altıgen, rün halkası"],
     animasyon: true,
     ciktilar: [
       { ad: "Taş STL", sec: "#lt-stl-tas", tur: "stl", nesne: "Tepsi" },
@@ -1058,7 +1058,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dört renk, tek baskı", metin: "Gök, ay ve iki kum tonu ayrı filamentle aynı baskıda çıkar; boya yok, renk solmaz." },
       { baslik: "Kendi çölünüz", metin: "Doksan dokuz desen: aynı numara hep aynı ufku verir. İki ayı, gezgini ve paleti siz seçersiniz." },
     ],
-    gorseller: ["Evde: duvarda", "Gece yürüyüşü: gezgin, lacivert gök", "Baharat vadisi: daire, turuncu ay", "Sessiz çöl: kemik tonları, çerçevesiz", "İki ay: kemer, gün batımı"],
+    gorseller: ["Evde: duvarda, kemer", "Gece yürüyüşü: gezgin, siyah gök", "Baharat vadisi: daire, kırmızı ay", "Sessiz çöl: gri, beyaz ve siyah, çerçevesiz", "İki ay: kemer, gün batımı"],
     animasyon: true,
     ciktilar: [
       { ad: "Gök levhası STL", sec: "#cu-stl-gok", tur: "stl", nesne: "Pano" },
@@ -1091,7 +1091,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Dört renk, tek baskı", metin: "Yaprak, kokina ve fiyonk, şerit ve yazı ayrı filamentle aynı baskıda çıkar." },
       { baslik: "Kat kat kabartma", metin: "Damarlı yapraklar tabanın, kubbe gibi kokinalar yaprakların üstünde durur; çelenk düz değil, dokuludur." },
     ],
-    gorseller: ["Evde: duvarda", "Altın: koyu yeşil, Mutlu Yıllar", "Karlı: beyaz yaprak, lacivert kokina", "Yalnız çelenk: şeritsiz, fiyonk üstte", "Klasik: yeşil yaprak, kırmızı fiyonk"],
+    gorseller: ["Evde: kapıda, kırmızı fiyonk", "Altın: yeşil yaprak, altın fiyonk ve kokina", "Karlı: beyaz yaprak, kırmızı kokina", "Yalnız çelenk: şeritsiz, fiyonk üstte", "Klasik: yeşil yaprak, kırmızı fiyonk"],
     animasyon: true,
     ciktilar: [
       { ad: "Taban ve yapraklar STL", sec: "#yc-stl-yaprak", tur: "stl", nesne: "Çelenk" },
@@ -1128,7 +1128,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Renk baskının içinde", metin: "Fotoğraf dört filamentle parçanın kendisine basılır; kâğıt, çıkartma ya da boya yok, yıpranmaz." },
       { baslik: "Çerçevesiyle sergilenir", metin: "Tamamlanan yapboz yuvalı çerçevesinde durur; alt bandına adınızı ya da tarihi yazarsınız." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Portre: 100 parça, siyah beyaz", "Şehir manzarası: 48 parça, ayaklı", "Mini: 16 parça, çerçevesiz", "Balonlar: 48 parça, kalpli çerçeve"],
+    gorseller: ["Evde: rafta, ayaklı çerçevede", "Portre: 100 parça, siyah beyaz", "Şehir manzarası: 48 parça, ayaklı", "Mini: 16 parça, çerçevesiz", "Balonlar: 48 parça, kalpli çerçeve"],
     animasyon: true,
     ciktilar: [
       { ad: "Yapboz · renk 1 STL", sec: "#fy-stl-r1", tur: "stl", nesne: "Yapboz", tekRenk: true },
@@ -1168,7 +1168,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Üç panele kadar", metin: "Geniş fotoğraflar iki ya da üç panele bölünür; görüntü panelden panele kesintisiz devam eder." },
       { baslik: "Gerçek filament renkleri", metin: "Ekranda gördüğünüz renk, makineye takılan filamentin rengidir; solmaz, soyulmaz." },
     ],
-    gorseller: ["Evde: duvarda", "Üçlü pano: 45 cm, gün batımı", "Kare portre: siyah beyaz", "Masa panosu: dikey, ayaklı", "Balonlar: tek pano, kenarlıklı"],
+    gorseller: ["Evde: duvarda, balonlar", "Üçlü pano: 45 cm, gün batımı", "Kare portre: siyah beyaz", "Masa panosu: dikey, ayaklı", "Balonlar: tek pano, kenarlıklı"],
     animasyon: true,
     ciktilar: [
       { ad: "Panel 1 · renk 1 STL", sec: "#fp-stl-p1-r1", tur: "stl", nesne: "Panel 1", tekRenk: true },
@@ -1214,7 +1214,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Omuzlu kapak", metin: "Kapak boynun üstüne geçer ve gövdeyle aynı hizada kapanır; açarken hafifçe direnir, kendiliğinden düşmez." },
       { baslik: "İçi sizin düzeninizde", metin: "İki, üç ya da dört göz: yüzük, küpe, kalem ya da kartlar ayrı durur." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Takı kutusu: kare, dört göz", "Uzun kutu: üç göz, düz duvar", "Klasik: siyah beyaz, geniş kenarlık", "Hatıra kutusu: çiçekli kapak, yivli duvar"],
+    gorseller: ["Evde: masanın üstünde, çiçekli kapak", "Takı kutusu: kare, dört göz", "Uzun kutu: üç göz, düz duvar", "Klasik: siyah beyaz, düz duvar", "Hatıra kutusu: çiçekli kapak, yivli duvar"],
     animasyon: true,
     ciktilar: [
       { ad: "Kapak · renk 1 STL", sec: "#fk-stl-kapak-r1", tur: "stl", nesne: "Kapak", tekRenk: true },
@@ -1248,7 +1248,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Ses sizde kalır", metin: "Kayıt tarayıcınızda çözülür ve hiçbir yere yüklenmez; siparişe yalnız dalganın biçimi girer." },
       { baslik: "Üç renk, tek baskı", metin: "Zemin, dalga ve yazı ayrı filamentle aynı baskıda çıkar; kabartma elde hissedilir." },
     ],
-    gorseller: ["Evde: duvarda", "İlk kelime: dolu dalga, turkuaz", "Ses halkası: kare, duvar", "Bizim şarkı: uzun, 90 çubuk", "Seni seviyorum: çubuk dalga, masa ayağı"],
+    gorseller: ["Evde: duvarda, siyah ve sarı", "İlk kelime: dolu dalga, mavi", "Ses halkası: kare, duvar, mavi", "Bizim şarkı: uzun, 90 çubuk", "Seni seviyorum: çubuk dalga, masa ayağı"],
     animasyon: true,
     ciktilar: [
       { ad: "Zemin STL", sec: "#sd-stl-zemin", tur: "stl", nesne: "Plaket" },
@@ -1281,7 +1281,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Su tutar", metin: "Duvar ve taban tam dolu basılır, katmanlar arasında boşluk kalmaz: canlı çiçek için su koyabilirsiniz." },
       { baslik: "Tek parça, desteksiz", metin: "Biçim, baskının taşıyabileceği eğimde kalacak şekilde kurulur; yüzeyde destek izi olmaz." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Burgulu: sağa dönen 16 yiv, hafif pürüzlü", "Halkalı lale: yatay dalga, adaçayı", "Yalın sütun: pürüzlü yüzey, antrasit", "Lilyum: Ø160 × 240 mm, 24 düz yiv"],
+    gorseller: ["Evde: masanın üstünde, beyaz", "Burgulu: sağa dönen 16 yiv, kırmızı", "Halkalı lale: yatay dalga, mavi", "Yalın sütun: pürüzlü yüzey, siyah", "Lilyum: Ø160 × 240 mm, 24 düz yiv"],
     animasyon: true,
     ciktilar: [
       { ad: "Vazo STL", sec: "#dv-stl", tur: "stl" },
@@ -1310,7 +1310,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İki renk, kabarık yazı", metin: "Gövde ve yazı ayrı renkte basılır; yazı dokununca hissedilir. İsterseniz tek renk, oyma yazı." },
       { baslik: "Telefonla okutulur", metin: "Arkadaki yuvaya NFC etiketi yapışır: telefonu yaklaştırınca kartvizitiniz ya da iletişim bilginiz açılır." },
     ],
-    gorseller: ["Evde: anahtarların yanında", "Kalp: iki isim, el yazısı", "Çanta etiketi: NFC yuvalı, turuncu", "Yalnız yazı: harfler anahtarlık", "Klasik isimli, lacivert-beyaz"],
+    gorseller: ["Evde: anahtarların yanında, mavi", "Kalp: iki isim, el yazısı", "Çanta etiketi: NFC yuvalı, sarı", "Yalnız yazı: harfler anahtarlık, mor", "Klasik isimli, mavi-beyaz"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#an-stl-govde", tur: "stl", nesne: "Anahtarlık" },
@@ -1345,7 +1345,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Doğru yükseklik", metin: "Küçük, orta ve büyük hazır yükseklikler; kabın ağzı göğüs hizasına gelir, kap dibi yere değmez." },
       { baslik: "Önünde onun adı", metin: "İsim iki renkli levhada kabartma ya da oyma; yanında pati, kemik ya da balık. Geniş taban ve kaymaz pedlerle devrilmez." },
     ],
-    gorseller: ["Evde: mutfakta, mama ve su kabıyla", "İki kaplı stand, adaçayı yeşili", "Oyma isim, antrasit", "Kedi için alçak stand, pati simgeli", "Büyük köpek için yüksek stand"],
+    gorseller: ["Evde: mutfakta, mama ve su kabıyla", "İki kaplı stand, gri", "Oyma isim: siyah, sarı çerçeve", "Kedi için alçak stand, balık simgeli", "Büyük köpek için yüksek stand"],
     animasyon: true,
     ciktilar: [
       { ad: "Üst tabla STL", sec: "#mk-stl-tabla", tur: "stl" },
@@ -1377,7 +1377,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kapınıza göre", metin: "Beş biçim, iki renk, yaprak, kalp ya da pati simgesi; kapınızın önünde nasıl duracağını görerek seçin." },
       { baslik: "Dışarıda dayanır", metin: "Güneşte solmayan, yağmurdan etkilenmeyen malzeme; vidayla, bantla ya da gizli askıyla takılır." },
     ],
-    gorseller: ["Evde: kapıda", "Klasik: lacivert plaka, beyaz numara", "Bahçe kapısı: kemer, yaprak", "Yeni yuva: ev biçimi, kalp", "Yalnız numara: antrasit"],
+    gorseller: ["Evde: kapıda, mavi", "Klasik: mavi plaka, beyaz numara", "Bahçe kapısı: kemer, yaprak, kırmızı", "Yeni yuva: ev biçimi, kalp", "Yalnız numara: gri zemin, siyah numara"],
     animasyon: true,
     ciktilar: [
       { ad: "Plaka STL", sec: "#kt-stl-plaka", tur: "stl", nesne: "Tabela" },
@@ -1408,7 +1408,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Gerçek haritadan", metin: "Binalar gerçek yüksekliklerine göre yükselir; yollar kabarık, deniz ve göller çukurda ayrı renkte." },
       { baslik: "Altında sizin sözünüz", metin: "Yer adı ve bir tarih ya da kısa bir söz, çerçevenin alt bandında kabartma yazılır." },
     ],
-    gorseller: ["Evde: rafta", "Moda, Kadıköy: antrasit ve krem", "Gece: lacivert zemin, altın kalp", "Yuvarlak, konum iğnesi", "Kâğıt: beyaz zemin, koyu binalar"],
+    gorseller: ["Evde: rafta, siyah zemin", "Moda, Kadıköy: gri ve beyaz, kırmızı kalp", "Gece: siyah zemin, kırmızı yıldız", "Yuvarlak, konum iğnesi", "Kâğıt: beyaz zemin, gri binalar"],
     animasyon: true,
     ciktilar: [
       { ad: "Taban, çerçeve ve yollar STL", sec: "#hk-stl-taban", tur: "stl", nesne: "Harita" },
@@ -1441,7 +1441,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Her kutu başka", metin: "Labirent her numarada yeniden çizilir; zorluğu, iç ölçüyü ve iç içe ikinci kilidi siz seçersiniz." },
       { baslik: "Kapağında adı", metin: "İsim ve kısa not kapağın üstünde kabarık, ayrı renkte; kapak en altta tık diye oturur." },
     ],
-    gorseller: ["Masada: hediye kutusu", "Para hediyesi: orman yeşili ve krem", "Hediye kartı: lacivert gövde, tırtıllı kapak", "Yüzük kutusu: bordo ve pudra pembe", "İki kat kilit: iç içe iki labirent"],
+    gorseller: ["Masada: hediye kutusu, siyah ve mavi", "Para hediyesi: siyah ve mavi", "Hediye kartı: siyah gövde, tırtıllı gri kapak", "Yüzük kutusu: kırmızı ve mor", "İki kat kilit: iç içe iki labirent"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#lk-stl-govde", tur: "stl" },
@@ -1474,7 +1474,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Yerinde döner, tıkla oturur", metin: "Halkalar tek parça basılır, çıkmaz; her günde hafif bir tıkla yerine oturur, kendiliğinden kaymaz." },
       { baslik: "Ortada sizin adınız", metin: "Firma adı, logo, isim ya da yıl; ikinci renkte kabarık. Toplu kurumsal hediye için ideal." },
     ],
-    gorseller: ["Evde: masada", "Masa takvimi: krem, lacivert rakamlar", "Firma adıyla: dik disk, kaidede söz", "Yılın takvimi: siyah ve altın, tam ay adları", "Küçük: 10 cm, adaçayı yeşili"],
+    gorseller: ["Evde: masada, beyaz", "Masa takvimi: beyaz, mavi rakamlar", "Firma adıyla: dik disk, kaidede söz", "Yılın takvimi: siyah ve altın, tam ay adları", "Küçük: 10 cm, kırmızı"],
     animasyon: true,
     ciktilar: [
       { ad: "Takvim ve halkalar STL", sec: "#tk-stl-govde", tur: "stl", nesne: "Takvim" },
@@ -1507,7 +1507,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Tavana yıldız düşer", metin: "LED yanınca ışık deliklerden geçer; lambanın arkası kuzeye bakarken yıldızlar odada gerçek yerlerine düşer." },
       { baslik: "İsim ve tarih kaidede", metin: "Pusula çizgilerinin arasında, ayrı renkte kabarık yazı; Türkçe harfler olduğu gibi." },
     ],
-    gorseller: ["Evde: komodinin üstünde", "Evlendiğimiz gece, İzmir", "Doğduğu sabah, İstanbul", "İlk buluşma: Ankara, bordo", "Çocuk odası, büyük kubbe"],
+    gorseller: ["Evde: komodinin üstünde, siyah", "Evlendiğimiz gece, İzmir: siyah", "Doğduğu sabah, İstanbul: siyah kubbe, beyaz taban", "İlk buluşma: Ankara, kırmızı", "Çocuk odası, büyük kubbe, mavi"],
     animasyon: true,
     ciktilar: [
       { ad: "Kubbe STL", sec: "#yh-stl-kubbe", tur: "stl" },
@@ -1539,7 +1539,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sırtında onun adı", metin: "Her sırt plakasında bir harf; Türkçe harfler olduğu gibi, ayrı renkte kabarık." },
       { baslik: "Sizin yaratığınız", metin: "Tür, boy, diken, pul, göz ve üç renge kadar seçim; her biri ayrı tasarlanır." },
     ],
-    gorseller: ["Evde: masada", "Zümrüt ejderha: altın plakalar, krem isim", "Ateş ejderhası: kırmızı, siyah yüzgeç", "Gece yılanı: mor ve gümüş", "Bahçe kertenkelesi: turkuaz, yaprak sırt"],
+    gorseller: ["Evde: masada, yeşil", "Zümrüt ejderha: altın plakalar, beyaz isim", "Ateş ejderhası: kırmızı, siyah yüzgeç", "Gece yılanı: mor ve beyaz", "Bahçe kertenkelesi: mavi, sarı sırt"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#ej-stl-govde", tur: "stl", nesne: "Ejderha" },
@@ -1614,7 +1614,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kâğıtta düz okunur", metin: "Kalıplar karşılıklı aynalı; kabartmayı önizlemede kâğıdın üstünde görürsünüz. Türkçe harfler olduğu gibi basılır." },
       { baslik: "Tek parça menteşe", metin: "İki plaka menteşesiyle birlikte basılır; vida, yapıştırıcı, montaj yok." },
     ],
-    gorseller: ["Kapalı mühür ve kabartılmış Ex Libris kartı", "Açık: alt plakada kabarık, kapakta çukur kalıp", "Ex Libris: kâğıtta kabartma", "Düğün monogramı: davetiye kartında", "Daire şirket mührü", "Altın renk düğün mührü"],
+    gorseller: ["Kapalı mühür ve kabartılmış Ex Libris kartı", "Açık: alt plakada kabarık, kapakta çukur kalıp", "Ex Libris: kâğıtta kabartma", "Düğün monogramı: davetiye kartında", "Daire şirket mührü", "Beyaz düğün mührü ve davetiye kartı"],
     animasyon: true,
     ciktilar: [
       { ad: "Alt plaka STL", sec: "#km-stl-alt", tur: "stl", nesne: "Mühür" },
@@ -1650,7 +1650,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Şişenize göre yuva", metin: "Bordo, Burgonya ve Şampanya şişeleri için ayrı yuva çapı; ağırlık tabanın içinde kalacak derinlik kendiliğinden ayarlanır." },
       { baslik: "Renk ve isim sizden", metin: "Her modül ayrı renkte; ön yüzdeki isim ikinci renkte gömülür, Türkçe harfler olduğu gibi basılır." },
     ],
-    gorseller: ["Tezgâhta: altılı petek", "Üst modül kilide inerken", "Üçlü masa rafı, kulplu", "İsimli hediye: ön yüzde gömme yazı", "Modüller ayrı ayrı", "Dokuz şişelik kule", "Şampanya ikilisi, elmas doku"],
+    gorseller: ["Tezgâhta: altılı petek, mavi ve beyaz", "Üst modül kilide inerken", "Üçlü masa rafı, kulplu", "İsimli hediye: ön yüzde gömme yazı", "Modüller ayrı ayrı", "Dokuz şişelik kule", "Şampanya ikilisi, elmas doku"],
     animasyon: true,
     ciktilar: [
       { ad: "1. modül (taban) STL", sec: "#sr-stl-1", tur: "stl", nesne: "Taban modülü" },
@@ -1805,7 +1805,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sönükken de heykel", metin: "Gündüz masada küçük bir heykel gibi durur. Kaide rengini gövdeyle aynı ya da zıt seçin." },
       { baslik: "Tak, çalıştır", metin: "Ara anahtarlı kablo, duy ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 6 W." },
     ],
-    gorseller: ["İnce Alev, akşam konsolda", "Nervürlü Damla, gündüz", "Dört hazır lamba yan yana", "İki Yapraklı Kor: ışık yarıktan süzülür", "Mercan Sarmal, çalışma masasında", "Gövde, duy ayağı, kaide, ampul ve anahtarlı kablo"],
+    gorseller: ["İnce Alev, akşam konsolda", "Nervürlü Damla, gündüz", "Dört hazır lamba yan yana", "İki Yapraklı Kor: ışık yarıktan süzülür", "Beyaz gövde, kırmızı kaide: çalışma masasında", "Gövde, duy ayağı, kaide, ampul ve anahtarlı kablo"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#av-stl-govde", tur: "stl" },
@@ -1844,7 +1844,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Kablo ayağın içinde", metin: "Kablo kolun içinden geçip kaidenin arkasından çıkar; önden görünmez." },
       { baslik: "Kaidesine yazdırın", metin: "İsim ya da tarih kaidenin ön yüzüne oyulur. Boş bırakırsanız kaide düz kalır." },
     ],
-    gorseller: ["Siyah Sarmal, gece başucunda", "Kahve Yaprak, gündüz konsolda", "Dört hazır lamba yan yana", "Beyaz Lotus: kraterler ve küreyi kavrayan yapraklar", "Gece Halkası, çalışma masasında", "Ay, ayak, duy borusu, ampul ve anahtarlı kablo"],
+    gorseller: ["Siyah Sarmal, gece başucunda", "Dolunay Yaprak, gündüz konsolda", "Dört hazır lamba yan yana", "Beyaz Lotus: kraterler ve küreyi kavrayan yapraklar", "Gece Halkası, çalışma masasında", "Ay, ayak, duy borusu, ampul ve anahtarlı kablo"],
     animasyon: true,
     ciktilar: [
       { ad: "Ay STL", sec: "#ak-stl-ay", tur: "stl" },
@@ -2077,7 +2077,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Çevresini siz kurun", metin: "Beş yerin her birine sekiz eşyadan birini koyun ya da boş bırakın; aynı kuleden iki tane olmaz." },
       { baslik: "Gerçekten kalemlik", metin: "Standart kurşun kalem, tükenmez ve boya kalemi rahatça sığar. Geniş zemini kuleyi dengede tutar." },
     ],
-    gorseller: ["Bilge Kulesi, çalışma masasında", "Yıkık Orman Kulesi, boya kalemleriyle", "Kapı, tabela ve kitap yığını yakından", "Simya Atölyesi, Kedili Kule, Yalın Taş ve Yıkık Orman", "Burçlu Kale, koyu taşla", "Bilge Kulesi'nin parçaları"],
+    gorseller: ["Bilge Kulesi, çalışma masasında", "Yıkık Orman Kulesi, boya kalemleriyle", "Kapı, tabela ve kitap yığını yakından", "Simya Atölyesi, Kedili Kule, Yalın Taş ve Yıkık Orman", "Burçlu Kale, siyah taşla", "Bilge Kulesi'nin parçaları"],
     animasyon: true,
     ciktilar: [
       { ad: "Kule STL", sec: "#kk-stl-tas", tur: "stl" },
@@ -2119,7 +2119,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İki ayrı yüzey", metin: "Yumuşak yüzeyde entarinin kıvrımları görünür; fasetli yüzey yontma taş gibi ışık alır." },
       { baslik: "Kaidede sizin sözünüz", metin: "İsim, tarih ya da kısa bir söz öndeki levhaya kabartma yazılır. Boş bırakırsanız kaide düz kalır." },
     ],
-    gorseller: ["Hasat, yivli kasede limonlar", "Bahçe, diz çökmüş ve saksılı", "Gece Nöbetçisi, telefon rafıyla", "Hasat yakından: yüz, eller ve kumaş", "Nilüfer, Taş Yontu ve Tunç Kupa", "Hasat'ın parçaları"],
+    gorseller: ["Hasat, yivli kasede limonlar", "Bahçe, diz çökmüş ve saksılı", "Gece Nöbetçisi, telefon rafıyla", "Hasat yakından: yüz, eller ve kumaş", "Nilüfer, Taş Yontu ve Siyah Kupa", "Hasat'ın parçaları"],
     animasyon: true,
     ciktilar: [
       { ad: "Figür STL", sec: "#th-stl-figur", tur: "stl" },
@@ -2311,7 +2311,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Her kat ayrı renk", metin: "Üç ile altı kat, on dört renk. Koltuğunuza ya da duvarınıza uyan tonu önizlemede deneyin." },
       { baslik: "Kurulu gelir, iki vidaya asılır", metin: "Katlar atölyede birleşir. Vida, dübel ve gerçek boy delme şablonu kutudan çıkar." },
     ],
-    gorseller: ["Sıcak Dalga, konsolun üstünde", "Ay Tutulması, akşam ışığında", "Ahşap damarı ve kat kenarları, yakından", "Dört hazır pano bir duvarda", "Altın Damar, siyah taş görünümü", "Katlar ve arkadaki askı çemberi"],
+    gorseller: ["Sıcak Dalga, konsolun üstünde", "Ay Tutulması, akşam ışığında", "Dalga dokusu ve kat kenarları, yakından", "Dört hazır pano bir duvarda", "Altın Damar, siyah taş görünümü", "Katlar ve arkadaki askı çemberi"],
     animasyon: true,
     ciktilar: [
       { ad: "1. kat STL", sec: "#kd-stl-1", tur: "stl" },
@@ -2398,7 +2398,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "Sönükken de heykel", metin: "Pul pul deri, tek tek dişler, ayrı renkte boynuzlar. Kaidesine isim yazdırın." },
       { baslik: "Tak, çalıştır", metin: "Kurulu gelir; ara anahtarlı kablo, duy ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 4 W." },
     ],
-    gorseller: ["Kızıl Öfke, gece konsolda", "Buz Ejderi, gündüz ve sönük", "Gece Pulu: ağız, dişler ve göz, yakından", "Dört hazır ejderha yan yana", "Kadim Taş, oyun masasında", "Basılan parçalar, duy, ampul ve kablo"],
+    gorseller: ["Kızıl Öfke, gece konsolda", "Buz Ejderi, gündüz ve sönük", "Gece Ejderi: ağız, dişler ve göz, yakından", "Dört hazır ejderha yan yana", "Kadim Taş, oyun masasında", "Basılan parçalar, duy, ampul ve kablo"],
     animasyon: true,
     ciktilar: [
       { ad: "Sol yarım STL", sec: "#el-stl-sol", tur: "stl" },

@@ -94,6 +94,7 @@ def asker(paket, konum=(0, 0, 0), don=0.0):
 
 # ---------------------------------------------------------------- AYARLAR
 sc.cycles.samples = ORNEK
+sc.cycles.denoising_use_gpu = True
 sc.view_settings.exposure = {"dev": 0.0, "parcalar": 0.0, "yuz": 0.05}.get(KIP, 0.35)
 sc.render.resolution_x = sc.render.resolution_y = BOY
 

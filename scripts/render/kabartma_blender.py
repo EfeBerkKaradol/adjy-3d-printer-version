@@ -190,6 +190,7 @@ def kapak_aci(derece):
 sc.render.engine = "CYCLES"
 sc.cycles.samples = ORNEK
 sc.cycles.use_denoising = True
+sc.cycles.denoising_use_gpu = True
 try:
     prefs = bpy.context.preferences.addons["cycles"].preferences
     prefs.compute_device_type = "OPTIX"

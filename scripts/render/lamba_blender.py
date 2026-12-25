@@ -128,6 +128,7 @@ arka = dunya.node_tree.nodes["Background"]
 sc.render.engine = "CYCLES"
 sc.cycles.samples = ORNEK
 sc.cycles.use_denoising = True
+sc.cycles.denoising_use_gpu = True
 sc.cycles.sample_clamp_indirect = 8
 sc.cycles.max_bounces = 10
 sc.cycles.diffuse_bounces = 6

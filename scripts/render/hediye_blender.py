@@ -59,6 +59,8 @@ def urun():
         if a["renk"] not in mats:
             # Hareketli karede katman çizgisi titrer: piksel büyük verilince söner
             mats[a["renk"]] = pla(a["ad"], a, 1.0 if HAREKET else 0.09)
+            if HAREKET:  # kalkan süs lambayı yansıtınca kırmızı pembeye, siyah griye dönüyordu
+                next(d for d in mats[a["renk"]].node_tree.nodes if d.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = 0.1
         o.data.materials.append(mats[a["renk"]])
         ad = a["ad"]
         if ad == "kapak":

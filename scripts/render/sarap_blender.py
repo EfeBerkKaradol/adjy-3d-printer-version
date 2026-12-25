@@ -345,6 +345,7 @@ def uzaklik(objeler, hedef, y, lens, doluluk):
 sc.render.engine = "CYCLES"
 sc.cycles.samples = ORNEK
 sc.cycles.use_denoising = True
+sc.cycles.denoising_use_gpu = True
 sc.cycles.max_bounces = 14
 sc.cycles.transmission_bounces = 12
 sc.cycles.sample_clamp_indirect = 4.0
