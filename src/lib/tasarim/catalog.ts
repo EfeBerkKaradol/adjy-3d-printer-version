@@ -546,7 +546,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İki renk, kabartma yazı", metin: "Gövde ve yazı ayrı renkte basılır; yazı ve çerçeve gövdenin üstünde kabarık durur, dokununca hissedilir." },
       { baslik: "Hediyenin üstüne de olur", metin: "Halkasıyla ağaca, deliğiyle kurdeleye; askısız seçerseniz hediye paketinin üstüne ya da masaya." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Yıldız: ilk yılbaşı, pembe yazı", "Çam ağacı: Mutlu Yıllar", "Kalp: iki isim, el yazısı", "Top süs: el yazısıyla aile adı, altın yazı", "Ağaçta: kar taneli isim süsü"],
+    gorseller: ["Evde: masanın üstünde, kırmızı ve altın", "Yıldız: ilk yılbaşı, mor yazı", "Çam ağacı: Mutlu Yıllar", "Kalp: iki isim, el yazısı", "Kemer süs: el yazısıyla aile adı, altın yazı", "Ağaçta: kar taneli isim süsü"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#yb-stl-govde", tur: "stl", nesne: "Süs" },
@@ -2034,7 +2034,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İçinden ışık sızar", metin: "Standart LED mum alttan yerine oturur; desenin gölgesi duvara düşer." },
       { baslik: "Sizin kediniz", metin: "Kulak, göz, kuyruk ve renkleri ona benzetin, adını kaideye yazın." },
     ],
-    gorseller: ["Turuncu Sarman, yaprak desenli", "Gece Feneri: içinde LED mum", "Uykucu Pamuk, adı kaidede", "Altın Sarmal, yakından", "Siyam, Orman Uykusu ve Duman", "Gövde, baş, tasma, kaide ve plaka"],
+    gorseller: ["Sarman, yaprak desenli", "Gece Feneri: içinde LED mum", "Uykucu Pamuk, adı kaidede", "Altın Sarmal, yakından", "Siyam, Orman Uykusu ve Duman", "Gövde, baş, tasma, kaide ve plaka"],
     animasyon: true,
     ciktilar: [
       { ad: "Gövde STL", sec: "#dk-stl-govde", tur: "stl" },

@@ -117,7 +117,7 @@ def sahne_dizi():
 
 def sahne_parcalar():
     """Kutudan çıkanlar: gövde, baş, tasma, kaide, isim plakası"""
-    p = kedi("pamuk", renk={"govde": ("#3f7f8c", False), "bas": ("#3f7f8c", False), "tasma": ("#e8b23a", False), "kaide": ("#ece5d3", False), "plaket": ("#ece5d3", False), "harf": ("#3f7f8c", False)}).p
+    p = kedi("pamuk", renk={"govde": ("#6b4a9b", False), "bas": ("#6b4a9b", False), "tasma": ("#e8b23a", False), "kaide": ("#ece5d3", False), "plaket": ("#ece5d3", False), "harf": ("#6b4a9b", False)}).p
     bpy.context.view_layer.update()
 
     def koy(ad, R, x, y):

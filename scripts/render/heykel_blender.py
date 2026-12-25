@@ -259,7 +259,7 @@ def sahne_cift():
 def sahne_dizi():
     """Dört biçim yan yana"""
     for ad, x, d in (("burgu", -0.215, 20), ("kivrim", -0.077, 25), ("faset", 0.068, 14), ("cift", 0.21, 8)):
-        Heykel(ad, (x, 0.0 if x < 0 else -0.01, 0), d, renk={"govde": ("#c45a3a", False), "kaide": ("#e6d9bb", False), "plaket": ("#e6d9bb", False), "harf": ("#c45a3a", False)} if ad == "cift" else None)
+        Heykel(ad, (x, 0.0 if x < 0 else -0.01, 0), d, renk={"govde": ("#bf2830", False), "kaide": ("#f3f1ea", False), "plaket": ("#f3f1ea", False), "harf": ("#bf2830", False)} if ad == "cift" else None)
     oda((0.44, 0.47, 0.415, 1), 0.5, ("#6b4526", "#b9864f"))
     y = gunes((-0.7, -0.7, 0.6), 2.4)
     kayitlar(y, Vector((0, 0.2, 0.2)))

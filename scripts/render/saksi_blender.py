@@ -826,7 +826,7 @@ def sahne_kesit():
 
 def sahne_parcalar():
     """Kutudan çıkanlar: hazneli dış saksı, iç saksı, toprak kabı, tabla ve üç ayak"""
-    s = Saksi("iskandinav", renk={"dis": "#a3b893"})
+    s = Saksi("iskandinav", renk={"dis": "#2a6fd6"})
     s.gizle(True, "su", "toprak", "tane")
     p = s.p
     zS = s.zS
