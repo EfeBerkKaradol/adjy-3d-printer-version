@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duktur Böcek — Duktur Yok mu Duktur?</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    @font-face { font-family: "FG Cormorant"; src: url("../kagit-kabartma-muhru/fonts/CormorantSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "FG Zilla"; src: url("../kagit-kabartma-muhru/fonts/ZillaSlab-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "FG Poppins"; src: url("../kagit-kabartma-muhru/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    .yb-seg button.fg-yt-klasik { font-family: "FG Cormorant", serif; font-weight: 700; font-size: 14px; }
+    .yb-seg button.fg-yt-modern { font-family: "FG Poppins", sans-serif; font-weight: 700; }
+    .yb-seg button.fg-yt-el { font-family: "Pacifico", cursive; font-weight: 400; }
+    .yb-seg button.fg-yt-daktilo { font-family: "FG Zilla", serif; font-weight: 700; }
+    .yb-sekiller.fg-3 { grid-template-columns: repeat(3, 1fr); }
+    .yb-sekiller.fg-4 { grid-template-columns: repeat(4, 1fr); }
+    .fg-gorunum { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); }
+    .fg-gorunum button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .fg-gorunum button[aria-pressed="true"] { border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); color: var(--a-vurgu, #5b34d6); }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır böcekler</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="yetisin"><b>Yetişin Duktur</b><small>Önlük, stetoskop, alın aynası</small></button>
+          <button type="button" data-hazir="lululu"><b>Lülülü Seti</b><small>Diva çağırır, Duktur koşar</small></button>
+          <button type="button" data-hazir="sarilacivert"><b>Çubuklu Taraftar</b><small>Sarı lacivert, 112 numara</small></button>
+          <button type="button" data-hazir="sarikirmizi"><b>Parçalı Taraftar</b><small>Sarı kırmızı, 112 numara</small></button>
+          <button type="button" data-hazir="siyahbeyaz"><b>Siyah Beyaz</b><small>Çubuklu forma, yaylı anten</small></button>
+          <button type="button" data-hazir="bordomavi"><b>Bordo Mavi</b><small>Bantlı forma</small></button>
+          <button type="button" data-hazir="diva"><b>Diva</b><small>Taç, kırmızı atkı, kalpli anten</small></button>
+          <button type="button" data-hazir="terlik"><b>Terlikten Kurtulan</b><small>Anteni sargılı, terlik kaide</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-karakter">
+        <h2 class="yb-baslik">Karakter</h2>
+        <div class="param-row" id="db-kisi-satir">
+          <label class="yb-etiket" for="db-kisi">Kim olsun?</label>
+          <select id="db-kisi" class="yb-gizli-secim"><option value="duktur" selected>Duktur</option><option value="diva">Diva</option><option value="ikili">İkisi birden</option></select>
+          <div class="yb-seg" data-secim="db-kisi"><button type="button" data-v="duktur">Duktur</button><button type="button" data-v="diva">Diva</button><button type="button" data-v="ikili">İkisi birden</button></div>
+        </div>
+        <div class="param-row" id="db-anten-satir">
+          <label class="yb-etiket" for="db-anten">Anten</label>
+          <select id="db-anten" class="yb-gizli-secim"><option value="kavisli" selected>Kavisli</option><option value="yay">Yaylı</option><option value="kirik">Sargılı</option><option value="kalp">Kalpli</option></select>
+          <div class="yb-seg yb-seg-coklu" data-secim="db-anten"><button type="button" data-v="kavisli">Kavisli</button><button type="button" data-v="yay">Yaylı</button><button type="button" data-v="kirik">Sargılı</button><button type="button" data-v="kalp">Kalpli</button></div>
+        </div>
+        <div class="param-row" id="db-tac-satir">
+          <label class="yb-etiket" for="db-tac">Diva'nın tacı</label>
+          <select id="db-tac" class="yb-gizli-secim"><option value="var" selected>Taç takılı</option><option value="yok">Taçsız</option></select>
+          <div class="yb-seg" data-secim="db-tac"><button type="button" data-v="var">Taç takılı</button><button type="button" data-v="yok">Taçsız</button></div>
+        </div>
+        <div class="param-row" id="db-boy-satir">
+          <label class="yb-etiket" for="db-boy">Büyüklük</label>
+          <div class="yb-kaydir"><input type="range" id="db-boy" min="90" max="150" step="1" value="115" /><span class="num-wrap"><input type="number" data-bagli="db-boy" min="90" max="150" step="1" value="115" aria-label="Büyüklük" /><span class="unit">%</span></span></div>
+        </div>
+        <p class="yb-not" id="db-boy-not" hidden>İkili set en çok %130 basılır.</p>
+      </section>
+
+      <section class="yb-grup" id="grup-kiyafet">
+        <h2 class="yb-baslik">Duktur'un kıyafeti</h2>
+        <div class="param-row" id="db-kiyafet-satir">
+          <label class="yb-etiket" for="db-kiyafet">Ne giysin?</label>
+          <select id="db-kiyafet" class="yb-gizli-secim"><option value="onluk" selected>Doktor önlüğü</option><option value="forma">Taraftar forması</option><option value="yok">Sade</option></select>
+          <div class="yb-seg" data-secim="db-kiyafet"><button type="button" data-v="onluk">Doktor önlüğü</button><button type="button" data-v="forma">Taraftar forması</button><button type="button" data-v="yok">Sade</button></div>
+        </div>
+        <div class="param-row" id="db-desen-satir">
+          <label class="yb-etiket" for="db-desen">Forma deseni</label>
+          <select id="db-desen" class="yb-gizli-secim"><option value="cubuk" selected>Çubuklu</option><option value="parcali">Parçalı</option><option value="bant">Bantlı</option><option value="duz">Düz</option></select>
+          <div class="yb-seg yb-seg-coklu" data-secim="db-desen"><button type="button" data-v="cubuk">Çubuklu</button><button type="button" data-v="parcali">Parçalı</button><button type="button" data-v="bant">Bantlı</button><button type="button" data-v="duz">Düz</button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-forma1-satir">
+          <label class="yb-etiket" for="db-renk-forma1">1. renk</label>
+          <select id="db-renk-forma1" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari" selected>Sarı</option><option value="bordo">Bordo</option><option value="lacivert">Lacivert</option></select>
+          <div class="yb-renkler" data-secim="db-renk-forma1"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button><button type="button" data-v="bordo" style="--r:#8a1c34" title="Bordo" aria-label="Bordo"></button><button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-forma2-satir">
+          <label class="yb-etiket" for="db-renk-forma2">2. renk</label>
+          <select id="db-renk-forma2" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option><option value="bordo">Bordo</option><option value="lacivert" selected>Lacivert</option></select>
+          <div class="yb-renkler" data-secim="db-renk-forma2"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button><button type="button" data-v="bordo" style="--r:#8a1c34" title="Bordo" aria-label="Bordo"></button><button type="button" data-v="lacivert" style="--r:#1f2f5c" title="Lacivert" aria-label="Lacivert"></button></div>
+        </div>
+        <div class="param-row" id="db-isim-satir">
+          <label class="yb-etiket" for="db-isim">Sırt ismi</label>
+          <input type="text" id="db-isim" class="yb-metin" maxlength="10" value="DUKTUR" placeholder="İsim" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="db-no-satir">
+          <label class="yb-etiket" for="db-no">Sırt numarası</label>
+          <input type="text" id="db-no" class="yb-metin" maxlength="3" value="112" placeholder="112" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="db-gogus-satir">
+          <label class="yb-etiket" for="db-gogus">Göğüs yazısı</label>
+          <input type="text" id="db-gogus" class="yb-metin" maxlength="10" value="LÜLÜLÜ" placeholder="Kısa yazı" autocomplete="off" spellcheck="false" />
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-balon">
+        <h2 class="yb-baslik">Konuşma balonu</h2>
+        <div class="param-row" id="db-b1-satir">
+          <label class="yb-etiket" for="db-b1">Balon</label>
+          <input type="text" id="db-b1" class="yb-metin" maxlength="18" value="Geldim geldim!" placeholder="Boş bırakırsanız balon olmaz" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="db-b2-satir">
+          <label class="yb-etiket" for="db-b2">İkinci satır</label>
+          <input type="text" id="db-b2" class="yb-metin" maxlength="20" value="" placeholder="İsterseniz ikinci satır" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="db-b3-satir">
+          <label class="yb-etiket" for="db-b3">Duktur'un balonu</label>
+          <input type="text" id="db-b3" class="yb-metin" maxlength="18" value="" placeholder="Boş bırakırsanız balon olmaz" autocomplete="off" spellcheck="false" />
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-kaide">
+        <h2 class="yb-baslik">Kaide</h2>
+        <div class="param-row" id="db-kaide-satir">
+          <label class="yb-etiket" for="db-kaide">Biçim</label>
+          <select id="db-kaide" class="yb-gizli-secim"><option value="yuvarlak" selected>Yuvarlak</option><option value="terlik">Terlik</option><option value="kare">Köşeli</option></select>
+          <div class="yb-seg" data-secim="db-kaide"><button type="button" data-v="yuvarlak">Yuvarlak</button><button type="button" data-v="terlik">Terlik</button><button type="button" data-v="kare">Köşeli</button></div>
+        </div>
+        <div class="param-row" id="db-y1-satir">
+          <label class="yb-etiket" for="db-y1">Kaide yazısı</label>
+          <input type="text" id="db-y1" class="yb-metin" maxlength="18" value="Acil Servis" placeholder="İsim ya da kısa söz" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="db-tip-satir">
+          <label class="yb-etiket" for="db-tip">Yazı tipi</label>
+          <select id="db-tip" class="yb-gizli-secim"><option value="modern" selected>Modern</option><option value="klasik">Klasik</option><option value="el">El yazısı</option><option value="daktilo">Daktilo</option></select>
+          <div class="yb-seg yb-seg-coklu" data-secim="db-tip"><button type="button" data-v="modern" class="fg-yt-modern">Modern</button><button type="button" data-v="klasik" class="fg-yt-klasik">Klasik</button><button type="button" data-v="el" class="fg-yt-el">El yazısı</button><button type="button" data-v="daktilo" class="fg-yt-daktilo">Daktilo</button></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-renk">
+        <h2 class="yb-baslik">Renkler</h2>
+        <div class="param-row yb-renk-satir" id="db-renk-govde-satir">
+          <label class="yb-etiket" for="db-renk-govde">Gövde</label>
+          <select id="db-renk-govde" class="yb-gizli-secim"><option value="ceviz" selected>Ceviz</option><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-govde"><button type="button" data-v="ceviz" style="--r:#6d4930" title="Ceviz" aria-label="Ceviz"></button><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-kabuk-satir">
+          <label class="yb-etiket" for="db-renk-kabuk">Kanat, başlık, anten</label>
+          <select id="db-renk-kabuk" class="yb-gizli-secim"><option value="ceviz" selected>Ceviz</option><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-kabuk"><button type="button" data-v="ceviz" style="--r:#6d4930" title="Ceviz" aria-label="Ceviz"></button><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-boa-satir">
+          <label class="yb-etiket" for="db-renk-boa">Diva'nın atkısı</label>
+          <select id="db-renk-boa" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi" selected>Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-boa"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-kaide-satir">
+          <label class="yb-etiket" for="db-renk-kaide">Kaide</label>
+          <select id="db-renk-kaide" class="yb-gizli-secim"><option value="beyaz" selected>Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-kaide"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-kayis-satir">
+          <label class="yb-etiket" for="db-renk-kayis">Terlik bandı</label>
+          <select id="db-renk-kayis" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi" selected>Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-kayis"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="db-renk-yazi-satir">
+          <label class="yb-etiket" for="db-renk-yazi">Kaide yazısı</label>
+          <select id="db-renk-yazi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi" selected>Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="sari">Sarı</option></select>
+          <div class="yb-renkler" data-secim="db-renk-yazi"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="sari" style="--r:#f2c21a" title="Sarı" aria-label="Sarı"></button></div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="db-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="db-olcu-yazi">—</span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="fg-gorunum" role="group" aria-label="Önizleme">
+          <button type="button" id="db-gor-montaj" aria-pressed="true">Kurulu</button>
+          <button type="button" id="db-gor-parca" aria-pressed="false">Parçalar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="db-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="db-pay">Yuva payı</label><span class="num-wrap"><input type="number" id="db-pay" min="0.1" max="0.4" step="0.02" value="0.2" /><span class="unit">mm</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <button type="button" class="yb-cikti" id="db-stl-govde">Gövde (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-kabuk">Kanat, başlık, anten (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-goz">Göz (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-bebek">Göz bebeği (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-yuz">Diva yüzü (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-dudak">Dudak (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-boa">Atkı (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-tac">Taç (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-onluk">Önlük (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-stetoskop">Stetoskop (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-ayna">Alın aynası (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-forma1">Forma 1. renk (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-forma2">Forma 2. renk (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-isimlik">İsim levhası (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-isimyazi">İsim yazısı (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-kaide">Kaide (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-kaideyazi">Kaide yazısı (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-kayis">Terlik bandı (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-balon">Balon (STL)</button>
+        <button type="button" class="yb-cikti" id="db-stl-balonyazi">Balon yazısı (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="db-csv">Böcek bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Gövde, kanat, baş, kıyafet ve taçta ağaç destek açık; anten, balon, kaide, isim levhası, terlik bandı desteksiz. 0,16 mm katman. Forma ile ikinci rengi, levha ile yazısı, balon ile yazısı, kaide ile yazısı aynı orijinde: renk katmanda değişir. Montaj sırası (Duktur): kanat arkadan, forma ya da önlük önden ve arkadan, başlık üstten, gözler, stetoskop, ayna, antenler. Diva: kanat arkadan, atkının önü ve arkası, dudak ve başlık başa, baş üstten, taç, antenler. Ayaklar kaidedeki ize yapıştırılır.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

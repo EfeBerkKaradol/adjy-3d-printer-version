@@ -9,6 +9,8 @@
 
   window.ADJY_ARAC = {
     id: "uretici-damgasi",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Başla aynı"],
     ad: "Üretici Damgası",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

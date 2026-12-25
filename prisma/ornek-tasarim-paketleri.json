@@ -6570,5 +6570,189 @@
    "kutleG": 104.35,
    "sureSaat": 4.85
   }
+ },
+ "duktur-bocek": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "db-b1": "Geldim geldim!",
+    "db-b2": "",
+    "db-b3": "",
+    "db-kaide": "yuvarlak",
+    "db-y1": "Acil Servis",
+    "db-tip": "modern",
+    "db-kisi": "duktur",
+    "db-anten": "kavisli",
+    "db-tac": "var",
+    "db-boy": "115",
+    "db-kiyafet": "onluk",
+    "db-desen": "cubuk",
+    "db-renk-forma1": "sari",
+    "db-renk-forma2": "lacivert",
+    "db-isim": "DUKTUR",
+    "db-no": "112",
+    "db-gogus": "LÜLÜLÜ",
+    "db-renk-govde": "ceviz",
+    "db-renk-kabuk": "ceviz",
+    "db-renk-boa": "kirmizi",
+    "db-renk-kaide": "beyaz",
+    "db-renk-kayis": "mavi",
+    "db-renk-yazi": "kirmizi",
+    "db-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Balon",
+    "deger": "Geldim geldim!"
+   },
+   {
+    "ad": "Kaide",
+    "deger": "Yuvarlak"
+   },
+   {
+    "ad": "Kaide yazısı",
+    "deger": "Acil Servis"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Modern"
+   },
+   {
+    "ad": "Karakter",
+    "deger": "Duktur"
+   },
+   {
+    "ad": "Anten",
+    "deger": "Kavisli"
+   },
+   {
+    "ad": "Diva'nın tacı",
+    "deger": "Taç takılı"
+   },
+   {
+    "ad": "Büyüklük",
+    "deger": "115 %"
+   },
+   {
+    "ad": "Duktur'un kıyafeti",
+    "deger": "Doktor önlüğü"
+   },
+   {
+    "ad": "Forma deseni",
+    "deger": "Çubuklu"
+   },
+   {
+    "ad": "Forma 1. renk",
+    "deger": "Sarı"
+   },
+   {
+    "ad": "Forma 2. renk",
+    "deger": "Lacivert"
+   },
+   {
+    "ad": "Sırt ismi",
+    "deger": "DUKTUR"
+   },
+   {
+    "ad": "Sırt numarası",
+    "deger": "112"
+   },
+   {
+    "ad": "Göğüs yazısı",
+    "deger": "LÜLÜLÜ"
+   },
+   {
+    "ad": "Gövde rengi",
+    "deger": "Ceviz"
+   },
+   {
+    "ad": "Kanat ve anten rengi",
+    "deger": "Ceviz"
+   },
+   {
+    "ad": "Atkı rengi",
+    "deger": "Kırmızı"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Beyaz"
+   },
+   {
+    "ad": "Terlik bandı rengi",
+    "deger": "Mavi"
+   },
+   {
+    "ad": "Kaide yazısı rengi",
+    "deger": "Kırmızı"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "12,3 cm boyunda · kaide 8,3 × 5,8 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 78.05,
+   "sureSaat": 5.92
+  }
+ },
+ "suslu-kedi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sk-boy": "150",
+    "sk-renk-kedi": "tas",
+    "sk-kaide": "oval",
+    "sk-y1": "Duman",
+    "sk-tip": "klasik",
+    "sk-renk-kaide": "siyah",
+    "sk-renk-yazi": "tas",
+    "sk-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Kedi boyu",
+    "deger": "150 mm"
+   },
+   {
+    "ad": "Kedi rengi",
+    "deger": "Taş grisi"
+   },
+   {
+    "ad": "Kaide",
+    "deger": "Oval"
+   },
+   {
+    "ad": "Kaide yazısı",
+    "deger": "Duman"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Yazı rengi",
+    "deger": "Taş grisi"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "15,0 cm kedi · toplam 15,9 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 149.66,
+   "sureSaat": 9.81
+  }
  }
 }

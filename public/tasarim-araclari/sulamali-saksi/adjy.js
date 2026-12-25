@@ -9,6 +9,8 @@
 
   window.ADJY_ARAC = {
     id: "sulamali-saksi",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Ahşap"],
     ad: "Kendinden Sulamalı Saksı",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

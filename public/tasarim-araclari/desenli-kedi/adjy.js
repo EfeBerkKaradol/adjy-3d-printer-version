@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "desenli-kedi",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Turuncu", "Altın (ipek)"],
     ad: "Desenli Kedi Heykeli",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

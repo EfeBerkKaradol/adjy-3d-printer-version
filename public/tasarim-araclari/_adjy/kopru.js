@@ -1103,6 +1103,45 @@
       .catch(function () { /* resimsiz kalır */ });
   }
 
+  // Atölyede her zaman bulunan 7 filament. Aracın renk listesi uzunsa müşteriye
+  // yalnız bunlar, aracın olmazsa olmazları (AYAR.renkEk: ["Altın"]) ve hazır
+  // paketin seçili rengi gösterilir; öteki seçenekler silinmez, gizlenir (eski
+  // siparişler aynı renkle açılır). AYAR.renkTam: true listeye dokunmaz, dizi
+  // verilirse o alanlara dokunmaz. Her satır: araçlardaki adlar, öncelik sırasıyla.
+  var TEMEL_RENK = [
+    ["Beyaz", "Kemik", "Krem"],
+    ["Gri", "Gümüş", "Gümüş (ipek)", "Antrasit"],
+    ["Siyah", "Antrasit"],
+    ["Kırmızı", "Bordo"],
+    ["Mavi", "Gök mavisi", "Lacivert", "Gece mavisi"],
+    ["Mor", "Mürdüm"],
+    ["Sarı", "Altın sarısı", "Hardal", "Altın", "Altın (ipek)"],
+  ];
+  function renkleriSadelestir() {
+    if (AYAR.renkTam === true) return;
+    var tam = AYAR.renkTam || [], ek = AYAR.renkEk || [];
+    function ad(b) { return (b.title || b.getAttribute("aria-label") || b.textContent || "").trim(); }
+    Array.prototype.forEach.call(document.querySelectorAll(".yb-renkler[data-secim]"), function (kap) {
+      if (tam.indexOf(kap.getAttribute("data-secim")) >= 0) return;
+      function suz() {
+        var d = Array.prototype.slice.call(kap.querySelectorAll("button"));
+        if (d.length <= TEMEL_RENK.length) return;
+        function bul(i) { return function (adlar) { return d.filter(function (b) { return ad(b).replace(/^(Taş grisi|Açık gri)$/, "Gri").replace("Kar beyazı", "Beyaz") === adlar[i]; })[0]; }; }
+        var kalan = TEMEL_RENK.map(bul(0));
+        // Araçta temel rengin kendisi yoksa en yakını; liste zaten yeterliyse eklenmez
+        for (var i = 1; i < 6 && kalan.filter(Boolean).length < 5; i++) {
+          var yedek = TEMEL_RENK.map(bul(i));
+          kalan = kalan.map(function (b, j) { return b || yedek[j]; });
+        }
+        d.forEach(function (b) {
+          b.toggleAttribute("data-adjy-fazla", kalan.indexOf(b) < 0 && ek.indexOf(ad(b)) < 0 && !b.classList.contains("on"));
+        });
+      }
+      suz();
+      new MutationObserver(suz).observe(kap, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    });
+  }
+
   /** Yan modülü bu dosyanın klasöründen bir kez yükler */
   function ekBetik(ad) {
     if (!KOK || document.querySelector('script[data-adjy-ek="' + ad + '"]')) return;
@@ -1409,6 +1448,7 @@
     if (!URETIM && !sorgu.has("vitrin")) ekBetik("secim.js");
     if (AYAR.yerlesim2b) ekBetik("yerlesim2b.js");
     if (!URETIM) hazirGorselleri();
+    if (!URETIM) renkleriSadelestir();
     // Model CDN'den gelen modüller yüklenince kuruluyor; ölçüm o zamana
     // kadar boş ya da sayfadaki örnek değerdir.
     var deneme = 0;

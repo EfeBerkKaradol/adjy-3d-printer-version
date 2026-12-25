@@ -1,0 +1,3 @@
+/** Bakış ışınları: yon "on" (−Y'den) ya da "arka", (x, z) çevresinde ilk yüzey */
+export const isin = ({ P, n }, yon, x, z, r = 0.7) => { let e = -1, d = 1e9; const [u, v, w, s] = { on: [0, 2, 1, 1], arka: [0, 2, 1, -1], sag: [1, 2, 0, -1], sol: [1, 2, 0, 1], ust: [0, 1, 2, -1] }[yon]; for (let i = 0; i < n; i++) { const a = P[i * 3 + u] - x, c = P[i * 3 + v] - z; if (a * a + c * c > r * r) continue; if (s * P[i * 3 + w] < d) { d = s * P[i * 3 + w]; e = i; } } if (e < 0) console.log("ISIN BOS", yon, x, z); return e; };
+export const yaninda = ({ P, n }, p) => { let e = -1, d = 1e9; for (let i = 0; i < n; i++) { const q = (P[i * 3] - p[0]) ** 2 + (P[i * 3 + 1] - p[1]) ** 2 + (P[i * 3 + 2] - p[2]) ** 2; if (q < d) { d = q; e = i; } } return e; };

@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "kule-kalemlik",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Ceviz", "Yosun yeşili"],
     ad: "Taş Kule Kalemlik",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

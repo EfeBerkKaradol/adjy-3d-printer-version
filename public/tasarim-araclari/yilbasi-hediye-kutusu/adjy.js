@@ -15,6 +15,8 @@
 
   window.ADJY_ARAC = {
     id: "yilbasi-hediye-kutusu",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Çam yeşili", "Altın"],
 
     // Geniş ekranda model ortada, ayarlar iki yanda (bkz. kopru.css)
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },

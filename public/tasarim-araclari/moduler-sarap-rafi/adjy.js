@@ -5,6 +5,8 @@
 
   window.ADJY_ARAC = {
     id: "moduler-sarap-rafi",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Kahverengi"],
     ad: "Modüler Şarap Rafı",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

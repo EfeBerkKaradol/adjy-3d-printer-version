@@ -336,6 +336,48 @@
    "sureSaat": 5.66
   }
  ],
+ "duktur-bocek": [
+  {
+   "ad": "Yetişin Duktur",
+   "kutleG": 78.0,
+   "sureSaat": 5.92
+  },
+  {
+   "ad": "Lülülü Seti",
+   "kutleG": 126.0,
+   "sureSaat": 9.04
+  },
+  {
+   "ad": "Çubuklu Taraftar",
+   "kutleG": 76.9,
+   "sureSaat": 6.55
+  },
+  {
+   "ad": "Parçalı Taraftar",
+   "kutleG": 77.8,
+   "sureSaat": 5.79
+  },
+  {
+   "ad": "Siyah Beyaz",
+   "kutleG": 76.9,
+   "sureSaat": 6.56
+  },
+  {
+   "ad": "Bordo Mavi",
+   "kutleG": 77.1,
+   "sureSaat": 6.16
+  },
+  {
+   "ad": "Diva",
+   "kutleG": 74.8,
+   "sureSaat": 5.89
+  },
+  {
+   "ad": "Terlikten Kurtulan",
+   "kutleG": 78.0,
+   "sureSaat": 5.14
+  }
+ ],
  "ejderha-lamba": [
   {
    "ad": "Zümrüt Muhafız",
@@ -1664,6 +1706,38 @@
    "ad": "Küçük",
    "kutleG": 40.6,
    "sureSaat": 1.54
+  }
+ ],
+ "suslu-kedi": [
+  {
+   "ad": "Duman",
+   "kutleG": 149.7,
+   "sureSaat": 9.81
+  },
+  {
+   "ad": "Kraliçe",
+   "kutleG": 149.7,
+   "sureSaat": 9.81
+  },
+  {
+   "ad": "Gece",
+   "kutleG": 218.6,
+   "sureSaat": 13.37
+  },
+  {
+   "ad": "Pamuk",
+   "kutleG": 149.7,
+   "sureSaat": 9.81
+  },
+  {
+   "ad": "Yakut",
+   "kutleG": 154.9,
+   "sureSaat": 9.96
+  },
+  {
+   "ad": "Sade",
+   "kutleG": 72.9,
+   "sureSaat": 6.04
   }
  ],
  "tank-maketi": [

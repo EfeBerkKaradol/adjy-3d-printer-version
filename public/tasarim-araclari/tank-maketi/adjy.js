@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "tank-maketi",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Zeytin yeşili", "Kum"],
     ad: "Tank Maketi",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "soyut-heykel",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Altın (ipek)", "Bakır (ipek)"],
     ad: "Soyut Masa Heykeli",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

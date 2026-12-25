@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "dioramali-sus",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Koyu yeşil", "Altın (ipek)"],
     ad: "Sahneli Yılbaşı Topu",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

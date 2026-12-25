@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "isikli-yilbasi-feneri",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Çam yeşili", "Altın"],
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 
     // odak: modelin kutusunda [x, y, z] kesirleri; ön yüz y ≈ 0 (kamera −Y'de)

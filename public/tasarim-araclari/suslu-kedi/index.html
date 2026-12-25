@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Süslü Kedi — Adı Kaidesinde</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../_adjy/three.js",
+        "three/addons/": "../_adjy/vendor/three-0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- ADJY mağaza köprüsü: tema, müşteri/atölye kipi, durum kaydı -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Pacifico&display=swap" />
+  <link rel="stylesheet" href="../_adjy/yilbasi.css" />
+  <link rel="stylesheet" href="../_adjy/kopru.css" />
+  <script src="./adjy.js"></script>
+  <script src="../_adjy/kopru.js"></script>
+  <script src="../_adjy/olcu.js"></script>
+  <script src="../_adjy/renkli.js"></script>
+  <style>
+    @font-face { font-family: "FG Cormorant"; src: url("../kagit-kabartma-muhru/fonts/CormorantSC-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "FG Zilla"; src: url("../kagit-kabartma-muhru/fonts/ZillaSlab-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "FG Poppins"; src: url("../kagit-kabartma-muhru/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    .yb-seg button.fg-yt-klasik { font-family: "FG Cormorant", serif; font-weight: 700; font-size: 14px; }
+    .yb-seg button.fg-yt-modern { font-family: "FG Poppins", sans-serif; font-weight: 700; }
+    .yb-seg button.fg-yt-el { font-family: "Pacifico", cursive; font-weight: 400; }
+    .yb-seg button.fg-yt-daktilo { font-family: "FG Zilla", serif; font-weight: 700; }
+    .yb-sekiller.fg-3 { grid-template-columns: repeat(3, 1fr); }
+    .yb-sekiller.fg-4 { grid-template-columns: repeat(4, 1fr); }
+    .fg-gorunum { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 999px; background: var(--a-ortu, rgba(255, 255, 255, .9)); border: 1px solid var(--a-cizgi, #e2e0d9); }
+    .fg-gorunum button { border: 1px solid var(--a-cizgi-koyu, #cfccc2); border-radius: 999px; background: var(--a-yuzey, #fff); padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .fg-gorunum button[aria-pressed="true"] { border-color: var(--a-vurgu, #5b34d6); background: var(--a-vurgu-soluk, rgba(91, 52, 214, .1)); color: var(--a-vurgu, #5b34d6); }
+  </style>
+</head>
+<body>
+  <div class="yb-izgara">
+    <!-- ================= AYARLAR ================= -->
+    <aside class="yb-panel">
+      <section class="yb-grup" id="grup-hazir">
+        <h2 class="yb-baslik">Hazır kediler</h2>
+        <div class="yb-hazirlar">
+          <button type="button" data-hazir="duman"><b>Duman</b><small>Gri kedi, siyah kaide</small></button>
+          <button type="button" data-hazir="altin"><b>Kraliçe</b><small>Altın kedi, siyah kaide</small></button>
+          <button type="button" data-hazir="gece"><b>Gece</b><small>18 cm, siyah ve gri</small></button>
+          <button type="button" data-hazir="pamuk"><b>Pamuk</b><small>Beyaz kedi, mavi kaide</small></button>
+          <button type="button" data-hazir="yakut"><b>Yakut</b><small>Kırmızı kedi, siyah kaide</small></button>
+          <button type="button" data-hazir="sade"><b>Sade</b><small>12 cm, kaidesiz</small></button>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-kedi">
+        <h2 class="yb-baslik">Kedi</h2>
+        <div class="param-row" id="sk-boy-satir">
+          <label class="yb-etiket" for="sk-boy">Kedi boyu</label>
+          <div class="yb-kaydir"><input type="range" id="sk-boy" min="120" max="200" step="1" value="150" /><span class="num-wrap"><input type="number" data-bagli="sk-boy" min="120" max="200" step="1" value="150" aria-label="Kedi boyu" /><span class="unit">mm</span></span></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="sk-renk-kedi-satir">
+          <label class="yb-etiket" for="sk-renk-kedi">Kedi rengi</label>
+          <select id="sk-renk-kedi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas" selected>Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="altin">Altın (ipek)</option></select>
+          <div class="yb-renkler" data-secim="sk-renk-kedi"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button></div>
+        </div>
+      </section>
+
+      <section class="yb-grup" id="grup-kaide">
+        <h2 class="yb-baslik">Kaide</h2>
+        <div class="param-row" id="sk-kaide-satir">
+          <label class="yb-etiket" for="sk-kaide">Biçim</label>
+          <select id="sk-kaide" class="yb-gizli-secim"><option value="oval" selected>Oval</option><option value="kare">Köşeli</option><option value="yok">Kaidesiz</option></select>
+          <div class="yb-seg" data-secim="sk-kaide"><button type="button" data-v="oval">Oval</button><button type="button" data-v="kare">Köşeli</button><button type="button" data-v="yok">Kaidesiz</button></div>
+        </div>
+        <div class="param-row" id="sk-y1-satir">
+          <label class="yb-etiket" for="sk-y1">Kaide yazısı</label>
+          <input type="text" id="sk-y1" class="yb-metin" maxlength="16" value="Duman" placeholder="Kedinizin adı" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="param-row" id="sk-tip-satir">
+          <label class="yb-etiket" for="sk-tip">Yazı tipi</label>
+          <select id="sk-tip" class="yb-gizli-secim"><option value="klasik" selected>Klasik</option><option value="modern">Modern</option><option value="el">El yazısı</option><option value="daktilo">Daktilo</option></select>
+          <div class="yb-seg yb-seg-coklu" data-secim="sk-tip"><button type="button" data-v="klasik" class="fg-yt-klasik">Klasik</button><button type="button" data-v="modern" class="fg-yt-modern">Modern</button><button type="button" data-v="el" class="fg-yt-el">El yazısı</button><button type="button" data-v="daktilo" class="fg-yt-daktilo">Daktilo</button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="sk-renk-kaide-satir">
+          <label class="yb-etiket" for="sk-renk-kaide">Kaide rengi</label>
+          <select id="sk-renk-kaide" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas">Taş grisi</option><option value="siyah" selected>Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="altin">Altın (ipek)</option></select>
+          <div class="yb-renkler" data-secim="sk-renk-kaide"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button></div>
+        </div>
+        <div class="param-row yb-renk-satir" id="sk-renk-yazi-satir">
+          <label class="yb-etiket" for="sk-renk-yazi">Yazı rengi</label>
+          <select id="sk-renk-yazi" class="yb-gizli-secim"><option value="beyaz">Beyaz</option><option value="tas" selected>Taş grisi</option><option value="siyah">Siyah</option><option value="kirmizi">Kırmızı</option><option value="mavi">Mavi</option><option value="mor">Mor</option><option value="altin">Altın (ipek)</option></select>
+          <div class="yb-renkler" data-secim="sk-renk-yazi"><button type="button" data-v="beyaz" style="--r:#f3f1ea" title="Beyaz" aria-label="Beyaz"></button><button type="button" data-v="tas" style="--r:#9b9d9e" title="Taş grisi" aria-label="Taş grisi"></button><button type="button" data-v="siyah" style="--r:#1b1b1f" title="Siyah" aria-label="Siyah"></button><button type="button" data-v="kirmizi" style="--r:#bf2830" title="Kırmızı" aria-label="Kırmızı"></button><button type="button" data-v="mavi" style="--r:#2a6fd6" title="Mavi" aria-label="Mavi"></button><button type="button" data-v="mor" style="--r:#6b4a9b" title="Mor" aria-label="Mor"></button><button type="button" data-v="altin" style="--r:#c9a03c" title="Altın (ipek)" aria-label="Altın (ipek)"></button></div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ================= SAHNE ================= -->
+    <section class="yb-sahne">
+      <canvas id="sk-tuval" class="yb-tuval"></canvas>
+      <div class="yb-sahne-ust">
+        <span class="yb-olcu" id="sk-olcu-yazi">—</span>
+      </div>
+      <div class="yb-sahne-alt">
+        <div class="fg-gorunum" role="group" aria-label="Önizleme">
+          <button type="button" id="sk-gor-montaj" aria-pressed="true">Kurulu</button>
+          <button type="button" id="sk-gor-parca" aria-pressed="false">Parçalar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATÖLYE (müşteriye gizli) ================= -->
+    <aside class="yb-atolye">
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Üretim</h2>
+        <dl class="yb-tablo" id="sk-tablo"></dl>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Baskı ayarları</h2>
+        <div class="param-row"><label class="yb-etiket" for="sk-pay">Yuva payı</label><span class="num-wrap"><input type="number" id="sk-pay" min="0.1" max="0.4" step="0.02" value="0.2" /><span class="unit">mm</span></span></div>
+      </section>
+      <section class="yb-grup">
+        <h2 class="yb-baslik">Çıktılar</h2>
+        <label class="yb-etiket" for="sk-asil">1. Asıl dosyayı seçin (Ornate_Cat.stl)</label>
+        <input type="file" id="sk-asil" accept=".stl" data-adjy-haric />
+        <p class="yb-not" id="sk-asil-not" role="status">Ekrandaki kedi kaba bir önizlemedir. Dosya bilgisayarınızda okunur, siteye yüklenmez.</p>
+        <button type="button" class="yb-cikti" id="sk-stl-kedi">Kedi (STL)</button>
+        <button type="button" class="yb-cikti" id="sk-stl-kaide">Kaide (STL)</button>
+        <button type="button" class="yb-cikti" id="sk-stl-yazi">Kaide yazısı (STL)</button>
+        <button type="button" class="yb-cikti yb-ikincil" id="sk-csv">Kedi bilgisi (CSV)</button>
+        <p class="yb-not">Z yukarı, mm. Kedi 0,16 mm katman, 2 çevre, %10 dolgu, ağaç destek (yalnız tabladan), kenarlık açık. Kaide ile yazısı aynı orijinde: tek renk değişimi. Kedi kaidedeki ize yapıştırılır.</p>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -27,6 +27,8 @@
 
   window.ADJY_ARAC = {
     id: "foto-yapboz",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Ten", "Kahverengi", "Yeşil"],
     // Dilimleme sınıfları (bkz. ../_adjy/renkli.js): fotoğraf yüzü tablada basılır
     baski: [{ ad: "^Yapboz$", sinif: "arkaLevha" }],
     ad: "Fotoğraflı Yapboz",

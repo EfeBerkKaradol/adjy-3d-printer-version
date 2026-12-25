@@ -833,3 +833,6 @@ html[data-adjy-mod="musteri"] .adjy-adim-ipucu { display: none !important; }
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
   gap: 6px !important;
 }
+
+/* 7 temel renk dışında kalan seçenekler (kopru.js renkleriSadelestir) */
+.yb-renkler button[data-adjy-fazla] { display: none !important; }

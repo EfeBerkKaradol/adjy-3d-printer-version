@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "ejderha-lamba",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Zümrüt", "Altın"],
     ad: "Ejderha Başlı Lamba",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

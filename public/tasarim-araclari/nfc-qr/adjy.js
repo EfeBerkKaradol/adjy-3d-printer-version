@@ -105,6 +105,8 @@
     // Mühendislik değerleri (kalınlık, kabartma, katman, NFC yuvası, adet, tabla) sabit
     gizle: [
       ".topbar",
+      // Serbest renk seçici: yalnız stoktaki renk çiftleri sunulur
+      ".custom-color-pickers",
       // Ok düğmeli QR/yazı konum kutusu: yerini 2B yerleşim düzenleyicisi aldı
       ".vp-quick-nudge",
       ".param-group:has(#num-taban-kalinlik)",

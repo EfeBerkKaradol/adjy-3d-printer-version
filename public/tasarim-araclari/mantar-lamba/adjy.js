@@ -4,6 +4,8 @@
 
   window.ADJY_ARAC = {
     id: "mantar-lamba",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Krem", "Pudra pembe", "Buz mavi"],
     ad: "Mantar Masa Lambası",
     yerlesim: { kap: ".yb-izgara", panel: ".yb-panel", sahne: ".yb-sahne" },
 

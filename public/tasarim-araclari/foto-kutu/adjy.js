@@ -27,6 +27,8 @@
 
   window.ADJY_ARAC = {
     id: "foto-kutu",
+    // 7 temel rengin yanında bu ürüne özel kalanlar
+    renkEk: ["Ten", "Kahverengi", "Yeşil"],
     // Dilimleme sınıfları (bkz. ../_adjy/renkli.js)
     baski: [{ ad: "^Kapak$", sinif: "arkaLevha" }],
     ad: "Fotoğraflı Hediye Kutusu",
