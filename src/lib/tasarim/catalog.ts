@@ -561,6 +561,55 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     etiketler: ["koleksiyon-yilbasi"],
   },
   {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 2 çevre, %10 dolgu, desteksiz —
+    // Dağ Evi 79 g / 3 sa 20 dk (12 renk tablası). Beş topla oturtulan formülün sapması
+    // gramda en çok %1, sürede %5. Maliyet ~220 TL (askı ipi, yapıştırıcı ve elde
+    // birleştirme dahil); 499 TL onun 2,3 katı.
+    id: "dioramali-sus",
+    ad: "Sahneli Yılbaşı Topu",
+    ozet: "Önü açık top süsün içinde küçük bir kış sahnesi; öğeleri, ismi ve renkleri siz seçin.",
+    aciklama:
+      "İçinde gerçek derinliği olan bir yılbaşı topu. Önü açık topun içinde karla kaplı bir zemin, arkada dağlar, orman ya da köy, üstünde ay ve yıldızlar var. Sol, orta ve sağ yere dağ evi, çam, kardan adam, hediyeler, sokak feneri ya da köprü koyun. Topun önündeki panele isim ya da aile adı ile yılı yazın; yazı kabartma basılır. Yüzeyi dilimli, burgulu, yıldızlı ya da düz, çapı 8–12 cm olabilir. Altın ipiyle ağaca asılır; masa ayağı eklerseniz sehpada da durur. Bütün parçalar kendi renginde basılır, boyasızdır ve birleştirilmiş gelir.",
+    ayarlar: ["Hazır sahne", "Sol, orta ve sağ öğe: ev, çam, kardan adam, hediye, fener, köprü", "Fon: dağ, orman, köy", "Gökyüzü: ay, kuyruklu yıldız, kar taneleri", "İsim ve yıl, dört yazı tipi", "Top yüzeyi: dilimli, burgulu, yıldızlı, düz", "Çap 8–12 cm", "Asılı ya da masa ayaklı", "Top, çerçeve, yazı, gök, fon ve atkı renkleri"],
+    kategoriler: ["yilbasi-susler", "yilbasi", "hediye-yilbasi", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 78.6, sureSaat: 3.33 },
+    // En küçük: 8 cm düz top, boş sahne
+    enUcuz: { kutleG: 52.4, sureSaat: 1.67 },
+    // En büyük: 12 cm burgulu, üç ev, köy fonu, ayaklı
+    sinir: { kutleG: [50, 170], sureSaat: [1.6, 6.5] },
+    ekMaliyet: 40,
+    ekMaliyetAciklamasi: "Askı ipi, yapıştırıcı ve elde birleştirme",
+    piyasaFiyati: 499,
+    teslim: "Sipariş sonrası üretilir, 1–3 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Bakınca içine giren sahne", metin: "Öğeler, fon ve gökyüzü üç ayrı derinlikte durur. Evin pencereleri sarı, çatısı karla kaplı." },
+      { baslik: "Sahneyi siz kurun", metin: "Üç yerin her birine altı öğeden birini koyun, fonu ve göğü seçin. İki kardan adam, tek çam, köprülü orman: hepsi olur." },
+      { baslik: "İsim ve yıl önünde", metin: "Aile adı, iki isim ya da bebeğin ilk yılbaşı; yazı panele kendiliğinden sığar, Türkçe harfler olduğu gibi basılır." },
+    ],
+    gorseller: ["Dağ Evi, ağaçta asılı", "Köy Meydanı, masa ayağıyla", "Dağ Evi yakından: ev, çam ve kardan adam", "İlk Yılbaşı, pembe", "Orman Köprüsü, Kardan Adamlar ve Sade Çam", "Dağ Evi'nin parçaları"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Topun arkası STL", sec: "#ds-stl-top", tur: "stl" },
+      { ad: "Çerçeve ve ayak STL", sec: "#ds-stl-cerceve", tur: "stl" },
+      { ad: "İsim paneli STL", sec: "#ds-stl-panel", tur: "stl", nesne: "Panel" },
+      { ad: "Panel yazısı STL", sec: "#ds-stl-yazi", tur: "stl", nesne: "Panel" },
+      { ad: "Gökyüzü STL", sec: "#ds-stl-gok", tur: "stl", nesne: "Gökyüzü" },
+      { ad: "Gök kabartması STL", sec: "#ds-stl-yildiz", tur: "stl", nesne: "Gökyüzü" },
+      { ad: "Fon STL", sec: "#ds-stl-siluet", tur: "stl" },
+      { ad: "Kar parçaları STL", sec: "#ds-stl-kar", tur: "stl" },
+      { ad: "Yeşil parçalar STL", sec: "#ds-stl-cam", tur: "stl" },
+      { ad: "Ahşap parçalar STL", sec: "#ds-stl-ahsap", tur: "stl" },
+      { ad: "Renkli parçalar STL", sec: "#ds-stl-vurgu", tur: "stl" },
+      { ad: "Askı ve ışıklar STL", sec: "#ds-stl-altin", tur: "stl" },
+      RENKLI_PAKET,
+      { ad: "Top bilgisi (CSV)", sec: "#ds-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-yilbasi", "koleksiyon-kisiye-ozel"],
+    anahtarKelimeler: ["sahneli yılbaşı topu", "dioramalı süs", "isimli yılbaşı topu", "3 boyutlu ağaç süsü", "bebeğin ilk yılbaşısı", "aile yılbaşı süsü", "kardan adamlı süs", "yılbaşı hediyesi"],
+  },
+  {
     id: "yilbasi-hediye-kutusu",
     ad: "Yılbaşı Hediye Kutusu",
     ozet: "Bölmeli kutuda 2, 4 ya da 6 isimli süs ve kabartma isim plakası.",
@@ -1923,6 +1972,167 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     anahtarKelimeler: ["soyut heykel", "masa heykeli", "konsol heykeli", "sonsuzluk heykeli", "dekoratif heykel", "teşekkür ödülü", "yıl dönümü hediyesi", "öğretmen ödülü", "ofis dekorasyonu"],
   },
   {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 3 çevre, %10 yıldırım dolgu, desteksiz —
+    // dört kurulumda dilimlenen parçalara oturtuldu (bkz. kafatasi-standi/src/main.js)
+    id: "kafatasi-standi",
+    ad: "Kuru Kafa Oyuncu Standı",
+    ozet: "Kulaklığınız başında, oyun kolunuz önünde: masanızın bekçisi kuru kafa.",
+    aciklama:
+      "Kulaklığı tepesinde, oyun kolunu önündeki yuvada taşıyan kuru kafa stand. Yüzeyi yalın kemik, keskin fasetli ya da çiçek oymalı olur; çeneyi açık ya da kapalı seçin. Kafa gerçek kulaklık ölçüsüne göre yapıldı: bant tepeye oturur, yastıklar yanlara yaslanır. Oyun kolu yuvası isteğe bağlıdır, kaidenin önündeki raya geçer. Kaideye isminizi ya da oyuncu adınızı ekleyin; kafa, kaide, yuva ve yazı ayrı renkte basılır. Kulaklık ve oyun kolu ürüne dahil değildir.",
+    ayarlar: ["Hazır stand", "Yüzey: yalın, fasetli, çiçek oymalı", "Çene: kapalı ya da açık", "Stand boyu, 20–23 cm", "Oyun kolu yuvası", "Kaide: oval, köşeli", "İsim plakası ve yazı tipi", "Kafa, kaide, yuva ve yazı rengi"],
+    kategoriler: ["masa-ofis-standlar", "dekorasyon-biblo-heykel", "ofis-aksesuarlari", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 258.9, sureSaat: 6.73 },
+    // En küçük: 20 cm yalın, çene kapalı, oval kaide, yuvasız ve yazısız
+    enUcuz: { kutleG: 185.3, sureSaat: 4.94 },
+    // En büyük: 23 cm çiçek oymalı, köşeli kaide, kol yuvası ve yazı
+    sinir: { kutleG: [180, 340], sureSaat: [4.8, 11.2] },
+    piyasaFiyati: 899,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Kulaklık tam oturur", metin: "Kafanın eni ve tepesi baş üstü kulaklık ölçüsüne göre çizildi; bant gerilmeden durur." },
+      { baslik: "Üç yüzey, iki çene", metin: "Yalın kemik, düşük poligonlu faset ya da yaprak ve sarmal oymalar; dişleri kapalı ya da açık." },
+      { baslik: "Yüklüyken de sağlam", metin: "Geniş ve ağır kaide, kulaklık ve oyun kolu takılıyken bile standı dik tutar." },
+    ],
+    gorseller: ["Kemik Klasik, çalışma masasında", "Kızıl Faset: açık çene, köşeli kaide", "Çiçek Oymalı, yakından", "Altın Tören: kaidede isim plakası", "Gece Nöbeti, oyun masasında", "Kafa, kaide, kol yuvası ve plaka"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Kafa STL", sec: "#kk-stl-kafa", tur: "stl" },
+      { ad: "Kaide STL", sec: "#kk-stl-kaide", tur: "stl" },
+      { ad: "Kol yuvası STL", sec: "#kk-stl-yuva", tur: "stl" },
+      { ad: "İsim plakası STL", sec: "#kk-stl-plaket", tur: "stl", nesne: "Plaka" },
+      { ad: "Plaka harfleri STL", sec: "#kk-stl-harf", tur: "stl", nesne: "Plaka" },
+      RENKLI_PAKET,
+      { ad: "Stand bilgisi (CSV)", sec: "#kk-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-oyun-odasi"],
+    anahtarKelimeler: ["kuru kafa", "kafatası kulaklık standı", "kulaklık standı", "oyun kolu standı", "oyuncu hediyesi", "gamer hediye", "oyun odası dekorasyonu", "kafatası heykeli", "masa düzeni"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 3 çevre, %10 yıldırım dolgu, desteksiz —
+    // dört kurulumda dilimlenen parçalara oturtuldu (bkz. desenli-kedi/src/main.js)
+    id: "desenli-kedi",
+    ad: "Desenli Kedi Heykeli",
+    ozet: "Gövdesi yaprak, sarmal ya da petek kafesle açılmış, oturan bir kedi.",
+    aciklama:
+      "Gövdesi delikli bir desenle örülmüş, oturan kedi heykeli. Yaprak, sarmal, petek ya da organik deseni seçin, sıklığını ayarlayın. Kulakların duruşu, gözler ve kuyruk da size kalmış: öne sarılı, yana uzanan ya da havada. LED mum yerini açarsanız mum alttan girer, desen akşamları duvara vurur. Kaideye kedinizin adını yazın; gövde, baş, çanlı tasma ve kaide ayrı renkte basılır. LED mum ürüne dahil değildir; gerçek mum kullanmayın.",
+    ayarlar: ["Hazır kedi", "Desen: yaprak, sarmal, petek, organik", "Desen sıklığı", "Kulaklar: dik, yana açık, kısa", "Gözler: açık, uykulu", "Kuyruk: öne sarılı, yana, havada", "Kedi boyu, 15–23 cm", "LED mum yeri", "İsim plakası ve yazı tipi", "Gövde, baş, tasma, kaide ve yazı rengi"],
+    kategoriler: ["dekorasyon-biblo-heykel", "ev-dekorasyon", "aydinlatma-masa-gece", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 156.2, sureSaat: 7.61 },
+    // En küçük: 15 cm, seyrek sarmal, kısa kulak, havada kuyruk, LED yeri, yazısız
+    enUcuz: { kutleG: 84.9, sureSaat: 4.13 },
+    // En büyük: 23 cm, sık yaprak, öne sarılı kuyruk, isim plakası
+    sinir: { kutleG: [82, 295], sureSaat: [4, 13.4] },
+    piyasaFiyati: 699,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Desen gövdeyle büyür", metin: "Pencereler boyunda küçük, karında iri; kedinin biçimini izler, patilere yaklaşınca kapanır." },
+      { baslik: "İçinden ışık sızar", metin: "Standart LED mum alttan yerine oturur; desenin gölgesi duvara düşer." },
+      { baslik: "Sizin kediniz", metin: "Kulak, göz, kuyruk ve renkleri ona benzetin, adını kaideye yazın." },
+    ],
+    gorseller: ["Turuncu Sarman, yaprak desenli", "Gece Feneri: içinde LED mum", "Uykucu Pamuk, adı kaidede", "Altın Sarmal, yakından", "Siyam, Orman Uykusu ve Duman", "Gövde, baş, tasma, kaide ve plaka"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Gövde STL", sec: "#dk-stl-govde", tur: "stl" },
+      { ad: "Baş STL", sec: "#dk-stl-bas", tur: "stl" },
+      { ad: "Tasma STL", sec: "#dk-stl-tasma", tur: "stl" },
+      { ad: "Kaide STL", sec: "#dk-stl-kaide", tur: "stl" },
+      { ad: "İsim plakası STL", sec: "#dk-stl-plaket", tur: "stl", nesne: "Plaka" },
+      { ad: "Plaka harfleri STL", sec: "#dk-stl-harf", tur: "stl", nesne: "Plaka" },
+      RENKLI_PAKET,
+      { ad: "Heykel bilgisi (CSV)", sec: "#dk-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur"],
+    anahtarKelimeler: ["kedi heykeli", "kedi biblosu", "desenli kedi", "kedi figürü", "kedi lambası", "led mumluk", "kedi sevenlere hediye", "isimli kedi heykeli", "voronoi kedi", "dekoratif biblo"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, 2 çevre, %10 dolgu, desteksiz —
+    // Bilge Kulesi 155 g / 6 sa 35 dk (sekiz tabla). Dokuz kuleyle oturtulan formülün
+    // sapması gramda en çok %2, sürede %6 (yalnız Kedili Kule %14 fazla gösterir).
+    // Maliyet ~320 TL (elde birleştirme dahil); 749 TL onun 2,3 katı.
+    id: "kule-kalemlik",
+    ad: "Taş Kule Kalemlik",
+    ozet: "Taş örgülü masal kulesi: çevresine kitap, iksir, fener ya da kedi yerleştirin.",
+    aciklama:
+      "Masanızda duran küçük bir taş kule; içi kalemlik. Kuleyi yuvarlak, sekizgen ya da burçlu yapın; kesme taş, moloz ya da tuğla örgüsünü ve tepesini seçin. Çevresindeki beş yere kitap yığını, iksir şişeleri, sokak feneri, fıçı, merdiven, sarmaşık, mantar ya da kedi yerleştirin, istemediğiniz yeri boş bırakın. Kapının üstündeki tabelaya isminizi ya da kısa bir yazı ekleyin. Kalem gözü iki ya da üç bölmeye ayrılabilir. Taş, zemin, ahşap ve eşyaların rengi ayrı ayrı seçilir; boya gerekmez. Eşyalar yuvalarına yapıştırılmış, kullanıma hazır gelir.",
+    ayarlar: ["Hazır kule", "Kule biçimi: yuvarlak, sekizgen, burçlu", "Taş örgüsü: kesme taş, moloz, tuğla", "Tepe: mazgallı, düz, yıkık", "Kule çapı 7–11 cm, boyu 9–15 cm", "Beş yere eşya seçimi", "Kalem gözünü bölme", "Kapı tabelasına yazı", "Taş, zemin, ahşap ve eşya renkleri"],
+    kategoriler: ["ofis-aksesuarlari", "dekorasyon-biblo-heykel", "ev-dekorasyon", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 155.2, sureSaat: 6.61 },
+    // En küçük: 74 × 95 mm yuvarlak, yıkık tepe, eşyasız
+    enUcuz: { kutleG: 81.7, sureSaat: 2.98 },
+    // En büyük: 112 × 150 mm burçlu, üç bölmeli, beş eşyalı
+    sinir: { kutleG: [80, 340], sureSaat: [2.9, 14] },
+    ekMaliyet: 25,
+    ekMaliyetAciklamasi: "Yapıştırıcı ve elde birleştirme",
+    piyasaFiyati: 749,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Taş taş örülmüş", metin: "Her taşın kenarı ayrı kırık, derzleri derin. Kemerli pencereler, demir halkalı ahşap kapı ve mazgallar gerçek kabartma." },
+      { baslik: "Çevresini siz kurun", metin: "Beş yerin her birine sekiz eşyadan birini koyun ya da boş bırakın; aynı kuleden iki tane olmaz." },
+      { baslik: "Gerçekten kalemlik", metin: "Standart kurşun kalem, tükenmez ve boya kalemi rahatça sığar. Geniş zemini kuleyi dengede tutar." },
+    ],
+    gorseller: ["Bilge Kulesi, çalışma masasında", "Yıkık Orman Kulesi, boya kalemleriyle", "Kapı, tabela ve kitap yığını yakından", "Simya Atölyesi, Kedili Kule, Yalın Taş ve Yıkık Orman", "Burçlu Kale, koyu taşla", "Bilge Kulesi'nin parçaları"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Kule STL", sec: "#kk-stl-tas", tur: "stl" },
+      { ad: "Zemin STL", sec: "#kk-stl-zemin", tur: "stl" },
+      { ad: "Ahşap parçalar STL", sec: "#kk-stl-ahsap", tur: "stl" },
+      { ad: "Tabela STL", sec: "#kk-stl-tabela", tur: "stl", nesne: "Tabela" },
+      { ad: "1. renk eşyalar STL", sec: "#kk-stl-vurgu", tur: "stl" },
+      { ad: "2. renk eşyalar STL", sec: "#kk-stl-vurgu2", tur: "stl" },
+      { ad: "Krem parçalar STL", sec: "#kk-stl-krem", tur: "stl" },
+      { ad: "Sarmaşık STL", sec: "#kk-stl-yesil", tur: "stl" },
+      { ad: "Tabela harfleri STL", sec: "#kk-stl-yazi", tur: "stl", nesne: "Tabela" },
+      RENKLI_PAKET,
+      { ad: "Kule bilgisi (CSV)", sec: "#kk-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-kisiye-ozel"],
+    anahtarKelimeler: ["kule kalemlik", "kale kalemlik", "taş kule", "isimli kalemlik", "masal kulesi", "fantastik kalemlik", "masa düzenleyici", "çocuk odası kalemlik", "öğretmen hediyesi", "kitap sever hediyesi"],
+  },
+  {
+    id: "tasiyici-heykel",
+    ad: "Taşıyıcı Heykel",
+    ozet: "Başının üstünde kase, saksı ya da telefonunuzu taşıyan figür; duruşu, yüzeyi ve kaide yazısı sizin.",
+    aciklama:
+      "Kıvrımlı entarisiyle ayakta duran ya da diz çökmüş bir figür, yükünü başının üstünde elleriyle dengeler. Meyve ve anahtar için kase, çiçek için saksı ya da telefon rafı taşır. Yüzeyi yumuşak kumaş kıvrımlı ya da yontma taş gibi fasetli olabilir. Kabın çapını 8–13 cm arasında, desenini beş çeşitten seçin; kaidenin önüne isim ya da kısa bir söz yazdırın. Kaide, taşıdığı yüke göre genişler. Parçalar kendi renginde basılır, boyasızdır ve birleştirilmiş gelir. Saksıya çiçeği kendi iç saksısıyla koyun.",
+    ayarlar: ["Hazır heykel", "Taşıdığı: kase, saksı, telefon rafı", "Duruş: ayakta, diz çökmüş", "İki eliyle ya da tek eliyle", "Yüzey: yumuşak, fasetli", "Kap deseni: düz, yivli, burgulu, fasetli, dalgalı", "Kap çapı 8–13 cm", "Büyüklük", "Kaide biçimi ve iki satır yazı", "Figür, kap, kaide ve yazı renkleri"],
+    kategoriler: ["dekorasyon-biblo-heykel", "ev-dekorasyon", "vazo-saksi", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 104.4, sureSaat: 4.85 },
+    // En küçük: diz çökmüş, %80, 8 cm düz kase, yazısız
+    enUcuz: { kutleG: 54.6, sureSaat: 2.31 },
+    // En büyük: ayakta, %120, 13 cm yivli saksı, kare kaide, iki satır
+    sinir: { kutleG: [52, 250], sureSaat: [2.2, 9.8] },
+    ekMaliyet: 30,
+    ekMaliyetAciklamasi: "Yapıştırıcı ve elde birleştirme",
+    piyasaFiyati: 589,
+    teslim: "Sipariş sonrası üretilir, 1–3 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Gerçekten taşır", metin: "Kap baştaki yuvaya ve avuçlara oturur. Kaide genişliği, taşıdığı yüke göre hesaplanır." },
+      { baslik: "İki ayrı yüzey", metin: "Yumuşak yüzeyde entarinin kıvrımları görünür; fasetli yüzey yontma taş gibi ışık alır." },
+      { baslik: "Kaidede sizin sözünüz", metin: "İsim, tarih ya da kısa bir söz öndeki levhaya kabartma yazılır. Boş bırakırsanız kaide düz kalır." },
+    ],
+    gorseller: ["Hasat, yivli kasede limonlar", "Bahçe, diz çökmüş ve saksılı", "Gece Nöbetçisi, telefon rafıyla", "Hasat yakından: yüz, eller ve kumaş", "Nilüfer, Taş Yontu ve Tunç Kupa", "Hasat'ın parçaları"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Figür STL", sec: "#th-stl-figur", tur: "stl" },
+      { ad: "Taşıdığı STL", sec: "#th-stl-yuk", tur: "stl" },
+      { ad: "Kaide STL", sec: "#th-stl-kaide", tur: "stl" },
+      { ad: "Kaide levhası STL", sec: "#th-stl-plaket", tur: "stl", nesne: "Levha" },
+      { ad: "Kaide yazısı STL", sec: "#th-stl-yazi", tur: "stl", nesne: "Levha" },
+      RENKLI_PAKET,
+      { ad: "Heykel bilgisi (CSV)", sec: "#th-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-kisiye-ozel"],
+    anahtarKelimeler: ["taşıyıcı heykel", "heykel kase", "figürlü saksı", "heykel telefon standı", "kase taşıyan heykel", "isimli heykel", "dekoratif meyvelik", "low poly heykel"],
+  },
+  {
     // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,16 mm, %8 dolgu — Raf Modeli (1:50,
     // kaidesiz) 76 g / 4 sa 10 dk; 1:72 31 g / 2 sa 5 dk, 1:35 178 g / 8 sa 20 dk.
     // Altı parça ayrı basılır; yalnız makineli tüfek ağaç destek ister. Maliyet
@@ -2062,6 +2272,92 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     etiketler: ["koleksiyon-figur"],
     anahtarKelimeler: ["duvar heykeli", "dalga duvar dekoru", "şerit duvar heykeli", "modern duvar dekoru", "3 boyutlu duvar heykeli", "salon duvar dekoru", "yatak odası duvar dekoru"],
   },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, %5 dolgu (kaide %10) — Orman
+    // Muhafızı 303 g / 11 sa 20 dk, Kızıl Öfke 345 g / 12 sa 20 dk; desteksiz. Ampulle
+    // duvar arası en az 7,8 mm, devrilme açısı en az 24°. Maliyet ~614 TL; 1.399 TL
+    // onun 2,3 katı.
+    id: "ejderha-lamba",
+    ad: "Ejderha Başlı Lamba",
+    ozet: "Işığı ağzından, gözünden ve boyun yarıklarından veren ejderha.",
+    aciklama:
+      "Yandığında ağzının içi kor gibi parlayan ejderha başı. Işık yalnız ağızdan, ışık geçiren gözlerden ve isterseniz boyundaki yarıklardan çıkar; duvarları ışık sızdırmaz. Boynuzunu kıvrık, koç, taç ya da dallı seçin; ağız açıklığını, deriyi, yeleyi, boyu ve dört rengi ayarlayın, kaidesine isim yazdırın. Işığı yakıp sonucu sipariş vermeden görün. Kablo kaidenin içinden geçip arkadan çıkar. Baş kaideye çevrilip kilitlenir; ampul, baş çıkarılınca değişir. Lamba kurulu gelir; ara anahtarlı kablo, E14 duy ve LED mum ampul kutudadır. Yalnız LED mum ampul (C35), en çok 4 W kullanılır.",
+    ayarlar: ["Hazır ejderha", "Boynuz: kıvrık, koç, taç, dallı", "Boynuz boyu", "Ağız açıklığı", "Deri: pul, zırh, çakıl", "Yele: diken, yelken, yok", "Boyun yarıkları", "Boy, 19–22 cm", "Kaide biçimi ve isim", "Ejderha, boynuz, göz ve kaide rengi"],
+    kategoriler: ["aydinlatma-masa-gece", "aydinlatma", "hediye", "dekorasyon-biblo-heykel"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 291.6, sureSaat: 11.09 },
+    // En küçük: 19,4 cm, kısa taç boynuz, yelesiz, yarıksız, yuvarlak kaide, isimsiz
+    enUcuz: { kutleG: 256.2, sureSaat: 9.91 },
+    // En büyük: 22,2 cm, uzun koç boynuzu, çakıl deri, yelken, isimli taş kaide (389 g, 13,8 sa) ve atölye payı
+    sinir: { kutleG: [245, 440], sureSaat: [9.4, 16] },
+    ekMaliyet: 130,
+    ekMaliyetAciklamasi: "Duy, ara anahtarlı kablo ve ampul",
+    piyasaFiyati: 1399,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Işık ağzından gelir", metin: "Dişler ve dil ışıkta belirir, boyun yarıkları çizgi çizgi parlar. Işık açık önizlemede görürsünüz." },
+      { baslik: "Sönükken de heykel", metin: "Pul pul deri, tek tek dişler, ayrı renkte boynuzlar. Kaidesine isim yazdırın." },
+      { baslik: "Tak, çalıştır", metin: "Kurulu gelir; ara anahtarlı kablo, duy ve LED ampul kutudan çıkar. Yalnız LED ampul, en çok 4 W." },
+    ],
+    gorseller: ["Kızıl Öfke, gece konsolda", "Buz Ejderi, gündüz ve sönük", "Gece Pulu: ağız, dişler ve göz, yakından", "Dört hazır ejderha yan yana", "Kadim Taş, oyun masasında", "Basılan parçalar, duy, ampul ve kablo"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Sol yarım STL", sec: "#el-stl-sol", tur: "stl" },
+      { ad: "Sağ yarım STL", sec: "#el-stl-sag", tur: "stl" },
+      { ad: "Boynuzlar STL", sec: "#el-stl-boynuz", tur: "stl" },
+      { ad: "Dişlikler STL", sec: "#el-stl-dis", tur: "stl" },
+      { ad: "Gözler STL", sec: "#el-stl-goz", tur: "stl" },
+      { ad: "Kaide STL", sec: "#el-stl-kaide", tur: "stl" },
+      { ad: "Duy ayağı ve pimler STL", sec: "#el-stl-ayak", tur: "stl" },
+      { ad: "İsim levhası STL", sec: "#el-stl-levha", tur: "stl", nesne: "İsimlik" },
+      RENKLI_PAKET,
+      { ad: "Lamba bilgisi (CSV)", sec: "#el-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-oyun-odasi"],
+    anahtarKelimeler: ["ejderha lamba", "ejderha başı lamba", "ejderha gece lambası", "fantastik masa lambası", "oyuncu odası lambası", "ejderha hediye", "3d baskı ejderha", "E14 masa lambası"],
+  },
+  {
+    // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,2 mm, %8 dolgu — Uyuyan Kor 139 g /
+    // 5 sa 5 dk, Altın Tüy 144 g / 5 sa 40 dk; desteksiz. 230 g telefonla devrilme
+    // açısı en az 20°. Maliyet ~254 TL; 599 TL onun 2,4 katı.
+    id: "ejderha-telefon-standi",
+    ad: "Ejderha Telefon Standı",
+    ozet: "Telefonunuzu kanatlarına yaslayan, uyuyan ya da nöbet tutan ejderha.",
+    aciklama:
+      "Kaya tabanına kıvrılmış bir ejderha telefonunuzu bekler: telefon öndeki taş yuvaya oturur, arkasından kanatlara yaslanır. Ejderha uyusun ya da başını kaldırıp nöbet tutsun; kanadını, boynuzunu, derisini ve sırtını seçin. Yuva, telefonun kılıfıyla ölçtüğünüz kalınlığına göre açılır; dik ya da yatay kullanım için ayrı kurulur. Şarj kablosu yuvanın altından girip arkadaki oluktan çıkar. Önündeki levhaya isim yazdırın. Beş parça ayrı renkte basılır, boya yoktur; stant kurulu gelir.",
+    ayarlar: ["Hazır ejderha", "Duruş: uyuyan, nöbetçi", "Deri: pul, zırh, çakıl", "Sırt: diken, yelken, yok", "Kanat: yarasa, tüylü, kristal", "Boynuz: kıvrık, koç, taç, dallı", "Telefon: dik ya da yatay", "Kılıfıyla kalınlık, 8–14 mm", "İsim levhası", "Ejderha, kanat, boynuz, göz ve kaya rengi"],
+    kategoriler: ["masa-ofis-standlar", "dekorasyon-biblo-heykel", "ofis-aksesuarlari", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    varsayilan: { kutleG: 135.9, sureSaat: 4.9 },
+    // En küçük: dik, 8 mm yuva, kristal kanat, dikensiz sırt, isimsiz
+    enUcuz: { kutleG: 123.8, sureSaat: 4.53 },
+    // En büyük: yatay, 14 mm yuva, tüylü kanat, yelken, isimli (150 g, 5,3 sa) ve atölye payı
+    sinir: { kutleG: [118, 170], sureSaat: [4.3, 6.4] },
+    piyasaFiyati: 599,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Telefonunuza göre", metin: "Kılıfıyla kalınlığını girin, yuva ona göre açılsın. Dik ya da yatay." },
+      { baslik: "Şarj olurken durur", metin: "Kablo yuvanın altından girer, arkadaki oluktan çıkar; telefon düz oturur." },
+      { baslik: "Boyasız, beş renk", metin: "Ejderha, kanat, boynuz, göz ve kaya kendi renginde basılır. Önüne isim yazdırın." },
+    ],
+    gorseller: ["Uyuyan Kor, çalışma masasında", "Orman Nöbetçisi, akşam", "Film Keyfi: yatay telefon", "Altın Tüy, yakından", "Dört hazır ejderha, telefonsuz", "Ayrı basılan parçalar"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Kaya STL", sec: "#et-stl-kaya", tur: "stl" },
+      { ad: "Ejderha STL", sec: "#et-stl-ejder", tur: "stl" },
+      { ad: "Baş STL", sec: "#et-stl-bas", tur: "stl" },
+      { ad: "Kanatlar STL", sec: "#et-stl-kanat", tur: "stl" },
+      { ad: "Boynuzlar STL", sec: "#et-stl-boynuz", tur: "stl" },
+      { ad: "Gözler STL", sec: "#et-stl-goz", tur: "stl" },
+      { ad: "İsim levhası STL", sec: "#et-stl-levha", tur: "stl", nesne: "İsimlik" },
+      RENKLI_PAKET,
+      { ad: "Stant bilgisi (CSV)", sec: "#et-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur", "koleksiyon-oyun-odasi"],
+    anahtarKelimeler: ["ejderha telefon standı", "ejderha telefon tutucu", "masaüstü telefon standı", "fantastik masa aksesuarı", "oyuncu masası aksesuarı", "isimli telefon standı", "ejderha hediye"],
+  },
 ];
 
 /**
@@ -2079,22 +2375,30 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
 const ONE_CIKAN_SIRASI: string[] = [
   "ay-kureli-lamba",
   "litofan-lamba",
+  "ejderha-lamba",
   "dalgali-vazo",
   "neon-sahil-tabela",
   "alev-lamba",
+  "kule-kalemlik",
   "soyut-heykel",
+  "kafatasi-standi",
   "desenli-sarkit-abajur",
   "isimli-anahtarlik",
   "kelepce-askilik",
   "ses-dalgasi-plaketi",
   "foto-kutu",
+  "desenli-kedi",
+  "ejderha-telefon-standi",
   "eklemli-ejderha",
   "katmanli-duvar-panosu",
   "moduler-sarkit-lamba",
   "foto-yapboz",
   "serit-duvar-heykeli",
   "moduler-sarap-rafi",
+  "tank-maketi",
+  "tasiyici-heykel",
   "foto-duvar-panosu",
+  "dioramali-sus",
   "findikkiran-asker",
   "isimli-yilbasi-susu",
   "isikli-yilbasi-feneri",

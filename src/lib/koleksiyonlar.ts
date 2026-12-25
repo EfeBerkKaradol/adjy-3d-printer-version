@@ -25,7 +25,7 @@ export const KOLEKSIYONLAR: Koleksiyon[] = [
   { slug: "koleksiyon-figur", ad: "Figür & Heykel", aciklama: "Raf ve masa için figürler, soyut heykeller" },
   { slug: "koleksiyon-alci", ad: "Alçı", aciklama: "Elde dökülen tütsülük, şamdan ve biblolar" },
   { slug: "koleksiyon-kum-tepesi", ad: "Kum Tepesi", aciklama: "Çölün dokusu: tepeler, dalgalar, kurtlar" },
-  { slug: "koleksiyon-oyun-odasi", ad: "Oyun Odası", aciklama: "Neon tabela, zar tepsisi, yarış pisti, oyun kolu yuvası" },
+  { slug: "koleksiyon-oyun-odasi", ad: "Oyun Odası", aciklama: "Ejderha lamba, kulaklık standı, zar tepsisi, tank maketi" },
 ];
 
 export function koleksiyonBul(slug: string | null | undefined): Koleksiyon | null {

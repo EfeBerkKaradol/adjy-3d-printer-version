@@ -210,6 +210,43 @@
    "sureSaat": 5
   }
  ],
+ "desenli-kedi": [
+  {
+   "ad": "Turuncu Sarman",
+   "kutleG": 156.2,
+   "sureSaat": 7.61
+  },
+  {
+   "ad": "Gece Feneri",
+   "kutleG": 164.4,
+   "sureSaat": 7.64
+  },
+  {
+   "ad": "Uykucu Pamuk",
+   "kutleG": 152.5,
+   "sureSaat": 6.93
+  },
+  {
+   "ad": "Altın Sarmal",
+   "kutleG": 176.0,
+   "sureSaat": 7.67
+  },
+  {
+   "ad": "Siyam",
+   "kutleG": 147.7,
+   "sureSaat": 6.89
+  },
+  {
+   "ad": "Orman Uykusu",
+   "kutleG": 177.1,
+   "sureSaat": 8.39
+  },
+  {
+   "ad": "Duman",
+   "kutleG": 144.7,
+   "sureSaat": 6.46
+  }
+ ],
  "desenli-sarkit-abajur": [
   {
    "ad": "Elmas",
@@ -260,6 +297,127 @@
    "ad": "Kovan",
    "kutleG": 210.3,
    "sureSaat": 5.64
+  }
+ ],
+ "dioramali-sus": [
+  {
+   "ad": "Dağ Evi",
+   "kutleG": 78.6,
+   "sureSaat": 3.33
+  },
+  {
+   "ad": "Köy Meydanı",
+   "kutleG": 101.7,
+   "sureSaat": 4.11
+  },
+  {
+   "ad": "Orman Köprüsü",
+   "kutleG": 78.9,
+   "sureSaat": 3
+  },
+  {
+   "ad": "İlk Yılbaşı",
+   "kutleG": 76.5,
+   "sureSaat": 3.21
+  },
+  {
+   "ad": "Kardan Adamlar",
+   "kutleG": 99.9,
+   "sureSaat": 3.54
+  },
+  {
+   "ad": "Sade Çam",
+   "kutleG": 56.7,
+   "sureSaat": 2.32
+  },
+  {
+   "ad": "Büyük Köy",
+   "kutleG": 150.0,
+   "sureSaat": 5.66
+  }
+ ],
+ "ejderha-lamba": [
+  {
+   "ad": "Zümrüt Muhafız",
+   "kutleG": 291.6,
+   "sureSaat": 11.09
+  },
+  {
+   "ad": "Kızıl Öfke",
+   "kutleG": 336.9,
+   "sureSaat": 12.4
+  },
+  {
+   "ad": "Gece Ejderi",
+   "kutleG": 307.6,
+   "sureSaat": 11.52
+  },
+  {
+   "ad": "Buz Ejderi",
+   "kutleG": 307.9,
+   "sureSaat": 11.63
+  },
+  {
+   "ad": "Kadim Taş",
+   "kutleG": 299.0,
+   "sureSaat": 11.24
+  },
+  {
+   "ad": "Hazine Bekçisi",
+   "kutleG": 314.0,
+   "sureSaat": 11.7
+  },
+  {
+   "ad": "Mor Büyücü",
+   "kutleG": 296.5,
+   "sureSaat": 11.36
+  },
+  {
+   "ad": "Başucu Ejderi",
+   "kutleG": 260.2,
+   "sureSaat": 10.05
+  }
+ ],
+ "ejderha-telefon-standi": [
+  {
+   "ad": "Uyuyan Kor",
+   "kutleG": 135.9,
+   "sureSaat": 4.9
+  },
+  {
+   "ad": "Orman Nöbetçisi",
+   "kutleG": 137.6,
+   "sureSaat": 5.09
+  },
+  {
+   "ad": "Gece Nöbeti",
+   "kutleG": 131.6,
+   "sureSaat": 4.96
+  },
+  {
+   "ad": "Buz Uykusu",
+   "kutleG": 132.0,
+   "sureSaat": 4.9
+  },
+  {
+   "ad": "Film Keyfi",
+   "kutleG": 142.2,
+   "sureSaat": 5.02
+  },
+  {
+   "ad": "Altın Tüy",
+   "kutleG": 140.9,
+   "sureSaat": 5.31
+  },
+  {
+   "ad": "Mor Alacakaranlık",
+   "kutleG": 137.4,
+   "sureSaat": 4.97
+  },
+  {
+   "ad": "Taş Bekçi",
+   "kutleG": 139.3,
+   "sureSaat": 5.23
   }
  ],
  "eklemli-ejderha": [
@@ -569,6 +727,43 @@
    "sureSaat": 0.8
   }
  ],
+ "kafatasi-standi": [
+  {
+   "ad": "Kemik Klasik",
+   "kutleG": 258.9,
+   "sureSaat": 6.73
+  },
+  {
+   "ad": "Kızıl Faset",
+   "kutleG": 281.4,
+   "sureSaat": 7.61
+  },
+  {
+   "ad": "Çiçek Oymalı",
+   "kutleG": 277.4,
+   "sureSaat": 9.01
+  },
+  {
+   "ad": "Altın Tören",
+   "kutleG": 256.5,
+   "sureSaat": 8.74
+  },
+  {
+   "ad": "Gece Nöbeti",
+   "kutleG": 278.0,
+   "sureSaat": 7.31
+  },
+  {
+   "ad": "Yalnız Kulaklık",
+   "kutleG": 198.3,
+   "sureSaat": 5.29
+  },
+  {
+   "ad": "Mor Neon",
+   "kutleG": 273.8,
+   "sureSaat": 7.47
+  }
+ ],
  "kagit-kabartma-muhru": [
   {
    "ad": "Ex Libris",
@@ -724,6 +919,43 @@
    "ad": "İnce masa",
    "kutleG": 78.9,
    "sureSaat": 2.12
+  }
+ ],
+ "kule-kalemlik": [
+  {
+   "ad": "Bilge Kulesi",
+   "kutleG": 155.2,
+   "sureSaat": 6.61
+  },
+  {
+   "ad": "Yıkık Orman Kulesi",
+   "kutleG": 130.5,
+   "sureSaat": 5.66
+  },
+  {
+   "ad": "Burçlu Kale",
+   "kutleG": 191.9,
+   "sureSaat": 7.29
+  },
+  {
+   "ad": "Simya Atölyesi",
+   "kutleG": 171.4,
+   "sureSaat": 6.74
+  },
+  {
+   "ad": "Kedili Kule",
+   "kutleG": 147.4,
+   "sureSaat": 5.9
+  },
+  {
+   "ad": "Yalın Taş",
+   "kutleG": 107.4,
+   "sureSaat": 3.77
+  },
+  {
+   "ad": "Büyük Kule",
+   "kutleG": 249.1,
+   "sureSaat": 9.84
   }
  ],
  "kum-dalgasi-kase": [
@@ -1469,6 +1701,43 @@
    "ad": "Büyük Boy",
    "kutleG": 240.7,
    "sureSaat": 11.1
+  }
+ ],
+ "tasiyici-heykel": [
+  {
+   "ad": "Hasat",
+   "kutleG": 104.3,
+   "sureSaat": 4.85
+  },
+  {
+   "ad": "Bahçe",
+   "kutleG": 130.9,
+   "sureSaat": 4.57
+  },
+  {
+   "ad": "Gece Nöbetçisi",
+   "kutleG": 120.6,
+   "sureSaat": 4.43
+  },
+  {
+   "ad": "Nilüfer",
+   "kutleG": 101.2,
+   "sureSaat": 3.96
+  },
+  {
+   "ad": "Taş Yontu",
+   "kutleG": 118.2,
+   "sureSaat": 4.23
+  },
+  {
+   "ad": "Tunç Kupa",
+   "kutleG": 91.1,
+   "sureSaat": 3.62
+  },
+  {
+   "ad": "Masa Arkadaşı",
+   "kutleG": 98.7,
+   "sureSaat": 4.09
   }
  ],
  "uretici-damgasi": [

@@ -5933,5 +5933,642 @@
    "kutleG": 76.4,
    "sureSaat": 4.2
   }
+ },
+ "kule-kalemlik": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "kk-esya1": "kitap",
+    "kk-esya2": "fener",
+    "kk-esya3": "iksir",
+    "kk-esya4": "sarmasik",
+    "kk-esya5": "yok",
+    "kk-yazi": "Kalemler",
+    "kk-tip": "klasik",
+    "kk-bicim": "yuvarlak",
+    "kk-tas": "kesme",
+    "kk-tac": "mazgal",
+    "kk-cap": "88",
+    "kk-boy": "118",
+    "kk-bolme": "yok",
+    "kk-renk-tas": "tas",
+    "kk-renk-zemin": "yosun",
+    "kk-renk-ahsap": "ceviz",
+    "kk-renk-vurgu": "kirmizi",
+    "kk-renk-vurgu2": "hardal",
+    "kk-pay": "0.22"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Sağ ön",
+    "deger": "Kitaplar"
+   },
+   {
+    "ad": "Sol ön",
+    "deger": "Fener"
+   },
+   {
+    "ad": "Sağ yan",
+    "deger": "İksirler"
+   },
+   {
+    "ad": "Sol yan",
+    "deger": "Sarmaşık"
+   },
+   {
+    "ad": "Arka",
+    "deger": "Boş"
+   },
+   {
+    "ad": "Tabela yazısı",
+    "deger": "Kalemler"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Kule biçimi",
+    "deger": "Yuvarlak"
+   },
+   {
+    "ad": "Taş dokusu",
+    "deger": "Kesme taş"
+   },
+   {
+    "ad": "Kulenin tepesi",
+    "deger": "Mazgallı"
+   },
+   {
+    "ad": "Kule çapı",
+    "deger": "88 mm"
+   },
+   {
+    "ad": "Kule boyu",
+    "deger": "118 mm"
+   },
+   {
+    "ad": "İç bölme",
+    "deger": "Tek göz"
+   },
+   {
+    "ad": "Taş rengi",
+    "deger": "Taş grisi"
+   },
+   {
+    "ad": "Zemin rengi",
+    "deger": "Yosun yeşili"
+   },
+   {
+    "ad": "Ahşap rengi",
+    "deger": "Ceviz"
+   },
+   {
+    "ad": "Eşya rengi 1",
+    "deger": "Kırmızı"
+   },
+   {
+    "ad": "Eşya rengi 2",
+    "deger": "Hardal"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "14,0 × 13,3 × 12,3 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 155.24,
+   "sureSaat": 6.61
+  }
+ },
+ "dioramali-sus": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "ds-isim": "Yılmaz Ailesi",
+    "ds-yil": "2027",
+    "ds-tip": "klasik",
+    "ds-doku": "burgulu",
+    "ds-cap": "90",
+    "ds-ayak": "yok",
+    "ds-sol": "cam",
+    "ds-orta": "ev",
+    "ds-sag": "kardanadam",
+    "ds-fon": "dag",
+    "ds-gok": "ay",
+    "ds-renk-top": "bordo",
+    "ds-renk-cerceve": "bordo",
+    "ds-renk-yazi": "krem",
+    "ds-renk-gok": "lacivert",
+    "ds-renk-fon": "buz",
+    "ds-renk-vurgu": "kirmizi",
+    "ds-renk-altin": "altin",
+    "ds-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "İsim",
+    "deger": "Yılmaz Ailesi"
+   },
+   {
+    "ad": "Alt satır",
+    "deger": "2027"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Topun yüzeyi",
+    "deger": "Burgulu"
+   },
+   {
+    "ad": "Topun çapı",
+    "deger": "90 mm"
+   },
+   {
+    "ad": "Masa ayağı",
+    "deger": "Ayaksız, asılır"
+   },
+   {
+    "ad": "Sol",
+    "deger": "Çam"
+   },
+   {
+    "ad": "Orta",
+    "deger": "Dağ evi"
+   },
+   {
+    "ad": "Sağ",
+    "deger": "Kardan adam"
+   },
+   {
+    "ad": "Fon",
+    "deger": "Dağlar"
+   },
+   {
+    "ad": "Gökyüzü",
+    "deger": "Ay"
+   },
+   {
+    "ad": "Top rengi",
+    "deger": "Bordo"
+   },
+   {
+    "ad": "Çerçeve rengi",
+    "deger": "Bordo"
+   },
+   {
+    "ad": "Yazı rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Gök rengi",
+    "deger": "Lacivert"
+   },
+   {
+    "ad": "Fon rengi",
+    "deger": "Buz mavi"
+   },
+   {
+    "ad": "Atkı ve hediye rengi",
+    "deger": "Kırmızı"
+   },
+   {
+    "ad": "Askı ve ışık rengi",
+    "deger": "Altın (ipek)"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "Ø9,0 cm · askısıyla 10,7 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 78.61,
+   "sureSaat": 3.33
+  }
+ },
+ "kafatasi-standi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "kk-yazi": "",
+    "kk-tip": "modern",
+    "kk-bicim": "yalin",
+    "kk-cene": "kapali",
+    "kk-boy": "214",
+    "kk-kol": "var",
+    "kk-kaide": "oval",
+    "kk-renk-kafa": "krem",
+    "kk-renk-kaide": "siyah",
+    "kk-renk-yuva": "siyah",
+    "kk-renk-yazi": "krem"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Yüzey",
+    "deger": "Yalın"
+   },
+   {
+    "ad": "Çene",
+    "deger": "Kapalı"
+   },
+   {
+    "ad": "Stand boyu",
+    "deger": "214 mm"
+   },
+   {
+    "ad": "Oyun kolu yuvası",
+    "deger": "Var"
+   },
+   {
+    "ad": "Kaide biçimi",
+    "deger": "Oval"
+   },
+   {
+    "ad": "Kafa rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Kol yuvası rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Stand ölçüsü",
+    "deger": "13,3 × 26,0 × 21,5 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 258.95,
+   "sureSaat": 6.73
+  }
+ },
+ "desenli-kedi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "dk-yazi": "",
+    "dk-tip": "modern",
+    "dk-desen": "yaprak",
+    "dk-yog": "orta",
+    "dk-kulak": "dik",
+    "dk-goz": "acik",
+    "dk-kuyruk": "one",
+    "dk-boy": "180",
+    "dk-led": "yok",
+    "dk-renk-govde": "turuncu",
+    "dk-renk-bas": "turuncu",
+    "dk-renk-tasma": "lacivert",
+    "dk-renk-kaide": "krem",
+    "dk-renk-yazi": "lacivert"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Desen",
+    "deger": "Yaprak"
+   },
+   {
+    "ad": "Desen sıklığı",
+    "deger": "Orta"
+   },
+   {
+    "ad": "Kulaklar",
+    "deger": "Dik"
+   },
+   {
+    "ad": "Gözler",
+    "deger": "Açık"
+   },
+   {
+    "ad": "Kuyruk",
+    "deger": "Öne sarılı"
+   },
+   {
+    "ad": "Kedi boyu",
+    "deger": "180 mm"
+   },
+   {
+    "ad": "LED mum yeri",
+    "deger": "Yok"
+   },
+   {
+    "ad": "Gövde rengi",
+    "deger": "Turuncu"
+   },
+   {
+    "ad": "Baş rengi",
+    "deger": "Turuncu"
+   },
+   {
+    "ad": "Tasma rengi",
+    "deger": "Lacivert"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Heykel ölçüsü",
+    "deger": "11,9 × 13,4 × 19,1 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 156.24,
+   "sureSaat": 7.61
+  }
+ },
+ "ejderha-lamba": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "el-agiz": "36",
+    "el-yarik": "var",
+    "el-boy": "200",
+    "el-kaide": "tas",
+    "el-yazi": "Alperen",
+    "el-tip": "destan",
+    "el-boynuz": "uzun",
+    "el-boynuz-boy": "100",
+    "el-pul": "pul",
+    "el-yele": "diken",
+    "el-renk-govde": "zumrut",
+    "el-renk-boynuz": "kemik",
+    "el-renk-goz": "kehribar",
+    "el-renk-kaide": "antrasit",
+    "el-pay": "0.25"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Ağız açıklığı",
+    "deger": "36 °"
+   },
+   {
+    "ad": "Boyunda ışık yarıkları",
+    "deger": "Var"
+   },
+   {
+    "ad": "Lamba boyu",
+    "deger": "200 mm"
+   },
+   {
+    "ad": "Kaide",
+    "deger": "Kaya"
+   },
+   {
+    "ad": "İsim levhası",
+    "deger": "Alperen"
+   },
+   {
+    "ad": "Yazı biçimi",
+    "deger": "Destan"
+   },
+   {
+    "ad": "Boynuz",
+    "deger": "Kıvrık"
+   },
+   {
+    "ad": "Boynuz uzunluğu",
+    "deger": "100 %"
+   },
+   {
+    "ad": "Deri",
+    "deger": "Pul"
+   },
+   {
+    "ad": "Yele",
+    "deger": "Diken"
+   },
+   {
+    "ad": "Ejderha rengi",
+    "deger": "Zümrüt"
+   },
+   {
+    "ad": "Boynuz, diş ve yazı rengi",
+    "deger": "Kemik"
+   },
+   {
+    "ad": "Göz rengi",
+    "deger": "Kehribar"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Antrasit"
+   },
+   {
+    "ad": "Lamba ölçüsü",
+    "deger": "20 cm boy · ağız 36°"
+   }
+  ],
+  "olcum": {
+   "kutleG": 291.59,
+   "sureSaat": 11.09
+  }
+ },
+ "ejderha-telefon-standi": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "et-poz": "uyuyan",
+    "et-pul": "pul",
+    "et-sirt": "diken",
+    "et-kanat": "yarasa",
+    "et-boynuz": "uzun",
+    "et-yon": "dik",
+    "et-kalin": "11",
+    "et-yazi": "Defne",
+    "et-tip": "destan",
+    "et-renk-ejder": "bordo",
+    "et-renk-kanat": "altin",
+    "et-renk-boynuz": "kemik",
+    "et-renk-goz": "kehribar",
+    "et-renk-kaya": "antrasit",
+    "et-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Duruş",
+    "deger": "Uyuyan"
+   },
+   {
+    "ad": "Deri",
+    "deger": "Pul"
+   },
+   {
+    "ad": "Sırt",
+    "deger": "Diken"
+   },
+   {
+    "ad": "Kanat",
+    "deger": "Yarasa"
+   },
+   {
+    "ad": "Boynuz",
+    "deger": "Kıvrık"
+   },
+   {
+    "ad": "Telefonun duruşu",
+    "deger": "Dik"
+   },
+   {
+    "ad": "Kılıfıyla kalınlık",
+    "deger": "11 mm"
+   },
+   {
+    "ad": "İsim levhası",
+    "deger": "Defne"
+   },
+   {
+    "ad": "Yazı biçimi",
+    "deger": "Destan"
+   },
+   {
+    "ad": "Ejderha rengi",
+    "deger": "Bordo"
+   },
+   {
+    "ad": "Kanat rengi",
+    "deger": "Altın"
+   },
+   {
+    "ad": "Boynuz ve yazı rengi",
+    "deger": "Kemik"
+   },
+   {
+    "ad": "Göz rengi",
+    "deger": "Kehribar"
+   },
+   {
+    "ad": "Kaya rengi",
+    "deger": "Antrasit"
+   },
+   {
+    "ad": "Stant ölçüsü",
+    "deger": "16,8 × 11,1 cm · telefon dik, 11 mm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 135.92,
+   "sureSaat": 4.9
+  }
+ },
+ "tasiyici-heykel": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "th-kaide": "yuvarlak",
+    "th-y1": "Bereket",
+    "th-y2": "",
+    "th-tip": "klasik",
+    "th-yuk": "kase",
+    "th-desen": "yivli",
+    "th-cap": "110",
+    "th-poz": "ayakta",
+    "th-kol": "iki",
+    "th-yuzey": "yumusak",
+    "th-boy": "100",
+    "th-renk-figur": "krem",
+    "th-renk-yuk": "toprak",
+    "th-renk-kaide": "krem",
+    "th-renk-yazi": "toprak",
+    "th-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Kaide biçimi",
+    "deger": "Yuvarlak"
+   },
+   {
+    "ad": "Kaide yazısı",
+    "deger": "Bereket"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Taşıdığı",
+    "deger": "Kase"
+   },
+   {
+    "ad": "Kap deseni",
+    "deger": "Yivli"
+   },
+   {
+    "ad": "Kap çapı",
+    "deger": "110 mm"
+   },
+   {
+    "ad": "Duruş",
+    "deger": "Ayakta"
+   },
+   {
+    "ad": "Tutuş",
+    "deger": "İki eliyle"
+   },
+   {
+    "ad": "Yüzey",
+    "deger": "Yumuşak"
+   },
+   {
+    "ad": "Büyüklük",
+    "deger": "100 %"
+   },
+   {
+    "ad": "Figür rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Taşıdığının rengi",
+    "deger": "Pişmiş toprak"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Krem"
+   },
+   {
+    "ad": "Yazı rengi",
+    "deger": "Pişmiş toprak"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "23,2 cm boyunda · kaide 9,4 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 104.35,
+   "sureSaat": 4.85
+  }
  }
 }
