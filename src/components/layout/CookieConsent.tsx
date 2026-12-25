@@ -56,7 +56,7 @@ export function CookieConsent() {
       aria-label="Çerez bildirimi"
     >
       <div className="adjy-container flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs text-muted-foreground sm:text-sm">
           Deneyiminizi iyileştirmek için çerez kullanıyoruz.{" "}
           <Link
             href="/cerez-politikasi"

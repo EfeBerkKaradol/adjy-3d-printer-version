@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
     ARAC_SURUMU: process.env.NODE_ENV === "production" ? aracSurumu() : "",
   },
   reactCompiler: true,
+  // CSS sayfanın içinde gelir: ilk çizim ayrı bir dosyayı beklemez
+  experimental: { inlineCss: true },
   // Alçı kalıp STL'leri public dışında; yönetici rotasıyla birlikte paketlensin
   outputFileTracingIncludes: { "/api/admin/kaliplar/[slug]/[dosya]": ["./ozel/kaliplar/**/*"] },
 
@@ -168,6 +170,13 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+      // Mağaza listesi filtreye göre sunucuda kurulur ama herkese aynıdır
+      // (oturum bilgisi istemcide okunur): yanıtı Vercel'in dağıtım ağı
+      // bir dakika tutar, eskiyince eskisini sunup yenisini arkada alır.
+      {
+        source: "/products",
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "s-maxage=60, stale-while-revalidate=86400" }],
+      },
       // Guvenlik basiklari — tum route'lar
       {
         source: "/:path*",
