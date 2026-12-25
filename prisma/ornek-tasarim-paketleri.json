@@ -6754,5 +6754,66 @@
    "kutleG": 149.66,
    "sureSaat": 9.81
   }
+ },
+ "suslu-hayvan": {
+  "durum": {
+   "surum": 1,
+   "alanlar": {
+    "sh-hayvan": "kurt",
+    "sh-boy": "150",
+    "sh-renk-heykel": "tas",
+    "sh-kaide": "oval",
+    "sh-y1": "Alp",
+    "sh-tip": "klasik",
+    "sh-renk-kaide": "siyah",
+    "sh-renk-yazi": "tas",
+    "sh-pay": "0.2"
+   },
+   "gruplar": {},
+   "dosyalar": {},
+   "ek": null
+  },
+  "ozet": [
+   {
+    "ad": "Hayvan",
+    "deger": "Kurt"
+   },
+   {
+    "ad": "Heykel boyu",
+    "deger": "150 mm"
+   },
+   {
+    "ad": "Heykel rengi",
+    "deger": "Taş grisi"
+   },
+   {
+    "ad": "Kaide",
+    "deger": "Oval"
+   },
+   {
+    "ad": "Kaide yazısı",
+    "deger": "Alp"
+   },
+   {
+    "ad": "Yazı tipi",
+    "deger": "Klasik"
+   },
+   {
+    "ad": "Kaide rengi",
+    "deger": "Siyah"
+   },
+   {
+    "ad": "Yazı rengi",
+    "deger": "Taş grisi"
+   },
+   {
+    "ad": "Ölçü",
+    "deger": "15,0 cm kurt · toplam 15,9 cm"
+   }
+  ],
+  "olcum": {
+   "kutleG": 169.28,
+   "sureSaat": 10.65
+  }
  }
 }

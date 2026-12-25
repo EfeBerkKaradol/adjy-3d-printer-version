@@ -1708,6 +1708,58 @@
    "sureSaat": 1.54
   }
  ],
+ "suslu-hayvan": [
+  {
+   "ad": "Gri Kurt",
+   "kutleG": 169.3,
+   "sureSaat": 10.65
+  },
+  {
+   "ad": "Altın Aslan",
+   "kutleG": 170.0,
+   "sureSaat": 10.68
+  },
+  {
+   "ad": "Kara At",
+   "kutleG": 106.0,
+   "sureSaat": 7.05
+  },
+  {
+   "ad": "Kutup Ayısı",
+   "kutleG": 211.2,
+   "sureSaat": 13.8
+  },
+  {
+   "ad": "Kızıl Geyik",
+   "kutleG": 105.4,
+   "sureSaat": 7.16
+  },
+  {
+   "ad": "Ak Ceylan",
+   "kutleG": 111.5,
+   "sureSaat": 7.21
+  },
+  {
+   "ad": "Kızıl Aslan",
+   "kutleG": 173.2,
+   "sureSaat": 10.77
+  },
+  {
+   "ad": "Ak At",
+   "kutleG": 102.9,
+   "sureSaat": 6.97
+  },
+  {
+   "ad": "Kara Kurt",
+   "kutleG": 252.7,
+   "sureSaat": 14.93
+  },
+  {
+   "ad": "Taş Ayı",
+   "kutleG": 100.2,
+   "sureSaat": 8.21
+  }
+ ],
  "suslu-kedi": [
   {
    "ad": "Duman",

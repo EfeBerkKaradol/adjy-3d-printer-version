@@ -283,6 +283,22 @@ def ic_isik(yer, guc, r=0.004, led=True):
     isik_nokta(V(yer) + V((0, 0, r * 2.2)), guc, (1.0, 0.72, 0.42), r)
 
 
+def isik_gecir(u, ad, oran=0.3):
+    """İnce duvarlı parça: içindeki ışığı dışarı sızdırır"""
+    for a, o in u.p.items():
+        if ad not in a:
+            continue
+        nt = o.data.materials[0].node_tree
+        cikis = next(d for d in nt.nodes if d.type == "OUTPUT_MATERIAL")
+        eski = cikis.inputs["Surface"].links[0].from_socket
+        t, k = nt.nodes.new("ShaderNodeBsdfTranslucent"), nt.nodes.new("ShaderNodeMixShader")
+        t.inputs["Color"].default_value = (1.0, 0.86, 0.68, 1)
+        k.inputs["Fac"].default_value = oran
+        nt.links.new(eski, k.inputs[1])
+        nt.links.new(t.outputs[0], k.inputs[2])
+        nt.links.new(k.outputs[0], cikis.inputs["Surface"])
+
+
 @kare("burgulu-yilbasi-agaci")
 def _():
     masa("ceviz", 0.5)
@@ -305,15 +321,16 @@ def _():
     masa("koyu", 0.5)
     yb_oda((0.13, 0.11, 0.10, 1), -0.55, 1.5, "kis")
     u = Urun("burgulu-yilbasi-agaci-2").koy(don=0)
-    ic_isik(V((0, 0, 0.022)), 0.55)
-    ic_isik(V((0, 0, 0.07)), 0.35, led=False)
+    isik_gecir(u, "agac")
+    ic_isik(V((0, 0, 0.022)), 3.2)
+    ic_isik(V((0, 0, 0.07)), 2.2, led=False)
     cek(u, -8, 8, 85, 0.68, (0.02, 0.0), 5)
     dal_susu(V((-0.12, 0.05, 0)), 8, 0.06, 0.06, yeni_dallar())
     zz = kitaplar(0.15, 0.12, 0.2, 4)
     mum(0.15, 0.12, 0.045, 0.02, z=zz)
     p = ekran(0.18, 0.9)
     cam_top(p.x, p.y, 0.017, "#c9ccd1", mat_=True)
-    isik(5.5, 1.4, 0.09, 0.07, False, 0.9, (1.0, 0.86, 0.68), 0.5)
+    isik(3.6, 0.9, 0.09, 0.07, False, 0.9, (1.0, 0.86, 0.68), 0.5)
 
 
 @kare("burgulu-yilbasi-agaci-3")

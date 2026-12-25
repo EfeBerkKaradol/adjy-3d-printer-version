@@ -19,6 +19,7 @@ const bak = process.argv.includes("--bak");
 /** İlk açılışta her zaman inen model dosyaları: adres, araçtaki fetch ile birebir aynı olmalı */
 const MODEL = {
   "duktur-bocek": ["figur/duktur.bin", "figur/diva.bin"],
+  "suslu-hayvan": ["figur/kurt.bin"],
   "suslu-kedi": ["figur/kedi.bin"],
   "tank-maketi": ["kaynak/parcalar.bin?s=1"],
 };

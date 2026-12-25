@@ -697,7 +697,7 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
       { baslik: "İçten ışıklı", metin: "LED yuvalı ağaç içi boş basılır; alttan konan mum LED kolların arasından yumuşak bir ışık verir." },
       { baslik: "Desteksiz, temiz yüzey", metin: "Katların altı 45° pahla açılır, iç boşluğun tavanı konidir: ağaç destek izi olmadan, tek parça basılır." },
     ],
-    gorseller: ["Evde: masanın üstünde", "Işıklı: içi boş, mum LED'li", "Modern: kavisli, altın", "Mini: masaüstü, kırmızı", "Klasik: beş kat, altın yıldız"],
+    gorseller: ["Evde: masanın üstünde, yeşil", "Işıklı: içi boş, mum LED'li, beyaz", "Modern: kavisli, altın", "Mini: masaüstü, kırmızı", "Klasik: beş kat, altın yıldız"],
     animasyon: true,
     ciktilar: [
       { ad: "Ağaç STL", sec: "#ag-stl", tur: "stl", nesne: "Ağaç" },
@@ -2231,6 +2231,43 @@ export const TASARIM_ARACLARI: TasarimAraci[] = [
     anahtarKelimeler: ["kedi heykeli", "oymalı kedi", "süslü kedi biblosu", "kedi sevenlere hediye", "isimli kedi heykeli", "dekoratif kedi", "altın kedi heykeli", "voronoi kedi"],
   },
   {
+    id: "suslu-hayvan",
+    ad: "Süslü Hayvan Heykeli",
+    ozet: "Kurt, ayı, aslan başı, at, geyik ya da ceylan: gövdesi oymalı kıvrımlarla örülü. Adı kaidede.",
+    aciklama:
+      "Süslü Kedi'nin kardeşleri: kuyruğunu ayağına dolamış bir kurt, ağır oturan bir ayı, yelesi alev gibi açılan bir aslan başı, boynu kavisli asil bir at, çatal boynuzlu bir geyik büstü ve bacaklarını toplayıp oturmuş bir ceylan. Hepsinin gövdesi iç içe geçen oymalı kıvrımlardan örülü, yüzleri düz ve sakin; ışık aralarından geçer. 12 ile 20 cm arasında boyunu seçin (geyik 15 cm'den başlar), oval ya da köşeli kaideye isim yazın; kaidesiz de alabilirsiniz. Heykel tek parça basılır; kaide ve yazı ayrı renktedir. Oymaların içinden küçük destek izleri görülebilir. Boynuzlar, kulak uçları ve ince kıvrımlar kırılgandır: dekorasyon ürünüdür, oyuncak değildir.",
+    ayarlar: ["Hayvan: kurt, ayı, aslan başı, at, geyik, ceylan", "Heykel boyu, 12–20 cm", "Kaide: oval, köşeli, kaidesiz", "Kaide yazısı ve yazı tipi", "Heykel, kaide ve yazı rengi"],
+    kategoriler: ["dekorasyon-biblo-heykel", "ev-dekorasyon", "hediye"],
+    malzeme: "PLA",
+    malzemeSabit: true,
+    // Kurt, 15 cm, oval kaide, "Alp"
+    varsayilan: { kutleG: 169.3, sureSaat: 10.65 },
+    // En küçük: ceylan, 12 cm, kaidesiz
+    enUcuz: { kutleG: 43.5, sureSaat: 4.00 },
+    // En büyük: ayı, 20 cm, köşeli kaide, uzun yazı
+    sinir: { kutleG: [40, 440], sureSaat: [3.7, 25] },
+    ekMaliyet: 25,
+    ekMaliyetAciklamasi: "Destek temizliği",
+    piyasaFiyati: 899,
+    teslim: "Sipariş sonrası üretilir, 3–5 iş günü içinde kargoya verilir.",
+    vurgular: [
+      { baslik: "Altı hayvan, tek motif", metin: "Kurt, ayı, aslan başı, at, geyik ve ceylan aynı oymalı kıvrımlarla örülü; yan yana takım gibi durur." },
+      { baslik: "Adı kaidede", metin: "Bir isim ya da kısa bir söz yazdırın; dört yazı tipi var." },
+      { baslik: "Bibloya da, vitrine de", metin: "12 cm'lik masa biblosundan 20 cm'lik vitrin heykeline kadar boyunu siz seçin." },
+    ],
+    gorseller: ["Kurt: gri, siyah kaide", "Aslan başı: altın ipek, yakından", "At: siyah, gri kaide", "Geyik: kırmızı, 18 cm", "Ceylan: beyaz, altın kaide", "Ayı: beyaz, adı kaidede", "Altı hayvan yan yana", "Heykel ve isimli kaide ayrı basılır"],
+    animasyon: true,
+    ciktilar: [
+      { ad: "Heykel STL", sec: "#sh-stl-heykel", tur: "stl" },
+      { ad: "Kaide STL", sec: "#sh-stl-kaide", tur: "stl", nesne: "Kaide" },
+      { ad: "Kaide yazısı STL", sec: "#sh-stl-yazi", tur: "stl", nesne: "Kaide" },
+      RENKLI_PAKET,
+      { ad: "Heykel bilgisi (CSV)", sec: "#sh-csv", tur: "belge" },
+    ],
+    etiketler: ["koleksiyon-figur"],
+    anahtarKelimeler: ["kurt heykeli", "aslan başı heykeli", "at heykeli", "geyik heykeli", "ceylan biblosu", "ayı biblosu", "oymalı hayvan heykeli", "dekoratif aslan", "isimli hayvan heykeli", "süslü biblo"],
+  },
+  {
     // Ölçüm: Anycubic Slicer Next, Kobra S1, 0,16 mm, %8 dolgu — Raf Modeli (1:50,
     // kaidesiz) 76 g / 4 sa 10 dk; 1:72 31 g / 2 sa 5 dk, 1:35 178 g / 8 sa 20 dk.
     // Altı parça ayrı basılır; yalnız makineli tüfek ağaç destek ister. Maliyet
@@ -2480,6 +2517,7 @@ const ONE_CIKAN_SIRASI: string[] = [
   "alev-lamba",
   "kule-kalemlik",
   "suslu-kedi",
+  "suslu-hayvan",
   "soyut-heykel",
   "kafatasi-standi",
   "desenli-sarkit-abajur",

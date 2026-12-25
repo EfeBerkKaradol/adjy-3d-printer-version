@@ -37,7 +37,7 @@ ARACLAR = [
     "findikkiran-asker",
     "katmanli-duvar-panosu", "serit-duvar-heykeli",
     "kule-kalemlik", "dioramali-sus", "tasiyici-heykel",
-    "ejderha-lamba", "ejderha-telefon-standi", "duktur-bocek", "suslu-kedi",
+    "ejderha-lamba", "ejderha-telefon-standi", "duktur-bocek", "suslu-kedi", "suslu-hayvan",
 ]
 # Varsayılandan farklı, göze çarpan bir kurulum isteyen araçlar
 HAZIRLIK = {
